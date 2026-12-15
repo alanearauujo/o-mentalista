@@ -286,6 +286,26 @@ T = [
 "Tengo muchas cosas, Lisbon. Tú nunca preguntas."
 ],
 [
+"Bem-vindos ao Harmonia. Nome do casal, pra ficha?",
+"Welcome to Harmony. The couple's name, for the form?",
+"Bienvenidos a Armonía. ¿Nombre de la pareja, para la ficha?"
+],
+[
+"Senhor e senhora Jane.",
+"Mr. and Mrs. Jane.",
+"El señor y la señora Jane."
+],
+[
+"Ele nem hesitou. Nem meio segundo. Como se já tivesse ensaiado.",
+"He didn't even hesitate. Not half a second. As if he'd rehearsed it.",
+"Ni lo dudó. Ni medio segundo. Como si lo hubiera ensayado."
+],
+[
+"Na ficha, com a letra caprichada dele: \"P. & T. Jane\". Você fica olhando o \"T\" mais tempo do que devia.",
+"On the form, in his neat handwriting: \"P. & T. Jane.\" You stare at the \"T\" longer than you should.",
+"En la ficha, con su letra cuidada: \"P. & T. Jane\". Te quedas mirando la \"T\" más tiempo del debido."
+],
+[
 "Chalé de madeira, lareira acesa, cheiro de pinho. A aliança no seu dedo é emprestada e mesmo assim parece quente. A terapeuta, doutora Hollis, sorri demais.",
 "A log cabin, a fire going, the smell of pine. The ring on your finger is borrowed and it still feels warm. The therapist, Dr. Hollis, smiles too much.",
 "Cabaña de madera, chimenea encendida, olor a pino. La alianza en tu dedo es prestada y aun así parece caliente. La terapeuta, la doctora Hollis, sonríe demasiado."
@@ -396,6 +416,21 @@ T = [
 "Mira tú. Me has pillado. Y desde aquí abajo se ve que la alianza de la doctora dejó marca, pero ya no la lleva."
 ],
 [
+"Vocês acham que eu não percebi? Vocês dois não são casados.",
+"You think I didn't notice? You two aren't married.",
+"¿Creen que no me di cuenta? Ustedes dos no están casados."
+],
+[
+"Mas também não estão fingindo. É isso que me incomoda.",
+"But you're not pretending either. That's what bothers me.",
+"Pero tampoco están fingiendo. Eso es lo que me molesta."
+],
+[
+"Silêncio na sala. Ninguém responde. Nem ele. Principalmente ele.",
+"Silence in the room. Nobody answers. Not even him. Especially not him.",
+"Silencio en la sala. Nadie responde. Ni él. Sobre todo él."
+],
+[
 "De manhã, a doutora Hollis confessa: o morto tinha descoberto que ela cobrava dos casais por sessões que nunca aconteceram.",
 "In the morning, Dr. Hollis confesses: the dead man had found out she was billing couples for sessions that never happened.",
 "Por la mañana, la doctora Hollis confiesa: el muerto había descubierto que cobraba a las parejas sesiones que nunca existieron."
@@ -416,14 +451,34 @@ T = [
 "A oscuras, te quitas la alianza prestada y te quedas mirándola. Tardas en dejarla en la mesilla."
 ],
 [
-"Três da manhã. Você acorda sem motivo nenhum, com a sensação de que tem mais alguém acordado. Na sala, à luz do que sobrou da lareira, o Jane tá sentado no sofá. De pijama.",
-"Three in the morning. You wake up for no reason at all, with the feeling that someone else is awake too. In the living room, by the last of the firelight, Jane is sitting on the couch. In pajamas.",
-"Las tres de la mañana. Te despiertas sin ningún motivo, con la sensación de que alguien más está despierto. En el salón, a la luz de lo que queda de la chimenea, Jane está sentado en el sofá. En pijama."
+"Três da manhã. Você acorda com a voz dele vindo da sala. Uma palavra só, baixinho, quase um gemido. Um nome.",
+"Three in the morning. You wake up to his voice coming from the living room. Just one word, very quiet, almost a moan. A name.",
+"Las tres de la mañana. Te despierta su voz desde el salón. Una sola palabra, muy bajito, casi un gemido. Un nombre."
+],
+[
+"Jane? O que você disse?",
+"Jane? What did you say?",
+"¿Jane? ¿Qué has dicho?"
+],
+[
+"Silêncio. Você vai até a sala. À luz do que sobrou da lareira, o Jane tá sentado no sofá, acordado, como se nunca tivesse dormido. De pijama.",
+"Silence. You go into the living room. By the last of the firelight, Jane is sitting on the couch, awake, as if he'd never slept. In pajamas.",
+"Silencio. Vas al salón. A la luz de lo que queda de la chimenea, Jane está sentado en el sofá, despierto, como si nunca hubiera dormido. En pijama."
 ],
 [
 "Pijama. Azul, listrado, abotoado até o pescoço. Em todos esses anos eu nunca vi o Jane de pijama. Eu achava que ele dormia de terno. De colete, inclusive.",
 "Pajamas. Blue, striped, buttoned all the way up. In all these years I've never seen Jane in pajamas. I thought he slept in his suit. Vest included.",
 "Pijama. Azul, de rayas, abotonado hasta el cuello. En todos estos años nunca he visto a Jane en pijama. Creía que dormía de traje. Con chaleco, incluso."
+],
+[
+"Na mesinha do lado do sofá, em cima de um guardanapo dobrado, tem uma aliança. Não a falsa. A dele. A de verdade.",
+"On the side table by the couch, on a folded napkin, there's a ring. Not the fake one. His. The real one.",
+"En la mesita junto al sofá, sobre una servilleta doblada, hay una alianza. No la falsa. La suya. La de verdad."
+],
+[
+"Ele tirou. Pra usar a falsa, comigo, ele tirou a dele. Em todos esses anos eu nunca vi a mão dele sem aquela aliança.",
+"He took it off. To wear the fake one, with me, he took his off. In all these years I've never seen his hand without that ring.",
+"Se la quitó. Para llevar la falsa, conmigo, se quitó la suya. En todos estos años nunca he visto su mano sin esa alianza."
 ],
 [
 "Lisbon? Por que você tá acordada?",
@@ -456,34 +511,74 @@ T = [
 "Al otro lado de la puerta, muy bajito, su voz: \"Buenas noches, Lisbon.\" Sabía que seguías ahí."
 ],
 [
-"RECÉM-CASADOS",
-"NEWLYWEDS",
-"RECIÉN CASADOS"
+"De manhã, o sofá tá vazio e tem chá na mesa. Do lado, um bilhete: \"Melhor casamento que eu já fingi. Pena que acabou. J.\"",
+"In the morning the couch is empty and there's tea on the table. Next to it, a note: \"Best marriage I've ever faked. Shame it's over. J.\"",
+"Por la mañana el sofá está vacío y hay té en la mesa. Al lado, una nota: \"El mejor matrimonio que he fingido. Lástima que se acabó. J.\""
 ],
 [
-"O bilhete",
-"The note",
-"La nota"
+"A aliança de verdade já voltou pro dedo dele. Você dobra o bilhete em quatro e guarda na carteira.",
+"The real ring is back on his finger. You fold the note in four and put it in your wallet.",
+"La alianza de verdad ya ha vuelto a su dedo. Doblas la nota en cuatro y la guardas en la cartera."
 ],
 [
-"De manhã, o sofá tava vazio e tinha chá na mesa. Do lado, um bilhete: \"Melhor casamento que eu já fingi. Pena que acabou. J.\" Você dobrou o papel em quatro e guardou na carteira. Ainda tá lá.",
-"In the morning the couch was empty and there was tea on the table. Next to it, a note: \"Best marriage I've ever faked. Shame it's over. J.\" You folded the paper in four and put it in your wallet. It's still there.",
-"Por la mañana el sofá estaba vacío y había té en la mesa. Al lado, una nota: \"El mejor matrimonio que he fingido. Lástima que se acabó. J.\" Doblaste el papel en cuatro y lo guardaste en la cartera. Sigue ahí."
+"De manhã, ele já tá no carro, buzinando, com a aliança de verdade de volta no dedo. Ninguém fala da madrugada. Nenhum dos dois.",
+"In the morning he's already in the car, honking, the real ring back on his finger. Nobody mentions the night. Neither of you.",
+"Por la mañana ya está en el coche, tocando el claxon, con la alianza de verdad de vuelta en el dedo. Nadie habla de la madrugada. Ninguno de los dos."
 ],
 [
-"DIVORCIADOS",
-"DIVORCED",
-"DIVORCIADOS"
+"Segunda-feira, CBI. A aliança emprestada não sai do seu dedo. Inchou com o frio da serra. Você passa a manhã com a mão escondida no bolso.",
+"Monday, CBI. The borrowed ring won't come off your finger. It swelled in the mountain cold. You spend the morning with your hand hidden in your pocket.",
+"Lunes, CBI. La alianza prestada no sale de tu dedo. Se te hinchó con el frío de la sierra. Pasas la mañana con la mano escondida en el bolsillo."
 ],
 [
-"Curto e intenso",
-"Short and intense",
-"Corto e intenso"
+"Chefe... isso é uma aliança?",
+"Boss... is that a wedding ring?",
+"Jefa... ¿eso es una alianza?"
 ],
 [
-"De volta ao CBI, o Rigsby pergunta como foi o casamento. \"Curto\", você responde. \"Intenso\", o Jane responde ao mesmo tempo. O Cho não tira o olho do livro. Mas vira a página devagar demais.",
-"Back at the CBI, Rigsby asks how the marriage went. \"Short,\" you answer. \"Intense,\" Jane answers at the same time. Cho doesn't look up from his book. But he turns the page way too slowly.",
-"De vuelta en el CBI, Rigsby pregunta qué tal el matrimonio. \"Corto\", respondes. \"Intenso\", responde Jane a la vez. Cho no levanta la vista del libro. Pero pasa la página demasiado despacio."
+"É uma investigação em andamento, Rigsby.",
+"It's an ongoing investigation, Rigsby.",
+"Es una investigación en curso, Rigsby."
+],
+[
+"Na sua mesa, um envelope sem remetente. Dentro, uma foto: a sala do chalé, de noite, tirada de fora, pela janela. Você parada no meio da sala. Ele no sofá, de pijama. O relógio da parede marca três da manhã.",
+"On your desk, an envelope with no return address. Inside, a photo: the cabin's living room, at night, taken from outside, through the window. You frozen in the middle of the room. Him on the couch, in pajamas. The clock on the wall says three a.m.",
+"En tu mesa, un sobre sin remitente. Dentro, una foto: el salón de la cabaña, de noche, tomada desde fuera, por la ventana. Tú quieta en medio del salón. Él en el sofá, en pijama. El reloj de la pared marca las tres de la mañana."
+],
+[
+"No verso, escrito à mão: \"Felicidades aos noivos.\" E embaixo, desenhado em vermelho, um sorriso.",
+"On the back, handwritten: \"Congratulations to the happy couple.\" And below it, drawn in red, a smile.",
+"En el reverso, escrito a mano: \"Felicidades a los novios.\" Y debajo, dibujada en rojo, una sonrisa."
+],
+[
+"Alguém tava lá fora. Olhando. Exatamente naquela hora. No único momento que era só nosso.",
+"Someone was out there. Watching. At exactly that moment. The one moment that was only ours.",
+"Alguien estaba ahí fuera. Mirando. Justo en ese momento. El único momento que era solo nuestro."
+],
+[
+"CONTINUA",
+"TO BE CONTINUED",
+"CONTINUARÁ"
+],
+[
+"Felicidades aos noivos",
+"Congratulations to the happy couple",
+"Felicidades a los novios"
+],
+[
+"Você não mostrou a foto pro Jane. Ainda. Guardou na carteira, do lado do bilhete dele. Dois papéis juntos: um que te faz sorrir, outro que não te deixa dormir. E a pergunta que ninguém respondeu: que nome ele disse às três da manhã?",
+"You didn't show Jane the photo. Not yet. You put it in your wallet, next to his note. Two pieces of paper together: one that makes you smile, one that won't let you sleep. And the question nobody answered: what name did he say at three in the morning?",
+"No le enseñaste la foto a Jane. Todavía. La guardaste en la cartera, junto a su nota. Dos papeles juntos: uno que te hace sonreír, otro que no te deja dormir. Y la pregunta que nadie respondió: ¿qué nombre dijo a las tres de la mañana?"
+],
+[
+"Ele ficou branco",
+"He went pale",
+"Se puso pálido"
+],
+[
+"Você mostrou a foto pro Jane. Ele ficou branco. Pela primeira vez desde que você conhece ele, o Patrick Jane não teve nenhuma piada pra fazer. Só disse, baixinho: \"Não sai sozinha hoje.\"",
+"You showed Jane the photo. He went pale. For the first time since you've known him, Patrick Jane had no joke to make. He just said, quietly: \"Don't go out alone tonight.\"",
+"Le enseñaste la foto a Jane. Se puso pálido. Por primera vez desde que lo conoces, Patrick Jane no tuvo ninguna broma que hacer. Solo dijo, bajito: \"No salgas sola esta noche.\""
 ],
 [
 "Chá às três da manhã",
@@ -2049,11 +2144,6 @@ T = [
 "Era ele. Ele sabe onde a gente tá, Lisbon.",
 "It was him. He knows where we are, Lisbon.",
 "Era él. Sabe dónde estamos, Lisbon."
-],
-[
-"CONTINUA",
-"TO BE CONTINUED",
-"CONTINUARÁ"
 ],
 [
 "Ele não soltou a sua mão",
