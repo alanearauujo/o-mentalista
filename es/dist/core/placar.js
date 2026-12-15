@@ -159,7 +159,7 @@ async function renderPlacar() {
     const linha = (x, pos, extra = "") => `<li class="${pos <= 3 ? "top" + pos : ""} ${x.n.toLowerCase() === eu ? "eu" : ""} ${extra}" style="--i:${pos}"><span class="pos">${pos}</span><span class="rkquem">${typeof avatarMini === "function" ? avatarMini(x.a ?? (x.n.toLowerCase() === eu ? avatarCodigo() : "")) : ""}<b>${esc(x.n)}</b></span><span class="pts">${x.p} ${unidade}</span></li>`;
     const desenhar = (lista, online, minha) => {
         const total = online ? placarTotal[placarAba] || lista.length : lista.length;
-        $("rkStatus").textContent = online ? `Ranking en línea · top 10 de ${total} ${total === 1 ? "jugador" : "jugadores"}` : placarUrl() ? "Cargando el ranking en línea... (el servidor puede tardar 30 segundos en despertar)" : "Ranking de este dispositivo.";
+        $("rkStatus").textContent = online ? (total > 10 ? `Ranking en línea · top 10 de ${total} jugadores` : `Ranking en línea · ${total} ${total === 1 ? "jugador" : "jugadores"}`) : placarUrl() ? "Cargando el ranking en línea... (el servidor puede tardar 30 segundos en despertar)" : "Ranking de este dispositivo.";
         const top = lista.slice(0, 10);
         let html = top.length ? top.map((x, i) => linha(x, i + 1)).join("") : `<li class="vazio">Nadie ha puntuado aquí todavía. Sé el primero.</li>`;
         /* fora do top 10: só a própria pessoa vê a linha dela, separada */
@@ -295,5 +295,6 @@ $("rkConta").addEventListener("keydown", (e) => { if (e.key === "Escape" && edit
     editandoApelido = false;
     renderConta();
 } });
-renderConta();
+/* espera os outros scripts (o avatar.js vem depois deste) */
+setTimeout(renderConta);
 setTimeout(conferirSessao, 1500);

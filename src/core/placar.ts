@@ -127,7 +127,7 @@ async function renderPlacar() {
     `<li class="${pos <= 3 ? "top" + pos : ""} ${x.n.toLowerCase() === eu ? "eu" : ""} ${extra}" style="--i:${pos}"><span class="pos">${pos}</span><span class="rkquem">${typeof avatarMini === "function" ? avatarMini(x.a ?? (x.n.toLowerCase() === eu ? avatarCodigo() : "")) : ""}<b>${esc(x.n)}</b></span><span class="pts">${x.p} ${unidade}</span></li>`;
   const desenhar = (lista: { n: string; p: number; a?: string }[], online: boolean, minha?: { pos: number; pontos: number; total: number } | null) => {
     const total = online ? placarTotal[placarAba] || lista.length : lista.length;
-    $("rkStatus").textContent = online ? `Ranking online · top 10 de ${total} ${total === 1 ? "jogador" : "jogadores"}` : placarUrl() ? "Carregando o ranking online... (o servidor pode levar 30 segundos para acordar)" : "Ranking deste aparelho.";
+    $("rkStatus").textContent = online ? (total > 10 ? `Ranking online · top 10 de ${total} jogadores` : `Ranking online · ${total} ${total === 1 ? "jogador" : "jogadores"}`) : placarUrl() ? "Carregando o ranking online... (o servidor pode levar 30 segundos para acordar)" : "Ranking deste aparelho.";
     const top = lista.slice(0, 10);
     let html = top.length ? top.map((x, i) => linha(x, i + 1)).join("") : `<li class="vazio">Ninguém pontuou aqui ainda. Seja o primeiro.</li>`;
     /* fora do top 10: só a própria pessoa vê a linha dela, separada */
@@ -192,4 +192,5 @@ $("rkConta").addEventListener("click", (e: MouseEvent) => {
   else if (id === "rkApNao") { editandoApelido = false; renderConta(); }
 });
 $("rkConta").addEventListener("keydown", (e: KeyboardEvent) => { if (e.key === "Escape" && editandoApelido) { editandoApelido = false; renderConta(); } });
-renderConta(); setTimeout(conferirSessao, 1500);
+/* espera os outros scripts (o avatar.js vem depois deste) */
+setTimeout(renderConta); setTimeout(conferirSessao, 1500);

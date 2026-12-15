@@ -36,3 +36,4 @@ T += [
 ("perguntas", "questions", "preguntas"), ("vistas", "seen", "vistas"),
 ("Recorde: 0 dias", "Best: 0 days", "Récord: 0 días"),
 ]
+T += [("Ranking online ·", "Online leaderboard ·", "Ranking en línea ·"), ("jogador", "player", "jugador"), ("jogadores", "players", "jugadores")]
