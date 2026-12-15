@@ -2,7 +2,7 @@
 
 Jogo de fã em português sobre a série *The Mentalist* (CBS, 2008–2015). Roda no navegador, no computador e no celular.
 
-**Jogar:** https://alanearauujo.github.io/o-mentalista
+**Jogar:** https://mentalist4fun.onrender.com (o endereço antigo no GitHub Pages redireciona para cá levando o progresso)
 
 ## Modos de jogo
 

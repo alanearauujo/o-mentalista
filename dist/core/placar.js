@@ -37,7 +37,8 @@ async function api(caminho, opcoes = {}) {
         clearTimeout(t);
     }
 }
-function sair(msg) { delete P.conta; delete P.syncBase; gravarLocal(); nuvemStatus(""); placarOnline = {}; renderConta(); if (msg)
+function sair(msg) { delete P.conta; delete P.syncBase; gravarLocal(); if (typeof nuvemStatus === "function")
+    nuvemStatus(""); placarOnline = {}; renderConta(); if (msg)
     toast(msg); }
 function guardarLocal(modo, pontos) {
     P.placarLocal = P.placarLocal || {};
@@ -86,7 +87,8 @@ function renderConta() {
     }
     const c = conta();
     if (c) {
-        setTimeout(() => nuvemStatus(nuvemEstado));
+        setTimeout(() => { if (typeof nuvemStatus === "function")
+            nuvemStatus(nuvemEstado); });
         box.innerHTML = `<div class="rkok">${ico("shield")}<div><small>Conectada como</small><b>${esc(c.nome)}</b></div></div><p class="rkst">Suas pontuações nos modos do ranking vão direto para a lista online.</p><p class="nuvem" id="nuvemSt" aria-live="polite"></p><button class="home" id="rkSair">Sair da conta</button>`;
         return;
     }

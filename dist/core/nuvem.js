@@ -159,4 +159,24 @@ document.addEventListener("visibilitychange", () => {
     else if (document.visibilityState === "visible" && !$("menu").hidden)
         nuvemSincronizar();
 });
+/* chegou do endereço antigo com o progresso de lá: junta com o daqui */
+if (location.hash.startsWith("#importar=")) {
+    try {
+        const veio = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(10)))));
+        const contaVeio = veio.conta;
+        delete veio.conta;
+        delete veio.syncBase;
+        trocarP(fundir(dadosParaNuvem(), veio, true));
+        if (!P.conta && contaVeio)
+            P.conta = contaVeio;
+        P.salvoEm = Date.now();
+        gravarLocal();
+        setTimeout(() => { redesenhar(); renderConta(); toast("O jogo mudou de endereço e o seu progresso veio junto. Salve este link!"); }, 600);
+    }
+    catch (e) { /* link quebrado: segue com o que tem aqui */ }
+    try {
+        history.replaceState(null, "", location.pathname + location.search);
+    }
+    catch (e) { /* sem histórico */ }
+}
 setTimeout(() => nuvemSincronizar(), 1800);

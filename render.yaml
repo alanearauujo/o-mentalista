@@ -1,6 +1,28 @@
-# Blueprint do Render (render.com) para o servidor do ranking.
-# No painel do Render: New > Blueprint > escolha este repositório.
+# Blueprint do Render (render.com): o site do jogo e o servidor do ranking.
+# No painel do Render: Blueprints > este repositório. Mudanças aqui são aplicadas a cada push.
 services:
+  # O jogo em si: arquivos estáticos, grátis, em https://mentalist4fun.onrender.com
+  - type: web
+    name: mentalist4fun
+    runtime: static
+    buildCommand: mkdir -p _site && cp -r index.html config.js css dist wasm icones manifest.webmanifest sw.js _site/
+    staticPublishPath: ./_site
+    headers:
+      # a página e o service worker sempre conferem se há versão nova
+      - path: /
+        name: Cache-Control
+        value: no-cache
+      - path: /index.html
+        name: Cache-Control
+        value: no-cache
+      - path: /sw.js
+        name: Cache-Control
+        value: no-cache
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+
+  # O ranking, as contas e o progresso na nuvem.
   - type: web
     name: o-mentalista-placar
     runtime: docker
@@ -9,8 +31,9 @@ services:
     plan: free
     healthCheckPath: /saude
     envVars:
+      # o endereço antigo fica só durante a mudança; depois pode sair daqui
       - key: ORIGENS
-        value: https://alanearauujo.github.io
+        value: https://mentalist4fun.onrender.com,https://alanearauujo.github.io
       # Gerado pelo próprio Render e guardado só lá: assina as sessões de login.
       - key: SEGREDO
         generateValue: true

@@ -15,6 +15,19 @@ try {
         P.mem = old.m;
 }
 catch (e) { }
+/* O jogo mudou de endereço. Quem abrir o endereço antigo vai direto para o novo,
+   levando o progresso guardado neste aparelho (no pedaço depois do #, que não vai a nenhum servidor). */
+const NOVO_ENDERECO = "https://mentalist4fun.onrender.com/";
+if (location.hostname.endsWith("github.io")) {
+    let destino = NOVO_ENDERECO;
+    try {
+        const d = localStorage.getItem(KEY);
+        if (d)
+            destino += "#importar=" + btoa(unescape(encodeURIComponent(d)));
+    }
+    catch (e) { }
+    location.replace(destino);
+}
 const save = () => { P.salvoEm = Date.now(); try {
     localStorage.setItem(KEY, JSON.stringify(P));
 }

@@ -27,7 +27,7 @@ async function api(caminho: string, opcoes: RequestInit = {}): Promise<{ ok: boo
   finally { clearTimeout(t); }
 }
 
-function sair(msg?: string) { delete (P as any).conta; delete (P as any).syncBase; gravarLocal(); nuvemStatus(""); placarOnline = {}; renderConta(); if (msg) toast(msg); }
+function sair(msg?: string) { delete (P as any).conta; delete (P as any).syncBase; gravarLocal(); if (typeof nuvemStatus === "function") nuvemStatus(""); placarOnline = {}; renderConta(); if (msg) toast(msg); }
 
 function guardarLocal(modo: string, pontos: number) {
   P.placarLocal = P.placarLocal || {};
@@ -58,7 +58,7 @@ function renderConta() {
   if (!placarUrl()) { box.innerHTML = `<p class="rkst">O ranking online não está configurado neste endereço. O ranking deste aparelho continua funcionando.</p>`; return; }
   const c = conta();
   if (c) {
-    setTimeout(() => nuvemStatus(nuvemEstado)); box.innerHTML = `<div class="rkok">${ico("shield")}<div><small>Conectada como</small><b>${esc(c.nome)}</b></div></div><p class="rkst">Suas pontuações nos modos do ranking vão direto para a lista online.</p><p class="nuvem" id="nuvemSt" aria-live="polite"></p><button class="home" id="rkSair">Sair da conta</button>`;
+    setTimeout(() => { if (typeof nuvemStatus === "function") nuvemStatus(nuvemEstado); }); box.innerHTML = `<div class="rkok">${ico("shield")}<div><small>Conectada como</small><b>${esc(c.nome)}</b></div></div><p class="rkst">Suas pontuações nos modos do ranking vão direto para a lista online.</p><p class="nuvem" id="nuvemSt" aria-live="polite"></p><button class="home" id="rkSair">Sair da conta</button>`;
     return;
   }
   box.innerHTML = `<form id="rkForm" class="rkform" novalidate>
