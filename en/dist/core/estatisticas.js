@@ -29,7 +29,7 @@ function statEnviar(ev) {
     catch (e) { /* cai no fetch */ }
     fetch(url, { method: "POST", body: corpo, keepalive: true, headers: { "Content-Type": "text/plain" } }).catch(() => { });
 }
-const statModo = (id) => { if (id && id !== "menu")
+const statModo = (id) => { if (id && id !== "menu" && id !== "end")
     statEnviar({ t: "modo", v: id }); };
 const statCap = (id) => statEnviar({ t: "cap", v: id });
 /* tempo com a tela visível, enviado quando a pessoa sai ou troca de aba */

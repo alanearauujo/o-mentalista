@@ -1,7 +1,7 @@
 /* Service worker gerado por ferramentas/build.py. Não edite sw.js direto: edite ferramentas/sw-modelo.js.
    Guarda o jogo no aparelho para abrir sem internet. A versão muda a cada build,
    então quem já instalou recebe a atualização sozinho na próxima abertura. */
-const VERSAO = "d43cb70641ad";
+const VERSAO = "6f4ab6630263";
 const CACHE = "mentalista-" + VERSAO;
 const ARQUIVOS = [
   "./",
@@ -18,7 +18,7 @@ const ARQUIVOS = [
   "dist/dados/perguntas.js?v=052dcde7",
   "dist/core/banco.js?v=9602976a",
   "dist/core/estado.js?v=b58e1ec8",
-  "dist/core/estatisticas.js?v=70a927c0",
+  "dist/core/estatisticas.js?v=c03f88c5",
   "dist/core/som.js?v=28a3e59b",
   "dist/core/conquistas.js?v=bc8fb46a",
   "dist/core/menu.js?v=c4ae50b1",

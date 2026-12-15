@@ -53,7 +53,7 @@
     <h1>Estatísticas do jogo</h1>
     <p class="sub" id="periodoTxt"></p>
     <div class="barra">
-      <select id="dias" aria-label="Período"><option value="7">Últimos 7 dias</option><option value="30" selected>Últimos 30 dias</option><option value="90">Últimos 90 dias</option></select>
+      <select id="dias" aria-label="Período"><option value="7" selected>Últimos 7 dias</option><option value="30">Últimos 30 dias</option><option value="90">Últimos 90 dias</option></select>
       <button class="sec" id="atualizar" type="button">Atualizar</button>
       <button class="sec" id="sair" type="button">Sair</button>
     </div>
@@ -75,7 +75,7 @@
 const API = String(window.PLACAR_URL || "").replace(/\/+$/, "");
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-const MODOS = { play: "Perguntas", end: "Resultado das perguntas", mem: "Palácio da memória", mural: "Mural de dedução", inv: "Sala de interrogatório", lis: "Lisbon no comando", shell: "Mão rápida", pend: "Pêndulo", cena: "Cena do crime", hist: "Histórias (todas)" };
+const MODOS = { play: "Perguntas", mem: "Palácio da memória", mural: "Mural de dedução", inv: "Sala de interrogatório", lis: "Lisbon no comando", shell: "Mão rápida", pend: "Pêndulo", cena: "Cena do crime", hist: "Histórias (todas)" };
 const CAPS = {"safra":"Safra amarga","medium":"A médium de Sacramento","lisbon":"Pelos olhos de Lisbon","jl1":"J&L 1 · Um pônei no estacionamento","jlcasados":"J&L 2 · Casados por um fim de semana","jl2":"J&L 3 · Chá às três da manhã","jlcama":"J&L 4 · Uma cama só","jl3":"J&L 5 · De guarda","jlirmaos":"J&L 6 · O irmão caçula","jl4":"J&L 7 · Sob o visco","jlxicara":"J&L 8 · Cacos","jldanca":"J&L 9 · Dois pra lá, dois pra cá","jl5":"J&L 10 · O que não foi dito","jl6":"J&L 11 · Tyger, tyger","jl7":"J&L 12 · Meias de lã","x_menino":"Arquivo · O menino prodígio","x_teresa":"Arquivo · A mais velha","x_regra":"Arquivo · Regra número doze","x_sofa":"Arquivo · Como o sofá chegou","x_leitura":"Arquivo · Aula de leitura fria","x_ilha":"Arquivo · Dois anos de areia","x_academia":"Arquivo · A menor da turma","x_chefia":"Arquivo · A primeira equipe","x_folga":"Arquivo · Dia de folga","x_tv":"Arquivo · O vidente da TV","x_primeira":"Arquivo · A primeira vez que ele a viu","x_natal":"Arquivo · Truques de Natal","x_novato":"Arquivo · Primeiro dia do novato"};
 const IDIOMAS = { pt: "Português", en: "Inglês", es: "Espanhol" };
 const DISP = { cel: "Celular ou tablet", pc: "Computador" };
@@ -100,7 +100,7 @@ async function carregar() {
 
 function soma(dias, campo) {
   const t = {};
-  for (const d of dias) for (const [k, v] of Object.entries(d[campo] || {})) t[k] = (t[k] || 0) + v;
+  for (const d of dias) for (const [k, v] of Object.entries(d[campo] || {})) if (!(campo === "modos" && k === "end")) t[k] = (t[k] || 0) + v;
   return t;
 }
 function lista(el, tot, nomes) {
