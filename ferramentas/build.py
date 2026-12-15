@@ -7,6 +7,8 @@
 """
 from __future__ import annotations
 
+import hashlib
+import json
 import os
 import shutil
 import subprocess
@@ -43,7 +45,23 @@ def build() -> None:
                 break
     else:
         print("Go não encontrado: mantive o motor.wasm que já estava na pasta wasm/.")
+    gerar_sw()
     print("Build pronto.")
+
+
+def gerar_sw() -> None:
+    """Escreve sw.js com a lista de arquivos do jogo e uma versão que muda quando qualquer um muda."""
+    arquivos = ["./", "index.html", "config.js", "manifest.webmanifest", "wasm/wasm_exec.js"]
+    for padrao in ("css/*.css", "dist/**/*.js", "icones/*.png"):
+        arquivos += sorted(p.relative_to(RAIZ).as_posix() for p in RAIZ.glob(padrao))
+    h = hashlib.sha256()
+    for a in arquivos[1:] + ["wasm/motor.wasm"]:
+        if (RAIZ / a).exists():
+            h.update(a.encode()); h.update((RAIZ / a).read_bytes())
+    modelo = (RAIZ / "ferramentas" / "sw-modelo.js").read_text(encoding="utf-8")
+    sw = modelo.replace("__VERSAO__", h.hexdigest()[:12]).replace("__ARQUIVOS__", json.dumps(arquivos, indent=2))
+    (RAIZ / "sw.js").write_text(sw, encoding="utf-8")
+    print(f"sw.js: {len(arquivos)} arquivos, versão {h.hexdigest()[:12]}")
 
 
 def testes() -> None:

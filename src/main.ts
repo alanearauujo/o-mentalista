@@ -10,7 +10,7 @@ $("copy").onclick=async()=>{try{await navigator.clipboard.writeText(G.share);toa
 $("snd").onclick=()=>setSound(!P.sound);
 $("sndBox").onchange=e=>setSound(e.target.checked);
 $("nosp").onchange=e=>{P.nosp=e.target.checked;save();renderMenu()};
-$("reset").onclick=()=>{if($("reset").dataset.c){P=structuredClone(DEF);save();setSound(true);renderMenu();$("reset").textContent="Zerar progresso";delete $("reset").dataset.c;toast("Progresso zerado")}else{$("reset").dataset.c=1;$("reset").textContent="Toque de novo para confirmar"}};
+$("reset").onclick=()=>{if($("reset").dataset.c){trocarP({});save();setSound(true);renderMenu();$("reset").textContent="Zerar progresso";delete $("reset").dataset.c;toast("Progresso zerado")}else{$("reset").dataset.c=1;$("reset").textContent="Toque de novo para confirmar"}};
 setSound(P.sound);applySkin();renderMenu();
 
 /* abertura: a pasta se abre uma vez por sessão */

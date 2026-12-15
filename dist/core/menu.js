@@ -27,8 +27,12 @@ function renderMenu() {
     renderHistMenu();
     renderCenasMenu();
     renderArco();
-    renderPlacar();
     renderMotor();
+    if (typeof marcarAbas === "function") {
+        marcarAbas();
+        if (abaAtual === "ranking")
+            renderPlacar();
+    }
     $("shellTxt").textContent = `Recorde: ${P.best.shell || 0} rodadas`;
     $("pendTxt").textContent = `Recorde: ${P.best.pend || 0} pontos`;
     $("honor").hidden = !P.honor;

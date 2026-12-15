@@ -4,7 +4,7 @@ const DEF={seen:{},best:{},ach:{},stats:{games:0,answered:0,correct:0,tea:0},dai
 let P:Salvo;
 try{P=Object.assign(structuredClone(DEF),JSON.parse(localStorage.getItem(KEY))||{})}catch(e){P=structuredClone(DEF)}
 try{const old=JSON.parse(localStorage.getItem("mentalista-best"));if(old&&old.m>P.mem)P.mem=old.m}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+const save=()=>{(P as any).salvoEm=Date.now();try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}if(typeof nuvemAgendar==="function")nuvemAgendar()};
 
 const $=(id:string):any=>document.getElementById(id);
 const shuf=<T,>(a:T[],r:()=>number=Math.random):T[]=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=r()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};

@@ -2,7 +2,15 @@
 <html lang="pt-BR" data-skin="cbi" data-mark="tinta">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#12100e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="O Mentalista">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icones/favicon.png">
+<link rel="apple-touch-icon" href="icones/icone-apple-180.png">
 <title>O Mentalista: o caso Red John</title>
 <meta name="claude:search" content="Jogo de fã em português sobre a série O Mentalista, com quiz em quatro níveis, campanha contra os sete suspeitos do Red John, modo história com escolhas e finais, cena do crime desenhada em canvas com lupa, mural de dedução, sala de interrogatório com casos gerados por um motor em Go, modo Lisbon com cartas para deslizar, minijogos, ranking, níveis, missões, loja de temas e conquistas. Visual de arquivo policial escuro com pasta parda e o sorriso vermelho.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,7 +27,13 @@
 <header><div class="wrap"><b>Arquivo CBI · Caso RJ</b><div class="r"><div class="lvl" title="Nível e patente"><span class="lvb" id="lvN">1</span><div class="lvt"><span id="lvRank">Estagiário</span><div class="lvx"><i id="lvBar"></i></div></div></div><span class="coins" id="coinBox" title="Moedas de prata"><i class="cn"></i><b id="coinN">0</b></span><span class="chip" id="honor" hidden style="border-color:var(--gold);color:var(--gold)">Mentalista honorário</span><span id="seenTxt"></span><button class="chip" id="snd" aria-pressed="true">Som ligado</button></div></div></header>
 
 <main id="menu">
-<section class="wrap hero">
+<nav class="abas" id="abas" role="tablist" aria-label="Seções do jogo">
+  <button role="tab" data-a="jogar"><svg viewBox="0 0 48 48" class="ico"><circle cx="21" cy="21" r="12"/><path d="M30 30l11 11"/></svg><span>Jogar</span></button>
+  <button role="tab" data-a="historias"><svg viewBox="0 0 48 48" class="ico"><path d="M8 10h14a4 4 0 0 1 4 4v26a4 4 0 0 0-4-4H8zM40 10H28a4 4 0 0 0-2 4v26a4 4 0 0 1 4-4h10z"/></svg><span>Histórias</span><i class="ponto" hidden></i></button>
+  <button role="tab" data-a="ranking"><svg viewBox="0 0 48 48" class="ico"><path d="M14 8h20v10a10 10 0 0 1-20 0zM14 12H7a7 7 0 0 0 7 9M34 12h7a7 7 0 0 1-7 9M24 28v8M16 42h16"/></svg><span>Ranking</span></button>
+  <button role="tab" data-a="perfil"><svg viewBox="0 0 48 48" class="ico"><circle cx="24" cy="17" r="8"/><path d="M9 42c2-9 8-13 15-13s13 4 15 13"/></svg><span>Perfil</span><i class="ponto" hidden></i></button>
+</nav>
+<section data-aba="jogar" class="wrap hero">
   <svg class="smile" viewBox="0 0 200 200" aria-label="Rosto sorridente do Red John pintado em vermelho">
     <g class="g on"><path class="draw" stroke-width="7" d="M100 22c44 0 77 32 77 76s-35 79-79 79S22 143 22 99 56 22 100 22z"/></g>
     <g class="g on"><path class="draw" stroke-width="9" d="M73 70v22M128 68v22"/></g>
@@ -36,30 +50,7 @@
   </div>
 </section>
 
-<section class="band jl-band"><div class="wrap">
-  <div class="jltopo">
-    <div><h2>Jane &amp; Lisbon</h2><p>Um arco em capítulos que chegam aos poucos. Cada escolha muda o vínculo entre os dois, e o vínculo muda os finais dos próximos capítulos.</p></div>
-    <div class="jlvinc" aria-label="Vínculo entre Jane e Lisbon"><span class="jlico"><svg viewBox="0 0 48 48" class="ico" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M10 20h22v8a11 11 0 0 1-22 0z"/><path d="M32 22h4a4 4 0 0 1 0 8h-4"/><path d="M6 40h32"/><path d="M17 8c-2 3 2 5 0 8M24 8c-2 3 2 5 0 8"/></svg></span><div class="jltrilho"><i id="jlFio"></i></div><span class="jlico"><svg viewBox="0 0 48 48" class="ico" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M10 6c4 14 24 14 28 0"/><path d="M24 20v22M17 28h14"/></svg></span><p><b id="jlVinc">0</b> de vínculo · <span id="jlNivel">Colegas</span></p></div>
-  </div>
-  <div class="jlcaps" id="jlCaps"></div>
-  <h3 class="jlh3">Momentos <span id="jlMomN"></span></h3>
-  <p class="jlsub">Cenas curtas entre os dois, desbloqueadas jogando os outros modos.</p>
-  <div class="jlmoms" id="jlMom"></div>
-</div></section>
-
-<section class="band hist-band"><div class="wrap">
-  <h2>Modo história</h2>
-  <p>Capítulos curtos com falas, escolhas e finais diferentes. Um deles é contado do ponto de vista de Lisbon.</p>
-  <div class="files caps" id="histLista"></div>
-</div></section>
-
-<section class="band"><div class="wrap">
-  <h2>Cena do crime</h2>
-  <p>Passeie a lupa pelo cenário, encontre as pistas e monte a dedução. Funciona com mouse ou com o dedo.</p>
-  <div class="files cenasl" id="cenasLista"></div>
-</div></section>
-
-<section class="band"><div class="wrap">
+<section data-aba="jogar" class="band"><div class="wrap">
   <h2>Outros olhares</h2>
   <p>A mesma história vista de outros ângulos, e modos que não acabam nunca.</p>
   <div class="views">
@@ -71,43 +62,13 @@
   </div>
 </div></section>
 
-<section class="band"><div class="wrap two">
-  <div>
-    <h2>Missões do dia</h2>
-    <p id="misReset" style="color:var(--muted);margin:0 0 14px"></p>
-    <div class="missions" id="missions"></div>
-  </div>
-  <div>
-    <h2>Loja</h2>
-    <p style="color:var(--muted);margin:0 0 14px">Gaste suas moedas de prata. No computador, passe o mouse sobre um tema para experimentar.</p>
-    <h3 class="shoph">Temas</h3>
-    <div class="shop" id="shopSkins"></div>
-    <h3 class="shoph">Marca na parede</h3>
-    <div class="shop" id="shopMarks"></div>
-  </div>
-</div></section>
-
-<section class="band"><div class="wrap">
-  <h2>Ranking</h2>
-  <div class="rk">
-    <div><div class="rkabas" id="rkAbas" role="tablist"></div><ol class="rklista" id="rkLista"></ol><p class="rkst" id="rkStatus"></p></div>
-    <div class="rknick" id="rkConta"></div>
-  </div>
-</div></section>
-
-<section class="band"><div class="wrap">
-  <h2>Dossiês <span id="dosN" style="font-size:18px;color:var(--muted)"></span></h2>
-  <p>Cada personagem é desbloqueado jogando. Toque numa ficha para virar.</p>
-  <div class="dos" id="dos"></div>
-</div></section>
-
-<section class="band"><div class="wrap">
+<section data-aba="jogar" class="band"><div class="wrap">
   <h2>Interrogatório</h2>
   <p>10 perguntas sorteadas do arquivo. As que você já viu só voltam quando o nível inteiro tiver passado.</p>
   <div class="lv" id="levels"></div>
 </div></section>
 
-<section class="band"><div class="wrap">
+<section data-aba="jogar" class="band"><div class="wrap">
   <h2>Investigação</h2>
   <p>Dois modos de detetive, inspirados em jogos premiados do gênero.</p>
   <div class="inv-grid">
@@ -126,19 +87,76 @@
   </div>
 </div></section>
 
-<section class="band"><div class="wrap two">
-  <div>
+<section data-aba="jogar" class="band"><div class="wrap palacio">
     <h2>Palácio da memória</h2>
-    <p style="color:var(--muted);margin:0 0 14px">Decore em que sala da mansão está cada evidência. A cada rodada surgem mais salas, e um erro derruba o palácio.</p>
+    <p>Decore em que sala da mansão está cada evidência. A cada rodada surgem mais salas, e um erro derruba o palácio.</p>
     <button class="big" id="goMem" style="width:100%"><strong>Entrar no palácio</strong><small id="memBest">Recorde: 0 evidências</small></button>
-    <h2 style="margin-top:28px">Ajustes</h2>
+</div></section>
+
+<section data-aba="historias" class="band jl-band"><div class="wrap">
+  <div class="jltopo">
+    <div><h2>Jane &amp; Lisbon</h2><p>Um arco em capítulos que chegam aos poucos. Cada escolha muda o vínculo entre os dois, e o vínculo muda os finais dos próximos capítulos.</p></div>
+    <div class="jlvinc" aria-label="Vínculo entre Jane e Lisbon"><span class="jlico"><svg viewBox="0 0 48 48" class="ico" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M10 20h22v8a11 11 0 0 1-22 0z"/><path d="M32 22h4a4 4 0 0 1 0 8h-4"/><path d="M6 40h32"/><path d="M17 8c-2 3 2 5 0 8M24 8c-2 3 2 5 0 8"/></svg></span><div class="jltrilho"><i id="jlFio"></i></div><span class="jlico"><svg viewBox="0 0 48 48" class="ico" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M10 6c4 14 24 14 28 0"/><path d="M24 20v22M17 28h14"/></svg></span><p><b id="jlVinc">0</b> de vínculo · <span id="jlNivel">Colegas</span></p></div>
+  </div>
+  <div class="jlcaps" id="jlCaps"></div>
+  <h3 class="jlh3">Momentos <span id="jlMomN"></span></h3>
+  <p class="jlsub">Cenas curtas entre os dois, desbloqueadas jogando os outros modos.</p>
+  <div class="jlmoms" id="jlMom"></div>
+</div></section>
+
+<section data-aba="historias" class="band hist-band"><div class="wrap">
+  <h2>Modo história</h2>
+  <p>Capítulos curtos com falas, escolhas e finais diferentes. Um deles é contado do ponto de vista de Lisbon.</p>
+  <div class="files caps" id="histLista"></div>
+</div></section>
+
+<section data-aba="historias" class="band"><div class="wrap">
+  <h2>Cena do crime</h2>
+  <p>Passeie a lupa pelo cenário, encontre as pistas e monte a dedução. Funciona com mouse ou com o dedo.</p>
+  <div class="files cenasl" id="cenasLista"></div>
+</div></section>
+
+<section data-aba="ranking" class="band"><div class="wrap">
+  <h2>Ranking</h2>
+  <div class="rk">
+    <div><div class="rkabas" id="rkAbas" role="tablist"></div><ol class="rklista" id="rkLista"></ol><p class="rkst" id="rkStatus"></p></div>
+    <div class="rknick" id="rkConta"></div>
+  </div>
+</div></section>
+
+<section data-aba="perfil" class="band"><div class="wrap two">
+  <div>
+    <h2>Missões do dia</h2>
+    <p id="misReset" style="color:var(--muted);margin:0 0 14px"></p>
+    <div class="missions" id="missions"></div>
+  </div>
+  <div>
+    <h2>Loja</h2>
+    <p style="color:var(--muted);margin:0 0 14px">Gaste suas moedas de prata. No computador, passe o mouse sobre um tema para experimentar.</p>
+    <h3 class="shoph">Temas</h3>
+    <div class="shop" id="shopSkins"></div>
+    <h3 class="shoph">Marca na parede</h3>
+    <div class="shop" id="shopMarks"></div>
+  </div>
+</div></section>
+
+<section data-aba="perfil" class="band"><div class="wrap">
+  <h2>Dossiês <span id="dosN" style="font-size:18px;color:var(--muted)"></span></h2>
+  <p>Cada personagem é desbloqueado jogando. Toque numa ficha para virar.</p>
+  <div class="dos" id="dos"></div>
+</div></section>
+
+<section data-aba="perfil" class="band"><div class="wrap two">
+  <div>
+    <h2>Ajustes</h2>
     <label class="opt-row"><input type="checkbox" id="nosp"><span><b>Sem spoilers pesados</b><small>Tira as perguntas sobre a identidade do Red John, mortes importantes e o final.</small></span></label>
     <label class="opt-row"><input type="checkbox" id="sndBox" checked><span><b>Efeitos sonoros</b><small>Acerto, erro, relógio e conquistas.</small></span></label>
     <button class="chip" id="reset" style="margin-top:12px">Zerar progresso</button>
+    <div class="instalar" id="instalar" hidden><svg viewBox="0 0 48 48" class="ico"><rect x="13" y="4" width="22" height="40" rx="4"/><path d="M24 14v14M18 22l6 6 6-6M20 38h8"/></svg><div><b>Instalar o jogo</b><small id="instTxt">Abre como um app, em tela cheia, e funciona sem internet.</small></div><button class="again" id="instBtn">Instalar</button></div>
   </div>
   <div>
     <h2>Conquistas <span id="achN" style="font-size:18px;color:var(--muted)"></span></h2>
-    <p style="color:var(--muted);margin:0 0 14px">Ficam salvas neste navegador.</p>
+    <p style="color:var(--muted);margin:0 0 14px">Ficam salvas neste aparelho e, com conta, na nuvem.</p>
     <div class="ach" id="ach"></div>
   </div>
 </div></section>
@@ -301,6 +319,9 @@
 <script src="dist/modos/historia-arte.js"></script>
 <script src="dist/modos/historia.js"></script>
 <script src="dist/modos/arco.js"></script>
+<script src="dist/core/nuvem.js"></script>
+<script src="dist/core/abas.js"></script>
+<script src="dist/core/app.js"></script>
 <script src="dist/main.js"></script>
 </body>
 </html>

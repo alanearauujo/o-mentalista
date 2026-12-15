@@ -37,7 +37,7 @@ async function api(caminho, opcoes = {}) {
         clearTimeout(t);
     }
 }
-function sair(msg) { delete P.conta; save(); placarOnline = {}; renderConta(); if (msg)
+function sair(msg) { delete P.conta; delete P.syncBase; gravarLocal(); nuvemStatus(""); placarOnline = {}; renderConta(); if (msg)
     toast(msg); }
 function guardarLocal(modo, pontos) {
     P.placarLocal = P.placarLocal || {};
@@ -86,11 +86,13 @@ function renderConta() {
     }
     const c = conta();
     if (c) {
-        box.innerHTML = `<div class="rkok">${ico("shield")}<div><small>Conectada como</small><b>${esc(c.nome)}</b></div></div><p class="rkst">Suas pontuações nos modos do ranking vão direto para a lista online.</p><button class="home" id="rkSair">Sair da conta</button>`;
+        setTimeout(() => nuvemStatus(nuvemEstado));
+        box.innerHTML = `<div class="rkok">${ico("shield")}<div><small>Conectada como</small><b>${esc(c.nome)}</b></div></div><p class="rkst">Suas pontuações nos modos do ranking vão direto para a lista online.</p><p class="nuvem" id="nuvemSt" aria-live="polite"></p><button class="home" id="rkSair">Sair da conta</button>`;
         return;
     }
     box.innerHTML = `<form id="rkForm" class="rkform" novalidate>
     <b>Entre para aparecer no ranking online</b>
+    <small>Com conta, seu progresso também fica salvo na nuvem e continua em qualquer aparelho.</small>
     <label>Nome<input id="rkNome" maxlength="16" autocomplete="username" required></label>
     <label>Senha<input id="rkSenha" type="password" minlength="6" maxlength="72" autocomplete="current-password" required></label>
     <div class="rkbtns"><button class="again" type="submit" data-acao="entrar">Entrar</button><button class="home" type="submit" data-acao="criar">Criar conta</button></div>
@@ -114,12 +116,13 @@ async function enviarConta(acao) {
     const r = await api(acao === "criar" ? "/api/conta" : "/api/entrar", { method: "POST", body: JSON.stringify({ nome, senha }) });
     if (r.ok && r.dados.token) {
         P.conta = { nome: r.dados.nome, token: r.dados.token };
-        save();
+        gravarLocal();
         placarOnline = {};
         renderConta();
         renderPlacar();
         SFX.ach();
         toast(acao === "criar" ? `Conta criada. Bem-vinda, <b>${esc(r.dados.nome)}</b>` : `Olá de novo, <b>${esc(r.dados.nome)}</b>`);
+        setTimeout(() => nuvemSincronizar(), 1200);
         return;
     }
     msg.textContent = r.dados.erro || "Algo deu errado. Tente de novo.";

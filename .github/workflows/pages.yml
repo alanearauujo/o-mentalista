@@ -36,7 +36,7 @@ jobs:
       - name: Montar o site
         run: |
           mkdir -p _site
-          cp -r index.html config.js css dist wasm .nojekyll _site/
+          cp -r index.html config.js css dist wasm icones manifest.webmanifest sw.js .nojekyll _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

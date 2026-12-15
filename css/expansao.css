@@ -164,3 +164,31 @@ button.jlmom:hover{transform:rotate(-1deg) translateY(-2px);box-shadow:0 8px 20p
 .hvinc.go{animation:hv 1.4s ease-out}
 .hvinc.desce{color:var(--muted);text-shadow:none}
 @keyframes hv{0%{opacity:0;transform:translate(-50%,10px) scale(.6)}25%{opacity:1;transform:translate(-50%,0) scale(1.2)}100%{opacity:0;transform:translate(-50%,-60px) scale(1)}}
+
+/* ===== Abas do menu ===== */
+.abas{position:sticky;top:var(--topo,57px);z-index:4;display:flex;justify-content:center;gap:4px;padding:8px max(12px,calc((100vw - 1120px)/2));background:color-mix(in srgb,var(--hdr) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.abas button{position:relative;display:flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;color:var(--muted);font-weight:700;font-size:15px;border:1px solid transparent;transition:color .2s,background .2s,border-color .2s}
+.abas button .ico{width:22px;height:22px}
+.abas button:hover{color:var(--ink)}
+.abas button.on{color:var(--dark);background:var(--title);border-color:var(--title)}
+.abas .ponto{position:absolute;top:6px;right:8px;width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px var(--hdr)}
+.abas button.on .ponto{box-shadow:0 0 0 2px var(--title)}
+#menu [data-aba][hidden]{display:none!important}
+.abaentra{animation:enter .45s cubic-bezier(.2,.8,.2,1)}
+.palacio .big{max-width:520px}
+.palacio p{color:var(--muted);margin:0 0 14px}
+/* no celular, as abas viram a barra de baixo, ao alcance do polegar */
+@media (max-width:700px){
+  .abas{position:fixed;top:auto;bottom:0;left:0;right:0;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--line);border-bottom:0;gap:0}
+  .abas button{flex-direction:column;gap:2px;padding:6px 4px;font-size:11px;border-radius:12px;flex:1;max-width:96px}
+  .abas button.on{background:color-mix(in srgb,var(--title) 18%,transparent);color:var(--title);border-color:transparent}
+  .abas .ponto{right:calc(50% - 20px);top:3px}
+  #menu{padding-bottom:78px}
+}
+.nuvem{font-size:13px;margin:4px 0 10px;color:var(--muted)}
+.nuvem.ok::before{content:"☁ ";color:var(--gold)}
+.nuvem.erro{color:var(--red)}
+.nuvem.salvando::before,.nuvem.pendente::before{content:"↻ ";display:inline-block}
+.instalar{display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--title);border-radius:12px;padding:12px 16px;margin-top:16px}
+.instalar .ico{width:34px;height:34px;color:var(--title);flex:none}
+.instalar div{flex:1}.instalar b{display:block}.instalar small{color:var(--muted)}

@@ -6,6 +6,8 @@
 //	POST /api/entrar  {"nome","senha"}       entra numa conta e devolve um token
 //	GET  /api/eu                             confere o token (Authorization: Bearer)
 //	POST /api/placar  {"modo","pontos"}      registra uma pontuação (precisa de token)
+//	GET  /api/progresso                      progresso salvo da conta (precisa de token)
+//	PUT  /api/progresso {"base","salvoEm","dados"} salva o progresso; 409 se outro aparelho salvou antes
 //
 // Variáveis de ambiente (nenhuma delas vai para o GitHub):
 //
@@ -95,6 +97,7 @@ func erro(w http.ResponseWriter, status int, msg string) {
 // Config agrupa o que o servidor precisa. Separado do main para os testes.
 type Config struct {
 	Placar       *Placar
+	Progressos   *Progressos
 	Contas       *Contas
 	Assinador    Assinador
 	Origens      []string
@@ -107,6 +110,7 @@ func NovoServidor(c Config) http.Handler {
 	envios := novoLimitador(1, c.JanelaPlacar)
 	logins := novoLimitador(c.LimiteEntrar, time.Minute)
 	criacoes := novoLimitador(c.LimiteContas, time.Hour)
+	gravacoes := novoLimitador(30, time.Minute)
 
 	lerCorpo := func(w http.ResponseWriter, r *http.Request, v any) bool {
 		r.Body = http.MaxBytesReader(w, r.Body, 2048)
@@ -214,6 +218,56 @@ func NovoServidor(c Config) http.Handler {
 			responder(w, 201, map[string]any{"posicao": pos})
 		}
 	})
+	mux.HandleFunc("GET /api/progresso", func(w http.ResponseWriter, r *http.Request) {
+		nome, err := quem(r)
+		if err != nil {
+			erro(w, 401, err.Error())
+			return
+		}
+		s, ok, err := c.Progressos.Ler(nome)
+		switch {
+		case err != nil:
+			log.Printf("ler progresso: %v", err)
+			erro(w, 503, "não consegui ler agora, tente de novo")
+		case !ok:
+			responder(w, 200, map[string]any{"salvoEm": 0})
+		default:
+			responder(w, 200, s)
+		}
+	})
+	mux.HandleFunc("PUT /api/progresso", func(w http.ResponseWriter, r *http.Request) {
+		nome, err := quem(r)
+		if err != nil {
+			erro(w, 401, err.Error())
+			return
+		}
+		if !gravacoes.permite("p:" + strings.ToLower(nome)) {
+			erro(w, 429, "salvando rápido demais, tente daqui a pouco")
+			return
+		}
+		var in struct {
+			Base    int64           `json:"base"`
+			SalvoEm int64           `json:"salvoEm"`
+			Dados   json.RawMessage `json:"dados"`
+		}
+		r.Body = http.MaxBytesReader(w, r.Body, tamanhoMaxProgresso+1024)
+		if err := json.NewDecoder(r.Body).Decode(&in); err != nil {
+			erro(w, 400, "progresso grande demais ou inválido")
+			return
+		}
+		s, err := c.Progressos.Gravar(nome, in.Base, Salvo{SalvoEm: in.SalvoEm, Dados: in.Dados})
+		switch {
+		case errors.Is(err, ErrConflito):
+			responder(w, 409, s)
+		case errors.Is(err, ErrProgressoRuim):
+			erro(w, 400, err.Error())
+		case err != nil:
+			log.Printf("gravar progresso: %v", err)
+			erro(w, 503, "não consegui salvar agora, tente de novo")
+		default:
+			responder(w, 200, map[string]int64{"salvoEm": s.SalvoEm})
+		}
+	})
 	return cors(mux, c.Origens)
 }
 
@@ -229,7 +283,7 @@ func cors(h http.Handler, origens []string) http.Handler {
 					w.Header().Set("Access-Control-Allow-Origin", origem)
 					w.Header().Set("Vary", "Origin")
 				}
-				w.Header().Set("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+				w.Header().Set("Access-Control-Allow-Methods", "GET, POST, PUT, OPTIONS")
 				w.Header().Set("Access-Control-Allow-Headers", "Content-Type, Authorization")
 				w.Header().Set("Access-Control-Max-Age", "86400")
 				break
@@ -277,7 +331,7 @@ func main() {
 	if o := os.Getenv("ORIGENS"); o != "" {
 		origens = strings.Split(o, ",")
 	}
-	h := NovoServidor(Config{Placar: placar, Contas: contas, Assinador: Assinador{segredo}, Origens: origens, JanelaPlacar: 3 * time.Second, LimiteEntrar: 8, LimiteContas: 5})
+	h := NovoServidor(Config{Placar: placar, Progressos: NovosProgressos(arm), Contas: contas, Assinador: Assinador{segredo}, Origens: origens, JanelaPlacar: 3 * time.Second, LimiteEntrar: 8, LimiteContas: 5})
 	srv := &http.Server{Addr: ":" + porta, Handler: h, ReadHeaderTimeout: 5 * time.Second}
 	log.Printf("ranking no ar na porta %s · armazenamento: %s · %d contas", porta, arm.Nome(), contas.Total())
 	log.Fatal(srv.ListenAndServe())

@@ -15,7 +15,7 @@ function renderMenu(){
   $("murals").innerHTML=MURAL.filter(m=>!(P.nosp&&m.sp)).map(m=>{const d=P.mural[m.id];return`<button class="file ${m.sp?"sp":""}" data-m="${m.id}"><b>${esc(m.t)}</b><span class="${d?"ok":""}">${d?(d.h?"Resolvido":"Resolvido sem dica"):"Aberto"}</span></button>`}).join("");
   $("lisTxt").textContent=`Recorde: ${P.lis.best} dia${P.lis.best===1?"":"s"} · ${Object.keys(P.lis.ends).length}/8 finais`;
   $("survTxt").textContent=`Recorde: ${P.best.surv||0} pts`;$("randTxt").textContent=`Resolvidos: ${P.rand}`;
-  renderDos();renderPct();renderMissions();renderShop();hudTop();renderHistMenu();renderCenasMenu();renderArco();renderPlacar();renderMotor();
+  renderDos();renderPct();renderMissions();renderShop();hudTop();renderHistMenu();renderCenasMenu();renderArco();renderMotor();if(typeof marcarAbas==="function"){marcarAbas();if(abaAtual==="ranking")renderPlacar()}
   $("shellTxt").textContent=`Recorde: ${P.best.shell||0} rodadas`;$("pendTxt").textContent=`Recorde: ${P.best.pend||0} pontos`;$("honor").hidden=!P.honor;
   $("cases").innerHTML=CASES.map(c=>{const s=P.inv[c.id];return`<button class="file" data-c="${c.id}"><b>${esc(c.t)}</b><span class="${s?"ok":""}">${s?"★".repeat(s)+"☆".repeat(3-s):"Em aberto"}</span></button>`}).join("");
 }

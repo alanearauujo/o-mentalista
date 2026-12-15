@@ -1,0 +1,99 @@
+/* ===== Progresso na nuvem =====
+   Com conta, o progresso vai para o servidor alguns segundos depois de cada
+   mudança e volta ao entrar em outro aparelho.
+
+   Cada envio diz em cima de qual versão do servidor foi feito (syncBase). Se
+   outro aparelho salvou no meio do caminho, o servidor recusa e devolve a
+   versão dele. O jogo junta as duas (o maior recorde, todas as conquistas,
+   todas as perguntas vistas...) e envia de novo. Nada se perde. */
+let nuvemTimer = 0, nuvemOcupada = false, nuvemDeNovo = false;
+let nuvemEstado: "" | "pendente" | "salvando" | "ok" | "erro" = "";
+let nuvemQuando = 0;
+
+const NUVEM_FORA = ["conta", "syncBase", "salvoEm"];
+function dadosParaNuvem() { const d: any = { ...P }; for (const k of NUVEM_FORA) delete d[k]; return d; }
+const gravarLocal = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) { /* cheio */ } };
+
+function nuvemStatus(e: typeof nuvemEstado) {
+  nuvemEstado = e; if (e === "ok") nuvemQuando = Date.now();
+  const el = $("nuvemSt"); if (!el) return;
+  const txt = { "": "", pendente: "Alterações esperando para subir...", salvando: "Salvando na nuvem...", erro: "Sem conexão. Seu progresso está salvo neste aparelho e sobe quando o servidor voltar.", ok: "Progresso salvo na nuvem. Entre com esta conta em outro aparelho para continuar de onde parou." }[e];
+  el.textContent = txt; el.className = "nuvem " + e;
+}
+
+/* junta dois progressos sem perder nada: números ficam com o maior, listas de
+   coisas feitas se somam, e o resto fica com a versão mais nova */
+function fundir(a: any, b: any, bMaisNovo: boolean): any {
+  if (typeof a === "number" && typeof b === "number") return Math.max(a, b);
+  if (a && b && typeof a === "object" && typeof b === "object" && !Array.isArray(a) && !Array.isArray(b)) {
+    const r: any = {};
+    for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) r[k] = !(k in a) ? b[k] : !(k in b) ? a[k] : fundir(a[k], b[k], bMaisNovo);
+    return r;
+  }
+  if (a === undefined) return b; if (b === undefined) return a;
+  return bMaisNovo ? b : a;
+}
+
+function trocarP(novo: any) {
+  const conta = (P as any).conta;
+  for (const k of Object.keys(P)) delete (P as any)[k];
+  Object.assign(P, structuredClone(DEF), novo);
+  if (conta) (P as any).conta = conta;
+}
+
+function redesenhar() { applySkin(); setSound(P.sound); if (!$("menu").hidden) renderMenu(); else hudTop(); }
+
+/* decide o que fazer com a versão do servidor. Devolve true se é preciso enviar. */
+function conciliar(remoto: { salvoEm: number; dados?: any }, avisar: boolean): boolean {
+  const base = (P as any).syncBase || 0, local = (P as any).salvoEm || 0;
+  if (!remoto.salvoEm) return true;                                   // servidor vazio: sobe o daqui
+  if (remoto.salvoEm === base) return local > base;                   // servidor igual ao último que vimos
+  if (remoto.salvoEm === local) { (P as any).syncBase = local; gravarLocal(); return false; }
+  if (base && local <= base) {                                       // aqui nada mudou: fica o do servidor
+    trocarP(remoto.dados); (P as any).syncBase = (P as any).salvoEm = remoto.salvoEm; gravarLocal(); redesenhar();
+    if (avisar) toast("Progresso atualizado com o que você jogou em outro aparelho");
+    return false;
+  }
+  const junto = fundir(dadosParaNuvem(), remoto.dados || {}, remoto.salvoEm > local);  // os dois mudaram: junta
+  trocarP(junto); (P as any).syncBase = remoto.salvoEm; (P as any).salvoEm = Date.now(); gravarLocal(); redesenhar();
+  if (avisar) toast("Juntei o progresso deste aparelho com o da sua conta");
+  return true;
+}
+
+function nuvemAgendar() {
+  if (!conta() || !placarUrl()) return;
+  clearTimeout(nuvemTimer); nuvemTimer = setTimeout(() => nuvemEnviar(), 4000); nuvemStatus("pendente");
+}
+
+async function nuvemEnviar(tentativa = 0): Promise<void> {
+  if (!conta() || !placarUrl()) return;
+  if (nuvemOcupada) { nuvemDeNovo = true; return; }
+  clearTimeout(nuvemTimer); nuvemOcupada = true; nuvemStatus("salvando");
+  const base = (P as any).syncBase || 0, salvoEm = (P as any).salvoEm || Date.now();
+  const r = await api("/api/progresso", { method: "PUT", body: JSON.stringify({ base, salvoEm, dados: dadosParaNuvem() }) });
+  nuvemOcupada = false;
+  if (r.ok) { (P as any).syncBase = salvoEm; gravarLocal(); nuvemStatus("ok"); }
+  else if (r.status === 409 && tentativa < 3) { if (conciliar(r.dados, false)) return nuvemEnviar(tentativa + 1); nuvemStatus("ok"); }
+  else if (r.status === 401) { sair("Sua sessão expirou. Entre de novo em Ranking para salvar na nuvem."); return; }
+  else nuvemStatus("erro");
+  if (nuvemDeNovo) { nuvemDeNovo = false; nuvemAgendar(); }
+}
+
+async function nuvemSincronizar(avisar = true) {
+  if (!conta() || !placarUrl()) return;
+  const r = await api("/api/progresso");
+  if (r.status === 401) { sair("Sua sessão expirou. Entre de novo em Ranking."); return; }
+  if (!r.ok) { nuvemStatus("erro"); return; }
+  if (conciliar(r.dados, avisar)) await nuvemEnviar(); else nuvemStatus("ok");
+}
+
+/* ao sair da aba ou fechar o app, manda o que faltou sem esperar o atraso */
+document.addEventListener("visibilitychange", () => {
+  if (!conta() || !placarUrl()) return;
+  if (document.visibilityState === "hidden" && nuvemEstado === "pendente") {
+    clearTimeout(nuvemTimer);
+    const salvoEm = (P as any).salvoEm, corpo = JSON.stringify({ base: (P as any).syncBase || 0, salvoEm, dados: dadosParaNuvem() });
+    if (corpo.length < 60000) fetch(placarUrl() + "/api/progresso", { method: "PUT", keepalive: true, headers: { "Content-Type": "application/json", Authorization: "Bearer " + conta()!.token }, body: corpo }).catch(() => {});
+  } else if (document.visibilityState === "visible" && !$("menu").hidden) nuvemSincronizar();
+});
+setTimeout(() => nuvemSincronizar(), 1800);

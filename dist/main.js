@@ -21,7 +21,7 @@ $("snd").onclick = () => setSound(!P.sound);
 $("sndBox").onchange = e => setSound(e.target.checked);
 $("nosp").onchange = e => { P.nosp = e.target.checked; save(); renderMenu(); };
 $("reset").onclick = () => { if ($("reset").dataset.c) {
-    P = structuredClone(DEF);
+    trocarP({});
     save();
     setSound(true);
     renderMenu();

@@ -15,10 +15,11 @@ try {
         P.mem = old.m;
 }
 catch (e) { }
-const save = () => { try {
+const save = () => { P.salvoEm = Date.now(); try {
     localStorage.setItem(KEY, JSON.stringify(P));
 }
-catch (e) { } };
+catch (e) { } if (typeof nuvemAgendar === "function")
+    nuvemAgendar(); };
 const $ = (id) => document.getElementById(id);
 const shuf = (a, r = Math.random) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) {
     const j = r() * (i + 1) | 0;

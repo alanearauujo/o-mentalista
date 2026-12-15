@@ -138,3 +138,11 @@ Os capítulos ficam em `src/modos/arco.ts`, na lista `ARCO`. Cada um tem uma dat
 3. Faça o commit e o push. O GitHub Pages publica sozinho.
 
 Quem está jogando vê o capítulo liberar na data marcada.
+
+## Abas, progresso na nuvem e app instalável
+
+- **Abas:** o menu tem quatro abas: Jogar, Histórias, Ranking e Perfil. Cada aba tem endereço próprio, como `.../#historias`. No celular, as abas ficam numa barra embaixo da tela. Um pontinho vermelho avisa quando há capítulo novo ou missão para receber.
+- **Progresso na nuvem:** com conta, o progresso sobe para o servidor alguns segundos depois de cada mudança e volta ao entrar em outro aparelho (rotas `GET` e `PUT /api/progresso`). Se dois aparelhos salvarem ao mesmo tempo, o servidor recusa o envio atrasado e o jogo junta as duas versões. Fica o maior recorde, e conquistas, perguntas vistas e capítulos lidos se somam. A senha e o token da sessão nunca vão junto.
+- **App:** `manifest.webmanifest`, `icones/` e `sw.js` deixam o jogo ser instalado no celular ou no computador e abrir sem internet.
+  - O `sw.js` é gerado pelo `build.py` a partir de `ferramentas/sw-modelo.js`, com uma versão que muda a cada build. Quem instalou recebe as atualizações sozinho.
+  - Para refazer os ícones, rode `python ferramentas/icones.py`.

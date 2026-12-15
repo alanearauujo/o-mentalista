@@ -157,7 +157,7 @@ func TestHTTP(t *testing.T) {
 	arm := NovoArmazemMemoria()
 	p, _ := NovoPlacar(arm, nil)
 	c, _ := NovasContas(arm)
-	srv := httptest.NewServer(NovoServidor(Config{Placar: p, Contas: c, Assinador: Assinador{[]byte("segredo-de-teste-123456")}, Origens: []string{"https://alanearauujo.github.io"}, JanelaPlacar: 50 * time.Millisecond, LimiteEntrar: 3, LimiteContas: 5}))
+	srv := httptest.NewServer(NovoServidor(Config{Placar: p, Progressos: NovosProgressos(NovoArmazemMemoria()), Contas: c, Assinador: Assinador{[]byte("segredo-de-teste-123456")}, Origens: []string{"https://alanearauujo.github.io"}, JanelaPlacar: 50 * time.Millisecond, LimiteEntrar: 3, LimiteContas: 5}))
 	defer srv.Close()
 	post := func(caminho, corpo, token string) (*http.Response, map[string]any) {
 		req, _ := http.NewRequest("POST", srv.URL+caminho, strings.NewReader(corpo))
