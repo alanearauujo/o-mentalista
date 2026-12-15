@@ -286,6 +286,8 @@ function renderArco() {
   let novos = 0; (P as any).momentos = (P as any).momentos || {};
   const moms = MOMENTOS.map(m => {
     const ok = m.ok(); if (ok && !(P as any).momentos[m.id]) { (P as any).momentos[m.id] = 1; novos++; }
+    /* na prévia os trancados abrem também, sem contar como desbloqueados */
+    if (!ok && PREVIA) return { ok: true, h: `<button class="jlmom" data-m="${m.id}">${ico("tea")}<b>${esc(m.t)}</b><small>Prévia</small></button>` };
     return { ok, h: ok ? `<button class="jlmom" data-m="${m.id}">${ico("tea")}<b>${esc(m.t)}</b></button>` : `<div class="jlmom tranc">${ico("lock")}<b>${esc(m.t)}</b><small>${esc(m.cond)}</small></div>` };
   });
   /* os já abertos vêm primeiro */
