@@ -16,7 +16,7 @@ T = [
 "CBI, siete de la tarde. La planta casi vacía. Hoy cumples años y no se lo has dicho a nadie. Como a ti te gusta."
 ],
 [
-"Mais um ano. Mais uma pilha de relatório. Tá ótimo. Tá tudo ótimo.",
+"Mais um ano. Mais uma pilha de relatório. Está ótimo. Está tudo ótimo.",
 "Another year. Another stack of reports. It's fine. Everything's fine.",
 "Un año más. Otra pila de informes. Está bien. Está todo bien."
 ],
@@ -41,17 +41,17 @@ T = [
 "Ir tras él"
 ],
 [
-"\"Tô ocupada.\"",
+"\"Estou ocupada.\"",
 "\"I'm busy.\"",
 "\"Estoy ocupada.\""
 ],
 [
-"Tô ocupada.",
+"Estou ocupada.",
 "I'm busy.",
 "Estoy ocupada."
 ],
 [
-"Você tá fingindo que tá ocupada. Tá virando a mesma página faz dez minutos. E mordendo a tampa da caneta, que é o que você faz quando tá triste e não quer admitir.",
+"Você está fingindo que está ocupada. Está virando a mesma página faz dez minutos. E mordendo a tampa da caneta, que é o que você faz quando está triste e não quer admitir.",
 "You're pretending to be busy. You've been turning the same page for ten minutes. And chewing on your pen cap, which is what you do when you're sad and won't admit it.",
 "Estás fingiendo que estás ocupada. Llevas diez minutos pasando la misma página. Y mordiendo el capuchón del boli, que es lo que haces cuando estás triste y no lo quieres admitir."
 ],
@@ -116,7 +116,7 @@ T = [
 "Ya está. Eso. Solo quería ver eso."
 ],
 [
-"Ele não tá olhando pro pônei. Tá olhando pra você. Como se tivesse ganhado alguma coisa.",
+"Ele não está olhando pro pônei. Está olhando pra você. Como se tivesse ganhado alguma coisa.",
 "He's not looking at the pony. He's looking at you. Like he's the one who got a present.",
 "No está mirando al poni. Te está mirando a ti. Como si el regalo fuera para él."
 ],
@@ -141,7 +141,7 @@ T = [
 "Se acordó. De algo que dije una vez, medio dormida, hace años."
 ],
 [
-"Eu falei isso UMA vez. Num carro. Às duas da manhã. Eu tava praticamente dormindo.",
+"Eu falei isso UMA vez. Num carro. Às duas da manhã. Eu estava praticamente dormindo.",
 "I said that ONCE. In a car. At two in the morning. I was basically asleep.",
 "Lo dije UNA vez. En un coche. A las dos de la mañana. Estaba prácticamente dormida."
 ],
@@ -231,7 +231,7 @@ T = [
 "Nadie te lo ha pedido, Cho. Bueno, Lisbon. Parece que quedamos nosotros."
 ],
 [
-"Ele tá feliz demais com isso. Por que ele tá feliz demais com isso?",
+"Ele está feliz demais com isso. Por que ele está feliz demais com isso?",
 "He's way too happy about this. Why is he way too happy about this?",
 "Está demasiado contento con esto. ¿Por qué está demasiado contento con esto?"
 ],
@@ -261,12 +261,12 @@ T = [
 "JANE."
 ],
 [
-"Tava testando a regra um. Ela funciona.",
+"Estava testando a regra um. Ela funciona.",
 "Just testing rule one. It works.",
 "Estaba probando la regla uno. Funciona."
 ],
 [
-"Tá. É trabalho. Só trabalho.",
+"Está. É trabalho. Só trabalho.",
 "Fine. It's work. Just work.",
 "Vale. Es trabajo. Solo trabajo."
 ],
@@ -356,7 +356,7 @@ T = [
 "¿Al principio? Cada santo día. Ahora..."
 ],
 [
-"Você não termina. A sala inteira espera. Do seu lado, pela primeira vez no dia, o Jane parou de sorrir. Ele tá esperando também.",
+"Você não termina. A sala inteira espera. Do seu lado, pela primeira vez no dia, o Jane parou de sorrir. Ele está esperando também.",
 "You don't finish. The whole room waits. Next to you, for the first time all day, Jane has stopped smiling. He's waiting too.",
 "No terminas. Toda la sala espera. A tu lado, por primera vez en todo el día, Jane ha dejado de sonreír. Él también espera."
 ],
@@ -391,7 +391,7 @@ T = [
 "La doctora no parpadeó al hablar del lago. Quien no parpadea ha ensayado."
 ],
 [
-"Ele usou o exercício pra me passar uma pista. Claro que usou. Então por que o meu coração tá desse jeito?",
+"Ele usou o exercício pra me passar uma pista. Claro que usou. Então por que o meu coração está desse jeito?",
 "He used the exercise to slip me a clue. Of course he did. So why is my heart doing this?",
 "Usó el ejercicio para pasarme una pista. Claro que sí. Entonces, ¿por qué el corazón me va así?"
 ],
@@ -431,7 +431,7 @@ T = [
 "Todos lo vieron. Precisamente por eso no fue ella. Nadie que vaya a matar a alguien discute con él delante de veinte testigos tres horas antes."
 ],
 [
-"A sua lanterna para numa coisa: a canoa do píer tá amarrada com um nó de marinheiro perfeito. As outras três estão amarradas de qualquer jeito.",
+"A sua lanterna para numa coisa: a canoa do píer está amarrada com um nó de marinheiro perfeito. As outras três estão amarradas de qualquer jeito.",
 "Your flashlight stops on something: the dock's canoe is tied with a perfect sailor's knot. The other three are tied any old way.",
 "Tu linterna se detiene en algo: la canoa del muelle está atada con un nudo marinero perfecto. Las otras tres, de cualquier manera."
 ],
@@ -441,7 +441,7 @@ T = [
 "En la proa, una mancha oscura. Y, enganchado en una astilla de la madera, un hilo de lana color vino."
 ],
 [
-"Vinho. A doutora Hollis tava com um cardigã vinho no jantar. E hoje de manhã tava de blazer azul, num lugar onde faz cinco graus.",
+"Vinho. A doutora Hollis estava com um cardigã vinho no jantar. E hoje de manhã estava de blazer azul, num lugar onde faz cinco graus.",
 "Wine. Dr. Hollis was wearing a wine cardigan at dinner. And this morning she was in a blue blazer, in a place where it's forty degrees out.",
 "Vino. La doctora Hollis llevaba una chaqueta de punto color vino en la cena. Y esta mañana iba con blazer azul, en un sitio donde hace cinco grados."
 ],
@@ -456,7 +456,7 @@ T = [
 "Preguntar qué sabe ya Jane"
 ],
 [
-"A sala da doutora tá trancada. O Jane abre com um grampo em quatro segundos. Você finge que não viu. Você sempre finge que não viu.",
+"A sala da doutora está trancada. O Jane abre com um grampo em quatro segundos. Você finge que não viu. Você sempre finge que não viu.",
 "The doctor's office is locked. Jane opens it with a hairpin in four seconds. You pretend you didn't see. You always pretend you didn't see.",
 "El despacho de la doctora está cerrado con llave. Jane lo abre con una horquilla en cuatro segundos. Finges que no lo has visto. Siempre finges que no lo has visto."
 ],
@@ -541,17 +541,17 @@ T = [
 "Doctora, usted se acostó a las nueve. Pero su agenda dice muelle, diez de la noche. Sus recibos dicen doce sesiones. La lista dice tres. Y su canoa tiene un nudo marinero y un hilo de su chaqueta."
 ],
 [
-"Onde tá o cardigã, doutora?",
+"Onde está o cardigã, doutora?",
 "Where's the cardigan, Doctor?",
 "¿Dónde está la chaqueta, doctora?"
 ],
 [
-"Ela olha pro lago. Não precisa responder. O cardigã tá lá no fundo, com uma pedra dentro.",
+"Ela olha pro lago. Não precisa responder. O cardigã está lá no fundo, com uma pedra dentro.",
 "She looks at the lake. She doesn't need to answer. The cardigan is down at the bottom, with a rock inside it.",
 "Mira al lago. No hace falta que responda. La chaqueta está allí al fondo, con una piedra dentro."
 ],
 [
-"Doutora, a gente devia fazer o exercício da cadeira vazia. A senhora conversa com quem não tá mais aqui. Que tal o Richard?",
+"Doutora, a gente devia fazer o exercício da cadeira vazia. A senhora conversa com quem não está mais aqui. Que tal o Richard?",
 "Doctor, we should do the empty chair exercise. You talk to someone who isn't here anymore. How about Richard?",
 "Doctora, deberíamos hacer el ejercicio de la silla vacía. Usted habla con alguien que ya no está. ¿Qué tal Richard?"
 ],
@@ -561,7 +561,7 @@ T = [
 "Pone una silla en medio del círculo. Encima, despacio, deja el hilo de lana color vino. La doctora no puede apartar los ojos de la silla."
 ],
 [
-"Fala com ele. Ele tá esperando desde as dez da noite. No píer.",
+"Fala com ele. Ele está esperando desde as dez da noite. No píer.",
 "Talk to him. He's been waiting since ten p.m. At the dock.",
 "Háblele. Lleva esperando desde las diez de la noche. En el muelle."
 ],
@@ -571,7 +571,7 @@ T = [
 "Monté este lugar después de que mi marido se fuera. Enseño a la gente a salvar su matrimonio y no supe salvar el mío. Esto era todo lo que tenía."
 ],
 [
-"O retiro tava falindo. Eu cobrei umas sessões a mais. Só pra fechar o mês. O Richard viu. Marcou comigo no píer e riu na minha cara. Disse: \"Você vende casamento e nem o seu deu certo.\"",
+"O retiro estava falindo. Eu cobrei umas sessões a mais. Só pra fechar o mês. O Richard viu. Marcou comigo no píer e riu na minha cara. Disse: \"Você vende casamento e nem o seu deu certo.\"",
 "The retreat was going under. I billed a few extra sessions. Just to make the month. Richard saw. He met me at the dock and laughed in my face. He said: \"You sell marriage and you couldn't even make yours work.\"",
 "El retiro se hundía. Cobré unas sesiones de más. Solo para cuadrar el mes. Richard lo vio. Quedó conmigo en el muelle y se rió en mi cara. Dijo: \"Vendes matrimonios y ni el tuyo funcionó.\""
 ],
@@ -616,7 +616,7 @@ T = [
 "¿Jane? ¿Qué has dicho?"
 ],
 [
-"Silêncio. Você vai até a sala. À luz do que sobrou da lareira, o Jane tá sentado no sofá, acordado, como se nunca tivesse dormido. De pijama.",
+"Silêncio. Você vai até a sala. À luz do que sobrou da lareira, o Jane está sentado no sofá, acordado, como se nunca tivesse dormido. De pijama.",
 "Silence. You go into the living room. By the last of the firelight, Jane is sitting on the couch, awake, as if he'd never slept. In pajamas.",
 "Silencio. Vas al salón. A la luz de lo que queda de la chimenea, Jane está sentado en el sofá, despierto, como si nunca hubiera dormido. En pijama."
 ],
@@ -636,7 +636,7 @@ T = [
 "Se la quitó. Para llevar la falsa, conmigo, se quitó la suya. En todos estos años nunca he visto su mano sin esa alianza."
 ],
 [
-"Lisbon? Por que você tá acordada?",
+"Lisbon? Por que você está acordada?",
 "Lisbon? Why are you awake?",
 "¿Lisbon? ¿Por qué estás despierta?"
 ],
@@ -656,17 +656,17 @@ T = [
 "Te das la vuelta, vuelves al cuarto y cierras la puerta. Después te apoyas en ella, con los ojos cerrados, el corazón latiéndote en los oídos."
 ],
 [
-"Isso é demais. Ele é só o meu consultor. Meu parceiro. Só isso. Eu devo tá na crise dos trinta, completamente maluca, perdendo a cabeça por causa de um pijama listrado às três da manhã.",
+"Isso é demais. Ele é só o meu consultor. Meu parceiro. Só isso. Eu devo estar na crise dos trinta, completamente maluca, perdendo a cabeça por causa de um pijama listrado às três da manhã.",
 "This is too much. He's just my consultant. My partner. That's all. I must be having my thirties crisis, completely losing it, falling apart over a pair of striped pajamas at three in the morning.",
 "Esto es demasiado. Es solo mi consultor. Mi compañero. Nada más. Debo de estar en la crisis de los treinta, completamente loca, perdiendo la cabeza por un pijama de rayas a las tres de la mañana."
 ],
 [
-"Do outro lado da porta, bem baixinho, a voz dele: \"Boa noite, Lisbon.\" Ele sabia que você ainda tava ali.",
+"Do outro lado da porta, bem baixinho, a voz dele: \"Boa noite, Lisbon.\" Ele sabia que você ainda estava ali.",
 "From the other side of the door, very quietly, his voice: \"Good night, Lisbon.\" He knew you were still standing there.",
 "Al otro lado de la puerta, muy bajito, su voz: \"Buenas noches, Lisbon.\" Sabía que seguías ahí."
 ],
 [
-"De manhã, o sofá tá vazio e tem chá na mesa. Do lado, um bilhete: \"Melhor casamento que eu já fingi. Pena que acabou. J.\"",
+"De manhã, o sofá está vazio e tem chá na mesa. Do lado, um bilhete: \"Melhor casamento que eu já fingi. Pena que acabou. J.\"",
 "In the morning the couch is empty and there's tea on the table. Next to it, a note: \"Best marriage I've ever faked. Shame it's over. J.\"",
 "Por la mañana el sofá está vacío y hay té en la mesa. Al lado, una nota: \"El mejor matrimonio que he fingido. Lástima que se acabó. J.\""
 ],
@@ -676,7 +676,7 @@ T = [
 "La alianza de verdad ya ha vuelto a su dedo. Doblas la nota en cuatro y la guardas en la cartera."
 ],
 [
-"De manhã, ele já tá no carro, buzinando, com a aliança de verdade de volta no dedo. Ninguém fala da madrugada. Nenhum dos dois.",
+"De manhã, ele já está no carro, buzinando, com a aliança de verdade de volta no dedo. Ninguém fala da madrugada. Nenhum dos dois.",
 "In the morning he's already in the car, honking, the real ring back on his finger. Nobody mentions the night. Neither of you.",
 "Por la mañana ya está en el coche, tocando el claxon, con la alianza de verdad de vuelta en el dedo. Nadie habla de la madrugada. Ninguno de los dos."
 ],
@@ -706,7 +706,7 @@ T = [
 "En el reverso, escrito a mano: \"Felicidades a los novios.\" Y debajo, dibujada en rojo, una sonrisa."
 ],
 [
-"Alguém tava lá fora. Olhando. Exatamente naquela hora. No único momento que era só nosso.",
+"Alguém estava lá fora. Olhando. Exatamente naquela hora. No único momento que era só nosso.",
 "Someone was out there. Watching. At exactly that moment. The one moment that was only ours.",
 "Alguien estaba ahí fuera. Mirando. Justo en ese momento. El único momento que era solo nuestro."
 ],
@@ -766,7 +766,7 @@ T = [
 "No podríamos."
 ],
 [
-"A gente já tá fingindo que é uma tocaia.",
+"A gente já está fingindo que é uma tocaia.",
 "We're already pretending it's a stakeout.",
 "Ya estamos fingiendo que es una vigilancia."
 ],
@@ -786,7 +786,7 @@ T = [
 "Eres imposible."
 ],
 [
-"Você me diz isso faz anos. Tô começando a achar que é um elogio.",
+"Você me diz isso faz anos. Estou começando a achar que é um elogio.",
 "You've been saying that for years. I'm starting to think it's a compliment.",
 "Llevas años diciéndome eso. Empiezo a pensar que es un cumplido."
 ],
@@ -806,7 +806,7 @@ T = [
 "Jane. ¿Por qué sigues llevando la alianza?"
 ],
 [
-"Ele demora. Gira o anel no dedo, devagar, do jeito que faz quando acha que ninguém tá vendo. Você sempre vê.",
+"Ele demora. Gira o anel no dedo, devagar, do jeito que faz quando acha que ninguém está vendo. Você sempre vê.",
 "He takes his time. He turns the ring on his finger, slowly, the way he does when he thinks nobody's looking. You always are.",
 "Tarda. Gira el anillo en el dedo, despacio, como hace cuando cree que nadie lo ve. Tú siempre lo ves."
 ],
@@ -836,7 +836,7 @@ T = [
 "Todavía. Ha dicho todavía."
 ],
 [
-"Ele vira o rosto pra você. Os olhos dele tão molhados e ele não esconde. A distância entre os bancos parece bem menor do que uma hora atrás.",
+"Ele vira o rosto pra você. Os olhos dele estão molhados e ele não esconde. A distância entre os bancos parece bem menor do que uma hora atrás.",
 "He turns to face you. His eyes are wet and he doesn't hide it. The space between the seats feels a lot smaller than it did an hour ago.",
 "Gira la cara hacia ti. Tiene los ojos húmedos y no lo esconde. La distancia entre los asientos parece mucho menor que hace una hora."
 ],
@@ -931,7 +931,7 @@ T = [
 "Yo duermo en el coche."
 ],
 [
-"Tá fazendo quatro graus negativos e ela vai dormir no carro por pura teimosia. E o pior é que ela consegue.",
+"Está fazendo quatro graus negativos e ela vai dormir no carro por pura teimosia. E o pior é que ela consegue.",
 "It's twenty-five degrees out and she's going to sleep in the car out of sheer stubbornness. And the worst part is she can do it.",
 "Hace cuatro grados bajo cero y va a dormir en el coche por pura cabezonería. Y lo peor es que es capaz."
 ],
@@ -986,7 +986,7 @@ T = [
 "Te vas al coche. Aguantas veinte minutos. Entonces alguien golpea el cristal empañado."
 ],
 [
-"Entra, idiota. Você tá azul.",
+"Entra, idiota. Você está azul.",
 "Get inside, idiot. You're blue.",
 "Entra, idiota. Estás azul."
 ],
@@ -1066,7 +1066,7 @@ T = [
 "Me quedo despierto viendo caer la nieve. No está mal. Es el primer insomnio del que no quiero escapar."
 ],
 [
-"Manhã. Sol na neve. A muralha de travesseiros tá inteira no chão. Ninguém sabe quem derrubou. Os dois sabem.",
+"Manhã. Sol na neve. A muralha de travesseiros está inteira no chão. Ninguém sabe quem derrubou. Os dois sabem.",
 "Morning. Sun on the snow. The pillow wall is entirely on the floor. Nobody knows who knocked it down. Both of them know.",
 "Mañana. Sol sobre la nieve. La muralla de almohadas está entera en el suelo. Nadie sabe quién la derribó. Los dos lo saben."
 ],
@@ -1081,7 +1081,7 @@ T = [
 "Comentar la caída de la muralla"
 ],
 [
-"Café? Quer dizer... chá pra mim, café pra você. Vou ver se a máquina da recepção ainda tá viva.",
+"Café? Quer dizer... chá pra mim, café pra você. Vou ver se a máquina da recepção ainda está viva.",
 "Coffee? I mean... tea for me, coffee for you. I'll see if the machine in the lobby is still alive.",
 "¿Café? Quiero decir... té para mí, café para ti. Voy a ver si la máquina de recepción sigue viva."
 ],
@@ -1091,7 +1091,7 @@ T = [
 "Vale."
 ],
 [
-"Ela não olha pra ele. Mas tá sorrindo pro teto.",
+"Ela não olha pra ele. Mas está sorrindo pro teto.",
 "She doesn't look at him. But she's smiling at the ceiling.",
 "No lo mira. Pero le está sonriendo al techo."
 ],
@@ -1166,7 +1166,7 @@ T = [
 "No recuerdo haber corrido. Recuerdo el suelo. Recuerdo buscar su cara entre el polvo."
 ],
 [
-"Hospital Mercy, onze da noite. O braço dela enfaixado. Nada grave, disse o médico. Jane não ouviu metade do que o médico disse. Ainda tá com a camisa suja de poeira.",
+"Hospital Mercy, onze da noite. O braço dela enfaixado. Nada grave, disse o médico. Jane não ouviu metade do que o médico disse. Ainda está com a camisa suja de poeira.",
 "Mercy Hospital, eleven at night. Her arm bandaged. Nothing serious, the doctor said. Jane didn't hear half of what the doctor said. His shirt is still covered in dust.",
 "Hospital Mercy, once de la noche. El brazo de ella vendado. Nada grave, dijo el médico. Jane no oyó ni la mitad de lo que dijo el médico. Todavía lleva la camisa llena de polvo."
 ],
@@ -1236,7 +1236,7 @@ T = [
 "Ya he perdido a demasiada gente. No sobreviviría a perderte a ti."
 ],
 [
-"Ei. Olha pra mim. Eu tô aqui. Eu não vou a lugar nenhum.",
+"Ei. Olha pra mim. Eu estou aqui. Eu não vou a lugar nenhum.",
 "Hey. Look at me. I'm here. I'm not going anywhere.",
 "Eh. Mírame. Estoy aquí. No me voy a ninguna parte."
 ],
@@ -1316,12 +1316,12 @@ T = [
 "El hermano pequeño"
 ],
 [
-"Tommy aparece no CBI com a filha, dias antes do Natal. A Lisbon tem certeza de que ele tá encrencado.",
+"Tommy aparece no CBI com a filha, dias antes do Natal. A Lisbon tem certeza de que ele está encrencado.",
 "Tommy shows up at the CBI with his daughter, days before Christmas. Lisbon is sure he's in trouble.",
 "Tommy aparece en el CBI con su hija, días antes de Navidad. Lisbon está segura de que se ha metido en un lío."
 ],
 [
-"Um irmão, uma sobrinha curiosa e uma resposta que o Jane dá quando acha que a Lisbon não tá ouvindo.",
+"Um irmão, uma sobrinha curiosa e uma resposta que o Jane dá quando acha que a Lisbon não está ouvindo.",
 "A brother, a curious niece and an answer Jane gives when he thinks Lisbon isn't listening.",
 "Un hermano, una sobrina curiosa y una respuesta que Jane da cuando cree que Lisbon no le oye."
 ],
@@ -1386,7 +1386,7 @@ T = [
 "Dijiste que lo diría antes de saludar. Ni siquiera ha saludado."
 ],
 [
-"Lanchonete da esquina. Você sai pra atender o telefone. Quando volta, o Tommy tá contando tudo pro Jane. Tudo.",
+"Lanchonete da esquina. Você sai pra atender o telefone. Quando volta, o Tommy está contando tudo pro Jane. Tudo.",
 "The diner on the corner. You step out to take a call. When you come back, Tommy is telling Jane everything. Everything.",
 "La cafetería de la esquina. Sales a atender el teléfono. Cuando vuelves, Tommy se lo está contando todo a Jane. Todo."
 ],
@@ -1451,7 +1451,7 @@ T = [
 "Vas a la barra a por batidos. Desde la cola, oyes a Annie, sin ningún filtro."
 ],
 [
-"Você e a tia Teresa tão juntos?",
+"Você e a tia Teresa estão juntos?",
 "Are you and Aunt Teresa together?",
 "¿Tú y la tía Teresa estáis juntos?"
 ],
@@ -1476,7 +1476,7 @@ T = [
 "Jane te guiña un ojo. Annie pone los ojos en blanco. Nunca sabrás qué iba a responder. Y eso te va a perseguir toda la noche."
 ],
 [
-"A sua tia é a pessoa mais corajosa que eu conheço. Ela segura o mundo inteiro e ninguém vê o peso. Eu ainda não tô à altura dela.",
+"A sua tia é a pessoa mais corajosa que eu conheço. Ela segura o mundo inteiro e ninguém vê o peso. Eu ainda não estou à altura dela.",
 "Your aunt is the bravest person I know. She holds up the whole world and nobody sees the weight. I'm not good enough for her yet.",
 "Tu tía es la persona más valiente que conozco. Sostiene el mundo entero y nadie ve el peso. Todavía no estoy a su altura."
 ],
@@ -1496,12 +1496,12 @@ T = [
 "Detrás de la gramola, con tres batidos en las manos, te olvidas de respirar. Un poco de chocolate te resbala por la muñeca y ni te das cuenta."
 ],
 [
-"No fim, o Tommy não devia nada a ninguém. Só tava com saudade. O Jane leu isso no primeiro minuto e ficou quieto, pra você descobrir sozinha.",
+"No fim, o Tommy não devia nada a ninguém. Só estava com saudade. O Jane leu isso no primeiro minuto e ficou quieto, pra você descobrir sozinha.",
 "In the end, Tommy didn't owe anybody anything. He just missed you. Jane read that in the first minute and kept quiet, so you'd figure it out on your own.",
 "Al final, Tommy no le debía nada a nadie. Solo te echaba de menos. Jane lo leyó en el primer minuto y se calló, para que lo descubrieras tú sola."
 ],
 [
-"Cuida dela, tá?",
+"Cuida dela, viu?",
 "Take care of her, okay?",
 "Cuida de ella, ¿vale?"
 ],
@@ -1556,7 +1556,7 @@ T = [
 "Una llamada"
 ],
 [
-"Depois que eles vão embora, você liga pros outros dois irmãos pela primeira vez em um ano. O Jane fica do lado de fora da sala, fingindo que não tá ouvindo, pra você não ter que fingir que não tá chorando.",
+"Depois que eles vão embora, você liga pros outros dois irmãos pela primeira vez em um ano. O Jane fica do lado de fora da sala, fingindo que não está ouvindo, pra você não ter que fingir que não está chorando.",
 "After they leave, you call your other two brothers for the first time in a year. Jane stays outside your office, pretending not to listen, so you don't have to pretend you're not crying.",
 "Cuando se van, llamas a tus otros dos hermanos por primera vez en un año. Jane se queda fuera del despacho, fingiendo que no escucha, para que tú no tengas que fingir que no estás llorando."
 ],
@@ -1591,7 +1591,7 @@ T = [
 "Era lo único limpio que tenía."
 ],
 [
-"Ela tá mentindo, Grace. Ela comprou ontem. A etiqueta tá aparecendo.",
+"Ela está mentindo, Grace. Ela comprou ontem. A etiqueta está aparecendo.",
 "She's lying, Grace. She bought it yesterday. The tag is showing.",
 "Miente, Grace. Lo compró ayer. Se le ve la etiqueta."
 ],
@@ -1601,7 +1601,7 @@ T = [
 "Arrancas la etiqueta, roja hasta las orejas. Jane aparece con dos vasos de ponche y una sonrisa que no es de quien acaba de llegar."
 ],
 [
-"Você tá linda, Lisbon. E isso não é leitura fria. É só o que eu vejo.",
+"Você está linda, Lisbon. E isso não é leitura fria. É só o que eu vejo.",
 "You look beautiful, Lisbon. And that's not cold reading. It's just what I see.",
 "Estás preciosa, Lisbon. Y no es lectura en frío. Es solo lo que veo."
 ],
@@ -1636,7 +1636,7 @@ T = [
 "Dolió un poco."
 ],
 [
-"Você também não tá nada mal, Jane. A gravata combina com os seus olhos.",
+"Você também não está nada mal, Jane. A gravata combina com os seus olhos.",
 "You don't look so bad yourself, Jane. The tie matches your eyes.",
 "Tú tampoco estás nada mal, Jane. La corbata te combina con los ojos."
 ],
@@ -1651,7 +1651,7 @@ T = [
 "¿Qué has hecho?"
 ],
 [
-"Eu? Nada. Talvez eu tenha trocado o ponche do diretor por suco de uva. Ele tá ficando bêbado de placebo. É lindo de ver.",
+"Eu? Nada. Talvez eu tenha trocado o ponche do diretor por suco de uva. Ele está ficando bêbado de placebo. É lindo de ver.",
 "Me? Nothing. I may have swapped the director's punch for grape juice. He's getting drunk on placebo. It's beautiful to watch.",
 "¿Yo? Nada. Puede que haya cambiado el ponche del director por zumo de uva. Se está emborrachando de placebo. Es precioso de ver."
 ],
@@ -1771,7 +1771,7 @@ T = [
 "Él resolvió el caso. Ella no lo perdonó. Y algo se rompe en la oficina."
 ],
 [
-"O falsificador de quadros tá preso. Graças a uma informação falsa que saiu do seu celular. Que você não mandou.",
+"O falsificador de quadros está preso. Graças a uma informação falsa que saiu do seu celular. Que você não mandou.",
 "The art forger is in custody. Thanks to a fake tip that came from your phone. That you didn't send.",
 "El falsificador de cuadros está detenido. Gracias a una información falsa que salió de tu móvil. Que tú no enviaste."
 ],
@@ -1891,7 +1891,7 @@ T = [
 "Te llevas la servilleta a tu despacho y la guardas en el cajón de abajo, el que tiene llave. No sabes qué vas a hacer con eso. Todavía."
 ],
 [
-"Você vai embora. De manhã a lixeira tá vazia. Não foi a faxina. A faxina só vem às quintas.",
+"Você vai embora. De manhã a lixeira está vazia. Não foi a faxina. A faxina só vem às quintas.",
 "You go home. In the morning the trash can is empty. It wasn't the cleaners. The cleaners only come on Thursdays.",
 "Te vas. Por la mañana la papelera está vacía. No fue la limpieza. La limpieza solo viene los jueves."
 ],
@@ -1971,7 +1971,7 @@ T = [
 "Elogiar el arma escondida en el bolso"
 ],
 [
-"Você tá deslumbrante. Não é leitura fria. É constatação. É fato científico.",
+"Você está deslumbrante. Não é leitura fria. É constatação. É fato científico.",
 "You look stunning. It's not cold reading. It's an observation. It's scientific fact.",
 "Estás deslumbrante. No es lectura en frío. Es una constatación. Es un hecho científico."
 ],
@@ -1996,12 +1996,12 @@ T = [
 "Bonito bolso. Pesa unos ochocientos gramos más de lo que debería. ¿Glock?"
 ],
 [
-"Sig. E tá carregada, se você continuar.",
+"Sig. E está carregada, se você continuar.",
 "Sig. And it's loaded, if you keep going.",
 "Sig. Y está cargada, si sigues."
 ],
 [
-"O suspeito, Gordon Ash, tá na pista dançando com a viúva do sócio. Pra chegar perto sem chamar atenção, só dançando também.",
+"O suspeito, Gordon Ash, está na pista dançando com a viúva do sócio. Pra chegar perto sem chamar atenção, só dançando também.",
 "The suspect, Gordon Ash, is on the dance floor with his partner's widow. The only way to get close without drawing attention is to dance too.",
 "El sospechoso, Gordon Ash, está en la pista bailando con la viuda de su socio. Para acercarse sin llamar la atención, solo bailando también."
 ],
@@ -2036,7 +2036,7 @@ T = [
 "Te pisa tres veces. En la cuarta canción, deja de contar. En la quinta, deja de mirarse los pies. En la sexta, apoya la cabeza en tu hombro durante medio compás."
 ],
 [
-"Eu devia estar lendo o suspeito. Eu tô lendo ela. E o que eu leio me assusta mais do que qualquer assassino.",
+"Eu devia estar lendo o suspeito. Eu estou lendo ela. E o que eu leio me assusta mais do que qualquer assassino.",
 "I should be reading the suspect. I'm reading her. And what I read scares me more than any killer.",
 "Debería estar leyendo al sospechoso. La estoy leyendo a ella. Y lo que leo me asusta más que cualquier asesino."
 ],
@@ -2056,7 +2056,7 @@ T = [
 "Por encima de su hombro, lo ves: Ash sujeta a la viuda por el lado equivocado de la cintura, el de la cicatriz que ella esconde. Se conocen desde hace mucho más de lo que dicen."
 ],
 [
-"Eles tavam juntos antes do sócio morrer. O motivo é ela.",
+"Eles estavam juntos antes do sócio morrer. O motivo é ela.",
 "They were together before the partner died. She's the motive.",
 "Estaban juntos antes de que muriera el socio. El móvil es ella."
 ],
@@ -2096,7 +2096,7 @@ T = [
 "No responde. Solo no te suelta. Su frente se apoya en tu barbilla. Por la radio, la voz de Cho."
 ],
 [
-"Chefe, o suspeito tá indo pra saída.",
+"Chefe, o suspeito está indo pra saída.",
 "Boss, the suspect is heading for the exit.",
 "Jefa, el sospechoso va hacia la salida."
 ],
@@ -2106,7 +2106,7 @@ T = [
 "Déjalo ir."
 ],
 [
-"Quer dizer, PEGA ELE! Pega! Tô indo!",
+"Quer dizer, PEGA ELE! Pega! Estou indo!",
 "I mean, GET HIM! Get him! I'm coming!",
 "¡Quiero decir, COGEDLO! ¡Cogedlo! ¡Ya voy!"
 ],
@@ -2196,7 +2196,7 @@ T = [
 "Llegas hasta el ascensor. Las puertas se abren. Te quedas mirando dentro. No entras."
 ],
 [
-"Quem eu tô enganando.",
+"Quem eu estou enganando.",
 "Who am I kidding.",
 "A quién quiero engañar."
 ],
@@ -2296,7 +2296,7 @@ T = [
 "Contesta. Escucha cinco segundos. La sonrisa se le borra de toda la cara de golpe. Los fuegos estallan sobre Sacramento y él ni levanta la vista."
 ],
 [
-"Era ele. Ele sabe onde a gente tá, Lisbon.",
+"Era ele. Ele sabe onde a gente está, Lisbon.",
 "It was him. He knows where we are, Lisbon.",
 "Era él. Sabe dónde estamos, Lisbon."
 ],
@@ -2336,7 +2336,7 @@ T = [
 "¿Quién llamó a medianoche? ¿Y qué iba a decir Jane en la azotea?"
 ],
 [
-"Primeiro de janeiro, três da manhã. Você tá no sofá do CBI repetindo a ligação na cabeça, palavra por palavra.",
+"Primeiro de janeiro, três da manhã. Você está no sofá do CBI repetindo a ligação na cabeça, palavra por palavra.",
 "January first, three a.m. You're on the CBI couch replaying the call in your head, word by word.",
 "Uno de enero, tres de la mañana. Estás en el sofá del CBI repitiendo la llamada en tu cabeza, palabra por palabra."
 ],
@@ -2491,7 +2491,7 @@ T = [
 "Mirar a Lisbon y confiar"
 ],
 [
-"Martin, a sua mão tá tremendo faz dez minutos. Você não quer atirar. Você quer que alguém finalmente peça desculpa.",
+"Martin, a sua mão está tremendo faz dez minutos. Você não quer atirar. Você quer que alguém finalmente peça desculpa.",
 "Martin, your hand has been shaking for ten minutes. You don't want to shoot. You want someone to finally say sorry.",
 "Martin, te tiembla la mano desde hace diez minutos. No quieres disparar. Quieres que alguien por fin te pida perdón."
 ],
@@ -2516,7 +2516,7 @@ T = [
 "Das un paso a la izquierda. Greer te sigue. Lisbon sale de las sombras por su lado ciego y lo derriba antes de que termine de girarse."
 ],
 [
-"Martin Greer, você tá preso.",
+"Martin Greer, você está preso.",
 "Martin Greer, you're under arrest.",
 "Martin Greer, queda detenido."
 ],
@@ -2571,7 +2571,7 @@ T = [
 "Quedabas tú"
 ],
 [
-"\"Eu tava errado. Restava você.\" Ela não responde. Pega a mão dele em cima do degrau gelado e não solta. Nem quando a viatura chega. Nem quando o Cho desce do carro e finge, com muito esforço, que não tá vendo nada.",
+"\"Eu estava errado. Restava você.\" Ela não responde. Pega a mão dele em cima do degrau gelado e não solta. Nem quando a viatura chega. Nem quando o Cho desce do carro e finge, com muito esforço, que não está vendo nada.",
 "\"I was wrong. There was you.\" She doesn't answer. She takes his hand on the icy step and doesn't let go. Not when the squad car arrives. Not when Cho gets out and pretends, with great effort, that he doesn't see a thing.",
 "\"Me equivocaba. Quedabas tú.\" Ella no responde. Le coge la mano sobre el escalón helado y no la suelta. Ni cuando llega el coche patrulla. Ni cuando Cho se baja y finge, con mucho esfuerzo, que no ve nada."
 ],
