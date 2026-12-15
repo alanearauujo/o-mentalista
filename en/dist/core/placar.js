@@ -100,6 +100,7 @@ function renderConta() {
         return;
     }
     const c = conta();
+    box.classList.toggle("deslogado", !c);
     if (c) {
         setTimeout(() => { if (typeof nuvemStatus === "function")
             nuvemStatus(nuvemEstado); });

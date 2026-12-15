@@ -70,6 +70,7 @@ function renderConta() {
   const box = $("rkConta"); if (!box) return;
   if (!placarUrl()) { box.innerHTML = `<p class="rkst">O ranking online não está configurado neste endereço. O ranking deste aparelho continua funcionando.</p>`; return; }
   const c = conta();
+  box.classList.toggle("deslogado", !c);
   if (c) {
     setTimeout(() => { if (typeof nuvemStatus === "function") nuvemStatus(nuvemEstado); });
     const ap = nomeJogador(), outro = ap.toLowerCase() !== c.nome.toLowerCase();
