@@ -416,6 +416,101 @@ T = [
 "Mira tú. Me has pillado. Y desde aquí abajo se ve que la alianza de la doctora dejó marca, pero ya no la lleva."
 ],
 [
+"Meia-noite. Todo mundo dormindo. Vocês dois descem até o píer de lanterna na mão, onde o corpo de Richard Allen foi achado boiando.",
+"Midnight. Everyone asleep. The two of you go down to the dock with a flashlight, where Richard Allen's body was found floating.",
+"Medianoche. Todos duermen. Bajáis los dos al muelle con una linterna, donde encontraron flotando el cuerpo de Richard Allen."
+],
+[
+"O legista disse que ele bateu a cabeça antes de cair na água. A polícia de Tahoe acha que foi a esposa. Eles brigaram no jantar, todo mundo viu.",
+"The coroner said he hit his head before he went into the water. Tahoe police think it was the wife. They fought at dinner, everyone saw.",
+"El forense dijo que se golpeó la cabeza antes de caer al agua. La policía de Tahoe cree que fue la esposa. Discutieron en la cena, todos lo vieron."
+],
+[
+"Todo mundo viu. É exatamente por isso que não foi ela. Quem vai matar alguém não briga com ele na frente de vinte testemunhas três horas antes.",
+"Everyone saw. That's exactly why it wasn't her. Nobody about to kill someone fights with him in front of twenty witnesses three hours earlier.",
+"Todos lo vieron. Precisamente por eso no fue ella. Nadie que vaya a matar a alguien discute con él delante de veinte testigos tres horas antes."
+],
+[
+"A sua lanterna para numa coisa: a canoa do píer tá amarrada com um nó de marinheiro perfeito. As outras três estão amarradas de qualquer jeito.",
+"Your flashlight stops on something: the dock's canoe is tied with a perfect sailor's knot. The other three are tied any old way.",
+"Tu linterna se detiene en algo: la canoa del muelle está atada con un nudo marinero perfecto. Las otras tres, de cualquier manera."
+],
+[
+"Na proa, uma mancha escura. E, presa na lasca da madeira, uma linha de lã cor de vinho.",
+"On the bow, a dark stain. And, caught on a splinter of wood, a thread of wine-colored wool.",
+"En la proa, una mancha oscura. Y, enganchado en una astilla de la madera, un hilo de lana color vino."
+],
+[
+"Vinho. A doutora Hollis tava com um cardigã vinho no jantar. E hoje de manhã tava de blazer azul, num lugar onde faz cinco graus.",
+"Wine. Dr. Hollis was wearing a wine cardigan at dinner. And this morning she was in a blue blazer, in a place where it's forty degrees out.",
+"Vino. La doctora Hollis llevaba una chaqueta de punto color vino en la cena. Y esta mañana iba con blazer azul, en un sitio donde hace cinco grados."
+],
+[
+"Olhar a sala da doutora",
+"Check the doctor's office",
+"Mirar el despacho de la doctora"
+],
+[
+"Perguntar o que o Jane já sabe",
+"Ask what Jane already knows",
+"Preguntar qué sabe ya Jane"
+],
+[
+"A sala da doutora tá trancada. O Jane abre com um grampo em quatro segundos. Você finge que não viu. Você sempre finge que não viu.",
+"The doctor's office is locked. Jane opens it with a hairpin in four seconds. You pretend you didn't see. You always pretend you didn't see.",
+"El despacho de la doctora está cerrado con llave. Jane lo abre con una horquilla en cuatro segundos. Finges que no lo has visto. Siempre finges que no lo has visto."
+],
+[
+"Na agenda, a última linha de ontem, com a letra dela: \"22h, R. Allen, píer.\" Ela disse pra polícia que foi dormir às nove.",
+"In her planner, yesterday's last line, in her handwriting: \"10 p.m., R. Allen, dock.\" She told the police she went to bed at nine.",
+"En la agenda, la última línea de ayer, con su letra: \"22 h, R. Allen, muelle.\" Le dijo a la policía que se acostó a las nueve."
+],
+[
+"Na gaveta de baixo, os recibos do retiro. Doze sessões cobradas do casal Allen. Na lista de presença, só três.",
+"In the bottom drawer, the retreat's receipts. Twelve sessions billed to the Allens. On the attendance sheet, only three.",
+"En el cajón de abajo, los recibos del retiro. Doce sesiones cobradas a los Allen. En la lista de asistencia, solo tres."
+],
+[
+"Ele descobriu que ela cobrava por sessão que não existia. E marcou com ela no píer pra resolver.",
+"He found out she was billing for sessions that didn't exist. And he set up a meeting at the dock to settle it.",
+"Descubrió que cobraba sesiones que no existían. Y quedó con ella en el muelle para arreglarlo."
+],
+[
+"Você já sabe quem foi. Você sabe desde o almoço.",
+"You already know who did it. You've known since lunch.",
+"Ya sabes quién fue. Lo sabes desde la comida."
+],
+[
+"Desde o café da manhã, na verdade. Mas eu queria ver você chegar lá. Você fica linda quando acha a peça que falta.",
+"Since breakfast, actually. But I wanted to watch you get there. You look beautiful when you find the missing piece.",
+"Desde el desayuno, en realidad. Pero quería verte llegar. Estás preciosa cuando encuentras la pieza que falta."
+],
+[
+"Jane. Foco.",
+"Jane. Focus.",
+"Jane. Concéntrate."
+],
+[
+"A marca da aliança no dedo dela. O marido foi embora e levou metade de tudo. Esse retiro é a única coisa que sobrou pra ela. E alguém ameaçou tirar.",
+"The ring mark on her finger. Her husband left and took half of everything. This retreat is the only thing she has left. And someone threatened to take it.",
+"La marca de la alianza en su dedo. El marido se fue y se llevó la mitad de todo. Este retiro es lo único que le queda. Y alguien amenazó con quitárselo."
+],
+[
+"Na agenda dela, que ele \"pegou emprestada\" no jantar: \"22h, R. Allen, píer.\" Ela disse pra polícia que foi dormir às nove.",
+"In her planner, which he \"borrowed\" at dinner: \"10 p.m., R. Allen, dock.\" She told the police she went to bed at nine.",
+"En su agenda, que él \"tomó prestada\" en la cena: \"22 h, R. Allen, muelle.\" Le dijo a la policía que se acostó a las nueve."
+],
+[
+"Dobrado dentro da agenda, um recibo do retiro. Doze sessões cobradas do casal Allen. Na lista de presença, só três.",
+"Folded inside the planner, a receipt from the retreat. Twelve sessions billed to the Allens. On the attendance sheet, only three.",
+"Doblado dentro de la agenda, un recibo del retiro. Doce sesiones cobradas a los Allen. En la lista de asistencia, solo tres."
+],
+[
+"Manhã. Sessão em grupo. A doutora Hollis sorri pra roda de casais como se nada tivesse acontecido. Até ver o fio de lã vinho num saquinho de provas, em cima da mesa.",
+"Morning. Group session. Dr. Hollis smiles at the circle of couples as if nothing happened. Until she sees the wine-colored thread in an evidence bag on the table.",
+"Mañana. Sesión de grupo. La doctora Hollis sonríe al círculo de parejas como si nada hubiera pasado. Hasta que ve el hilo de lana color vino en una bolsita de pruebas sobre la mesa."
+],
+[
 "Vocês acham que eu não percebi? Vocês dois não são casados.",
 "You think I didn't notice? You two aren't married.",
 "¿Creen que no me di cuenta? Ustedes dos no están casados."
@@ -426,19 +521,79 @@ T = [
 "Pero tampoco están fingiendo. Eso es lo que me molesta."
 ],
 [
-"Silêncio na sala. Ninguém responde. Nem ele. Principalmente ele.",
-"Silence in the room. Nobody answers. Not even him. Especially not him.",
-"Silencio en la sala. Nadie responde. Ni él. Sobre todo él."
+"Silêncio na sala. Ninguém responde. Nem ele. Principalmente ele. Ela tentou virar o jogo. Quase conseguiu.",
+"Silence in the room. Nobody answers. Not even him. Especially not him. She tried to turn the tables. She almost pulled it off.",
+"Silencio en la sala. Nadie responde. Ni él. Sobre todo él. Intentó darle la vuelta. Casi lo consigue."
 ],
 [
-"De manhã, a doutora Hollis confessa: o morto tinha descoberto que ela cobrava dos casais por sessões que nunca aconteceram.",
-"In the morning, Dr. Hollis confesses: the dead man had found out she was billing couples for sessions that never happened.",
-"Por la mañana, la doctora Hollis confiesa: el muerto había descubierto que cobraba a las parejas sesiones que nunca existieron."
+"Mostrar as provas, uma por uma",
+"Lay out the evidence, one by one",
+"Mostrar las pruebas, una por una"
 ],
 [
-"Caso fechado. Mas ainda falta uma noite no chalé. Um quarto. Uma cama. E um sofá curto demais pra um homem daquele tamanho.",
-"Case closed. But there's still one night left in the cabin. One room. One bed. And a couch far too short for a man that tall.",
-"Caso cerrado. Pero aún queda una noche en la cabaña. Una habitación. Una cama. Y un sofá demasiado corto para un hombre de ese tamaño."
+"Deixar o Jane fazer do jeito dele",
+"Let Jane do it his way",
+"Dejar que Jane lo haga a su manera"
+],
+[
+"Doutora, a senhora foi dormir às nove. Mas a sua agenda diz píer, dez da noite. Os seus recibos dizem doze sessões. A lista diz três. E a sua canoa tem um nó de marinheiro e um fio do seu cardigã.",
+"Doctor, you went to bed at nine. But your planner says dock, ten p.m. Your receipts say twelve sessions. The sheet says three. And your canoe has a sailor's knot and a thread from your cardigan.",
+"Doctora, usted se acostó a las nueve. Pero su agenda dice muelle, diez de la noche. Sus recibos dicen doce sesiones. La lista dice tres. Y su canoa tiene un nudo marinero y un hilo de su chaqueta."
+],
+[
+"Onde tá o cardigã, doutora?",
+"Where's the cardigan, Doctor?",
+"¿Dónde está la chaqueta, doctora?"
+],
+[
+"Ela olha pro lago. Não precisa responder. O cardigã tá lá no fundo, com uma pedra dentro.",
+"She looks at the lake. She doesn't need to answer. The cardigan is down at the bottom, with a rock inside it.",
+"Mira al lago. No hace falta que responda. La chaqueta está allí al fondo, con una piedra dentro."
+],
+[
+"Doutora, a gente devia fazer o exercício da cadeira vazia. A senhora conversa com quem não tá mais aqui. Que tal o Richard?",
+"Doctor, we should do the empty chair exercise. You talk to someone who isn't here anymore. How about Richard?",
+"Doctora, deberíamos hacer el ejercicio de la silla vacía. Usted habla con alguien que ya no está. ¿Qué tal Richard?"
+],
+[
+"Ele puxa uma cadeira pro meio da roda. Coloca em cima dela, devagar, o fio de lã vinho. A doutora não consegue tirar os olhos da cadeira.",
+"He pulls a chair into the middle of the circle. Slowly, he lays the wine-colored thread on it. The doctor can't take her eyes off the chair.",
+"Pone una silla en medio del círculo. Encima, despacio, deja el hilo de lana color vino. La doctora no puede apartar los ojos de la silla."
+],
+[
+"Fala com ele. Ele tá esperando desde as dez da noite. No píer.",
+"Talk to him. He's been waiting since ten p.m. At the dock.",
+"Háblele. Lleva esperando desde las diez de la noche. En el muelle."
+],
+[
+"Eu montei esse lugar depois que o meu marido foi embora. Eu ensino gente a salvar casamento e não consegui salvar o meu. Isso aqui era tudo que eu tinha.",
+"I built this place after my husband left. I teach people how to save a marriage, and I couldn't save my own. This was all I had.",
+"Monté este lugar después de que mi marido se fuera. Enseño a la gente a salvar su matrimonio y no supe salvar el mío. Esto era todo lo que tenía."
+],
+[
+"O retiro tava falindo. Eu cobrei umas sessões a mais. Só pra fechar o mês. O Richard viu. Marcou comigo no píer e riu na minha cara. Disse: \"Você vende casamento e nem o seu deu certo.\"",
+"The retreat was going under. I billed a few extra sessions. Just to make the month. Richard saw. He met me at the dock and laughed in my face. He said: \"You sell marriage and you couldn't even make yours work.\"",
+"El retiro se hundía. Cobré unas sesiones de más. Solo para cuadrar el mes. Richard lo vio. Quedó conmigo en el muelle y se rió en mi cara. Dijo: \"Vendes matrimonios y ni el tuyo funcionó.\""
+],
+[
+"Eu empurrei. Só uma vez. Ele bateu a cabeça na canoa. Eu fiquei olhando a água... e não pulei. Eu podia ter pulado.",
+"I pushed him. Just once. He hit his head on the canoe. I stood there watching the water... and I didn't jump in. I could have jumped in.",
+"Lo empujé. Solo una vez. Se golpeó la cabeza con la canoa. Me quedé mirando el agua... y no salté. Podría haber saltado."
+],
+[
+"Você algema a doutora Hollis na frente da roda de casais. Ninguém fala nada. Uma das esposas segura a mão do marido. Com força.",
+"You cuff Dr. Hollis in front of the circle of couples. Nobody says a word. One of the wives grabs her husband's hand. Tight.",
+"Esposas a la doctora Hollis delante del círculo de parejas. Nadie dice nada. Una de las esposas le coge la mano a su marido. Fuerte."
+],
+[
+"Ela também tinha uma aliança. E o que sobrou dela foi uma marca no dedo e um lago.",
+"She had a ring too. And all that was left of it was a mark on her finger and a lake.",
+"Ella también tenía una alianza. Y lo que quedó fue una marca en el dedo y un lago."
+],
+[
+"Caso fechado. Mas a estrada só reabre amanhã. Ainda falta uma noite no chalé. Um quarto. Uma cama. E um sofá curto demais pra um homem daquele tamanho.",
+"Case closed. But the road only reopens tomorrow. There's still one night left in the cabin. One room. One bed. And a couch far too short for a man that tall.",
+"Caso cerrado. Pero la carretera no reabre hasta mañana. Aún queda una noche en la cabaña. Una habitación. Una cama. Y un sofá demasiado corto para un hombre de ese tamaño."
 ],
 [
 "O sofá é meu. Eu tenho experiência profissional com sofá.",
