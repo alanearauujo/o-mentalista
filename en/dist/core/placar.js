@@ -95,6 +95,18 @@ function renderConta() {
     const box = $("rkConta");
     if (!box)
         return;
+    try {
+        renderContaDentro(box);
+    }
+    catch (err) {
+        /* nunca deixa a caixa vazia: sem enfeite, mas com o nome e o botão de sair */
+        console.error("renderConta", err);
+        const c = conta();
+        box.innerHTML = c ? `<div class="rkok"><div><small>Your leaderboard name</small><b>${esc(String(c.apelido || c.nome || ""))}</b></div></div><p class="rkst">Your scores in leaderboard modes go straight to the online list.</p><p class="nuvem" id="nuvemSt" aria-live="polite"></p><button class="home" id="rkSair">Sign out</button>`
+            : `<p class="rkst">Não consegui mostrar a conta agora. Recarregue a página.</p>`;
+    }
+}
+function renderContaDentro(box) {
     if (!placarUrl()) {
         box.innerHTML = `<p class="rkst">The online leaderboard isn't set up on this address. This device's leaderboard still works.</p>`;
         return;
@@ -104,11 +116,18 @@ function renderConta() {
     if (c) {
         setTimeout(() => { if (typeof nuvemStatus === "function")
             nuvemStatus(nuvemEstado); });
-        const ap = nomeJogador(), outro = ap.toLowerCase() !== c.nome.toLowerCase();
+        const ap = nomeJogador(), outro = !!c.nome && ap.toLowerCase() !== String(c.nome).toLowerCase();
         const apelido = editandoApelido
             ? `<form class="rkapform" id="rkApForm" novalidate>\n          <label>New nickname<input id="rkAp" maxlength="16" value="${esc(ap)}" autocomplete="off" required></label>\n          <div class="rkbtns"><button class="again" type="submit">Save</button><button class="home" type="button" id="rkApNao">Cancel</button></div>\n          <p class="rkmsg" id="rkApMsg" aria-live="polite"></p>\n          <small>2 to 16 letters or numbers. Your old leaderboard scores will show the new nickname.</small>\n        </form>`
             : `<button class="chip rkaptrocar" id="rkApTrocar">Change nickname</button>`;
-        box.innerHTML = `<div class="rkok">${avatarMini(avatarCodigo())}<div><small>Your leaderboard name</small><b>${esc(ap)}</b>${outro ? `<small>You sign in with the username <b>${esc(c.nome)}</b>. Só você vê isso.</small>` : ""}</div></div>
+        let mini = "";
+        try {
+            mini = typeof avatarMini === "function" ? avatarMini(avatarCodigo()) : "";
+        }
+        catch (e) {
+            console.error(e);
+        }
+        box.innerHTML = `<div class="rkok">${mini}<div><small>Your leaderboard name</small><b>${esc(ap)}</b>${outro ? `<small>You sign in with the username <b>${esc(String(c.nome))}</b>. Só você vê isso.</small>` : ""}</div></div>
       ${apelido}\n      <p class="rkst">Your scores in leaderboard modes go straight to the online list.</p><p class="nuvem" id="nuvemSt" aria-live="polite"></p><button class="home" id="rkSair">Sign out</button>`;
         if (editandoApelido) {
             const i = $("rkAp");

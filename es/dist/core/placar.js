@@ -95,6 +95,18 @@ function renderConta() {
     const box = $("rkConta");
     if (!box)
         return;
+    try {
+        renderContaDentro(box);
+    }
+    catch (err) {
+        /* nunca deixa a caixa vazia: sem enfeite, mas com o nome e o botão de sair */
+        console.error("renderConta", err);
+        const c = conta();
+        box.innerHTML = c ? `<div class="rkok"><div><small>Tu nombre en el ranking</small><b>${esc(String(c.apelido || c.nome || ""))}</b></div></div><p class="rkst">Tus puntuaciones en los modos del ranking van directo a la lista en línea.</p><p class="nuvem" id="nuvemSt" aria-live="polite"></p><button class="home" id="rkSair">Cerrar sesión</button>`
+            : `<p class="rkst">Não consegui mostrar a conta agora. Recarregue a página.</p>`;
+    }
+}
+function renderContaDentro(box) {
     if (!placarUrl()) {
         box.innerHTML = `<p class="rkst">El ranking en línea no está configurado en esta dirección. El ranking de este dispositivo sigue funcionando.</p>`;
         return;
@@ -104,11 +116,18 @@ function renderConta() {
     if (c) {
         setTimeout(() => { if (typeof nuvemStatus === "function")
             nuvemStatus(nuvemEstado); });
-        const ap = nomeJogador(), outro = ap.toLowerCase() !== c.nome.toLowerCase();
+        const ap = nomeJogador(), outro = !!c.nome && ap.toLowerCase() !== String(c.nome).toLowerCase();
         const apelido = editandoApelido
             ? `<form class="rkapform" id="rkApForm" novalidate>\n          <label>Nuevo apodo<input id="rkAp" maxlength="16" value="${esc(ap)}" autocomplete="off" required></label>\n          <div class="rkbtns"><button class="again" type="submit">Guardar</button><button class="home" type="button" id="rkApNao">Cancelar</button></div>\n          <p class="rkmsg" id="rkApMsg" aria-live="polite"></p>\n          <small>De 2 a 16 letras o números. Tus puntuaciones antiguas en el ranking mostrarán el apodo nuevo.</small>\n        </form>`
             : `<button class="chip rkaptrocar" id="rkApTrocar">Cambiar apodo</button>`;
-        box.innerHTML = `<div class="rkok">${avatarMini(avatarCodigo())}<div><small>Tu nombre en el ranking</small><b>${esc(ap)}</b>${outro ? `<small>Entras con el usuario <b>${esc(c.nome)}</b>. Só você vê isso.</small>` : ""}</div></div>
+        let mini = "";
+        try {
+            mini = typeof avatarMini === "function" ? avatarMini(avatarCodigo()) : "";
+        }
+        catch (e) {
+            console.error(e);
+        }
+        box.innerHTML = `<div class="rkok">${mini}<div><small>Tu nombre en el ranking</small><b>${esc(ap)}</b>${outro ? `<small>Entras con el usuario <b>${esc(String(c.nome))}</b>. Só você vê isso.</small>` : ""}</div></div>
       ${apelido}\n      <p class="rkst">Tus puntuaciones en los modos del ranking van directo a la lista en línea.</p><p class="nuvem" id="nuvemSt" aria-live="polite"></p><button class="home" id="rkSair">Cerrar sesión</button>`;
         if (editandoApelido) {
             const i = $("rkAp");

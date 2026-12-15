@@ -27,8 +27,11 @@ function irAba(a, rolar = true) {
         history.replaceState(null, "", a === "jogar" ? location.pathname + location.search : "#" + a);
     }
     catch (e) { /* ambiente sem histórico */ }
-    if (a === "ranking")
+    if (a === "ranking") {
         renderPlacar();
+        if (typeof renderConta === "function" && !$("rkConta").textContent.trim())
+            renderConta();
+    }
     if (rolar && mudou)
         scrollTo(0, 0);
 }

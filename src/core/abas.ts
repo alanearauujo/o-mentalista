@@ -15,7 +15,7 @@ function irAba(a: string, rolar = true) {
     const on = b.dataset.a === a; b.classList.toggle("on", on); b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1;
   });
   try { history.replaceState(null, "", a === "jogar" ? location.pathname + location.search : "#" + a); } catch (e) { /* ambiente sem histórico */ }
-  if (a === "ranking") renderPlacar();
+  if (a === "ranking") { renderPlacar(); if (typeof renderConta === "function" && !$("rkConta").textContent!.trim()) renderConta(); }
   if (rolar && mudou) scrollTo(0, 0);
 }
 
