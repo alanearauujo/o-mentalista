@@ -23,7 +23,7 @@ function irAba(a: string, rolar = true) {
 function marcarAbas() {
   const arco = (P as any).arco || {};
   const capNovo = ARCO.some(c => c.nos.inicio && (!c.libera || c.libera <= today()) && arco[c.id] === undefined);
-  const histNova = CAPITULOS.some(c => !P.historia?.[c.id]);
+  const histNova = [...CAPITULOS, ...EXTRAS.filter(c => !c.requer?.())].some(c => !P.historia?.[c.id]);
   const missao = !!document.querySelector("#missions .claim:not([disabled])");
   const pontos: Record<string, boolean> = { historias: capNovo || histNova, perfil: missao };
   document.querySelectorAll<HTMLElement>("#abas [data-a]").forEach(b => {

@@ -199,3 +199,20 @@ button.jlmom:hover{transform:rotate(-1deg) translateY(-2px);box-shadow:0 8px 20p
 .instalar{display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--title);border-radius:12px;padding:12px 16px;margin-top:16px}
 .instalar .ico{width:34px;height:34px;color:var(--title);flex:none}
 .instalar div{flex:1}.instalar b{display:block}.instalar small{color:var(--muted)}
+
+/* ===== Arquivos não exibidos ===== */
+.x-band h2 .xn{font-size:16px;color:var(--muted);font-family:inherit}
+.xsub{color:var(--muted);margin:4px 0 16px;max-width:70ch}
+.xlista{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.xcard{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--paper);color:var(--dark);border-radius:8px;padding:14px;width:100%;box-shadow:0 2px 0 #0003;position:relative;transition:transform .2s,box-shadow .2s}
+.xcard::before{content:"";position:absolute;top:-6px;left:22px;width:46px;height:14px;background:color-mix(in srgb,var(--gold) 55%,transparent);transform:rotate(-3deg)}
+.xcard .ico{width:28px;height:28px;color:var(--red);flex:none;margin-top:2px}
+.xcard b{display:block;font-size:17px}
+.xcard small{display:block;font-size:13px;line-height:1.4;margin-top:3px;opacity:.85}
+.xcard .xinfo{display:block;margin-top:8px;font-size:12px;font-weight:700;color:var(--red)}
+.xcard.feito .xinfo{color:#6a5a2a}
+button.xcard:hover{transform:rotate(-.6deg) translateY(-3px);box-shadow:0 10px 24px #0007}
+.xcard.tranc{background:var(--panel);color:var(--muted);border:1px dashed var(--line)}
+.xcard.tranc::before{display:none}
+.xcard.tranc .ico{color:var(--line)}
+.xcard .xfalta{color:var(--title);font-weight:700;opacity:1}

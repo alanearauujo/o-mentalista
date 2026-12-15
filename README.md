@@ -146,3 +146,13 @@ Quem está jogando vê o capítulo liberar na data marcada.
 - **App:** `manifest.webmanifest`, `icones/` e `sw.js` deixam o jogo ser instalado no celular ou no computador e abrir sem internet.
   - O `sw.js` é gerado pelo `build.py` a partir de `ferramentas/sw-modelo.js`, com uma versão que muda a cada build. Quem instalou recebe as atualizações sozinho.
   - Para refazer os ícones, rode `python ferramentas/icones.py`.
+
+## Arquivos não exibidos (side quests)
+
+Ficam em `src/modos/extras.ts`, na lista `EXTRAS`. Usam o mesmo motor do modo história, com três campos a mais:
+
+- `medidor`: o nome do medidor da história, como "Paciência do Cho".
+- `requer`: uma função que devolve o que falta para liberar o arquivo. Texto vazio quer dizer liberado.
+- `aviso`: avisos como "Spoiler da 6ª temporada".
+
+Cada arquivo terminado libera um Momento de Jane & Lisbon (`MOMENTOS`, em `arco.ts`).

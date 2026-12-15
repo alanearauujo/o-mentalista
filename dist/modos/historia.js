@@ -65,21 +65,26 @@ const CAPITULOS = [
         },
     },
 ];
-const FALANTE = { Jane: "tea", Lisbon: "cross", Cho: "book", Rigsby: "flame", "Van Pelt": "laptop", Narrador: "clip" };
+const FALANTE = { Jane: "tea", Lisbon: "cross", Cho: "book", Rigsby: "flame", "Van Pelt": "laptop", Narrador: "clip", Patrick: "eye", Teresa: "cross", Tommy: "people", Annie: "smile", Alex: "star", Hightower: "shield", Minelli: "building", Carta: "clip" };
 let HS = null;
-const todosCapitulos = () => [...CAPITULOS, ...(typeof ARCO !== "undefined" ? ARCO : [])];
+const todosCapitulos = () => [...CAPITULOS, ...(typeof ARCO !== "undefined" ? ARCO : []), ...(typeof EXTRAS !== "undefined" ? EXTRAS : [])];
 function abrirCapitulo(id) {
     const cap = todosCapitulos().find(c => c.id === id);
     if (cap.libera && cap.libera > today()) {
         toast(`Este capítulo chega em <b>${dataBonita(cap.libera)}</b>`);
         return;
     }
+    const falta = cap.requer?.();
+    if (falta) {
+        toast(`Arquivo trancado: ${esc(falta)}`);
+        return;
+    }
     const anterior = cap.arco ? (P.arco || {})[cap.id] || 0 : 0;
     HS = { cap, no: "inicio", conf: 0, vinc: vinculoTotal() - anterior, ganho: 0, pistas: [], fila: [], digitando: false, timer: 0, texto: "" };
     fresh = [];
     show("hist");
-    $("hsCap").textContent = cap.arco ? `Jane & Lisbon · ${cap.n}. ${cap.titulo}` : `Capítulo ${cap.n} · ${cap.titulo}`;
-    $("hsConfL").textContent = cap.arco ? "Vínculo" : "Confiança de Lisbon";
+    $("hsCap").textContent = cap.arco ? `Jane & Lisbon · ${cap.n}. ${cap.titulo}` : cap.extra ? `Arquivo não exibido · ${cap.titulo}` : `Capítulo ${cap.n} · ${cap.titulo}`;
+    $("hsConfL").textContent = cap.arco ? "Vínculo" : cap.medidor || "Confiança de Lisbon";
     irPara("inicio");
 }
 function irPara(id) {
@@ -189,7 +194,8 @@ function escolher(i) {
     }
     if (e.c) {
         HS.conf += e.c;
-        toast(e.c > 0 ? "Lisbon confia mais em você." : "Lisbon não gostou disso.");
+        const m = HS.cap.medidor;
+        toast(m ? `${esc(m)} ${e.c > 0 ? "sobe" : "cai"}` : e.c > 0 ? "Lisbon confia mais em você." : "Lisbon não gostou disso.");
         (e.c > 0 ? SFX.ok : SFX.bad)();
     }
     if (e.p && !HS.pistas.includes(e.p)) {
@@ -217,14 +223,19 @@ function fimCapitulo(no) {
         unlock("arco1");
         if (ARCO.filter(c => c.nos.inicio).every(c => P.arco[c.id] !== undefined))
             unlock("arcoall");
-        if (vinculoTotal() >= 12)
+        if (vinculoTotal() >= VINC_INEVITAVEL)
             unlock("vinc12");
+    }
+    if (cap.extra) {
+        unlock("lado1");
+        if (EXTRAS.every(c => P.historia[c.id]))
+            unlock("lados");
     }
     save();
     const finsTotal = Object.values(cap.nos).filter(n => n.fim).length, vistos = Object.keys(reg.fins).length;
     $("hsFimT").textContent = f.t;
     $("hsFimX").textContent = f.x;
-    $("hsFimInfo").textContent = cap.arco ? `Vínculo: ${HS.vinc} (${HS.ganho >= 0 ? "+" : ""}${HS.ganho} neste capítulo) · ${nivelVinculo(HS.vinc)} · Finais vistos: ${vistos}/${finsTotal}` : `Confiança de Lisbon: ${HS.conf > 0 ? "+" : ""}${HS.conf} · Pistas: ${HS.pistas.length}/${Object.keys(cap.pistas).length} · Finais vistos: ${vistos}/${finsTotal}`;
+    $("hsFimInfo").textContent = cap.arco ? `Vínculo: ${HS.vinc} (${HS.ganho >= 0 ? "+" : ""}${HS.ganho} neste capítulo) · ${nivelVinculo(HS.vinc)} · Finais vistos: ${vistos}/${finsTotal}` : `${cap.medidor || "Confiança de Lisbon"}: ${HS.conf > 0 ? "+" : ""}${HS.conf}${Object.keys(cap.pistas).length ? ` · Pistas: ${HS.pistas.length}/${Object.keys(cap.pistas).length}` : ""} · Finais vistos: ${vistos}/${finsTotal}`;
     stamp($("hsStamp"), f.selo || (f.tipo === "bom" ? "FINAL BOM" : f.tipo === "medio" ? "FINAL INCERTO" : "FINAL RUIM"), f.tipo === "bom");
     unlock("primeiro");
     unlock("hist1");
@@ -240,7 +251,7 @@ function fimCapitulo(no) {
     else
         SFX.lose();
     setTimeout(() => gain(f.tipo === "bom" ? 120 : 70, f.tipo === "bom" ? 30 : 15, $("hsFim")), 500);
-    const prox = (cap.arco ? ARCO : CAPITULOS).find(c => c.n === cap.n + 1 && c.nos.inicio && !(c.libera && c.libera > today()));
+    const prox = (cap.arco ? ARCO : cap.extra ? [] : CAPITULOS).find(c => c.n === cap.n + 1 && c.nos.inicio && !(c.libera && c.libera > today()));
     $("hsProx").hidden = !prox;
     if (prox)
         $("hsProx").dataset.c = prox.id;

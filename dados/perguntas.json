@@ -1466,6 +1466,276 @@
       ],
       "explicacao": "Partridge morre na estreia da 6ª temporada; McAllister é o último.",
       "spoiler": true
+    },
+    {
+      "nivel": "m",
+      "tipo": "m",
+      "pergunta": "Que presente Lisbon dá a Jane quando aceita voltar a trabalhar com ele, no FBI?",
+      "opcoes": [
+        "Um par de meias",
+        "Uma xícara nova",
+        "Um terno sob medida",
+        "Um livro de mágica"
+      ],
+      "explicacao": "Na ilha ele tinha abandonado as meias. O presente em Green Thumb diz tudo sem dizer nada.",
+      "spoiler": true
+    },
+    {
+      "nivel": "d",
+      "tipo": "m",
+      "pergunta": "No aniversário de Jane, na 7ª temporada, que presente surpreende o próprio Jane?",
+      "opcoes": [
+        "A xícara azul do CBI, colada de volta",
+        "Um sofá novo",
+        "Um pônei",
+        "Um relógio antigo"
+      ],
+      "explicacao": "Em Green Light, Lisbon devolve a xícara que ele usava no CBI, remontada.",
+      "spoiler": true
+    },
+    {
+      "nivel": "m",
+      "tipo": "m",
+      "pergunta": "Como Jane falou com Lisbon nos dois anos em que esteve escondido?",
+      "opcoes": [
+        "Por cartas levadas às escondidas",
+        "Por telefone toda semana",
+        "Por e-mail com nome falso",
+        "Ele não deu notícia nenhuma"
+      ],
+      "explicacao": "Amigos do parque itinerante faziam as cartas chegarem até ela.",
+      "spoiler": true
+    },
+    {
+      "nivel": "d",
+      "tipo": "m",
+      "pergunta": "O que Lisbon fazia enquanto Jane estava escondido na ilha?",
+      "opcoes": [
+        "Era chefe de polícia numa cidade pequena de Washington",
+        "Trabalhava no FBI em Washington D.C.",
+        "Tinha voltado para Chicago",
+        "Era advogada de defesa"
+      ],
+      "explicacao": "Uma cidade tão tranquila que o maior crime era roubo de bicicleta.",
+      "spoiler": true
+    },
+    {
+      "nivel": "d",
+      "tipo": "m",
+      "pergunta": "Como o FBI encontra Jane na ilha?",
+      "opcoes": [
+        "Rastreando as cartas que ele mandava para Lisbon",
+        "Pelo cartão de crédito dele",
+        "Por uma foto num jornal",
+        "Por uma denúncia de um vizinho"
+      ],
+      "explicacao": "O agente Abbott seguiu o caminho das cartas até a ilha.",
+      "spoiler": true
+    },
+    {
+      "nivel": "m",
+      "tipo": "m",
+      "pergunta": "Qual condição Jane impõe ao FBI para voltar a trabalhar?",
+      "opcoes": [
+        "Trabalhar com Lisbon",
+        "Ter um escritório só dele",
+        "Receber o dobro do salário",
+        "Nunca andar de avião"
+      ],
+      "explicacao": "Sem Lisbon, nada feito. Ele ainda pediu um sofá novo de quebra.",
+      "spoiler": true
+    },
+    {
+      "nivel": "m",
+      "tipo": "v",
+      "pergunta": "No começo da 7ª temporada, Jane e Lisbon escondem o namoro da equipe.",
+      "resposta": true,
+      "explicacao": "Foi pedido dela. O segredo não durou tanto quanto ela queria.",
+      "spoiler": true
+    },
+    {
+      "nivel": "m",
+      "tipo": "m",
+      "pergunta": "Na final da 1ª temporada, Jane faz uma escolha que mostra o que Lisbon significa para ele. Qual?",
+      "opcoes": [
+        "Salva Lisbon, mesmo perdendo uma pista do Red John",
+        "Deixa o CBI para protegê-la",
+        "Conta a ela quem é o Red John",
+        "Pede transferência para outra equipe"
+      ],
+      "explicacao": "Em Red John's Footsteps, ele mata o homem que podia levá-lo ao assassino para salvá-la."
+    },
+    {
+      "nivel": "d",
+      "tipo": "m",
+      "pergunta": "No fim do episódio Rose-Colored Glasses, da 2ª temporada, o que Jane e Lisbon fazem?",
+      "opcoes": [
+        "Dançam juntos",
+        "Brigam no estacionamento",
+        "Tomam chá na sala dela",
+        "Vão ao cinema"
+      ],
+      "explicacao": "Uma dança lenta depois de fechar o caso, um dos momentos favoritos dos fãs."
+    },
+    {
+      "nivel": "m",
+      "tipo": "m",
+      "pergunta": "Onde Jane e Lisbon se beijam pela primeira vez, em Blue Bird?",
+      "opcoes": [
+        "Na sala da segurança do aeroporto",
+        "Dentro do avião",
+        "Numa praia ao pôr do sol",
+        "No telhado do FBI"
+      ],
+      "explicacao": "Jane foi detido depois de invadir o avião. Ela volta para dizer que sente o mesmo.",
+      "spoiler": true
+    },
+    {
+      "nivel": "l",
+      "tipo": "m",
+      "pergunta": "Por que Jane acaba detido no aeroporto em Blue Bird?",
+      "opcoes": [
+        "Pulou a cerca e entrou no avião dizendo ser do FBI",
+        "Tentou embarcar com uma arma",
+        "Hipnotizou um segurança",
+        "Roubou um carrinho de bagagem"
+      ],
+      "explicacao": "Ele torceu o tornozelo pulando a cerca e entrou no avião gritando FBI.",
+      "spoiler": true
+    },
+    {
+      "nivel": "m",
+      "tipo": "m",
+      "pergunta": "Em que cidade Lisbon cresceu?",
+      "opcoes": [
+        "Chicago",
+        "Sacramento",
+        "Boston",
+        "Denver"
+      ],
+      "explicacao": "Ela conta isso em Ring Around the Rosie."
+    },
+    {
+      "nivel": "d",
+      "tipo": "m",
+      "pergunta": "Quantos irmãos mais novos Lisbon ajudou a criar?",
+      "opcoes": [
+        "Três",
+        "Dois",
+        "Um",
+        "Quatro"
+      ],
+      "explicacao": "Tommy, Stan e James. Ela fez papel de mãe depois que a mãe morreu."
+    },
+    {
+      "nivel": "l",
+      "tipo": "m",
+      "pergunta": "Quais eram as profissões dos pais de Lisbon?",
+      "opcoes": [
+        "Mãe enfermeira e pai bombeiro",
+        "Mãe professora e pai policial",
+        "Mãe médica e pai motorista",
+        "Mãe advogada e pai bombeiro"
+      ],
+      "explicacao": "A mãe era enfermeira e o pai, bombeiro, segundo a própria série."
+    },
+    {
+      "nivel": "d",
+      "tipo": "m",
+      "pergunta": "Com que nome o pai de Jane o anunciava no parque itinerante?",
+      "opcoes": [
+        "O Menino Prodígio",
+        "O Pequeno Vidente",
+        "O Garoto Mentalista",
+        "O Príncipe das Cartas"
+      ],
+      "explicacao": "No original, the boy wonder. A história aparece em Throwing Fire."
+    },
+    {
+      "nivel": "m",
+      "tipo": "v",
+      "pergunta": "Patrick Jane nunca frequentou a escola.",
+      "resposta": true,
+      "explicacao": "Ele cresceu no parque itinerante. A série revela isso em Rose-Colored Glasses."
+    },
+    {
+      "nivel": "l",
+      "tipo": "m",
+      "pergunta": "Qual é o nome do pai de Patrick Jane?",
+      "opcoes": [
+        "Alex",
+        "Robert",
+        "Danny",
+        "Peter"
+      ],
+      "explicacao": "Alex Jane, golpista do parque, aparece em flashbacks de Throwing Fire."
+    },
+    {
+      "nivel": "d",
+      "tipo": "m",
+      "pergunta": "Qual era o apelido de Cho na gangue da juventude?",
+      "opcoes": [
+        "Iceman",
+        "Ghost",
+        "Tank",
+        "Blade"
+      ],
+      "explicacao": "Se alguém queria algo feito a frio, chamava o Cho. Jane diz que isso não mudou."
+    },
+    {
+      "nivel": "m",
+      "tipo": "m",
+      "pergunta": "Por que Rigsby e Van Pelt namoravam escondido no CBI?",
+      "opcoes": [
+        "As regras proibiam casal na mesma unidade",
+        "Lisbon tinha ciúmes",
+        "Van Pelt era noiva de outro",
+        "Rigsby era casado"
+      ],
+      "explicacao": "Quando a chefia descobriu, um dos dois teria que sair da unidade."
+    },
+    {
+      "nivel": "l",
+      "tipo": "m",
+      "pergunta": "Quem descobre o namoro de Rigsby e Van Pelt e dá um ultimato aos dois?",
+      "opcoes": [
+        "Madeleine Hightower",
+        "Virgil Minelli",
+        "Gale Bertram",
+        "Teresa Lisbon"
+      ],
+      "explicacao": "Hightower descobre e Lisbon finge que não sabia de nada."
+    },
+    {
+      "nivel": "l",
+      "tipo": "m",
+      "pergunta": "O 100º episódio, Red Dawn, volta no tempo para mostrar o quê?",
+      "opcoes": [
+        "O primeiro caso de Jane com Lisbon no CBI",
+        "O casamento de Jane e Angela",
+        "A infância de Lisbon",
+        "O primeiro crime do Red John"
+      ],
+      "explicacao": "Oito anos antes: o dia em que Jane conheceu Lisbon e a equipe."
+    },
+    {
+      "nivel": "m",
+      "tipo": "v",
+      "pergunta": "Além de Jisbon, alguns fãs chamam o casal de Jello.",
+      "resposta": true,
+      "explicacao": "Vem de J/L, Jane e Lisbon. Tem fã que acha Jisbon com som de mancha difícil de lavar."
+    },
+    {
+      "nivel": "d",
+      "tipo": "m",
+      "pergunta": "Drogado em Devil's Cherry, Jane alucina com a filha. Quem ele diz que realmente o conhece?",
+      "opcoes": [
+        "Lisbon",
+        "Angela",
+        "Cho",
+        "Kristina Frye"
+      ],
+      "explicacao": "Na alucinação, ele admite que Lisbon é quem de fato o conhece."
     }
   ]
 }
