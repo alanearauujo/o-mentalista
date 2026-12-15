@@ -188,14 +188,23 @@ def triplas(c):
     return out
 
 if __name__ == "__main__":
+    import sys; sys.path.insert(0, str(RAIZ / "ferramentas"))
+    from arco_novo2 import CAPS2
+    TODOS = CAPS + CAPS2
     arq = RAIZ / "src/modos/arco.ts"; s = arq.read_text(encoding="utf-8")
-    ini = s.index('  {\n    id: "jl1"'); fim = s.index('  {\n    id: "jlcama"')
-    s = s[:ini] + "\n".join(ts_cap(c) for c in CAPS) + "\n" + s[fim:]
+    for c in TODOS:
+        ini = s.index(f'  {{\n    id: "{c["id"]}"')
+        fim = s.index("\n  {\n    id: ", ini + 5) + 1
+        s = s[:ini] + ts_cap(c) + "\n" + s[fim:]
     arq.write_text(s, encoding="utf-8")
     vistos, lote = set(), []
-    for c in CAPS:
+    for c in TODOS:
         for tr in triplas(c):
             if tr[0] not in vistos: vistos.add(tr[0]); lote.append(tr)
-    falantes = {("Jane (no seu ouvido)",): ("Jane (in your ear)", "Jane (al oído)")}
     (RAIZ / "i18n/lotes/10_arco_novo.py").write_text("# gerado por ferramentas/arco_novo.py\nT = " + json.dumps([list(x) for x in lote], ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
+    for c in TODOS:
+        ks = set(c["nos"])
+        for k, n in c["nos"].items():
+            for alvo in [n.get("ir")] + [x[1] for x in n.get("e", [])] + (list(n["se"][1:]) if "se" in n else []):
+                if alvo and alvo not in ks: print("FALTA", c["id"], k, alvo)
     print(len(lote), "textos")
