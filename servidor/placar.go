@@ -26,6 +26,16 @@ type Registro struct {
 	Nome   string `json:"nome"`
 	Pontos int    `json:"pontos"`
 	Data   string `json:"data"`
+	Conta  string `json:"conta,omitempty"` // login dono do registro; nunca sai na API
+}
+
+// pertence diz se o registro é da conta (em minúsculas). Registros antigos não
+// têm conta gravada e são reconhecidos pelo nome.
+func (r Registro) pertence(conta string) bool {
+	if r.Conta != "" {
+		return r.Conta == conta
+	}
+	return strings.ToLower(r.Nome) == conta
 }
 
 // Placar guarda os melhores de cada modo no Armazem (arquivo local ou Upstash).
@@ -79,6 +89,11 @@ var (
 
 // Enviar registra uma pontuação. Cada nome guarda só o seu melhor resultado por modo.
 func (p *Placar) Enviar(modo, nome string, pontos int) (int, error) {
+	return p.EnviarConta(modo, nome, nome, pontos)
+}
+
+// EnviarConta registra a pontuação da conta, mostrada com o apelido dela.
+func (p *Placar) EnviarConta(modo, conta, nome string, pontos int) (int, error) {
 	lim, ok := limites[modo]
 	if !ok {
 		return 0, ErrModo
@@ -90,20 +105,22 @@ func (p *Placar) Enviar(modo, nome string, pontos int) (int, error) {
 	if pontos <= 0 || pontos > lim {
 		return 0, ErrPontos
 	}
+	conta = strings.ToLower(LimparNome(conta))
 	p.mu.Lock()
 	defer p.mu.Unlock()
 	lista := p.modos[modo]
 	achou := false
 	for i := range lista {
-		if strings.EqualFold(lista[i].Nome, nome) {
+		if lista[i].pertence(conta) {
 			achou = true
+			lista[i].Nome, lista[i].Conta = nome, conta
 			if pontos > lista[i].Pontos {
-				lista[i] = Registro{nome, pontos, p.agora().Format("2006-01-02")}
+				lista[i].Pontos, lista[i].Data = pontos, p.agora().Format("2006-01-02")
 			}
 		}
 	}
 	if !achou {
-		lista = append(lista, Registro{nome, pontos, p.agora().Format("2006-01-02")})
+		lista = append(lista, Registro{nome, pontos, p.agora().Format("2006-01-02"), conta})
 	}
 	sort.SliceStable(lista, func(i, j int) bool { return lista[i].Pontos > lista[j].Pontos })
 	if len(lista) > maxPorModo {
@@ -112,7 +129,7 @@ func (p *Placar) Enviar(modo, nome string, pontos int) (int, error) {
 	p.modos[modo] = lista
 	pos := 0
 	for i, r := range lista {
-		if strings.EqualFold(r.Nome, nome) {
+		if r.pertence(conta) && pos == 0 {
 			pos = i + 1
 		}
 	}
@@ -135,7 +152,41 @@ func (p *Placar) Top(modo string, limite int) ([]Registro, error) {
 	}
 	out := make([]Registro, len(lista))
 	copy(out, lista)
+	for i := range out {
+		out[i].Conta = "" // o login fica só no servidor
+	}
 	return out, nil
+}
+
+// NomeOcupado diz se o nome já aparece no ranking em registro de outra conta.
+func (p *Placar) NomeOcupado(nome, conta string) bool {
+	nome, conta = strings.ToLower(LimparNome(nome)), strings.ToLower(conta)
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	for _, lista := range p.modos {
+		for _, r := range lista {
+			if strings.ToLower(r.Nome) == nome && !r.pertence(conta) {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+// Renomear troca o nome mostrado em todos os registros da conta.
+func (p *Placar) Renomear(conta, apelido string) error {
+	conta = strings.ToLower(conta)
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	for modo, lista := range p.modos {
+		for i := range lista {
+			if lista[i].pertence(conta) {
+				lista[i].Nome, lista[i].Conta = apelido, conta
+			}
+		}
+		p.modos[modo] = lista
+	}
+	return p.salvar()
 }
 
 func (p *Placar) salvar() error {

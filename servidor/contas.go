@@ -20,10 +20,11 @@ import (
 const iteracoes = 210_000
 
 type Usuario struct {
-	Nome   string `json:"nome"`
-	Sal    []byte `json:"sal"`
-	Hash   []byte `json:"hash"`
-	Criado string `json:"criado"`
+	Nome    string `json:"nome"`
+	Apelido string `json:"apelido,omitempty"` // o que aparece no ranking; vazio = o próprio nome
+	Sal     []byte `json:"sal"`
+	Hash    []byte `json:"hash"`
+	Criado  string `json:"criado"`
 }
 
 type Contas struct {
@@ -36,6 +37,7 @@ var (
 	ErrNomeEmUso   = errors.New("esse nome já tem dono")
 	ErrSenhaCurta  = errors.New("a senha precisa ter de 6 a 72 caracteres")
 	ErrLoginErrado = errors.New("nome ou senha incorretos")
+	ErrApelidoUso  = errors.New("esse apelido já está em uso")
 )
 
 func NovasContas(arm Armazem) (*Contas, error) {
@@ -74,7 +76,7 @@ func (c *Contas) Criar(nome, senha string) (string, error) {
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	chave := strings.ToLower(nome)
-	if _, existe := c.usuarios[chave]; existe {
+	if _, existe := c.usuarios[chave]; existe || c.apelidoOcupado(chave, "") {
 		return "", ErrNomeEmUso
 	}
 	c.usuarios[chave] = u
@@ -98,6 +100,68 @@ func (c *Contas) Verificar(nome, senha string) (string, error) {
 		return "", ErrLoginErrado
 	}
 	return u.Nome, nil
+}
+
+func exibido(u Usuario) string {
+	if u.Apelido != "" {
+		return u.Apelido
+	}
+	return u.Nome
+}
+
+// Apelido devolve o nome que a conta mostra no ranking.
+func (c *Contas) Apelido(nome string) string {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	if u, ok := c.usuarios[strings.ToLower(nome)]; ok {
+		return exibido(u)
+	}
+	return nome
+}
+
+// apelidoOcupado diz se outra conta (que não "dono") já aparece com esse nome,
+// pelo apelido ou pelo nome de login. Assim ninguém se passa por outra pessoa.
+func (c *Contas) apelidoOcupado(minusculo, dono string) bool {
+	for chave, u := range c.usuarios {
+		if chave == dono {
+			continue
+		}
+		if strings.ToLower(exibido(u)) == minusculo || chave == minusculo {
+			return true
+		}
+	}
+	return false
+}
+
+// TrocarApelido muda o nome que aparece no ranking. O login continua o mesmo.
+func (c *Contas) TrocarApelido(nome, novo string) (string, error) {
+	novo = LimparNome(novo)
+	if utf8.RuneCountInString(novo) < 2 {
+		return "", ErrNome
+	}
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	chave := strings.ToLower(nome)
+	u, ok := c.usuarios[chave]
+	if !ok {
+		return "", ErrToken
+	}
+	if c.apelidoOcupado(strings.ToLower(novo), chave) {
+		return "", ErrApelidoUso
+	}
+	antigo := u.Apelido
+	if strings.EqualFold(novo, u.Nome) && novo == u.Nome {
+		u.Apelido = ""
+	} else {
+		u.Apelido = novo
+	}
+	c.usuarios[chave] = u
+	if err := c.salvar(); err != nil {
+		u.Apelido = antigo
+		c.usuarios[chave] = u
+		return "", err
+	}
+	return novo, nil
 }
 
 func (c *Contas) Total() int { c.mu.Lock(); defer c.mu.Unlock(); return len(c.usuarios) }

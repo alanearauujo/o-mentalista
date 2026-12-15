@@ -1,7 +1,7 @@
 /* Service worker gerado por ferramentas/build.py. Não edite sw.js direto: edite ferramentas/sw-modelo.js.
    Guarda o jogo no aparelho para abrir sem internet. A versão muda a cada build,
    então quem já instalou recebe a atualização sozinho na próxima abertura. */
-const VERSAO = "06b6ab605c07";
+const VERSAO = "a6f70ce606b0";
 const CACHE = "mentalista-" + VERSAO;
 const ARQUIVOS = [
   "./",
@@ -13,7 +13,7 @@ const ARQUIVOS = [
   "css/telas.css?v=1473750b",
   "css/skins.css?v=7f91fba2",
   "css/novos.css?v=dac515ca",
-  "css/expansao.css?v=240037ad",
+  "css/expansao.css?v=ec582b93",
   "config.js?v=30c1e24a",
   "dist/dados/perguntas.js?v=3449de04",
   "dist/core/banco.js?v=139540b1",
@@ -34,7 +34,7 @@ const ARQUIVOS = [
   "dist/modos/xicaras.js?v=7a65dc87",
   "dist/modos/pendulo.js?v=a66a3f69",
   "dist/core/motor.js?v=0ec2d92a",
-  "dist/core/placar.js?v=6914284d",
+  "dist/core/placar.js?v=907b097b",
   "dist/modos/cena.js?v=d234f3f8",
   "dist/modos/historia-arte.js?v=3d8b00c1",
   "dist/modos/historia.js?v=171b5451",

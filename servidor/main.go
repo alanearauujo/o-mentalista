@@ -5,6 +5,7 @@
 //	POST /api/conta   {"nome","senha"}       cria uma conta e devolve um token
 //	POST /api/entrar  {"nome","senha"}       entra numa conta e devolve um token
 //	GET  /api/eu                             confere o token (Authorization: Bearer)
+//	POST /api/apelido {"apelido"}             troca o nome que aparece no ranking (precisa de token)
 //	POST /api/placar  {"modo","pontos"}      registra uma pontuação (precisa de token)
 //	GET  /api/progresso                      progresso salvo da conta (precisa de token)
 //	PUT  /api/progresso {"base","salvoEm","dados"} salva o progresso; 409 se outro aparelho salvou antes
@@ -111,6 +112,7 @@ func NovoServidor(c Config) http.Handler {
 	logins := novoLimitador(c.LimiteEntrar, time.Minute)
 	criacoes := novoLimitador(c.LimiteContas, time.Hour)
 	gravacoes := novoLimitador(30, time.Minute)
+	renomes := novoLimitador(5, time.Hour)
 
 	lerCorpo := func(w http.ResponseWriter, r *http.Request, v any) bool {
 		r.Body = http.MaxBytesReader(w, r.Body, 2048)
@@ -128,7 +130,7 @@ func NovoServidor(c Config) http.Handler {
 		return c.Assinador.Validar(strings.TrimPrefix(h, "Bearer "))
 	}
 	sessao := func(w http.ResponseWriter, status int, nome string) {
-		responder(w, status, map[string]string{"nome": nome, "token": c.Assinador.Emitir(nome, validadeSessao)})
+		responder(w, status, map[string]string{"nome": nome, "apelido": c.Contas.Apelido(nome), "token": c.Assinador.Emitir(nome, validadeSessao)})
 	}
 
 	mux := http.NewServeMux()
@@ -188,7 +190,43 @@ func NovoServidor(c Config) http.Handler {
 			erro(w, 401, err.Error())
 			return
 		}
-		responder(w, 200, map[string]string{"nome": nome})
+		responder(w, 200, map[string]string{"nome": nome, "apelido": c.Contas.Apelido(nome)})
+	})
+	mux.HandleFunc("POST /api/apelido", func(w http.ResponseWriter, r *http.Request) {
+		nome, err := quem(r)
+		if err != nil {
+			erro(w, 401, err.Error())
+			return
+		}
+		if !renomes.permite("a:" + strings.ToLower(nome)) {
+			erro(w, 429, "você já trocou o apelido muitas vezes, tente daqui a uma hora")
+			return
+		}
+		var in struct{ Apelido string }
+		if !lerCorpo(w, r, &in) {
+			return
+		}
+		if c.Placar.NomeOcupado(in.Apelido, nome) {
+			erro(w, 409, ErrApelidoUso.Error())
+			return
+		}
+		novo, err := c.Contas.TrocarApelido(nome, in.Apelido)
+		switch {
+		case errors.Is(err, ErrApelidoUso):
+			erro(w, 409, err.Error())
+		case errors.Is(err, ErrNome):
+			erro(w, 400, "o apelido precisa ter de 2 a 16 caracteres")
+		case errors.Is(err, ErrToken):
+			erro(w, 401, err.Error())
+		case err != nil:
+			log.Printf("trocar apelido: %v", err)
+			erro(w, 503, "não consegui salvar agora, tente de novo")
+		default:
+			if err := c.Placar.Renomear(nome, novo); err != nil {
+				log.Printf("renomear no placar: %v", err)
+			}
+			responder(w, 200, map[string]string{"apelido": novo})
+		}
 	})
 	mux.HandleFunc("POST /api/placar", func(w http.ResponseWriter, r *http.Request) {
 		nome, err := quem(r)
@@ -207,7 +245,7 @@ func NovoServidor(c Config) http.Handler {
 		if !lerCorpo(w, r, &in) {
 			return
 		}
-		pos, err := c.Placar.Enviar(in.Modo, nome, in.Pontos)
+		pos, err := c.Placar.EnviarConta(in.Modo, nome, c.Contas.Apelido(nome), in.Pontos)
 		switch {
 		case errors.Is(err, ErrModo), errors.Is(err, ErrNome), errors.Is(err, ErrPontos):
 			erro(w, 400, err.Error())

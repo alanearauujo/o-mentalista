@@ -117,6 +117,13 @@
 .rkok small{display:block;color:var(--muted);font-size:13px}
 .rkok b{font-size:20px}
 #rkSair{padding:8px 16px;margin-top:6px}
+.rkok small b{font-size:inherit;color:var(--ink)}
+.rkaptrocar{margin:10px 0 2px;padding:6px 14px}
+.rkapform{display:grid;gap:10px;margin:12px 0 4px;padding:14px;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--panel) 70%,transparent)}
+.rkapform label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.rkapform input{font:inherit;font-size:16px;padding:10px 12px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.rkapform input:focus-visible{outline:3px solid var(--title);outline-offset:1px}
+.rkapform small{color:var(--muted);font-size:12px;line-height:1.4}
 
 /* ===== Arco Jane & Lisbon ===== */
 .jl-band{background:radial-gradient(ellipse at 80% 0%,color-mix(in srgb,var(--red) 22%,transparent),transparent 60%)}

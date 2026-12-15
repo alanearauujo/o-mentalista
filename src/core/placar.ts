@@ -12,8 +12,10 @@ let placarAba = "surv";
 let placarOnline: Record<string, { n: string; p: number; d: string }[] | null> = {};
 let avisouLogin = false;
 const placarUrl = (): string => String((window as any).PLACAR_URL || "").replace(/\/+$/, "");
-const conta = (): { nome: string; token: string } | null => (P as any).conta || null;
-function nomeJogador(): string { return conta()?.nome || ""; }
+const conta = (): { nome: string; token: string; apelido?: string } | null => (P as any).conta || null;
+/* o nome de login só serve para entrar; no ranking aparece o apelido */
+function nomeJogador(): string { return conta()?.apelido || conta()?.nome || ""; }
+let editandoApelido = false;
 
 async function api(caminho: string, opcoes: RequestInit = {}): Promise<{ ok: boolean; status: number; dados: any }> {
   const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 30000); // 30 s: o servidor grátis pode estar acordando
@@ -58,7 +60,20 @@ function renderConta() {
   if (!placarUrl()) { box.innerHTML = `<p class="rkst">O ranking online não está configurado neste endereço. O ranking deste aparelho continua funcionando.</p>`; return; }
   const c = conta();
   if (c) {
-    setTimeout(() => { if (typeof nuvemStatus === "function") nuvemStatus(nuvemEstado); }); box.innerHTML = `<div class="rkok">${ico("shield")}<div><small>Conectada como</small><b>${esc(c.nome)}</b></div></div><p class="rkst">Suas pontuações nos modos do ranking vão direto para a lista online.</p><p class="nuvem" id="nuvemSt" aria-live="polite"></p><button class="home" id="rkSair">Sair da conta</button>`;
+    setTimeout(() => { if (typeof nuvemStatus === "function") nuvemStatus(nuvemEstado); });
+    const ap = nomeJogador(), outro = ap.toLowerCase() !== c.nome.toLowerCase();
+    const apelido = editandoApelido
+      ? `<form class="rkapform" id="rkApForm" novalidate>
+          <label>Novo apelido<input id="rkAp" maxlength="16" value="${esc(ap)}" autocomplete="off" required></label>
+          <div class="rkbtns"><button class="again" type="submit">Salvar</button><button class="home" type="button" id="rkApNao">Cancelar</button></div>
+          <p class="rkmsg" id="rkApMsg" aria-live="polite"></p>
+          <small>De 2 a 16 letras ou números. Suas pontuações antigas no ranking passam a mostrar o apelido novo.</small>
+        </form>`
+      : `<button class="chip rkaptrocar" id="rkApTrocar">Trocar apelido</button>`;
+    box.innerHTML = `<div class="rkok">${ico("shield")}<div><small>Seu nome no ranking</small><b>${esc(ap)}</b>${outro ? `<small>Você entra com o login <b>${esc(c.nome)}</b>. Só você vê isso.</small>` : ""}</div></div>
+      ${apelido}
+      <p class="rkst">Suas pontuações nos modos do ranking vão direto para a lista online.</p><p class="nuvem" id="nuvemSt" aria-live="polite"></p><button class="home" id="rkSair">Sair da conta</button>`;
+    if (editandoApelido) { const i = $("rkAp"); i.focus(); i.select(); }
     return;
   }
   box.innerHTML = `<form id="rkForm" class="rkform" novalidate>
@@ -81,8 +96,8 @@ async function enviarConta(acao: string) {
   [...$("rkForm").querySelectorAll("button")].forEach((b: HTMLButtonElement) => b.disabled = true);
   const r = await api(acao === "criar" ? "/api/conta" : "/api/entrar", { method: "POST", body: JSON.stringify({ nome, senha }) });
   if (r.ok && r.dados.token) {
-    (P as any).conta = { nome: r.dados.nome, token: r.dados.token }; gravarLocal(); placarOnline = {};
-    renderConta(); renderPlacar(); SFX.ach(); toast(acao === "criar" ? `Conta criada. Bem-vinda, <b>${esc(r.dados.nome)}</b>` : `Olá de novo, <b>${esc(r.dados.nome)}</b>`);
+    (P as any).conta = { nome: r.dados.nome, token: r.dados.token, apelido: r.dados.apelido || r.dados.nome }; gravarLocal(); placarOnline = {};
+    renderConta(); renderPlacar(); SFX.ach(); toast(acao === "criar" ? `Conta criada. Bem-vinda, <b>${esc(nomeJogador())}</b>` : `Olá de novo, <b>${esc(nomeJogador())}</b>`);
     setTimeout(() => nuvemSincronizar(), 1200);
     return;
   }
@@ -107,14 +122,44 @@ async function renderPlacar() {
   }
 }
 
-/* confere se a sessão salva ainda vale */
+async function salvarApelido() {
+  const novo = String($("rkAp").value).trim().replace(/\s+/g, " "), msg = $("rkApMsg"), c = conta();
+  if (!c) return;
+  if (novo.length < 2) { msg.textContent = "O apelido precisa ter pelo menos 2 letras."; return; }
+  if (novo === nomeJogador()) { editandoApelido = false; renderConta(); return; }
+  msg.textContent = "Salvando...";
+  [...$("rkApForm").querySelectorAll("button")].forEach((b: HTMLButtonElement) => b.disabled = true);
+  const r = await api("/api/apelido", { method: "POST", body: JSON.stringify({ apelido: novo }) });
+  if (r.ok) {
+    const antigo = nomeJogador(); c.apelido = r.dados.apelido;
+    for (const lista of Object.values(P.placarLocal || {}) as { n: string }[][]) for (const x of lista) if (x.n === antigo) x.n = c.apelido!;
+    gravarLocal(); editandoApelido = false; placarOnline = {};
+    renderConta(); renderPlacar(); SFX.ach(); toast(`Agora você aparece no ranking como <b>${esc(c.apelido!)}</b>`);
+    return;
+  }
+  if (r.status === 401) { editandoApelido = false; sair("Sua sessão expirou. Entre de novo para trocar o apelido."); return; }
+  msg.textContent = r.dados.erro || "Algo deu errado. Tente de novo.";
+  [...$("rkApForm").querySelectorAll("button")].forEach((b: HTMLButtonElement) => b.disabled = false);
+}
+
+/* confere se a sessão salva ainda vale e traz o apelido (pode ter mudado em outro aparelho) */
 async function conferirSessao() {
   if (!placarUrl() || !conta()) return;
   const r = await api("/api/eu");
-  if (r.status === 401) sair("Sua sessão expirou. Entre de novo em Ranking.");
+  if (r.status === 401) { sair("Sua sessão expirou. Entre de novo em Ranking."); return; }
+  if (r.ok && r.dados.apelido && r.dados.apelido !== conta()!.apelido) { conta()!.apelido = r.dados.apelido; gravarLocal(); if (!editandoApelido) renderConta(); placarOnline = {}; }
 }
 
 $("rkAbas").onclick = (e: MouseEvent) => { const b = (e.target as HTMLElement).closest<HTMLElement>(".rkab"); if (b) { placarAba = b.dataset.m!; renderPlacar(); } };
-$("rkConta").addEventListener("submit", (e: SubmitEvent) => { e.preventDefault(); enviarConta((e.submitter as HTMLElement)?.dataset.acao || "entrar"); });
-$("rkConta").addEventListener("click", (e: MouseEvent) => { if ((e.target as HTMLElement).id === "rkSair") sair("Você saiu da conta."); });
+$("rkConta").addEventListener("submit", (e: SubmitEvent) => {
+  e.preventDefault();
+  if ((e.target as HTMLElement).id === "rkApForm") salvarApelido(); else enviarConta((e.submitter as HTMLElement)?.dataset.acao || "entrar");
+});
+$("rkConta").addEventListener("click", (e: MouseEvent) => {
+  const id = (e.target as HTMLElement).id;
+  if (id === "rkSair") { editandoApelido = false; sair("Você saiu da conta."); }
+  else if (id === "rkApTrocar") { editandoApelido = true; renderConta(); }
+  else if (id === "rkApNao") { editandoApelido = false; renderConta(); }
+});
+$("rkConta").addEventListener("keydown", (e: KeyboardEvent) => { if (e.key === "Escape" && editandoApelido) { editandoApelido = false; renderConta(); } });
 renderConta(); setTimeout(conferirSessao, 1500);
