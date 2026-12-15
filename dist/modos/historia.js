@@ -97,6 +97,14 @@ function irPara(id) {
     $("hsEsc").innerHTML = "";
     $("hsFim").hidden = true;
     $("hsCaixa").hidden = false;
+    const av = $("hsAv");
+    av.hidden = !HS.cap.avatar;
+    if (HS.cap.avatar) {
+        av.innerHTML = avatarSVG(avatarCodigo(), no.ex);
+        av.classList.remove("entra");
+        void av.offsetWidth;
+        av.classList.add("entra");
+    }
     if (no.fim)
         return fimCapitulo(no);
     HS.fila = [...(no.f || [])];
@@ -132,7 +140,9 @@ function proxFala() {
         return depoisDasFalas(no);
     const [quem, texto] = fala, base = quem.split(" (")[0];
     $("hsNome").textContent = quem;
-    $("hsEmb").innerHTML = ico(FALANTE[base] || "people");
+    $("hsEmb").innerHTML = base === "Você" ? avatarSVG(avatarCodigo()) : ico(FALANTE[base] || "people");
+    if (HS.cap.avatar)
+        $("hsAv").classList.toggle("falando", base === "Você");
     $("hsCaixa").dataset.quem = base === "Narrador" ? "narr" : "fala";
     const caixa = $("hsCaixa");
     caixa.classList.remove("hentra");
@@ -204,6 +214,12 @@ function escolher(i) {
         SFX.click();
     }
     $("hsMais").hidden = false;
+    if (HS.cap.avatar) {
+        const av = $("hsAv");
+        av.classList.remove("pula");
+        void av.offsetWidth;
+        av.classList.add("pula");
+    }
     irPara(e.ir);
 }
 function fimCapitulo(no) {

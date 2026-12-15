@@ -19,7 +19,12 @@ var limites = map[string]int{
 	"lis":   1000,
 }
 
-const maxPorModo = 100
+// Guardamos muita gente por modo, mas a lista pública mostra só o top 10.
+// Quem está logado vê a própria posição à parte (Posicao).
+const (
+	maxPorModo = 5000
+	topPublico = 10
+)
 
 // Registro é uma linha do ranking.
 type Registro struct {
@@ -141,8 +146,8 @@ func (p *Placar) Top(modo string, limite int) ([]Registro, error) {
 	if _, ok := limites[modo]; !ok {
 		return nil, ErrModo
 	}
-	if limite <= 0 || limite > maxPorModo {
-		limite = 10
+	if limite <= 0 || limite > topPublico {
+		limite = topPublico
 	}
 	p.mu.Lock()
 	defer p.mu.Unlock()
@@ -152,10 +157,31 @@ func (p *Placar) Top(modo string, limite int) ([]Registro, error) {
 	}
 	out := make([]Registro, len(lista))
 	copy(out, lista)
-	for i := range out {
-		out[i].Conta = "" // o login fica só no servidor
+	return out, nil // Conta vai junto só para uso interno; a rota HTTP não publica
+}
+
+// Total diz quantas pessoas pontuaram no modo.
+func (p *Placar) Total(modo string) int {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	return len(p.modos[modo])
+}
+
+// Posicao devolve a colocação da conta no modo (0 = ainda não pontuou).
+func (p *Placar) Posicao(modo, conta string) (pos int, reg Registro, total int, err error) {
+	if _, ok := limites[modo]; !ok {
+		return 0, Registro{}, 0, ErrModo
 	}
-	return out, nil
+	conta = strings.ToLower(conta)
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	lista := p.modos[modo]
+	for i, r := range lista {
+		if r.pertence(conta) {
+			return i + 1, r, len(lista), nil
+		}
+	}
+	return 0, Registro{}, len(lista), nil
 }
 
 // NomeOcupado diz se o nome já aparece no ranking em registro de outra conta.

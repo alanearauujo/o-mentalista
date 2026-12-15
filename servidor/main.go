@@ -5,6 +5,8 @@
 //	POST /api/conta   {"nome","senha"}       cria uma conta e devolve um token
 //	POST /api/entrar  {"nome","senha"}       entra numa conta e devolve um token
 //	GET  /api/eu                             confere o token (Authorization: Bearer)
+//	GET  /api/placar/eu?modo=camp            posição de quem está logado (precisa de token)
+//	POST /api/avatar {"avatar"}               salva o boneco da conta (precisa de token)
 //	POST /api/apelido {"apelido"}             troca o nome que aparece no ranking (precisa de token)
 //	POST /api/placar  {"modo","pontos"}      registra uma pontuação (precisa de token)
 //	GET  /api/progresso                      progresso salvo da conta (precisa de token)
@@ -130,7 +132,7 @@ func NovoServidor(c Config) http.Handler {
 		return c.Assinador.Validar(strings.TrimPrefix(h, "Bearer "))
 	}
 	sessao := func(w http.ResponseWriter, status int, nome string) {
-		responder(w, status, map[string]string{"nome": nome, "apelido": c.Contas.Apelido(nome), "token": c.Assinador.Emitir(nome, validadeSessao)})
+		responder(w, status, map[string]string{"nome": nome, "apelido": c.Contas.Apelido(nome), "avatar": c.Contas.Avatar(nome), "token": c.Assinador.Emitir(nome, validadeSessao)})
 	}
 
 	mux := http.NewServeMux()
@@ -138,13 +140,66 @@ func NovoServidor(c Config) http.Handler {
 		responder(w, 200, map[string]string{"status": "ok"})
 	})
 	mux.HandleFunc("GET /api/placar", func(w http.ResponseWriter, r *http.Request) {
+		modo := r.URL.Query().Get("modo")
 		limite, _ := strconv.Atoi(r.URL.Query().Get("limite"))
-		itens, err := c.Placar.Top(r.URL.Query().Get("modo"), limite)
+		itens, err := c.Placar.Top(modo, limite)
 		if err != nil {
 			erro(w, 400, err.Error())
 			return
 		}
-		responder(w, 200, map[string]any{"itens": itens})
+		type publico struct {
+			Nome   string `json:"nome"`
+			Pontos int    `json:"pontos"`
+			Data   string `json:"data"`
+			Avatar string `json:"avatar,omitempty"`
+		}
+		out := make([]publico, len(itens))
+		for i, it := range itens {
+			out[i] = publico{it.Nome, it.Pontos, it.Data, ""}
+			if it.Conta != "" {
+				out[i].Avatar = c.Contas.Avatar(it.Conta) // o login nunca sai daqui
+			}
+		}
+		responder(w, 200, map[string]any{"itens": out, "total": c.Placar.Total(modo)})
+	})
+	mux.HandleFunc("GET /api/placar/eu", func(w http.ResponseWriter, r *http.Request) {
+		nome, err := quem(r)
+		if err != nil {
+			erro(w, 401, err.Error())
+			return
+		}
+		pos, reg, total, err := c.Placar.Posicao(r.URL.Query().Get("modo"), nome)
+		if err != nil {
+			erro(w, 400, err.Error())
+			return
+		}
+		responder(w, 200, map[string]any{"pos": pos, "pontos": reg.Pontos, "total": total})
+	})
+	mux.HandleFunc("POST /api/avatar", func(w http.ResponseWriter, r *http.Request) {
+		nome, err := quem(r)
+		if err != nil {
+			erro(w, 401, err.Error())
+			return
+		}
+		if !gravacoes.permite("v:" + strings.ToLower(nome)) {
+			erro(w, 429, "calma, tente de novo daqui a pouco")
+			return
+		}
+		var in struct{ Avatar string }
+		if !lerCorpo(w, r, &in) {
+			return
+		}
+		switch err := c.Contas.TrocarAvatar(nome, in.Avatar); {
+		case errors.Is(err, ErrAvatar):
+			erro(w, 400, err.Error())
+		case errors.Is(err, ErrToken):
+			erro(w, 401, err.Error())
+		case err != nil:
+			log.Printf("trocar avatar: %v", err)
+			erro(w, 503, "não consegui salvar agora, tente de novo")
+		default:
+			responder(w, 200, map[string]string{"avatar": in.Avatar})
+		}
 	})
 	mux.HandleFunc("POST /api/conta", func(w http.ResponseWriter, r *http.Request) {
 		if !criacoes.permite(ipDe(r)) {
@@ -190,7 +245,7 @@ func NovoServidor(c Config) http.Handler {
 			erro(w, 401, err.Error())
 			return
 		}
-		responder(w, 200, map[string]string{"nome": nome, "apelido": c.Contas.Apelido(nome)})
+		responder(w, 200, map[string]string{"nome": nome, "apelido": c.Contas.Apelido(nome), "avatar": c.Contas.Avatar(nome)})
 	})
 	mux.HandleFunc("POST /api/apelido", func(w http.ResponseWriter, r *http.Request) {
 		nome, err := quem(r)

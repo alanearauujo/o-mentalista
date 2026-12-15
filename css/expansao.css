@@ -216,3 +216,36 @@ button.xcard:hover{transform:rotate(-.6deg) translateY(-3px);box-shadow:0 10px 2
 .xcard.tranc::before{display:none}
 .xcard.tranc .ico{color:var(--line)}
 .xcard .xfalta{color:var(--title);font-weight:700;opacity:1}
+.rklista .rkquem{display:flex;align-items:center;gap:10px;min-width:0}
+.rklista .rkquem b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rklista .rksep{display:block;background:none;border:0;text-align:center;color:var(--muted);padding:0;letter-spacing:4px}
+.rklista .fora{border-color:var(--title);border-style:dashed}
+.rklista .rkdica{display:block;background:none;border:1px dashed var(--line);color:var(--muted);text-align:center;font-size:14px}
+
+/* ===== Avatar ===== */
+.avsvg{display:block;width:100%;height:100%}
+.avmini{display:inline-block;width:34px;height:34px;border-radius:50%;overflow:hidden;flex:none;box-shadow:0 0 0 2px var(--line)}
+.rkok .avmini{width:52px;height:52px}
+.rklista .eu .avmini{box-shadow:0 0 0 2px var(--title)}
+.aved{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:700px){.aved{grid-template-columns:minmax(0,1fr)}}
+.avlado{display:grid;gap:12px;justify-items:center}
+.avprevia{width:200px;height:200px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 4px var(--title),0 18px 40px #0008;animation:avres 4s ease-in-out infinite}
+@keyframes avres{50%{transform:translateY(-4px)}}
+.avabas{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.avabas .chip.on{background:var(--title);color:var(--dark);border-color:var(--title)}
+.avitens{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.avitem{display:grid;justify-items:center;gap:4px;padding:8px 6px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:12px;line-height:1.2;text-align:center;min-height:44px}
+.avitem svg{width:64px;height:64px;border-radius:50%}
+.avitem.on{border-color:var(--title);box-shadow:0 0 0 2px var(--title) inset}
+.avitem.preco svg{filter:grayscale(.7) brightness(.8)}
+.avitem small{color:var(--gold);font-weight:700}
+.avitem:hover{transform:translateY(-2px)}
+.hemb .avsvg{border-radius:50%}
+.hsav{position:absolute;right:clamp(12px,6vw,90px);top:clamp(84px,13vh,130px);width:clamp(110px,16vw,190px);height:clamp(110px,16vw,190px);border-radius:50%;overflow:hidden;box-shadow:0 0 0 4px var(--title),0 20px 40px #000a;z-index:2;transition:transform .3s}
+.hsav.entra{animation:aventra .5s cubic-bezier(.2,1.4,.4,1)}
+.hsav.pula{animation:avpula .5s cubic-bezier(.2,1.6,.4,1)}
+.hsav.falando{transform:scale(1.06);box-shadow:0 0 0 4px var(--red),0 20px 40px #000a}
+@keyframes aventra{from{transform:translateY(40px) scale(.7);opacity:0}}
+@keyframes avpula{40%{transform:translateY(-18px)}}
+@media (prefers-reduced-motion:reduce){.avprevia,.hsav,.hsav.entra,.hsav.pula{animation:none}}

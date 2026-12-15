@@ -106,6 +106,124 @@ const EXTRAS = [
             fimMedio: { l: "casa", fim: { tipo: "medio", selo: "SEM REMETENTE", t: "A caixa", x: "A caixa de sapatos fica na prateleira de cima do armário, onde ela não precisa olhar. Ela olha mesmo assim. Toda noite." } },
         },
     },
+    {
+        id: "x_academia", n: 7, extra: true, titulo: "A menor da turma", ponto: "Teresa, 22 anos", medidor: "Determinação",
+        resumo: "Academia de polícia. O instrutor diz na frente de todo mundo que ela é pequena demais para o trabalho.", pistas: {},
+        nos: {
+            inicio: { l: "academia", f: [["Narrador", "Academia de polícia, primeira semana. Quarenta recrutas em fila. Você é a menor, por uns quinze centímetros."], ["Instrutor Briggs", "Lisbon. Você sabe que lá fora ninguém vai esperar você crescer, certo?"], ["Teresa (pensando)", "Eu criei três irmãos. Eu sei exatamente quanto espaço eu ocupo. E sei quanto eu aguento."]], e: [{ t: "Responder à altura", ir: "responde" }, { t: "Ficar calada e provar no treino", ir: "calada", c: 1 }] },
+            responde: { l: "academia", f: [["Teresa", "Com todo respeito, senhor, o senhor também não está esperando. Já começou a me subestimar."], ["Narrador", "Alguém ri no fundo da fila. Briggs não ri."], ["Instrutor Briggs", "Vinte voltas. Agora. A turma inteira assiste."]], ir: "pista" },
+            calada: { l: "academia", f: [["Teresa", "Sim, senhor."], ["Narrador", "Você engole a resposta. Ela vai virar combustível."]], ir: "pista" },
+            pista: { l: "academia", f: [["Narrador", "Teste de corrida com obstáculos. O muro de dois metros derruba metade da turma. Você não tem altura para alcançar o topo de uma vez."]], e: [{ t: "Tomar distância e usar a parede lateral como degrau", ir: "parede", c: 1 }, { t: "Tentar na força, de novo e de novo", ir: "forca" }] },
+            parede: { l: "academia", f: [["Narrador", "Você corre na diagonal, pisa na parede lateral e usa o impulso para alcançar a borda. Passa. Não foi bonito. Foi rápido."], ["Instrutor Briggs (anotando)", "Ninguém ensinou isso aqui."], ["Teresa", "Ninguém ensinou nada para mim, senhor. Eu só presto atenção."]], ir: "cola" },
+            forca: { l: "academia", f: [["Narrador", "Na quinta tentativa, com as mãos esfoladas, você passa. A turma já tinha ido para o almoço. Briggs ficou para ver."]], ir: "cola" },
+            cola: { l: "academia", f: [["Narrador", "Véspera da prova escrita. O colega de quarto do recruta Danvers aparece com as respostas roubadas da sala dos instrutores."], ["Danvers", "Todo mundo vai usar, Lisbon. Se você não usar, fica para trás."]], e: [{ t: "Recusar e estudar a noite toda", ir: "recusa", c: 1 }, { t: "Contar para o instrutor", ir: "conta" }] },
+            recusa: { l: "academia", f: [["Narrador", "Você estuda até as quatro da manhã. Na prova, Briggs troca todas as questões na última hora. Metade da turma reprova. Você não."]], se: { conf: 2, sim: "fimBom", nao: "fimMedio" } },
+            conta: { l: "academia", f: [["Narrador", "Você bate na porta de Briggs. Ele escuta tudo, sem expressão nenhuma."], ["Instrutor Briggs", "Eu já sabia. Queria ver quem ia bater nessa porta."]], se: { conf: 2, sim: "fimBom", nao: "fimMedio" } },
+            fimBom: { l: "academia", fim: { tipo: "bom", selo: "PRIMEIRA DA TURMA", t: "Quinze centímetros", x: "Na formatura, você é a primeira da turma. Briggs aperta sua mão e diz baixinho: \"Quinze centímetros, Lisbon. Era só o que faltava para eu errar.\" Anos depois, um consultor loiro vai descobrir essa história e vai usá-la contra você em toda discussão. Você vai deixar." } },
+            fimMedio: { l: "academia", fim: { tipo: "medio", selo: "APROVADA", t: "Passou", x: "Você passa. No meio da turma, sem alarde. Mas passa. E aprende a regra que vai seguir pelo resto da carreira: ninguém precisa gostar de você. Precisam confiar." } },
+        },
+    },
+    {
+        id: "x_chefia", n: 8, extra: true, titulo: "A primeira equipe", ponto: "Lisbon", medidor: "Comando",
+        resumo: "O primeiro dia de Lisbon como chefe de equipe no CBI. Antes do Jane. Antes de tudo ficar complicado.", pistas: {},
+        nos: {
+            inicio: { l: "escritorio", f: [["Narrador", "CBI, segunda-feira, sete da manhã. Uma sala vazia, uma placa nova na porta: Agente Sênior Teresa Lisbon."], ["Minelli", "Você tem três vagas e uma semana, Teresa. Escolha bem. Uma equipe ruim termina carreiras."], ["Lisbon (pensando)", "Três pastas na mesa. Eu só preciso de uma coisa de cada um: que não minta para mim."]], ir: "cho" },
+            cho: { l: "escritorio", f: [["Narrador", "Primeira entrevista: um ex-militar de cara impassível. Na ficha, uma nota sobre uma gangue na adolescência."], ["Lisbon", "Por que eu deveria contratar alguém com esse passado?"], ["Cho", "Porque eu nunca escondi esse passado. Está na ficha porque eu coloquei."]], e: [{ t: "Contratar na hora", ir: "chosim", c: 1 }, { t: "Pedir mais referências", ir: "chotalvez" }] },
+            chosim: { l: "escritorio", f: [["Lisbon", "Começa amanhã."], ["Cho", "Ok."], ["Narrador", "Ele sai. Você percebe que ele não sorriu nenhuma vez. Você percebe também que confia nele completamente. As duas coisas nunca mais vão mudar."]], ir: "caso" },
+            chotalvez: { l: "escritorio", f: [["Narrador", "As referências chegam em dois dias, todas iguais: o homem mais confiável que eles já conheceram. Você contrata. Ele nunca pergunta por que você demorou."]], ir: "caso" },
+            caso: { l: "noite", f: [["Narrador", "Primeiro caso da nova equipe: um assalto que terminou em morte. O promotor quer um culpado até sexta. Há um suspeito fácil: um rapaz com antecedentes que estava perto."], ["Promotor", "Assina o relatório, Lisbon. Todo mundo fica feliz."]], e: [{ t: "Assinar e seguir em frente", ir: "assina", c: -1 }, { t: "Pedir mais uma semana", ir: "semana", c: 2 }] },
+            assina: { l: "noite", f: [["Narrador", "Você assina. Na quinta-feira seguinte, Cho põe uma pasta na sua mesa: o álibi do rapaz era verdadeiro. Vocês têm que desfazer tudo."], ["Lisbon (pensando)", "Nunca mais. Nunca mais eu assino por pressa."]], se: { conf: 2, sim: "fimBom", nao: "fimMedio" } },
+            semana: { l: "noite", f: [["Lisbon", "Uma semana. Se eu estiver errada, eu mesma explico ao procurador-geral."], ["Narrador", "Na sexta, Cho acha o verdadeiro culpado: o sócio da vítima. O promotor nunca agradece. Minelli sim."]], se: { conf: 2, sim: "fimBom", nao: "fimMedio" } },
+            fimBom: { l: "escritorio", fim: { tipo: "bom", selo: "EQUIPE", t: "A regra", x: "Naquela noite você escreve num post-it e cola embaixo da gaveta: \"Ninguém é culpado porque é conveniente.\" Dez anos depois, um consultor acha o post-it procurando açúcar na sua mesa. Ele não diz nada. Mas cola outro do lado: \"Concordo. J.\"" } },
+            fimMedio: { l: "escritorio", fim: { tipo: "medio", selo: "APRENDIZADO", t: "Do jeito difícil", x: "A equipe sobrevive ao primeiro caso, mas você aprende do jeito difícil. Cho nunca menciona o erro. Ele só começa a trazer as pastas de álibi antes de você pedir." } },
+        },
+    },
+    {
+        id: "x_folga", n: 9, extra: true, titulo: "Dia de folga", ponto: "Lisbon", medidor: "Paciência",
+        resumo: "Pela primeira vez em oito meses, Lisbon tirou um sábado de folga. Ela tem planos. Jane também.", pistas: {},
+        nos: {
+            inicio: { l: "casa", f: [["Narrador", "Sábado, nove da manhã. Você acordou sem despertador. Roupa velha, café, um livro que espera você há um ano."], ["Narrador", "A campainha toca."], ["Jane (do outro lado da porta)", "Lisbon! Eu trouxe croissants. E um problema."]], e: [{ t: "Fingir que não está em casa", ir: "finge" }, { t: "Abrir a porta", ir: "abre", c: 1 }] },
+            finge: { l: "casa", f: [["Jane", "Eu ouvi a cafeteira. E você respira mais alto quando está irritada."], ["Narrador", "Você abre a porta só para olhar feio para ele. Ele entra antes que você consiga fechar."]], ir: "problema" },
+            abre: { l: "casa", f: [["Lisbon", "Você tem cinco minutos e eu fico com os croissants."], ["Jane", "Justo."]], ir: "problema" },
+            problema: { l: "casa", f: [["Jane", "O problema é que você não sabe tirar folga. Eu vim ensinar. Primeira lição: nada de trabalho."], ["Lisbon", "Você está aqui. Você é trabalho."], ["Jane", "Eu sou lazer, Lisbon. Você só ainda não aceitou."]], e: [{ t: "Expulsá-lo com educação", ir: "expulsa" }, { t: "Deixar ele ficar, com regras", ir: "fica", c: 1 }] },
+            expulsa: { l: "casa", f: [["Narrador", "Você o empurra para fora com os croissants e tudo. Fecha a porta. Abre o livro. Lê a mesma linha seis vezes."], ["Lisbon (pensando)", "Ótimo. Agora eu estou pensando em onde ele foi."]], ir: "tarde" },
+            fica: { l: "casa", f: [["Lisbon", "Você pode ficar se não falar de caso nenhum e não ler a minha estante."], ["Jane", "Você tem três livros de mistério e todos têm o final marcado com caneta. Você lê o final primeiro."], ["Lisbon", "Eu disse para não ler a estante!"], ["Jane", "Desculpa. Desliguei."]], ir: "tarde" },
+            tarde: { l: "chuva", f: [["Narrador", "A tarde vira chuva. Seu telefone toca: Cho. Um corpo em Davis. Você olha para o telefone. Olha para a janela."]], e: [{ t: "Atender, claro", ir: "atende" }, { t: "Deixar tocar uma vez, só uma", ir: "deixa", c: 1 }] },
+            atende: { l: "chuva", f: [["Lisbon", "Lisbon. Estou indo."], ["Narrador", "No carro da cena do crime, Jane já está lá, encostado na viatura, com um croissant guardado num guardanapo para você."]], se: { conf: 2, sim: "fimBom", nao: "fimMedio" } },
+            deixa: { l: "chuva", f: [["Narrador", "Toca uma vez. Duas. Você atende no terceiro toque. Mas por dois toques inteiros você teve um sábado de folga."], ["Narrador", "No carro da cena do crime, Jane já está lá, com um croissant guardado num guardanapo para você."]], se: { conf: 2, sim: "fimBom", nao: "fimMedio" } },
+            fimBom: { l: "chuva", fim: { tipo: "bom", selo: "FOLGA", t: "Lição dois", x: "\"Segunda lição de folga\", ele diz, entregando o croissant. \"Quando não der para ter o dia, tenha o momento.\" Você come o croissant em pé na chuva, ao lado de um cadáver, e é a melhor parte do seu sábado." } },
+            fimMedio: { l: "chuva", fim: { tipo: "medio", selo: "PLANTÃO", t: "Próximo sábado", x: "O caso dura o fim de semana inteiro. Na segunda, aparece na sua mesa um vale-folga desenhado à mão, assinado \"Departamento de Lazer, Patrick Jane, diretor\". Você guarda na gaveta. Ainda não usou." } },
+        },
+    },
+    {
+        id: "x_tv", n: 10, extra: true, titulo: "O vidente da TV", ponto: "Jane, antes de tudo", medidor: "Humildade",
+        resumo: "Los Angeles, anos antes do CBI. Patrick Jane é o médium mais famoso da televisão. E acha que pode tudo.", pistas: {},
+        nos: {
+            inicio: { l: "estudio", f: [["Narrador", "Um estúdio de televisão, luzes quentes, plateia cheia. Você é o médium do momento. Ternos caros, sorriso perfeito, uma casa em Malibu."], ["Apresentadora", "Patrick, a senhora da terceira fila perdeu o marido. Ele tem uma mensagem para ela?"], ["Jane (pensando)", "Aliança no dedo errado, foto amassada na bolsa, perfume masculino no cachecol. Ela quer ouvir que ele a perdoa. Eu posso dar isso a ela. Com uma pitada de drama, rende um quadro inteiro."]], e: [{ t: "Fazer o espetáculo completo", ir: "show", c: -1 }, { t: "Dizer só o que ela precisa, sem drama", ir: "simples", c: 1 }] },
+            show: { l: "estudio", f: [["Narrador", "Você fecha os olhos, treme a mão, baixa a voz. A plateia prende a respiração. A senhora chora. A audiência sobe dois pontos."], ["Produtor (no seu ouvido)", "Perfeito. Faz de novo na semana que vem."]], ir: "casa" },
+            simples: { l: "estudio", f: [["Jane", "Ele diria que não existe nada a perdoar. E que é hora de usar a aliança na mão certa de novo."], ["Narrador", "Ela sorri entre as lágrimas. A plateia aplaude educadamente. O produtor faz careta."]], ir: "casa" },
+            casa: { l: "casa", f: [["Narrador", "Malibu, tarde da noite. Sua mulher, Angela, espera na cozinha. Sua filha dorme lá em cima."], ["Angela", "Você podia parar, Patrick. A gente tem o suficiente. Você é bom de verdade em entender as pessoas. Podia fazer alguma coisa honesta com isso."]], e: [{ t: "Rir e dizer que ninguém paga por honestidade", ir: "ri" }, { t: "Prometer pensar no assunto", ir: "pensa", c: 1 }] },
+            ri: { l: "casa", f: [["Jane", "Ninguém paga por honestidade, querida. Pagam por esperança."], ["Angela", "E quem paga pela sua?"], ["Narrador", "Ela sobe para dormir. Você fica na cozinha, com a frase dela pendurada no ar."]], ir: "convite" },
+            pensa: { l: "casa", f: [["Jane", "Eu vou pensar. De verdade."], ["Angela", "Você diz isso há dois anos."], ["Jane", "Dessa vez eu disse \"de verdade\"."], ["Narrador", "Ela ri e beija sua testa. Você quase acredita em si mesmo."]], ir: "convite" },
+            convite: { l: "estudio", f: [["Narrador", "Dias depois, o produtor tem uma proposta: um especial ao vivo sobre um assassino em série que a polícia não consegue pegar. Você daria um perfil dele na TV."], ["Produtor", "Audiência recorde. Você só precisa parecer confiante."]], e: [{ t: "Aceitar", ir: "aceita" }, { t: "Recusar e ir para casa mais cedo", ir: "recusa", c: 2 }] },
+            aceita: { l: "estudio", fim: { tipo: "ruim", selo: "AO VIVO", t: "Uma frase a mais", x: "Você aceita. Fala demais, confiante demais, na frente de milhões de pessoas. Você ainda não sabe, mas aquela noite vai custar tudo o que você ama. É a única história desta pasta que não tem um final feliz possível, porque a série já contou como ela termina." } },
+            recusa: { l: "casa", se: { conf: 3, sim: "fimBom", nao: "fimMedio" } },
+            fimBom: { l: "casa", fim: { tipo: "bom", selo: "UMA NOITE A MAIS", t: "O que poderia ter sido", x: "Neste arquivo, você recusa. Chega em casa cedo, faz panqueca no jantar só para ver sua filha rir, e dorme com a janela aberta. Não é o que aconteceu. É o que ele imagina, às três da manhã, no sofá do CBI, quando não consegue dormir." } },
+            fimMedio: { l: "casa", fim: { tipo: "medio", selo: "QUASE", t: "Quase", x: "Você recusa, mas só dessa vez. O produtor volta a ligar na semana seguinte. Você sabe que vai acabar dizendo sim. Ele também sabe." } },
+        },
+    },
+    {
+        id: "x_primeira", n: 11, extra: true, titulo: "A primeira vez que ele a viu", ponto: "Jane", medidor: "Curiosidade",
+        resumo: "O dia em que Patrick Jane entrou no CBI, contado de dentro da cabeça dele.", pistas: {},
+        nos: {
+            inicio: { l: "escritorio", f: [["Narrador", "Sacramento. Você ainda é um homem que não dorme, não come direito e só pensa numa coisa: encontrar quem destruiu sua família. O CBI investiga o caso. Você precisa entrar."], ["Jane (pensando)", "Eu não preciso de amigos aqui. Eu preciso de acesso."]], ir: "ela" },
+            ela: { l: "escritorio", f: [["Narrador", "A agente encarregada atravessa a sala na sua direção. Baixa, rápida, cabelo preso, crucifixo no pescoço, distintivo no cinto."], ["Lisbon", "Você é o Jane. O vidente da TV."], ["Jane (pensando)", "Ela já decidiu que eu sou uma fraude. Ela está certa. É a primeira pessoa em meses que me olha sem pena."]], e: [{ t: "Ler a vida dela em voz alta, para impressionar", ir: "le", c: -1 }, { t: "Admitir que não é vidente", ir: "admite", c: 2 }] },
+            le: { l: "escritorio", f: [["Jane", "Irmã mais velha. Criou os irmãos. Católica, não praticante. Toma café puro porque acha que açúcar é fraqueza."], ["Lisbon", "Terminou?"], ["Jane", "Não. Você também está cansada de homens que fazem exatamente o que eu acabei de fazer."], ["Narrador", "Ela não sorri. Mas não vai embora. Você anota isso."]], ir: "caso" },
+            admite: { l: "escritorio", f: [["Jane", "Não existe vidente nenhum. Eu só presto atenção nas pessoas. Muito."], ["Lisbon", "Então por que fingiu na TV por anos?"], ["Jane", "Porque pagavam bem. E porque eu era uma pessoa pior."], ["Narrador", "Ela olha para você um tempo longo. Depois estende a mão."]], ir: "caso" },
+            caso: { l: "noite", f: [["Narrador", "Primeiro caso juntos. Você resolve em uma tarde, do seu jeito: quebrando três regras e irritando dois suspeitos."], ["Lisbon", "Você não pode fazer isso aqui. Existem procedimentos."]], e: [{ t: "Prometer seguir os procedimentos", ir: "promete" }, { t: "Dizer a verdade: não vai seguir", ir: "verdade", c: 1 }] },
+            promete: { l: "noite", f: [["Jane", "Prometo."], ["Lisbon", "Você está mentindo."], ["Jane", "Estou. Mas foi uma mentira educada."]], se: { conf: 2, sim: "fimBom", nao: "fimMedio" } },
+            verdade: { l: "noite", f: [["Jane", "Eu não vou seguir. Mas prometo te avisar antes de quebrar alguma coisa. Quase sempre."], ["Lisbon", "Quase sempre."], ["Jane", "É a promessa mais sincera que eu faço em anos."]], se: { conf: 2, sim: "fimBom", nao: "fimMedio" } },
+            fimBom: { l: "escritorio", fim: { tipo: "bom", selo: "PRIMEIRO DIA", t: "Acesso", x: "Naquela noite, no motel, você escreve no caderno: \"CBI: acesso conseguido.\" E embaixo, numa letra menor que você vai negar ter escrito: \"Lisbon: imprevisível. Investigar.\" Você vai levar dez anos nessa investigação." } },
+            fimMedio: { l: "escritorio", fim: { tipo: "medio", selo: "TOLERADO", t: "Uma semana de teste", x: "Ela dá a você uma semana de teste. Você passa por um triz. Ela diz que é por causa dos resultados. Os dois fingem acreditar." } },
+        },
+    },
+    {
+        id: "x_natal", n: 12, extra: true, titulo: "Truques de Natal", ponto: "Jane", medidor: "Generosidade",
+        resumo: "Véspera de Natal no CBI vazio. Jane decide dar um presente a cada um da equipe, usando a única coisa que sabe fazer.",
+        requer: () => today() >= "2026-12-24" ? "" : `chega em ${dataBonita("2026-12-24")}`, pistas: {},
+        nos: {
+            inicio: { l: "festa", f: [["Narrador", "Vinte e quatro de dezembro, seis da tarde. A festa acabou. O andar está vazio, com restos de enfeite e uma árvore torta."], ["Jane (pensando)", "Todo ano eu passo a noite aqui. Este ano, pelo menos, vou deixar alguma coisa para eles acharem amanhã."]], ir: "cho" },
+            cho: { l: "escritorio", f: [["Narrador", "Mesa do Cho. Uma pilha de livros, todos de capa dura, todos com a lombada intacta. Exceto um, gasto de tanto reler."]], e: [{ t: "Um livro novo do mesmo autor", ir: "cholivro", c: 1 }, { t: "Um marcador de páginas com a frase favorita dele", ir: "chomarca", c: 1 }] },
+            cholivro: { l: "escritorio", f: [["Narrador", "Você deixa o livro novo em cima da pilha, sem bilhete. Ele vai saber que foi você. Ele vai fingir que não sabe."]], ir: "rv" },
+            chomarca: { l: "escritorio", f: [["Narrador", "Você copia à mão a frase sublinhada três vezes no livro gasto e deixa como marcador. Ele vai guardar isso por anos."]], ir: "rv" },
+            rv: { l: "escritorio", f: [["Narrador", "Mesas de Rigsby e Van Pelt, lado a lado. Uma caneca de café com batom na borda na mesa dele. Um papel de bala de hortelã na dela."]], e: [{ t: "Dois ingressos de cinema no mesmo envelope", ir: "ingressos", c: 1 }, { t: "Presentes separados, para não entregar o segredo", ir: "separados" }] },
+            ingressos: { l: "escritorio", f: [["Narrador", "Um envelope, dois ingressos, sessão de domingo. Escrito na frente: \"Para quem souber usar.\" Eles vão brigar para ver quem deixou. Vão ao cinema juntos mesmo assim."]], ir: "lisbon" },
+            separados: { l: "escritorio", f: [["Narrador", "Uma caixa de donuts para ele, um livro de receitas vegetarianas para ela. Discreto. Educado. Um pouco sem graça. Às vezes ser discreto é o presente."]], ir: "lisbon" },
+            lisbon: { l: "noite", f: [["Narrador", "A sala de Lisbon. Você para na porta. Faz um ano que você pensa no que dar a ela e nada parece certo."], ["Jane (pensando)", "Ela não quer coisas. Ela quer que as pessoas fiquem."]], e: [{ t: "Deixar um bilhete: \"Ainda estou aqui.\"", ir: "bilhete", c: 2 }, { t: "Deixar um globo de neve caro", ir: "globo" }] },
+            bilhete: { l: "noite", f: [["Narrador", "Um papel dobrado, embaixo do teclado dela, onde só ela vai achar: \"Mais um ano e eu ainda estou aqui. Feliz Natal, Teresa.\""]], se: { conf: 4, sim: "fimBom", nao: "fimMedio" } },
+            globo: { l: "noite", f: [["Narrador", "Um globo de neve com uma igrejinha dentro. É bonito. Ela vai gostar. Mas você sabe que não era isso."]], se: { conf: 4, sim: "fimBom", nao: "fimMedio" } },
+            fimBom: { l: "amanhecer", fim: { tipo: "bom", selo: "FELIZ NATAL", t: "Manhã de Natal", x: "De manhã, você acorda no sofá com um cobertor que não estava ali e uma caneca de chá ainda quente. No pires, um bilhete com a letra dela: \"Eu sei. Fica.\"" } },
+            fimMedio: { l: "amanhecer", fim: { tipo: "medio", selo: "PRESENTES", t: "Ninguém assinou", x: "Todos acham os presentes. Ninguém comenta quem deixou. Lisbon passa a manhã sorrindo para o computador e brigando com você por qualquer coisa, que é o jeito dela de agradecer." } },
+        },
+    },
+    {
+        id: "x_novato", n: 13, extra: true, avatar: true, titulo: "Primeiro dia do novato", ponto: "Você", medidor: "Instinto",
+        resumo: "Você é o agente novo da equipe de Lisbon. O seu boneco do Perfil entra em cena. Jane já está te lendo antes de você dizer bom dia.", pistas: {},
+        nos: {
+            inicio: { l: "escritorio", ex: 0, f: [["Narrador", "CBI, oito da manhã. Seu primeiro dia. Crachá novo, sapato apertado, um café que você não tem coragem de beber."], ["Lisbon", "Bem-vindo à equipe. Regra número um: se o Jane mandar você fazer alguma coisa, você me pergunta antes."], ["Jane (do sofá)", "Regra número dois: ela vai dizer não. Faça mesmo assim."]], e: [{ t: "Rir da piada", ir: "ri" }, { t: "\"Sim, chefe. Eu pergunto antes.\"", ir: "chefe", c: 1 }] },
+            ri: { l: "escritorio", ex: 0, f: [["Narrador", "Você ri. Lisbon não ri. Jane sorri para você como quem acabou de ganhar um aliado."], ["Lisbon", "Ótimo. Mais um."]], ir: "leitura" },
+            chefe: { l: "escritorio", ex: 1, f: [["Você", "Sim, chefe. Eu pergunto antes."], ["Lisbon", "Viu, Jane? É assim que se fala."], ["Jane", "Dá uma semana."]], ir: "leitura" },
+            leitura: { l: "escritorio", ex: 3, f: [["Jane", "Deixa eu adivinhar. Você chegou meia hora adiantado, ficou no carro ensaiando o que ia dizer e trocou de camisa duas vezes."], ["Você", "Como você..."], ["Jane", "Você ainda tem a etiqueta da segunda camisa na gola."]], e: [{ t: "Arrancar a etiqueta, sem jeito", ir: "etiqueta" }, { t: "Ler o Jane de volta", ir: "devolve", c: 1 }] },
+            etiqueta: { l: "escritorio", ex: 3, f: [["Narrador", "Você arranca a etiqueta. Cho, da mesa ao lado, te entrega uma tesoura sem tirar os olhos do livro."], ["Cho", "Acontece com todo mundo."], ["Jane", "Comigo nunca aconteceu."], ["Cho", "Você não usa etiqueta. Você não usa nem meia."]], ir: "cena" },
+            devolve: { l: "escritorio", ex: 2, f: [["Você", "E você dormiu nesse sofá, tomou chá frio às seis e já irritou a chefe antes das oito. Tem açúcar na sua manga e ela está te olhando torto."], ["Narrador", "Silêncio. Van Pelt quase engasga com o café. Rigsby bate na mesa."], ["Jane", "Ah, eu gosto desse."], ["Lisbon", "Ótimo. Agora são dois."]], ir: "cena" },
+            cena: { l: "vinha", ex: 1, f: [["Narrador", "Uma hora depois, seu primeiro caso: um homem morto no meio das parreiras de um vinhedo. Lisbon manda você olhar a cena antes de todo mundo."], ["Lisbon", "O que você vê?"]], e: [{ t: "\"Os sapatos dele estão limpos. Ele não andou até aqui.\"", ir: "sapatos", c: 2 }, { t: "\"Foi um assalto. A carteira sumiu.\"", ir: "carteira" }] },
+            sapatos: { l: "vinha", ex: 0, f: [["Lisbon", "Bom. Então?"], ["Você", "Então ele foi carregado. Alguém quis que parecesse que ele morreu aqui."], ["Jane (baixinho, só para você)", "E a pessoa que carregou mancou na volta. Olha a pegada direita, mais funda. Mas não fala isso ainda. Deixa ela achar."]], ir: "final" },
+            carteira: { l: "vinha", ex: 3, f: [["Lisbon", "A carteira está no bolso de trás. Você olhou o bolso de trás?"], ["Você", "...Não, chefe."], ["Jane", "Ninguém olha no primeiro dia. Olha os sapatos agora. Estão limpos. O que isso te diz?"]], ir: "final" },
+            final: { l: "amanhecer", ex: 0, se: { conf: 3, sim: "fimBom", nao: "fimMedio" } },
+            fimBom: { l: "escritorio", fim: { tipo: "bom", selo: "NOVATO PROMISSOR", t: "Um lugar na equipe", x: "No fim do dia, há uma caneca na sua mesa com o seu nome escrito à mão, com a letra de Lisbon. Ao lado, uma xícara de chá, com a letra de Jane no pires: \"Bem-vindo. Ela gosta de você. Não conta que eu contei.\"" } },
+            fimMedio: { l: "escritorio", fim: { tipo: "medio", selo: "EM TREINAMENTO", t: "Amanhã de novo", x: "Você erra mais do que acerta, mas o caso fecha. Na saída, Lisbon diz: \"Amanhã, oito horas. Sem etiqueta na camisa.\" Você vai voltar. Todo mundo volta." } },
+        },
+    },
 ];
 function renderExtras() {
     const box = $("xLista");
@@ -125,6 +243,86 @@ $("xLista").onclick = (e) => { const b = e.target.closest("button.xcard"); if (b
 ACH.push(["lado1", "Fora da tela", "Abra seu primeiro arquivo não exibido"], ["lados", "Arquivista", "Termine todos os arquivos não exibidos"]);
 /* ----- cenários novos (mesmo estilo dos outros: formas simples, luz e um pouco de movimento) ----- */
 Object.assign(LUGARES, {
+    academia(c, t) {
+        ceu(c, ["#6a8ab0", "#c8d8e0", "#f0e8d0"], 560);
+        for (let i = 0; i < 5; i++) {
+            const x = ((i * 380 + t * 12) % (AW + 300)) - 150;
+            c.fillStyle = "rgba(255,255,255,.7)";
+            c.beginPath();
+            c.ellipse(x, 120 + (i % 3) * 50, 90, 26, 0, 0, Math.PI * 2);
+            c.fill();
+        }
+        ret(c, 0, 380, AW, 200, "#8a7a6a");
+        for (let i = 0; i < 12; i++)
+            ret(c, i * 140, 400, 120, 60, "rgba(255,240,200,.25)");
+        ret(c, 0, 560, AW, 340, "#6a7a4a");
+        c.strokeStyle = "rgba(255,255,255,.7)";
+        c.lineWidth = 5;
+        for (let k = 0; k < 3; k++) {
+            c.beginPath();
+            c.ellipse(800, 760, 760 - k * 70, 150 - k * 22, 0, Math.PI, Math.PI * 2);
+            c.stroke();
+        }
+        ret(c, 980, 470, 260, 200, "#a89a86");
+        for (let y = 470; y < 670; y += 25)
+            ret(c, 980, y, 260, 2, "#8a7c68");
+        ret(c, 970, 460, 280, 14, "#7a6c58");
+        linha(c, [300, 560, 300, 330], "#5a5a5a", 8);
+        const ond = Math.sin(t * 2) * 10;
+        c.fillStyle = "#2a3a6a";
+        c.beginPath();
+        c.moveTo(304, 340);
+        c.quadraticCurveTo(360, 340 + ond, 420, 350);
+        c.lineTo(420, 410);
+        c.quadraticCurveTo(360, 400 + ond, 304, 400);
+        c.fill();
+        for (let i = 0; i < 5; i++)
+            ret(c, 560 + i * 60, 640, 30, 8, "#e8762a");
+    },
+    estudio(c, t) {
+        ret(c, 0, 0, AW, AH, "#0c0a14");
+        for (let i = 0; i < 5; i++) {
+            const x = 200 + i * 300, a = Math.sin(t * .8 + i) * .08;
+            c.save();
+            c.translate(x, 0);
+            c.rotate(a);
+            c.fillStyle = "rgba(255,230,170,.07)";
+            c.beginPath();
+            c.moveTo(-20, 40);
+            c.lineTo(20, 40);
+            c.lineTo(160, 720);
+            c.lineTo(-160, 720);
+            c.fill();
+            c.restore();
+            ret(c, x - 24, 10, 48, 34, "#2a2a32");
+        }
+        ret(c, 0, 620, AW, 280, "#1a1420");
+        c.fillStyle = "rgba(200,22,29,.25)";
+        c.beginPath();
+        c.ellipse(800, 640, 520, 60, 0, 0, Math.PI * 2);
+        c.fill();
+        ret(c, 560, 470, 480, 160, "#2a1a2a");
+        ret(c, 540, 450, 520, 24, "#c9a35a");
+        c.font = "bold 46px Georgia, serif";
+        c.textAlign = "center";
+        c.fillStyle = "#e8d8b0";
+        c.fillText("O MÉDIUM", 800, 560);
+        const on = Math.sin(t * 3) > 0;
+        circ(c, 1400, 120, 16, on ? "#ff3a3a" : "#5a1a1a");
+        if (on)
+            brilho(c, 1400, 120, 70, "rgba(255,60,60,A)", .5);
+        c.font = "bold 22px Arial";
+        c.fillStyle = on ? "#ff6a6a" : "#6a2a2a";
+        c.fillText("NO AR", 1470, 128);
+        for (let i = 0; i < 28; i++) {
+            const x = 40 + i * 58, y = 760 + (i % 2) * 40;
+            c.fillStyle = "#07060a";
+            c.beginPath();
+            c.arc(x, y, 22, 0, Math.PI * 2);
+            c.fill();
+            ret(c, x - 28, y + 18, 56, 90, "#07060a");
+        }
+    },
     retiro(c, t) {
         ret(c, 0, 0, AW, AH, "#2a1a12");
         for (let i = 0; i < 9; i++)

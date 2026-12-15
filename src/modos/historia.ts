@@ -7,9 +7,9 @@
 
 interface Escolha { t: string; ir: string; c?: number; p?: string; /** muda o vínculo entre Jane e Lisbon (arco) */ v?: number }
 interface Condicao { pistas?: number; conf?: number; /** vínculo acumulado mínimo */ vinc?: number; sim: string; nao: string }
-interface NoHistoria { l: string; f?: [string, string][]; e?: Escolha[]; ir?: string; se?: Condicao; fim?: { t: string; x: string; tipo: "bom" | "medio" | "ruim"; selo?: string } }
+interface NoHistoria { /** expressão do avatar do jogador neste trecho: 0 sorriso, 1 sério, 2 desconfiado, 3 surpreso */ ex?: number; l: string; f?: [string, string][]; e?: Escolha[]; ir?: string; se?: Condicao; fim?: { t: string; x: string; tipo: "bom" | "medio" | "ruim"; selo?: string } }
 interface Capitulo { id: string; n: number; titulo: string; resumo: string; ponto: string; pistas: Record<string, string>; nos: Record<string, NoHistoria>; /** arco Jane & Lisbon */ arco?: boolean; /** data de liberação AAAA-MM-DD */ libera?: string; teaser?: string;
-  /** arquivo não exibido (side quest) */ extra?: boolean; /** nome do medidor no lugar de "Confiança de Lisbon" */ medidor?: string; /** o que falta para liberar; vazio = liberado */ requer?: () => string; aviso?: string }
+  /** arquivo não exibido (side quest) */ extra?: boolean; /** o avatar do jogador entra na cena */ avatar?: boolean; /** nome do medidor no lugar de "Confiança de Lisbon" */ medidor?: string; /** o que falta para liberar; vazio = liberado */ requer?: () => string; aviso?: string }
 
 const CAPITULOS: Capitulo[] = [
   {
@@ -89,6 +89,8 @@ function abrirCapitulo(id: string) {
 function irPara(id: string) {
   if (!HS) return; HS.no = id; const no = HS.cap.nos[id];
   $("hsCena").className = "hcena l-" + no.l; arteHistoria(no.l); $("hsEsc").innerHTML = ""; $("hsFim").hidden = true; $("hsCaixa").hidden = false;
+  const av = $("hsAv"); av.hidden = !HS.cap.avatar;
+  if (HS.cap.avatar) { av.innerHTML = avatarSVG(avatarCodigo(), no.ex); av.classList.remove("entra"); void av.offsetWidth; av.classList.add("entra"); }
   if (no.fim) return fimCapitulo(no);
   HS.fila = [...(no.f || [])]; proxFala(); hudHist();
 }
@@ -103,7 +105,8 @@ function proxFala() {
   const fala = HS.fila.shift();
   if (!fala) return depoisDasFalas(no);
   const [quem, texto] = fala, base = quem.split(" (")[0];
-  $("hsNome").textContent = quem; $("hsEmb").innerHTML = ico(FALANTE[base] || "people");
+  $("hsNome").textContent = quem; $("hsEmb").innerHTML = base === "Você" ? avatarSVG(avatarCodigo()) : ico(FALANTE[base] || "people");
+  if (HS.cap.avatar) $("hsAv").classList.toggle("falando", base === "Você");
   $("hsCaixa").dataset.quem = base === "Narrador" ? "narr" : "fala";
   const caixa = $("hsCaixa"); caixa.classList.remove("hentra"); void caixa.offsetWidth; caixa.classList.add("hentra");
   HS.texto = texto;
@@ -134,7 +137,9 @@ function escolher(i: number) {
   if (e.v) { HS.vinc += e.v; HS.ganho += e.v; if (e.v > 0) track("vinculo", e.v); const fv = $("hsVinc"); fv.textContent = e.v > 0 ? "♥" : "·"; fv.className = "hvinc " + (e.v > 0 ? "sobe" : "desce"); void fv.offsetWidth; fv.classList.add("go"); tone(e.v > 0 ? 880 : 300, .3, "sine", .05); }
   if (e.c) { HS.conf += e.c; const m = HS.cap.medidor; toast(m ? `${esc(m)} ${e.c > 0 ? "sobe" : "cai"}` : e.c > 0 ? "Lisbon confia mais em você." : "Lisbon não gostou disso."); (e.c > 0 ? SFX.ok : SFX.bad)(); }
   if (e.p && !HS.pistas.includes(e.p)) { HS.pistas.push(e.p); setTimeout(() => toast(`Pista anotada: <b>${esc(HS!.cap.pistas[e.p!])}</b>`), e.c ? 900 : 0); SFX.click(); }
-  $("hsMais").hidden = false; irPara(e.ir);
+  $("hsMais").hidden = false;
+  if (HS.cap.avatar) { const av = $("hsAv"); av.classList.remove("pula"); void av.offsetWidth; av.classList.add("pula"); }
+  irPara(e.ir);
 }
 function fimCapitulo(no: NoHistoria) {
   if (!HS) return; const f = no.fim!, cap = HS.cap;

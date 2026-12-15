@@ -28,6 +28,8 @@ function renderMenu() {
     renderCenasMenu();
     renderArco();
     renderMotor();
+    if (typeof renderAvatar === "function")
+        renderAvatar();
     if (typeof marcarAbas === "function") {
         marcarAbas();
         if (abaAtual === "ranking")

@@ -77,7 +77,17 @@ async function carregarOnline(modo) {
     const r = await api(`/api/placar?modo=${encodeURIComponent(modo)}&limite=10`);
     if (!r.ok)
         return null;
-    return (r.dados.itens || []).map((x) => ({ n: String(x.nome), p: Number(x.pontos), d: String(x.data || "") }));
+    const itens = (r.dados.itens || []).map((x) => ({ n: String(x.nome), p: Number(x.pontos), d: String(x.data || ""), a: String(x.avatar || "") }));
+    placarTotal[modo] = Number(r.dados.total) || itens.length;
+    return itens;
+}
+let placarTotal = {};
+/* posição de quem está logado, para quando não aparece no top 10 */
+async function minhaPosicao(modo) {
+    if (!placarUrl() || !conta())
+        return null;
+    const r = await api(`/api/placar/eu?modo=${encodeURIComponent(modo)}`);
+    return r.ok ? { pos: Number(r.dados.pos), pontos: Number(r.dados.pontos), total: Number(r.dados.total) } : null;
 }
 function renderConta() {
     const box = $("rkConta");
@@ -100,7 +110,7 @@ function renderConta() {
           <small>De 2 a 16 letras ou números. Suas pontuações antigas no ranking passam a mostrar o apelido novo.</small>
         </form>`
             : `<button class="chip rkaptrocar" id="rkApTrocar">Trocar apelido</button>`;
-        box.innerHTML = `<div class="rkok">${ico("shield")}<div><small>Seu nome no ranking</small><b>${esc(ap)}</b>${outro ? `<small>Você entra com o login <b>${esc(c.nome)}</b>. Só você vê isso.</small>` : ""}</div></div>
+        box.innerHTML = `<div class="rkok">${avatarMini(avatarCodigo())}<div><small>Seu nome no ranking</small><b>${esc(ap)}</b>${outro ? `<small>Você entra com o login <b>${esc(c.nome)}</b>. Só você vê isso.</small>` : ""}</div></div>
       ${apelido}
       <p class="rkst">Suas pontuações nos modos do ranking vão direto para a lista online.</p><p class="nuvem" id="nuvemSt" aria-live="polite"></p><button class="home" id="rkSair">Sair da conta</button>`;
         if (editandoApelido) {
@@ -135,9 +145,14 @@ async function enviarConta(acao) {
     [...$("rkForm").querySelectorAll("button")].forEach((b) => b.disabled = true);
     const r = await api(acao === "criar" ? "/api/conta" : "/api/entrar", { method: "POST", body: JSON.stringify({ nome, senha }) });
     if (r.ok && r.dados.token) {
-        P.conta = { nome: r.dados.nome, token: r.dados.token, apelido: r.dados.apelido || r.dados.nome };
-        gravarLocal();
+        P.conta = { nome: r.dados.nome, token: r.dados.token, apelido: r.dados.apelido || r.dados.nome, avatar: r.dados.avatar || "" };
         placarOnline = {};
+        if (!avatarCodigo() && r.dados.avatar)
+            P.avatar = r.dados.avatar;
+        else
+            avatarEnviar();
+        gravarLocal();
+        renderAvatar();
         renderConta();
         renderPlacar();
         SFX.ach();
@@ -151,9 +166,27 @@ async function enviarConta(acao) {
 async function renderPlacar() {
     $("rkAbas").innerHTML = PLACAR_MODOS.map(m => `<button class="rkab ${m[0] === placarAba ? "on" : ""}" data-m="${m[0]}" role="tab" aria-selected="${m[0] === placarAba}">${esc(m[1])}</button>`).join("");
     const unidade = PLACAR_MODOS.find(m => m[0] === placarAba)[2];
-    const desenhar = (lista, online) => {
-        $("rkStatus").textContent = online ? "Ranking online" : placarUrl() ? "Carregando o ranking online... (o servidor pode levar 30 segundos para acordar)" : "Ranking deste aparelho.";
-        $("rkLista").innerHTML = lista.length ? lista.map((x, i) => `<li class="${i < 3 ? "top" + (i + 1) : ""} ${x.n.toLowerCase() === nomeJogador().toLowerCase() ? "eu" : ""}"><span class="pos">${i + 1}</span><b>${esc(x.n)}</b><span class="pts">${x.p} ${unidade}</span></li>`).join("") : `<li class="vazio">Ninguém pontuou aqui ainda. Seja o primeiro.</li>`;
+    const eu = nomeJogador().toLowerCase();
+    const linha = (x, pos, extra = "") => `<li class="${pos <= 3 ? "top" + pos : ""} ${x.n.toLowerCase() === eu ? "eu" : ""} ${extra}" style="--i:${pos}"><span class="pos">${pos}</span><span class="rkquem">${typeof avatarMini === "function" ? avatarMini(x.a ?? (x.n.toLowerCase() === eu ? avatarCodigo() : "")) : ""}<b>${esc(x.n)}</b></span><span class="pts">${x.p} ${unidade}</span></li>`;
+    const desenhar = (lista, online, minha) => {
+        const total = online ? placarTotal[placarAba] || lista.length : lista.length;
+        $("rkStatus").textContent = online ? `Ranking online · top 10 de ${total} ${total === 1 ? "jogador" : "jogadores"}` : placarUrl() ? "Carregando o ranking online... (o servidor pode levar 30 segundos para acordar)" : "Ranking deste aparelho.";
+        const top = lista.slice(0, 10);
+        let html = top.length ? top.map((x, i) => linha(x, i + 1)).join("") : `<li class="vazio">Ninguém pontuou aqui ainda. Seja o primeiro.</li>`;
+        /* fora do top 10: só a própria pessoa vê a linha dela, separada */
+        const noTop = top.some(x => x.n.toLowerCase() === eu);
+        if (!noTop && eu) {
+            if (online && minha && minha.pos > 0)
+                html += `<li class="rksep" aria-hidden="true">···</li>` + linha({ n: nomeJogador(), p: minha.pontos }, minha.pos, "fora");
+            else if (!online) {
+                const i = lista.findIndex(x => x.n.toLowerCase() === eu);
+                if (i >= 10)
+                    html += `<li class="rksep" aria-hidden="true">···</li>` + linha(lista[i], i + 1, "fora");
+            }
+        }
+        if (eu && !noTop && online && minha && minha.pos === 0)
+            html += `<li class="rkdica">Você ainda não pontuou neste modo.</li>`;
+        $("rkLista").innerHTML = html;
     };
     desenhar((P.placarLocal || {})[placarAba] || [], false);
     if (placarUrl()) {
@@ -162,10 +195,17 @@ async function renderPlacar() {
             placarOnline[aba] = await carregarOnline(aba);
         if (aba !== placarAba)
             return;
-        if (placarOnline[aba])
-            desenhar(placarOnline[aba], true);
-        else
+        if (!placarOnline[aba]) {
             $("rkStatus").textContent = "Sem conexão com o servidor agora. Mostrando o ranking deste aparelho.";
+            return;
+        }
+        const lista = placarOnline[aba], dentro = lista.some(x => x.n.toLowerCase() === eu);
+        desenhar(lista, true, null);
+        if (conta() && !dentro) {
+            const m = await minhaPosicao(aba);
+            if (aba === placarAba)
+                desenhar(lista, true, m);
+        }
     }
 }
 async function salvarApelido() {
@@ -223,6 +263,17 @@ async function conferirSessao() {
         if (!editandoApelido)
             renderConta();
         placarOnline = {};
+    }
+    if (r.ok) {
+        conta().avatar = r.dados.avatar || "";
+        if (!avatarCodigo() && r.dados.avatar) {
+            P.avatar = r.dados.avatar;
+            gravarLocal();
+            renderAvatar();
+            renderConta();
+        }
+        else
+            avatarEnviar();
     }
 }
 $("rkAbas").onclick = (e) => { const b = e.target.closest(".rkab"); if (b) {

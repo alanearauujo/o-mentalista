@@ -9,6 +9,7 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"errors"
+	"regexp"
 	"strings"
 	"sync"
 	"time"
@@ -22,6 +23,7 @@ const iteracoes = 210_000
 type Usuario struct {
 	Nome    string `json:"nome"`
 	Apelido string `json:"apelido,omitempty"` // o que aparece no ranking; vazio = o próprio nome
+	Avatar  string `json:"avatar,omitempty"`  // código do boneco do jogador (ver avatar.ts)
 	Sal     []byte `json:"sal"`
 	Hash    []byte `json:"hash"`
 	Criado  string `json:"criado"`
@@ -117,6 +119,41 @@ func (c *Contas) Apelido(nome string) string {
 		return exibido(u)
 	}
 	return nome
+}
+
+// ErrAvatar: código de avatar fora do formato.
+var ErrAvatar = errors.New("avatar inválido")
+
+var formatoAvatar = regexp.MustCompile(`^[a-z0-9]{1,3}(\.[a-z0-9]{1,3}){0,11}$`)
+
+// Avatar devolve o código do boneco da conta ("" = padrão).
+func (c *Contas) Avatar(nome string) string {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	return c.usuarios[strings.ToLower(nome)].Avatar
+}
+
+// TrocarAvatar guarda o boneco da conta.
+func (c *Contas) TrocarAvatar(nome, av string) error {
+	if !formatoAvatar.MatchString(av) {
+		return ErrAvatar
+	}
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	chave := strings.ToLower(nome)
+	u, ok := c.usuarios[chave]
+	if !ok {
+		return ErrToken
+	}
+	antigo := u.Avatar
+	u.Avatar = av
+	c.usuarios[chave] = u
+	if err := c.salvar(); err != nil {
+		u.Avatar = antigo
+		c.usuarios[chave] = u
+		return err
+	}
+	return nil
 }
 
 // apelidoOcupado diz se outra conta (que não "dono") já aparece com esse nome,
