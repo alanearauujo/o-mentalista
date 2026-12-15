@@ -1,16 +1,33 @@
-/* ===== Ranking =====
-   Sempre guarda os 10 melhores de cada modo neste aparelho. Se config.js tiver
-   o endereço do servidor (window.PLACAR_URL), também envia e lê o ranking online.
-   O servidor está em servidor/ (Go) e o README explica como hospedar. */
+/* ===== Ranking e conta =====
+   O ranking deste aparelho funciona sempre. O ranking online precisa de uma conta:
+   nome + senha. A senha vai só para o servidor (que guarda apenas uma versão
+   protegida dela) e o jogo guarda um token de sessão, nunca a senha.
+   Nada disso fica no GitHub: o endereço do servidor (config.js) é público,
+   mas os segredos ficam só nas variáveis de ambiente do Render. */
 const PLACAR_MODOS: [string, string, string][] = [
   ["surv", "Sobrevivência", "pts"], ["camp", "Caça ao Red John", "pts"], ["pend", "Pêndulo", "pontos"],
   ["shell", "Mão rápida", "rodadas"], ["lis", "Lisbon no comando", "dias"],
 ];
 let placarAba = "surv";
 let placarOnline: Record<string, { n: string; p: number; d: string }[] | null> = {};
+let avisouLogin = false;
 const placarUrl = (): string => String((window as any).PLACAR_URL || "").replace(/\/+$/, "");
+const conta = (): { nome: string; token: string } | null => (P as any).conta || null;
+function nomeJogador(): string { return conta()?.nome || ""; }
 
-function nomeJogador(): string { return (P.nick || "").trim(); }
+async function api(caminho: string, opcoes: RequestInit = {}): Promise<{ ok: boolean; status: number; dados: any }> {
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 30000); // 30 s: o servidor grátis pode estar acordando
+  try {
+    const headers: Record<string, string> = { "Content-Type": "application/json" };
+    if (conta()) headers.Authorization = "Bearer " + conta()!.token;
+    const r = await fetch(placarUrl() + caminho, { ...opcoes, headers, signal: ctl.signal });
+    let dados: any = {}; try { dados = await r.json(); } catch (e) { /* sem corpo */ }
+    return { ok: r.ok, status: r.status, dados };
+  } catch (e) { return { ok: false, status: 0, dados: { erro: "Sem conexão com o servidor. Ele pode estar acordando, tente em 30 segundos." } }; }
+  finally { clearTimeout(t); }
+}
+
+function sair(msg?: string) { delete (P as any).conta; save(); placarOnline = {}; renderConta(); if (msg) toast(msg); }
 
 function guardarLocal(modo: string, pontos: number) {
   P.placarLocal = P.placarLocal || {};
@@ -22,42 +39,80 @@ function guardarLocal(modo: string, pontos: number) {
 async function enviarPlacar(modo: string, pontos: number) {
   if (!(pontos > 0)) return;
   guardarLocal(modo, pontos);
-  const url = placarUrl(), nome = nomeJogador();
-  if (!url || nome.length < 2) return;
-  try {
-    const ctl = new AbortController(); setTimeout(() => ctl.abort(), 6000);
-    const r = await fetch(url + "/api/placar", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ modo, nome, pontos: Math.round(pontos), versao: 1 }), signal: ctl.signal });
-    if (r.ok) { placarOnline[modo] = null; toast("Pontuação enviada ao ranking online"); }
-  } catch (e) { /* sem conexão: fica só o ranking local */ }
+  if (!placarUrl()) return;
+  if (!conta()) { if (!avisouLogin) { avisouLogin = true; setTimeout(() => toast("Entre na sua conta, em <b>Ranking</b>, para a pontuação contar online"), 1600); } return; }
+  const r = await api("/api/placar", { method: "POST", body: JSON.stringify({ modo, pontos: Math.round(pontos) }) });
+  if (r.ok) { placarOnline[modo] = null; toast(`Pontuação enviada. Você está em <b>${r.dados.posicao}º</b> lugar`); }
+  else if (r.status === 401) sair("Sua sessão expirou. Entre de novo para enviar pontuações.");
 }
 
 async function carregarOnline(modo: string) {
-  const url = placarUrl(); if (!url) return null;
-  try {
-    const ctl = new AbortController(); setTimeout(() => ctl.abort(), 6000);
-    const r = await fetch(`${url}/api/placar?modo=${encodeURIComponent(modo)}&limite=10`, { signal: ctl.signal });
-    if (!r.ok) return null;
-    const j = await r.json();
-    return (j.itens || []).map((x: any) => ({ n: String(x.nome), p: Number(x.pontos), d: String(x.data || "") }));
-  } catch (e) { return null; }
+  if (!placarUrl()) return null;
+  const r = await api(`/api/placar?modo=${encodeURIComponent(modo)}&limite=10`);
+  if (!r.ok) return null;
+  return (r.dados.itens || []).map((x: any) => ({ n: String(x.nome), p: Number(x.pontos), d: String(x.data || "") }));
+}
+
+function renderConta() {
+  const box = $("rkConta"); if (!box) return;
+  if (!placarUrl()) { box.innerHTML = `<p class="rkst">O ranking online não está configurado neste endereço. O ranking deste aparelho continua funcionando.</p>`; return; }
+  const c = conta();
+  if (c) {
+    box.innerHTML = `<div class="rkok">${ico("shield")}<div><small>Conectada como</small><b>${esc(c.nome)}</b></div></div><p class="rkst">Suas pontuações nos modos do ranking vão direto para a lista online.</p><button class="home" id="rkSair">Sair da conta</button>`;
+    return;
+  }
+  box.innerHTML = `<form id="rkForm" class="rkform" novalidate>
+    <b>Entre para aparecer no ranking online</b>
+    <label>Nome<input id="rkNome" maxlength="16" autocomplete="username" required></label>
+    <label>Senha<input id="rkSenha" type="password" minlength="6" maxlength="72" autocomplete="current-password" required></label>
+    <div class="rkbtns"><button class="again" type="submit" data-acao="entrar">Entrar</button><button class="home" type="submit" data-acao="criar">Criar conta</button></div>
+    <p class="rkmsg" id="rkMsg" aria-live="polite"></p>
+    <small>Use uma senha que você não usa em outro lugar. Não há como recuperar a senha, então anote.</small>
+  </form>`;
+}
+
+async function enviarConta(acao: string) {
+  const nome = String($("rkNome").value).trim(), senha = String($("rkSenha").value);
+  const msg = $("rkMsg");
+  if (nome.length < 2) { msg.textContent = "O nome precisa ter pelo menos 2 letras."; return; }
+  if (senha.length < 6) { msg.textContent = "A senha precisa ter pelo menos 6 caracteres."; return; }
+  msg.textContent = acao === "criar" ? "Criando conta..." : "Entrando...";
+  [...$("rkForm").querySelectorAll("button")].forEach((b: HTMLButtonElement) => b.disabled = true);
+  const r = await api(acao === "criar" ? "/api/conta" : "/api/entrar", { method: "POST", body: JSON.stringify({ nome, senha }) });
+  if (r.ok && r.dados.token) {
+    (P as any).conta = { nome: r.dados.nome, token: r.dados.token }; save(); placarOnline = {};
+    renderConta(); renderPlacar(); SFX.ach(); toast(acao === "criar" ? `Conta criada. Bem-vinda, <b>${esc(r.dados.nome)}</b>` : `Olá de novo, <b>${esc(r.dados.nome)}</b>`);
+    return;
+  }
+  msg.textContent = r.dados.erro || "Algo deu errado. Tente de novo.";
+  [...$("rkForm").querySelectorAll("button")].forEach((b: HTMLButtonElement) => b.disabled = false);
 }
 
 async function renderPlacar() {
   $("rkAbas").innerHTML = PLACAR_MODOS.map(m => `<button class="rkab ${m[0] === placarAba ? "on" : ""}" data-m="${m[0]}" role="tab" aria-selected="${m[0] === placarAba}">${esc(m[1])}</button>`).join("");
-  $("rkNick").value = P.nick || "";
   const unidade = PLACAR_MODOS.find(m => m[0] === placarAba)![2];
   const desenhar = (lista: { n: string; p: number; d: string }[], online: boolean) => {
-    $("rkStatus").textContent = online ? "Ranking online" : placarUrl() ? "Sem conexão com o servidor. Mostrando o ranking deste aparelho." : "Ranking deste aparelho. Para o ranking online, configure o servidor (veja o README).";
-    $("rkLista").innerHTML = lista.length ? lista.map((x, i) => `<li class="${i < 3 ? "top" + (i + 1) : ""} ${x.n === nomeJogador() ? "eu" : ""}"><span class="pos">${i + 1}</span><b>${esc(x.n)}</b><span class="pts">${x.p} ${unidade}</span></li>`).join("") : `<li class="vazio">Ninguém pontuou aqui ainda. Seja o primeiro.</li>`;
+    $("rkStatus").textContent = online ? "Ranking online" : placarUrl() ? "Carregando o ranking online... (o servidor pode levar 30 segundos para acordar)" : "Ranking deste aparelho.";
+    $("rkLista").innerHTML = lista.length ? lista.map((x, i) => `<li class="${i < 3 ? "top" + (i + 1) : ""} ${x.n.toLowerCase() === nomeJogador().toLowerCase() ? "eu" : ""}"><span class="pos">${i + 1}</span><b>${esc(x.n)}</b><span class="pts">${x.p} ${unidade}</span></li>`).join("") : `<li class="vazio">Ninguém pontuou aqui ainda. Seja o primeiro.</li>`;
   };
   desenhar((P.placarLocal || {})[placarAba] || [], false);
   if (placarUrl()) {
-    if (!placarOnline[placarAba]) placarOnline[placarAba] = await carregarOnline(placarAba);
-    if (placarOnline[placarAba]) desenhar(placarOnline[placarAba]!, true);
+    const aba = placarAba;
+    if (!placarOnline[aba]) placarOnline[aba] = await carregarOnline(aba);
+    if (aba !== placarAba) return;
+    if (placarOnline[aba]) desenhar(placarOnline[aba]!, true);
+    else $("rkStatus").textContent = "Sem conexão com o servidor agora. Mostrando o ranking deste aparelho.";
   }
 }
+
+/* confere se a sessão salva ainda vale */
+async function conferirSessao() {
+  if (!placarUrl() || !conta()) return;
+  const r = await api("/api/eu");
+  if (r.status === 401) sair("Sua sessão expirou. Entre de novo em Ranking.");
+}
+
 $("rkAbas").onclick = (e: MouseEvent) => { const b = (e.target as HTMLElement).closest<HTMLElement>(".rkab"); if (b) { placarAba = b.dataset.m!; renderPlacar(); } };
-$("rkNick").addEventListener("change", () => {
-  const v = String($("rkNick").value).replace(/[^\p{L}\p{N} _.-]/gu, "").trim().slice(0, 16);
-  P.nick = v; $("rkNick").value = v; save(); toast(v ? `Agora você aparece como <b>${esc(v)}</b>` : "Nome apagado");
-});
+$("rkConta").addEventListener("submit", (e: SubmitEvent) => { e.preventDefault(); enviarConta((e.submitter as HTMLElement)?.dataset.acao || "entrar"); });
+$("rkConta").addEventListener("click", (e: MouseEvent) => { if ((e.target as HTMLElement).id === "rkSair") sair("Você saiu da conta."); });
+renderConta(); setTimeout(conferirSessao, 1500);

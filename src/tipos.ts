@@ -68,6 +68,7 @@ interface Salvo {
   owned: Record<string, number>;
   miss: any;
   nick?: string;
+  conta?: { nome: string; token: string };
   historia?: Record<string, any>;
   cenas?: Record<string, number>;
   placarLocal?: Record<string, { n: string; p: number; d: string }[]>;

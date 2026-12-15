@@ -1,18 +1,27 @@
 // Servidor do ranking online de O Mentalista.
 //
-//	GET  /api/placar?modo=surv&limite=10   melhores de um modo
-//	POST /api/placar  {"modo","nome","pontos"} registra uma pontuação
-//	GET  /saude                             verificação de funcionamento
+//	GET  /saude                              verificação de funcionamento
+//	GET  /api/placar?modo=surv&limite=10     melhores de um modo (público)
+//	POST /api/conta   {"nome","senha"}       cria uma conta e devolve um token
+//	POST /api/entrar  {"nome","senha"}       entra numa conta e devolve um token
+//	GET  /api/eu                             confere o token (Authorization: Bearer)
+//	POST /api/placar  {"modo","pontos"}      registra uma pontuação (precisa de token)
 //
-// Variáveis de ambiente:
+// Variáveis de ambiente (nenhuma delas vai para o GitHub):
 //
-//	PORT      porta (padrão 8080)
-//	DADOS     arquivo JSON do placar (padrão dados/placar.json)
-//	ORIGENS   origens liberadas no CORS, separadas por vírgula (padrão *)
+//	PORT                       porta (padrão 8080)
+//	SEGREDO                    chave que assina os tokens de sessão
+//	UPSTASH_REDIS_REST_URL     endereço do banco Upstash (armazenamento permanente)
+//	UPSTASH_REDIS_REST_TOKEN   token do banco Upstash
+//	DADOS                      pasta para guardar em arquivo quando não há Upstash (padrão dados)
+//	ORIGENS                    origens liberadas no CORS, separadas por vírgula (padrão *)
 package main
 
 import (
+	"crypto/rand"
+	_ "embed"
 	"encoding/json"
+	"errors"
 	"log"
 	"net"
 	"net/http"
@@ -23,27 +32,40 @@ import (
 	"time"
 )
 
-// limitador simples: um envio a cada 5 segundos por IP.
+//go:embed semente.json
+var semente []byte
+
+const validadeSessao = 90 * 24 * time.Hour
+
+// limitador: no máximo n ações por janela de tempo, por IP.
 type limitador struct {
 	mu     sync.Mutex
-	ultimo map[string]time.Time
+	marcas map[string][]time.Time
+	n      int
 	janela time.Duration
+}
+
+func novoLimitador(n int, janela time.Duration) *limitador {
+	return &limitador{marcas: map[string][]time.Time{}, n: n, janela: janela}
 }
 
 func (l *limitador) permite(ip string) bool {
 	l.mu.Lock()
 	defer l.mu.Unlock()
 	agora := time.Now()
-	if t, ok := l.ultimo[ip]; ok && agora.Sub(t) < l.janela {
+	recentes := l.marcas[ip][:0]
+	for _, t := range l.marcas[ip] {
+		if agora.Sub(t) < l.janela {
+			recentes = append(recentes, t)
+		}
+	}
+	if len(recentes) >= l.n {
+		l.marcas[ip] = recentes
 		return false
 	}
-	l.ultimo[ip] = agora
-	if len(l.ultimo) > 10000 { // limpeza ocasional
-		for k, t := range l.ultimo {
-			if agora.Sub(t) > l.janela {
-				delete(l.ultimo, k)
-			}
-		}
+	l.marcas[ip] = append(recentes, agora)
+	if len(l.marcas) > 20000 {
+		l.marcas = map[string][]time.Time{}
 	}
 	return true
 }
@@ -61,55 +83,145 @@ func ipDe(r *http.Request) string {
 
 func responder(w http.ResponseWriter, status int, v any) {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.Header().Set("Cache-Control", "no-store")
 	w.WriteHeader(status)
 	_ = json.NewEncoder(w).Encode(v)
 }
 
-// NovoServidor monta as rotas. Separado do main para os testes usarem.
-func NovoServidor(p *Placar, origens []string, janela time.Duration) http.Handler {
-	lim := &limitador{ultimo: map[string]time.Time{}, janela: janela}
+func erro(w http.ResponseWriter, status int, msg string) {
+	responder(w, status, map[string]string{"erro": msg})
+}
+
+// Config agrupa o que o servidor precisa. Separado do main para os testes.
+type Config struct {
+	Placar       *Placar
+	Contas       *Contas
+	Assinador    Assinador
+	Origens      []string
+	JanelaPlacar time.Duration // intervalo mínimo entre envios do mesmo IP
+	LimiteEntrar int           // tentativas de login por minuto por IP
+	LimiteContas int           // contas novas por hora por IP
+}
+
+func NovoServidor(c Config) http.Handler {
+	envios := novoLimitador(1, c.JanelaPlacar)
+	logins := novoLimitador(c.LimiteEntrar, time.Minute)
+	criacoes := novoLimitador(c.LimiteContas, time.Hour)
+
+	lerCorpo := func(w http.ResponseWriter, r *http.Request, v any) bool {
+		r.Body = http.MaxBytesReader(w, r.Body, 2048)
+		if err := json.NewDecoder(r.Body).Decode(v); err != nil {
+			erro(w, 400, "JSON inválido")
+			return false
+		}
+		return true
+	}
+	quem := func(r *http.Request) (string, error) {
+		h := r.Header.Get("Authorization")
+		if !strings.HasPrefix(h, "Bearer ") {
+			return "", ErrToken
+		}
+		return c.Assinador.Validar(strings.TrimPrefix(h, "Bearer "))
+	}
+	sessao := func(w http.ResponseWriter, status int, nome string) {
+		responder(w, status, map[string]string{"nome": nome, "token": c.Assinador.Emitir(nome, validadeSessao)})
+	}
+
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /saude", func(w http.ResponseWriter, r *http.Request) {
 		responder(w, 200, map[string]string{"status": "ok"})
 	})
 	mux.HandleFunc("GET /api/placar", func(w http.ResponseWriter, r *http.Request) {
 		limite, _ := strconv.Atoi(r.URL.Query().Get("limite"))
-		itens, err := p.Top(r.URL.Query().Get("modo"), limite)
+		itens, err := c.Placar.Top(r.URL.Query().Get("modo"), limite)
 		if err != nil {
-			responder(w, 400, map[string]string{"erro": err.Error()})
+			erro(w, 400, err.Error())
 			return
 		}
 		responder(w, 200, map[string]any{"itens": itens})
 	})
+	mux.HandleFunc("POST /api/conta", func(w http.ResponseWriter, r *http.Request) {
+		if !criacoes.permite(ipDe(r)) {
+			erro(w, 429, "muitas contas criadas daqui, tente mais tarde")
+			return
+		}
+		var in struct{ Nome, Senha string }
+		if !lerCorpo(w, r, &in) {
+			return
+		}
+		nome, err := c.Contas.Criar(in.Nome, in.Senha)
+		switch {
+		case errors.Is(err, ErrNomeEmUso):
+			erro(w, 409, err.Error())
+		case errors.Is(err, ErrNome), errors.Is(err, ErrSenhaCurta):
+			erro(w, 400, err.Error())
+		case err != nil:
+			log.Printf("criar conta: %v", err)
+			erro(w, 503, "não consegui salvar agora, tente de novo")
+		default:
+			sessao(w, 201, nome)
+		}
+	})
+	mux.HandleFunc("POST /api/entrar", func(w http.ResponseWriter, r *http.Request) {
+		if !logins.permite(ipDe(r)) {
+			erro(w, 429, "muitas tentativas, espere um minuto")
+			return
+		}
+		var in struct{ Nome, Senha string }
+		if !lerCorpo(w, r, &in) {
+			return
+		}
+		nome, err := c.Contas.Verificar(in.Nome, in.Senha)
+		if err != nil {
+			erro(w, 401, err.Error())
+			return
+		}
+		sessao(w, 200, nome)
+	})
+	mux.HandleFunc("GET /api/eu", func(w http.ResponseWriter, r *http.Request) {
+		nome, err := quem(r)
+		if err != nil {
+			erro(w, 401, err.Error())
+			return
+		}
+		responder(w, 200, map[string]string{"nome": nome})
+	})
 	mux.HandleFunc("POST /api/placar", func(w http.ResponseWriter, r *http.Request) {
-		if !lim.permite(ipDe(r)) {
-			responder(w, 429, map[string]string{"erro": "calma, um envio a cada poucos segundos"})
+		nome, err := quem(r)
+		if err != nil {
+			erro(w, 401, err.Error())
+			return
+		}
+		if !envios.permite(ipDe(r)) {
+			erro(w, 429, "calma, um envio a cada poucos segundos")
 			return
 		}
 		var in struct {
 			Modo   string `json:"modo"`
-			Nome   string `json:"nome"`
 			Pontos int    `json:"pontos"`
 		}
-		r.Body = http.MaxBytesReader(w, r.Body, 1024)
-		if err := json.NewDecoder(r.Body).Decode(&in); err != nil {
-			responder(w, 400, map[string]string{"erro": "JSON inválido"})
+		if !lerCorpo(w, r, &in) {
 			return
 		}
-		pos, err := p.Enviar(in.Modo, in.Nome, in.Pontos)
-		if err != nil {
-			responder(w, 400, map[string]string{"erro": err.Error()})
-			return
+		pos, err := c.Placar.Enviar(in.Modo, nome, in.Pontos)
+		switch {
+		case errors.Is(err, ErrModo), errors.Is(err, ErrNome), errors.Is(err, ErrPontos):
+			erro(w, 400, err.Error())
+		case err != nil:
+			log.Printf("salvar placar: %v", err)
+			erro(w, 503, "não consegui salvar agora, tente de novo")
+		default:
+			responder(w, 201, map[string]any{"posicao": pos})
 		}
-		responder(w, 201, map[string]any{"posicao": pos})
 	})
-	return cors(mux, origens)
+	return cors(mux, c.Origens)
 }
 
 func cors(h http.Handler, origens []string) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		origem := r.Header.Get("Origin")
 		for _, o := range origens {
+			o = strings.TrimSpace(o)
 			if o == "*" || o == origem {
 				if o == "*" {
 					w.Header().Set("Access-Control-Allow-Origin", "*")
@@ -118,7 +230,8 @@ func cors(h http.Handler, origens []string) http.Handler {
 					w.Header().Set("Vary", "Origin")
 				}
 				w.Header().Set("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-				w.Header().Set("Access-Control-Allow-Headers", "Content-Type")
+				w.Header().Set("Access-Control-Allow-Headers", "Content-Type, Authorization")
+				w.Header().Set("Access-Control-Max-Age", "86400")
 				break
 			}
 		}
@@ -135,19 +248,37 @@ func main() {
 	if porta == "" {
 		porta = "8080"
 	}
-	arquivo := os.Getenv("DADOS")
-	if arquivo == "" {
-		arquivo = "dados/placar.json"
+	var arm Armazem
+	if u, t := os.Getenv("UPSTASH_REDIS_REST_URL"), os.Getenv("UPSTASH_REDIS_REST_TOKEN"); u != "" && t != "" {
+		arm = NovoArmazemUpstash(u, t)
+	} else {
+		pasta := os.Getenv("DADOS")
+		if pasta == "" {
+			pasta = "dados"
+		}
+		arm = ArmazemArquivo{pasta}
+		log.Printf("AVISO: sem Upstash configurado, salvando em arquivo (no Render grátis isso se perde ao reiniciar)")
+	}
+	segredo := []byte(os.Getenv("SEGREDO"))
+	if len(segredo) < 16 {
+		segredo = make([]byte, 32)
+		_, _ = rand.Read(segredo)
+		log.Printf("AVISO: SEGREDO ausente ou curto; usando um temporário (todos precisarão entrar de novo após reiniciar)")
+	}
+	placar, err := NovoPlacar(arm, semente)
+	if err != nil {
+		log.Fatalf("não consegui ler o placar: %v", err)
+	}
+	contas, err := NovasContas(arm)
+	if err != nil {
+		log.Fatalf("não consegui ler as contas: %v", err)
 	}
 	origens := []string{"*"}
 	if o := os.Getenv("ORIGENS"); o != "" {
 		origens = strings.Split(o, ",")
 	}
-	p, err := NovoPlacar(arquivo)
-	if err != nil {
-		log.Fatalf("não consegui abrir o placar: %v", err)
-	}
-	srv := &http.Server{Addr: ":" + porta, Handler: NovoServidor(p, origens, 5*time.Second), ReadHeaderTimeout: 5 * time.Second}
-	log.Printf("ranking no ar na porta %s, salvando em %s", porta, arquivo)
+	h := NovoServidor(Config{Placar: placar, Contas: contas, Assinador: Assinador{segredo}, Origens: origens, JanelaPlacar: 3 * time.Second, LimiteEntrar: 8, LimiteContas: 5})
+	srv := &http.Server{Addr: ":" + porta, Handler: h, ReadHeaderTimeout: 5 * time.Second}
+	log.Printf("ranking no ar na porta %s · armazenamento: %s · %d contas", porta, arm.Nome(), contas.Total())
 	log.Fatal(srv.ListenAndServe())
 }

@@ -1,0 +1,19 @@
+{
+ "camp": [
+  {"nome": "Alane", "pontos": 9626, "data": "2026-12-15"},
+  {"nome": "duda", "pontos": 8050, "data": "2026-12-15"}
+ ],
+ "lis": [
+  {"nome": "Alane", "pontos": 92, "data": "2026-12-15"},
+  {"nome": "duda", "pontos": 33, "data": "2026-12-15"}
+ ],
+ "pend": [
+  {"nome": "Alane", "pontos": 14, "data": "2026-12-15"}
+ ],
+ "shell": [
+  {"nome": "Alane", "pontos": 2, "data": "2026-12-15"}
+ ],
+ "surv": [
+  {"nome": "duda", "pontos": 5687, "data": "2026-12-15"}
+ ]
+}

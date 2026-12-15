@@ -93,15 +93,27 @@ go run ./motor -semente 42 -dificuldade 3   # mostra um caso e o culpado deduzid
 go test ./motor -bench .                   # testes e velocidade
 ```
 
-## Ranking online
+## Ranking online e contas
 
-O jogo sempre guarda o ranking no aparelho. Para o ranking entre jogadores, hospede o servidor de `servidor/`:
+O jogo sempre guarda o ranking no aparelho. O ranking entre jogadores usa o servidor de `servidor/`, com contas de nome e senha:
 
-1. Crie uma conta grátis no [Render](https://render.com), clique em **New → Blueprint** e escolha este repositório. O `render.yaml` já configura tudo.
-2. Copie o endereço que o Render der, por exemplo `https://o-mentalista-placar.onrender.com`.
-3. Coloque esse endereço em `config.js`: `window.PLACAR_URL = "https://...";` e envie para o GitHub.
+- A senha nunca é guardada: o servidor grava só um sal aleatório e o resultado do PBKDF2-SHA256 (210 mil iterações).
+- O login devolve um token assinado com HMAC. O jogo guarda o token, nunca a senha. O token vale 90 dias.
+- O nome no ranking vem do token, então ninguém consegue pontuar com o nome de outra pessoa.
+- Tentativas de senha e criação de contas têm limite por IP.
 
-Para rodar o servidor no seu computador: `go run ./servidor` (porta 8080). No plano grátis do Render o disco não é permanente; para guardar o ranking para sempre, use um disco persistente ou outro serviço com volume.
+**Nenhum segredo fica no GitHub.** O `config.js` só tem o endereço público do servidor. Os segredos ficam nas variáveis de ambiente do Render:
+
+| Variável | O que é |
+| --- | --- |
+| `SEGREDO` | Chave que assina os tokens. O Render gera sozinho (`generateValue` no `render.yaml`) |
+| `UPSTASH_REDIS_REST_URL` | Endereço do banco Upstash, onde ficam ranking e contas |
+| `UPSTASH_REDIS_REST_TOKEN` | Token do banco Upstash |
+| `ORIGENS` | Sites que podem usar a API (o GitHub Pages do jogo) |
+
+O banco é o Upstash Redis (plano gratuito, sem cartão), acessado pela API REST só com a biblioteca padrão do Go. Sem as variáveis do Upstash, o servidor grava em arquivo, o que no plano grátis do Render se perde a cada reinício.
+
+Rodar o servidor no seu computador: `go run ./servidor` (porta 8080, salva na pasta `dados/`).
 
 ## Publicação
 

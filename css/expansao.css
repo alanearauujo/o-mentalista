@@ -102,3 +102,18 @@
 .hinfo{color:var(--muted);font-size:14px}
 @media(max-width:560px){.hcaixa{grid-template-columns:48px minmax(0,1fr)}.hemb{width:48px;height:48px}.hemb .ico{width:28px;height:28px}}
 @media (prefers-reduced-motion:reduce){.hpart{display:none}}
+
+/* ===== Conta do ranking ===== */
+.rkform{display:grid;gap:10px}
+.rkform label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.rkform input{font:inherit;font-size:16px;padding:10px 12px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.rkform input:focus-visible{outline:3px solid var(--title);outline-offset:1px}
+.rkbtns{display:flex;gap:8px;flex-wrap:wrap}
+.rkbtns button{padding:8px 16px;font-weight:700;flex:1}
+.rkmsg{margin:0;min-height:1.4em;color:var(--title);font-size:14px}
+.rkform small{color:var(--muted);font-size:12px;line-height:1.4}
+.rkok{display:flex;gap:12px;align-items:center}
+.rkok .ico{width:40px;height:40px;color:var(--gold)}
+.rkok small{display:block;color:var(--muted);font-size:13px}
+.rkok b{font-size:20px}
+#rkSair{padding:8px 16px;margin-top:6px}

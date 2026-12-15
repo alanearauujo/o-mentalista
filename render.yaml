@@ -11,3 +11,11 @@ services:
     envVars:
       - key: ORIGENS
         value: https://alanearauujo.github.io
+      # Gerado pelo próprio Render e guardado só lá: assina as sessões de login.
+      - key: SEGREDO
+        generateValue: true
+      # Preenchidos à mão no painel do Render (sync: false). Nunca coloque os valores aqui.
+      - key: UPSTASH_REDIS_REST_URL
+        sync: false
+      - key: UPSTASH_REDIS_REST_TOKEN
+        sync: false

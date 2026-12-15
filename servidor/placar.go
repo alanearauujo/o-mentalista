@@ -3,8 +3,6 @@ package main
 import (
 	"encoding/json"
 	"errors"
-	"os"
-	"path/filepath"
 	"sort"
 	"strings"
 	"sync"
@@ -30,29 +28,30 @@ type Registro struct {
 	Data   string `json:"data"`
 }
 
-// Placar guarda os melhores de cada modo e salva tudo num arquivo JSON.
+// Placar guarda os melhores de cada modo no Armazem (arquivo local ou Upstash).
 type Placar struct {
-	mu      sync.Mutex
-	modos   map[string][]Registro
-	arquivo string
-	agora   func() time.Time
+	mu    sync.Mutex
+	modos map[string][]Registro
+	arm   Armazem
+	agora func() time.Time
 }
 
-// NovoPlacar abre o arquivo (se existir) ou começa vazio.
-func NovoPlacar(arquivo string) (*Placar, error) {
-	p := &Placar{modos: map[string][]Registro{}, arquivo: arquivo, agora: time.Now}
-	if arquivo == "" {
-		return p, nil
-	}
-	b, err := os.ReadFile(arquivo)
-	if errors.Is(err, os.ErrNotExist) {
-		return p, nil
-	}
+// NovoPlacar carrega o ranking do armazém. Se ele estiver vazio, usa a semente
+// (as pontuações que já existiam antes do armazenamento permanente).
+func NovoPlacar(arm Armazem, semente []byte) (*Placar, error) {
+	p := &Placar{modos: map[string][]Registro{}, arm: arm, agora: time.Now}
+	b, ok, err := arm.Ler("placar")
 	if err != nil {
 		return nil, err
 	}
-	if err := json.Unmarshal(b, &p.modos); err != nil {
-		return nil, err
+	if !ok && len(semente) > 0 {
+		b, ok = semente, true
+		defer p.salvar()
+	}
+	if ok {
+		if err := json.Unmarshal(b, &p.modos); err != nil {
+			return nil, err
+		}
 	}
 	return p, nil
 }
@@ -139,21 +138,10 @@ func (p *Placar) Top(modo string, limite int) ([]Registro, error) {
 	return out, nil
 }
 
-// salvar grava num arquivo temporário e troca de nome, para nunca deixar o JSON pela metade.
 func (p *Placar) salvar() error {
-	if p.arquivo == "" {
-		return nil
-	}
-	b, err := json.MarshalIndent(p.modos, "", " ")
+	b, err := json.Marshal(p.modos)
 	if err != nil {
 		return err
 	}
-	if err := os.MkdirAll(filepath.Dir(p.arquivo), 0o755); err != nil {
-		return err
-	}
-	tmp := p.arquivo + ".tmp"
-	if err := os.WriteFile(tmp, b, 0o644); err != nil {
-		return err
-	}
-	return os.Rename(tmp, p.arquivo)
+	return p.arm.Gravar("placar", b)
 }
