@@ -174,5 +174,6 @@ function endGame(){
   G.share=`O Mentalista · ${G.mode==="quiz"?"Interrogatório "+LV[G.lv].n:G.mode==="camp"?"Caça ao Red John":G.mode==="surv"?"Sobrevivência":"Caso do dia "+today()}: ${G.ok}/${n} acertos, ${G.pts} pts. ${lost?"Red John venceu.":"Caso encerrado."}`;
   setSmile("esmile",G.err);last=G.mode;show("end");
   if(G.mode==="surv"||G.mode==="camp")enviarPlacar(G.mode,G.pts);
+  $("eJL").innerHTML=!lost&&(G.mode==="camp"||G.ok>=7)?falaJL():"";
   if(G.pts>0)setTimeout(()=>gain(G.pts/25,Math.round(G.pts/150),$("eScore")),700);
 }

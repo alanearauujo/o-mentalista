@@ -148,6 +148,8 @@ function ivFinish(stars) {
     unlock("primeiro");
     save();
     ivDraw();
+    if (stars)
+        $("ivMain").insertAdjacentHTML("beforeend", falaJL());
     const st = document.createElement("span");
     $("ivMain").prepend(st);
     stamp(st, stars ? "CASO ENCERRADO" : "ARQUIVADO", !!stars);

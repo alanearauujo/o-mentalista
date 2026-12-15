@@ -38,7 +38,7 @@ function endMem(){
   stamp($("eStamp"),"PALÁCIO FECHADO",M.pts>=6);
   $("eStats").innerHTML="";$("eAch").innerHTML=fresh.map(id=>`<span class="badge on"><b>${esc(ACH.find(a=>a[0]===id)[1])}</b></span>`).join("");
   G={share:`O Mentalista · Palácio da memória: ${M.pts} evidências, rodada ${M.r}.`};
-  setSmile("esmile",0);last="mem";show("end");
+  $("eJL").innerHTML="";setSmile("esmile",0);last="mem";show("end");
   track("palacio",M.pts,true);if(M.pts)setTimeout(()=>gain(M.pts*8,M.pts,$("eScore")),700);
 }
 $("mquit").onclick=()=>{clearInterval(mt);renderMenu();show("menu")};

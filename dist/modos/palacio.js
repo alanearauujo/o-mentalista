@@ -85,6 +85,7 @@ function endMem() {
     $("eStats").innerHTML = "";
     $("eAch").innerHTML = fresh.map(id => `<span class="badge on"><b>${esc(ACH.find(a => a[0] === id)[1])}</b></span>`).join("");
     G = { share: `O Mentalista · Palácio da memória: ${M.pts} evidências, rodada ${M.r}.` };
+    $("eJL").innerHTML = "";
     setSmile("esmile", 0);
     last = "mem";
     show("end");

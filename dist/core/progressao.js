@@ -81,7 +81,8 @@ const MISS = [
     ["pendulo", "Faça {n} pontos no pêndulo", [8, 15]],
     ["pistas", "Encontre {n} pistas nas cenas do crime", [6, 12]],
     ["cena", "Resolva {n} cena(s) do crime", [1, 2]],
-    ["historia", "Termine {n} capítulo(s) do modo história", [1, 2]]
+    ["historia", "Termine {n} capítulo(s) do modo história", [1, 2]],
+    ["vinculo", "Ganhe {n} de vínculo entre Jane e Lisbon", [2, 3]]
 ];
 function missions() {
     if (P.miss.day !== today()) {

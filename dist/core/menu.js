@@ -26,6 +26,7 @@ function renderMenu() {
     hudTop();
     renderHistMenu();
     renderCenasMenu();
+    renderArco();
     renderPlacar();
     renderMotor();
     $("shellTxt").textContent = `Recorde: ${P.best.shell || 0} rodadas`;

@@ -36,6 +36,17 @@
   </div>
 </section>
 
+<section class="band jl-band"><div class="wrap">
+  <div class="jltopo">
+    <div><h2>Jane &amp; Lisbon</h2><p>Um arco em capítulos que chegam aos poucos. Cada escolha muda o vínculo entre os dois, e o vínculo muda os finais dos próximos capítulos.</p></div>
+    <div class="jlvinc" aria-label="Vínculo entre Jane e Lisbon"><span class="jlico"><svg viewBox="0 0 48 48" class="ico" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M10 20h22v8a11 11 0 0 1-22 0z"/><path d="M32 22h4a4 4 0 0 1 0 8h-4"/><path d="M6 40h32"/><path d="M17 8c-2 3 2 5 0 8M24 8c-2 3 2 5 0 8"/></svg></span><div class="jltrilho"><i id="jlFio"></i></div><span class="jlico"><svg viewBox="0 0 48 48" class="ico" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M10 6c4 14 24 14 28 0"/><path d="M24 20v22M17 28h14"/></svg></span><p><b id="jlVinc">0</b> de vínculo · <span id="jlNivel">Colegas</span></p></div>
+  </div>
+  <div class="jlcaps" id="jlCaps"></div>
+  <h3 class="jlh3">Momentos <span id="jlMomN"></span></h3>
+  <p class="jlsub">Cenas curtas entre os dois, desbloqueadas jogando os outros modos.</p>
+  <div class="jlmoms" id="jlMom"></div>
+</div></section>
+
 <section class="band hist-band"><div class="wrap">
   <h2>Modo história</h2>
   <p>Capítulos curtos com falas, escolhas e finais diferentes. Um deles é contado do ponto de vista de Lisbon.</p>
@@ -205,7 +216,7 @@
 <section id="hist" hidden>
   <div class="hcena" id="hsCena"><canvas class="harte" id="hsArte" aria-hidden="true"></canvas><div class="hpart"></div></div>
   <div class="wrap hwrap">
-    <div class="hud"><span class="lvtag" id="hsCap"></span><span>Confiança de Lisbon <b id="hsConf">0</b></span><span class="hconf"><i id="hsConfBar"></i></span><span>Pistas <b id="hsPis">0</b></span><button class="quit" id="hsSair">Sair</button></div>
+    <div class="hud"><span class="lvtag" id="hsCap"></span><span><span id="hsConfL">Confiança de Lisbon</span> <b id="hsConf">0</b></span><span class="hvinc" id="hsVinc" aria-hidden="true"></span><span class="hconf"><i id="hsConfBar"></i></span><span>Pistas <b id="hsPis">0</b></span><button class="quit" id="hsSair">Sair</button></div>
     <div class="hspacer"></div>
     <div class="hesc-lista" id="hsEsc"></div>
     <div class="hcaixa" id="hsCaixa"><div class="hemb" id="hsEmb"></div><div class="hcorpo"><b id="hsNome"></b><p id="hsTexto"></p></div><button class="hmais" id="hsMais">Continuar ▸</button></div>
@@ -256,10 +267,12 @@
   <div class="score" id="eScore"></div>
   <p id="eText"></p>
   <div class="stats" id="eStats"></div>
+  <div id="eJL"></div>
   <div class="newach" id="eAch"></div>
   <div class="row"><button class="again" id="again">Jogar de novo</button><button class="home" id="copy">Copiar resultado</button><button class="home" id="home">Menu</button></div>
 </div></section>
 <div class="toast" id="toast" hidden></div>
+<div id="momento" hidden><div class="mombox" role="dialog" aria-labelledby="momT"><span class="momsel">Momento</span><h3 id="momT"></h3><div id="momTxt"></div><button class="again" id="momOk">Fechar</button></div></div>
 
 <footer>Jogo de fã sobre <i>The Mentalist</i> (CBS, 2008–2015), sem ligação com a emissora. Perguntas conferidas em fontes de fãs e enciclopédias.</footer>
 
@@ -287,6 +300,7 @@
 <script src="dist/modos/cena.js"></script>
 <script src="dist/modos/historia-arte.js"></script>
 <script src="dist/modos/historia.js"></script>
+<script src="dist/modos/arco.js"></script>
 <script src="dist/main.js"></script>
 </body>
 </html>

@@ -364,6 +364,7 @@ function endGame() {
     show("end");
     if (G.mode === "surv" || G.mode === "camp")
         enviarPlacar(G.mode, G.pts);
+    $("eJL").innerHTML = !lost && (G.mode === "camp" || G.ok >= 7) ? falaJL() : "";
     if (G.pts > 0)
         setTimeout(() => gain(G.pts / 25, Math.round(G.pts / 150), $("eScore")), 700);
 }

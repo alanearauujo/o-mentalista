@@ -103,6 +103,7 @@ function ivFinish(stars){
     unlock("caso1");if(!IV.err)unlock("olho");if(CASES.every(c=>P.inv[c.id]))unlock("casos");SFX.win();setTimeout(confetti,300);
   }else SFX.lose();
   unlock("primeiro");save();ivDraw();
+  if(stars)$("ivMain").insertAdjacentHTML("beforeend",falaJL());
   const st=document.createElement("span");$("ivMain").prepend(st);stamp(st,stars?"CASO ENCERRADO":"ARQUIVADO",!!stars);st.style.marginBottom="12px";
 }
 $("ivMain").onclick=e=>{

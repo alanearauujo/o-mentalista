@@ -67,12 +67,19 @@ const CAPITULOS = [
 ];
 const FALANTE = { Jane: "tea", Lisbon: "cross", Cho: "book", Rigsby: "flame", "Van Pelt": "laptop", Narrador: "clip" };
 let HS = null;
+const todosCapitulos = () => [...CAPITULOS, ...(typeof ARCO !== "undefined" ? ARCO : [])];
 function abrirCapitulo(id) {
-    const cap = CAPITULOS.find(c => c.id === id);
-    HS = { cap, no: "inicio", conf: 0, pistas: [], fila: [], digitando: false, timer: 0, texto: "" };
+    const cap = todosCapitulos().find(c => c.id === id);
+    if (cap.libera && cap.libera > today()) {
+        toast(`Este capítulo chega em <b>${dataBonita(cap.libera)}</b>`);
+        return;
+    }
+    const anterior = cap.arco ? (P.arco || {})[cap.id] || 0 : 0;
+    HS = { cap, no: "inicio", conf: 0, vinc: vinculoTotal() - anterior, ganho: 0, pistas: [], fila: [], digitando: false, timer: 0, texto: "" };
     fresh = [];
     show("hist");
-    $("hsCap").textContent = `Capítulo ${cap.n} · ${cap.titulo}`;
+    $("hsCap").textContent = cap.arco ? `Jane & Lisbon · ${cap.n}. ${cap.titulo}` : `Capítulo ${cap.n} · ${cap.titulo}`;
+    $("hsConfL").textContent = cap.arco ? "Vínculo" : "Confiança de Lisbon";
     irPara("inicio");
 }
 function irPara(id) {
@@ -94,9 +101,15 @@ function irPara(id) {
 function hudHist() {
     if (!HS)
         return;
-    $("hsConf").textContent = (HS.conf > 0 ? "+" : "") + HS.conf;
     $("hsPis").textContent = String(HS.pistas.length);
-    $("hsConfBar").style.width = Math.max(0, Math.min(100, 50 + HS.conf * 20)) + "%";
+    if (HS.cap.arco) {
+        $("hsConf").textContent = String(HS.vinc);
+        $("hsConfBar").style.width = Math.max(0, Math.min(100, HS.vinc / VINCULO_MAX * 100)) + "%";
+    }
+    else {
+        $("hsConf").textContent = (HS.conf > 0 ? "+" : "") + HS.conf;
+        $("hsConfBar").style.width = Math.max(0, Math.min(100, 50 + HS.conf * 20)) + "%";
+    }
 }
 function proxFala() {
     if (!HS)
@@ -152,7 +165,7 @@ function depoisDasFalas(no) {
         return;
     }
     if (no.se) {
-        const s = no.se, ok = (s.pistas === undefined || HS.pistas.length >= s.pistas) && (s.conf === undefined || HS.conf >= s.conf);
+        const s = no.se, ok = (s.pistas === undefined || HS.pistas.length >= s.pistas) && (s.conf === undefined || HS.conf >= s.conf) && (s.vinc === undefined || HS.vinc >= s.vinc);
         return irPara(ok ? s.sim : s.nao);
     }
     if (no.ir)
@@ -162,6 +175,18 @@ function escolher(i) {
     if (!HS)
         return;
     const e = HS.cap.nos[HS.no].e[i];
+    if (e.v) {
+        HS.vinc += e.v;
+        HS.ganho += e.v;
+        if (e.v > 0)
+            track("vinculo", e.v);
+        const fv = $("hsVinc");
+        fv.textContent = e.v > 0 ? "♥" : "·";
+        fv.className = "hvinc " + (e.v > 0 ? "sobe" : "desce");
+        void fv.offsetWidth;
+        fv.classList.add("go");
+        tone(e.v > 0 ? 880 : 300, .3, "sine", .05);
+    }
     if (e.c) {
         HS.conf += e.c;
         toast(e.c > 0 ? "Lisbon confia mais em você." : "Lisbon não gostou disso.");
@@ -186,12 +211,21 @@ function fimCapitulo(no) {
     const reg = P.historia[cap.id] = P.historia[cap.id] || { fins: {} };
     reg.fins[HS.no] = 1;
     P.stats.games++;
+    if (cap.arco) {
+        P.arco = P.arco || {};
+        P.arco[cap.id] = HS.ganho;
+        unlock("arco1");
+        if (ARCO.filter(c => c.nos.inicio).every(c => P.arco[c.id] !== undefined))
+            unlock("arcoall");
+        if (vinculoTotal() >= 12)
+            unlock("vinc12");
+    }
     save();
     const finsTotal = Object.values(cap.nos).filter(n => n.fim).length, vistos = Object.keys(reg.fins).length;
     $("hsFimT").textContent = f.t;
     $("hsFimX").textContent = f.x;
-    $("hsFimInfo").textContent = `Confiança de Lisbon: ${HS.conf > 0 ? "+" : ""}${HS.conf} · Pistas: ${HS.pistas.length}/${Object.keys(cap.pistas).length} · Finais vistos: ${vistos}/${finsTotal}`;
-    stamp($("hsStamp"), f.tipo === "bom" ? "FINAL BOM" : f.tipo === "medio" ? "FINAL INCERTO" : "FINAL RUIM", f.tipo === "bom");
+    $("hsFimInfo").textContent = cap.arco ? `Vínculo: ${HS.vinc} (${HS.ganho >= 0 ? "+" : ""}${HS.ganho} neste capítulo) · ${nivelVinculo(HS.vinc)} · Finais vistos: ${vistos}/${finsTotal}` : `Confiança de Lisbon: ${HS.conf > 0 ? "+" : ""}${HS.conf} · Pistas: ${HS.pistas.length}/${Object.keys(cap.pistas).length} · Finais vistos: ${vistos}/${finsTotal}`;
+    stamp($("hsStamp"), f.selo || (f.tipo === "bom" ? "FINAL BOM" : f.tipo === "medio" ? "FINAL INCERTO" : "FINAL RUIM"), f.tipo === "bom");
     unlock("primeiro");
     unlock("hist1");
     track("historia", 1);
@@ -206,10 +240,15 @@ function fimCapitulo(no) {
     else
         SFX.lose();
     setTimeout(() => gain(f.tipo === "bom" ? 120 : 70, f.tipo === "bom" ? 30 : 15, $("hsFim")), 500);
-    const prox = CAPITULOS.find(c => c.n === cap.n + 1);
+    const prox = (cap.arco ? ARCO : CAPITULOS).find(c => c.n === cap.n + 1 && c.nos.inicio && !(c.libera && c.libera > today()));
     $("hsProx").hidden = !prox;
     if (prox)
         $("hsProx").dataset.c = prox.id;
+    if (cap.arco) {
+        const seguinte = ARCO.find(c => c.n === cap.n + 1);
+        if (seguinte && !prox)
+            $("hsFimInfo").textContent += ` · Próximo capítulo: ${dataBonita(seguinte.libera)}`;
+    }
 }
 function renderHistMenu() {
     $("histLista").innerHTML = CAPITULOS.map(c => {

@@ -117,3 +117,50 @@
 .rkok small{display:block;color:var(--muted);font-size:13px}
 .rkok b{font-size:20px}
 #rkSair{padding:8px 16px;margin-top:6px}
+
+/* ===== Arco Jane & Lisbon ===== */
+.jl-band{background:radial-gradient(ellipse at 80% 0%,color-mix(in srgb,var(--red) 22%,transparent),transparent 60%)}
+.jltopo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center;margin-bottom:18px}
+@media(max-width:760px){.jltopo{grid-template-columns:minmax(0,1fr)}}
+.jltopo p{color:var(--muted);margin:6px 0 0}
+.jlvinc{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.jlvinc p{grid-column:1/-1;margin:0;text-align:center;color:var(--muted);font-size:14px}
+.jlvinc p b{color:var(--ink);font-size:20px}
+.jlico .ico{width:40px;height:40px;color:var(--title)}
+.jltrilho{height:6px;border-radius:3px;background:var(--line);position:relative;overflow:visible}
+.jltrilho i{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,var(--gold),var(--red));transition:width 1.6s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 12px color-mix(in srgb,var(--red) 60%,transparent)}
+.jlcaps{display:grid;gap:10px}
+.jlcap{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;width:100%}
+.jlcap b{display:block;font-size:17px}
+.jlcap small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.jln{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:"Special Elite",monospace;font-size:20px;background:var(--dark);color:var(--title)}
+.jlquando{font-size:13px;color:var(--muted);text-align:right;max-width:170px}
+button.jlcap:hover{border-color:var(--title);transform:translateY(-2px)}
+.jlcap.novo{border-color:var(--red)}.jlcap.novo .jlquando{color:var(--red);font-weight:800}
+.jlcap.feito .jlquando{color:var(--gold)}
+.jlcap.tranc{opacity:.75;border-style:dashed}.jlcap.tranc .jln{color:var(--muted)}
+.jlcap.tranc .jlquando{color:var(--title);font-weight:700}
+.jlh3{font-size:22px;color:var(--title);margin:26px 0 4px}
+.jlh3 span{font-size:15px;color:var(--muted)}
+.jlsub{color:var(--muted);margin:0 0 12px;font-size:14px}
+.jlmoms{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.jlmom{display:grid;gap:4px;justify-items:start;text-align:left;background:var(--paper);color:var(--dark);border-radius:8px;padding:12px;min-height:96px}
+.jlmom .ico{width:26px;height:26px;color:var(--red)}
+.jlmom b{font-size:15px}
+.jlmom.tranc{background:var(--panel);color:var(--muted);border:1px dashed var(--line)}
+.jlmom.tranc .ico{color:var(--line)}
+.jlmom small{font-size:12px;line-height:1.35}
+button.jlmom:hover{transform:rotate(-1deg) translateY(-2px);box-shadow:0 8px 20px #0007}
+#momento{position:fixed;inset:0;z-index:45;background:#000c;display:grid;place-items:center;padding:20px}
+.mombox{background:var(--paper);color:var(--dark);border-radius:12px;max-width:520px;width:100%;padding:26px;display:grid;gap:10px;box-shadow:0 20px 60px #000;animation:lub .5s cubic-bezier(.2,1.4,.4,1)}
+.momsel{font-family:"Special Elite",monospace;color:var(--red);font-size:14px}
+.mombox h3{font-size:28px}
+#momTxt p{margin:0 0 10px;line-height:1.55;animation:enter .6s backwards}
+.mombox .again{justify-self:start;padding:8px 20px;font-weight:700}
+.jlfala{display:flex;gap:12px;align-items:flex-start;background:color-mix(in srgb,var(--paper) 92%,transparent);color:var(--dark);border-radius:10px;padding:12px 14px;margin:14px auto 0;max-width:560px;text-align:left;animation:enter .6s .6s backwards}
+.jlfala .ico{width:30px;height:30px;color:var(--red);flex:none}
+.jlfala p{margin:0;font-size:15px;line-height:1.5}
+.hvinc{position:absolute;left:50%;top:40%;font-size:64px;color:var(--red);opacity:0;pointer-events:none;z-index:3;text-shadow:0 0 30px var(--red)}
+.hvinc.go{animation:hv 1.4s ease-out}
+.hvinc.desce{color:var(--muted);text-shadow:none}
+@keyframes hv{0%{opacity:0;transform:translate(-50%,10px) scale(.6)}25%{opacity:1;transform:translate(-50%,0) scale(1.2)}100%{opacity:0;transform:translate(-50%,-60px) scale(1)}}

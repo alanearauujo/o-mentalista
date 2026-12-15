@@ -122,3 +122,19 @@ Cada envio para `main` roda os testes (`Testes`) e publica o site (`Publicar no 
 ## Créditos
 
 Projeto de fã sem fins comerciais e sem ligação com a CBS ou a Warner Bros. Fatos sobre a série conferidos em enciclopédias e wikis de fãs. Os personagens aparecem como emblemas e dossiês, sem retratos. Os casos, a cena do crime e os capítulos da história são originais.
+
+## Arco Jane & Lisbon (slow burn com atualizações)
+
+Os capítulos ficam em `src/modos/arco.ts`, na lista `ARCO`. Cada um tem uma data em `libera` (AAAA-MM-DD). Antes dessa data, o capítulo aparece trancado no menu, com contagem regressiva e o `teaser`.
+
+- Em uma escolha, `v: 2` soma vínculo; `v: -1` tira.
+- Um nó com `se: { vinc: 8, sim: "fimBom", nao: "fimLeve" }` escolhe o final pelo vínculo acumulado. Esse vínculo vale de um capítulo para o outro.
+- `fim.selo` é o carimbo que aparece no final.
+
+**Para publicar uma atualização:**
+
+1. Preencha os `nos` do próximo capítulo e acrescente um novo capítulo "teaser", sem nós, com a data seguinte.
+2. Rode `npm run build`.
+3. Faça o commit e o push. O GitHub Pages publica sozinho.
+
+Quem está jogando vê o capítulo liberar na data marcada.

@@ -504,6 +504,8 @@ function fimCena() {
     track("cena", 1);
     $("cnFim").innerHTML = `<span class="stamp" id="cnStamp"></span><h3>${certas}/${n} deduções certas</h3><p class="stars">${"★".repeat(estrelas)}${"☆".repeat(3 - estrelas)}</p><p>${esc(CN.c.fim)}</p><div class="row" style="justify-content:flex-start"><button class="again" id="cnOutra">Outra cena</button><button class="home" id="cnVolta">Menu</button></div>`;
     stamp($("cnStamp"), certas === n ? "CASO ENCERRADO" : "CASO FRÁGIL", certas === n);
+    if (certas >= n - 1)
+        $("cnFim").insertAdjacentHTML("beforeend", falaJL());
     if (certas === n) {
         SFX.win();
         confetti();
