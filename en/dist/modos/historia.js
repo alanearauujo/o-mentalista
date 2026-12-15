@@ -70,7 +70,7 @@ let HS = null;
 const todosCapitulos = () => [...CAPITULOS, ...(typeof ARCO !== "undefined" ? ARCO : []), ...(typeof EXTRAS !== "undefined" ? EXTRAS : [])];
 function abrirCapitulo(id) {
     const cap = todosCapitulos().find(c => c.id === id);
-    if (cap.libera && cap.libera > today()) {
+    if (!liberado(cap.libera)) {
         toast(`This chapter arrives on <b>${dataBonita(cap.libera)}</b>`);
         return;
     }
@@ -79,7 +79,7 @@ function abrirCapitulo(id) {
         toast(`File locked: ${esc(falta)}`);
         return;
     }
-    if (typeof statCap === "function")
+    if (typeof statCap === "function" && !emPrevia(cap.libera))
         statCap(cap.id);
     const anterior = cap.arco ? (P.arco || {})[cap.id] || 0 : 0;
     HS = { cap, no: "inicio", conf: 0, vinc: vinculoTotal() - anterior, ganho: 0, pistas: [], fila: [], digitando: false, timer: 0, texto: "" };
@@ -235,6 +235,15 @@ function fimCapitulo(no) {
     $("hsCaixa").hidden = true;
     $("hsEsc").innerHTML = "";
     $("hsFim").hidden = false;
+    if (emPrevia(cap.libera)) {
+        /* prévia: mostra o final e não grava nada (nem vínculo, nem conquista, nem XP) */
+        $("hsFimT").textContent = f.t;
+        $("hsFimX").textContent = f.x;
+        $("hsFimInfo").textContent = `Preview: nothing from this chapter was saved. Bond you would have: ${HS.vinc} (${HS.ganho >= 0 ? "+" : ""}${HS.ganho} this chapter).`;
+        stamp($("hsStamp"), f.selo || "PREVIEW", f.tipo === "bom");
+        $("hsProx").hidden = true;
+        return;
+    }
     P.historia = P.historia || {};
     const reg = P.historia[cap.id] = P.historia[cap.id] || { fins: {} };
     reg.fins[HS.no] = 1;

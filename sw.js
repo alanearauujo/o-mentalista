@@ -1,7 +1,7 @@
 /* Service worker gerado por ferramentas/build.py. Não edite sw.js direto: edite ferramentas/sw-modelo.js.
    Guarda o jogo no aparelho para abrir sem internet. A versão muda a cada build,
    então quem já instalou recebe a atualização sozinho na próxima abertura. */
-const VERSAO = "a4c7221f63fe";
+const VERSAO = "b1d0ca7ba55e";
 const CACHE = "mentalista-" + VERSAO;
 const ARQUIVOS = [
   "./",
@@ -13,7 +13,7 @@ const ARQUIVOS = [
   "css/telas.css?v=1473750b",
   "css/skins.css?v=7f91fba2",
   "css/novos.css?v=dac515ca",
-  "css/expansao.css?v=ddfda97e",
+  "css/expansao.css?v=febc2802",
   "config.js?v=30c1e24a",
   "dist/dados/perguntas.js?v=052dcde7",
   "dist/core/banco.js?v=9602976a",
@@ -21,7 +21,7 @@ const ARQUIVOS = [
   "dist/core/estatisticas.js?v=c03f88c5",
   "dist/core/som.js?v=28a3e59b",
   "dist/core/conquistas.js?v=bc8fb46a",
-  "dist/core/menu.js?v=c4ae50b1",
+  "dist/core/menu.js?v=ec6074ae",
   "dist/modos/quiz.js?v=5b21acbc",
   "dist/modos/palacio.js?v=47bb36ab",
   "dist/modos/mural.js?v=fca54bdc",
@@ -38,13 +38,13 @@ const ARQUIVOS = [
   "dist/core/placar.js?v=35158162",
   "dist/modos/cena.js?v=d234f3f8",
   "dist/modos/historia-arte.js?v=3d8b00c1",
-  "dist/modos/historia.js?v=49ca59f7",
+  "dist/modos/historia.js?v=c1b92822",
   "dist/modos/extras.js?v=a24e3f93",
-  "dist/modos/arco.js?v=e4cc0177",
+  "dist/modos/arco.js?v=4c50cece",
   "dist/core/nuvem.js?v=e7e50696",
   "dist/core/avatar.js?v=0f21871b",
   "dist/core/abas.js?v=863e5f8a",
-  "dist/core/app.js?v=42b93abc",
+  "dist/core/app.js?v=cb56e94a",
   "dist/main.js?v=26d4b908",
   "wasm/wasm_exec.js",
   "icones/icone-192.png",

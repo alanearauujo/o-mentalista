@@ -79,9 +79,9 @@ let HS: EstadoHistoria | null = null;
 const todosCapitulos = (): Capitulo[] => [...CAPITULOS, ...(typeof ARCO !== "undefined" ? ARCO : []), ...(typeof EXTRAS !== "undefined" ? EXTRAS : [])];
 function abrirCapitulo(id: string) {
   const cap = todosCapitulos().find(c => c.id === id)!;
-  if (cap.libera && cap.libera > today()) { toast(`Este capítulo chega em <b>${dataBonita(cap.libera)}</b>`); return; }
+  if (!liberado(cap.libera)) { toast(`Este capítulo chega em <b>${dataBonita(cap.libera)}</b>`); return; }
   const falta = cap.requer?.(); if (falta) { toast(`Arquivo trancado: ${esc(falta)}`); return; }
-  if (typeof statCap === "function") statCap(cap.id);
+  if (typeof statCap === "function" && !emPrevia(cap.libera)) statCap(cap.id);
   const anterior = cap.arco ? ((P as any).arco || {})[cap.id] || 0 : 0;
   HS = { cap, no: "inicio", conf: 0, vinc: vinculoTotal() - anterior, ganho: 0, pistas: [], fila: [], digitando: false, timer: 0, texto: "" };
   fresh = []; show("hist"); $("hsCap").textContent = cap.arco ? `Jane & Lisbon · ${cap.n}. ${cap.titulo}` : cap.extra ? `Arquivo não exibido · ${cap.titulo}` : `Capítulo ${cap.n} · ${cap.titulo}`;
@@ -145,6 +145,12 @@ function escolher(i: number) {
 function fimCapitulo(no: NoHistoria) {
   if (!HS) return; const f = no.fim!, cap = HS.cap;
   $("hsCaixa").hidden = true; $("hsEsc").innerHTML = ""; $("hsFim").hidden = false;
+  if (emPrevia(cap.libera)) {
+    /* prévia: mostra o final e não grava nada (nem vínculo, nem conquista, nem XP) */
+    $("hsFimT").textContent = f.t; $("hsFimX").textContent = f.x;
+    $("hsFimInfo").textContent = `Prévia: nada deste capítulo foi salvo. Vínculo que você teria: ${HS.vinc} (${HS.ganho >= 0 ? "+" : ""}${HS.ganho} neste capítulo).`;
+    stamp($("hsStamp"), f.selo || "PRÉVIA", f.tipo === "bom"); $("hsProx").hidden = true; return;
+  }
   P.historia = P.historia || {}; const reg = P.historia[cap.id] = P.historia[cap.id] || { fins: {} }; reg.fins[HS.no] = 1; P.stats.games++;
   if (cap.arco) { (P as any).arco = (P as any).arco || {}; (P as any).arco[cap.id] = HS.ganho; unlock("arco1"); if (ARCO.filter(c => c.nos.inicio).every(c => (P as any).arco[c.id] !== undefined)) unlock("arcoall"); if (vinculoTotal() >= VINC_INEVITAVEL) unlock("vinc12"); }
   if (cap.extra) { unlock("lado1"); if (EXTRAS.every(c => P.historia![c.id])) unlock("lados"); }

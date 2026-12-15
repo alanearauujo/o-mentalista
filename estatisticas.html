@@ -66,6 +66,10 @@
       <div class="bloco"><h2>Idioma</h2><div class="lista" id="idioma"></div></div>
       <div class="bloco"><h2>Aparelho</h2><div class="lista" id="disp"></div></div>
     </div>
+    <div class="bloco"><h2>Modo prévia</h2>
+      <p class="vazio" style="margin:0 0 10px">Abre os capítulos que ainda não chegaram, só neste aparelho, para você ver como ficaram. Nada jogado na prévia é salvo nem conta nas estatísticas.</p>
+      <button type="button" id="previa"></button>
+    </div>
     <p class="nota">Visita = cada vez que o jogo é aberto. Pessoas = aparelhos diferentes no dia (somados no período, uma mesma pessoa conta uma vez por dia). Tempo = tempo com o jogo na tela, sem contar quando a aba fica escondida. Não é guardado IP nem nada que identifique quem jogou.</p>
   </main>
 </div>
@@ -153,6 +157,19 @@ $("entrar").onsubmit = e => { e.preventDefault(); senha = $("senha").value; carr
 $("dias").onchange = carregar;
 $("atualizar").onclick = carregar;
 $("sair").onclick = () => { sessionStorage.removeItem("stats-senha"); senha = ""; $("painel").hidden = true; $("entrar").hidden = false; $("senha").value = ""; };
+function botaoPrevia() {
+  let on = false; try { on = localStorage.getItem("mentalista-previa") === "1"; } catch (e) {}
+  $("previa").textContent = on ? "Desligar modo prévia neste aparelho" : "Ligar modo prévia neste aparelho";
+  $("previa").className = on ? "sec" : "";
+}
+$("previa").onclick = () => {
+  try {
+    if (localStorage.getItem("mentalista-previa") === "1") localStorage.removeItem("mentalista-previa");
+    else { localStorage.setItem("mentalista-previa", "1"); if (confirm("Modo prévia ligado. Abrir o jogo agora?")) location.href = "./"; }
+  } catch (e) {}
+  botaoPrevia();
+};
+botaoPrevia();
 if (senha) carregar();
 </script>
 </body>

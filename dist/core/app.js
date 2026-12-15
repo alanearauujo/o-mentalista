@@ -51,3 +51,14 @@ document.querySelectorAll("[data-lang]").forEach(b => {
     b.setAttribute("aria-pressed", String(b.dataset.lang === IDIOMA));
     b.onclick = () => irIdioma(b.dataset.lang);
 });
+/* faixa de aviso do modo prévia */
+if (PREVIA) {
+    const f = document.createElement("div");
+    f.className = "faixa-previa";
+    f.innerHTML = `Modo prévia: capítulos futuros abertos, nada deles é salvo. <button type="button">Sair da prévia</button>`;
+    f.querySelector("button").onclick = () => { try {
+        localStorage.removeItem("mentalista-previa");
+    }
+    catch (e) { } location.reload(); };
+    document.body.appendChild(f);
+}

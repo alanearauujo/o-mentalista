@@ -1,5 +1,10 @@
 /* ===== Menu ===== */
 const today=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
+/* modo prévia: só no aparelho de quem cuida do jogo (ligado pela página de estatísticas).
+   Mostra os capítulos antes da data, sem salvar nada deles. */
+const PREVIA=(()=>{try{return localStorage.getItem("mentalista-previa")==="1"}catch(e){return false}})();
+const liberado=(d?:string)=>!d||d<=today()||PREVIA;
+const emPrevia=(d?:string)=>!!d&&d>today()&&PREVIA;
 const yesterday=()=>{const d=new Date();d.setDate(d.getDate()-1);return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
 function renderMenu(){
   $("levels").innerHTML=Object.entries(LV).map(([k,v],i)=>{

@@ -288,3 +288,6 @@ footer .idiomas{justify-content:center;margin:10px 0 0}
 .gaveta:not(.aberta) .gaveta-btn{margin-top:-34px;position:relative}
 .gaveta-btn:hover{background:var(--title);color:var(--bg)}
 @media (max-width:600px){.hsav{bottom:calc(30vh + 10px);height:34vh}}
+
+.faixa-previa{position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:9999;background:#e8c25a;color:#1a140a;font:700 13px/1.3 system-ui,sans-serif;padding:8px 10px 8px 14px;border-radius:999px;box-shadow:0 6px 20px #0008;display:flex;gap:10px;align-items:center;max-width:calc(100vw - 16px)}
+.faixa-previa button{font:inherit;border:0;border-radius:999px;background:#1a140a;color:#e8c25a;padding:6px 10px;cursor:pointer;white-space:nowrap}

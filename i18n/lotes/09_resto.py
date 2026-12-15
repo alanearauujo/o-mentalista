@@ -41,3 +41,7 @@ T += [("Ver mais", "Show", "Ver"), ("capítulos", "more chapters", "capítulos m
       ("Ver mais 1 momento", "Show 1 more moment", "Ver 1 momento más"), ("Mostrar menos", "Show less", "Mostrar menos"),
       ("Silhueta", "Build", "Silueta"), ("Reta", "Straight", "Recta"), ("Curvilínea", "Curvy", "Curvilínea"), ("Seu agente", "Your agent", "Tu agente")]
 T += [("momentos", "more moments", "momentos más")]
+T += [("Sair da prévia", "Leave preview", "Salir de la vista previa"), ("Prévia", "Preview", "Vista previa"), ("PRÉVIA", "PREVIEW", "VISTA PREVIA"),
+      ("Prévia: nada deste capítulo foi salvo. Vínculo que você teria:", "Preview: nothing from this chapter was saved. Bond you would have:", "Vista previa: nada de este capítulo se guardó. Vínculo que tendrías:"),
+      ("neste capítulo).", "this chapter).", "en este capítulo)."),
+      ("Modo prévia: capítulos futuros abertos, nada deles é salvo.", "Preview mode: future chapters unlocked, nothing from them is saved.", "Modo vista previa: capítulos futuros abiertos, nada de ellos se guarda.")]

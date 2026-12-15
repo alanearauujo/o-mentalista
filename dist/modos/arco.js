@@ -273,11 +273,11 @@ function renderArco() {
     $("jlNivel").textContent = nivelVinculo(v);
     requestAnimationFrame(() => $("jlFio").style.width = Math.min(100, v / VINCULO_MAX * 100) + "%");
     const caps = ARCO.map(c => {
-        const aberto = !c.libera || c.libera <= today(), feito = a[c.id] !== undefined, tem = !!c.nos.inicio;
+        const aberto = liberado(c.libera), feito = a[c.id] !== undefined, tem = !!c.nos.inicio;
         const fins = P.historia?.[c.id] ? Object.keys(P.historia[c.id].fins).map(f => c.nos[f]?.fim?.selo).filter(Boolean) : [];
         if (!aberto || !tem)
             return `<div class="jlcap tranc"><span class="jln">${c.n}</span><div><b>${esc(c.titulo)}</b><small>${esc(c.teaser || c.resumo)}</small></div><span class="jlquando" data-libera="${c.libera}">${aberto ? "em breve" : "Chega " + faltaPara(c.libera)}</span></div>`;
-        return `<button class="jlcap ${feito ? "feito" : "novo"}" data-cap="${c.id}"><span class="jln">${c.n}</span><div><b>${esc(c.titulo)}</b><small>${esc(c.resumo)} Ponto de vista: ${esc(c.ponto)}.</small></div><span class="jlquando">${feito ? esc(fins.join(" · ") || "Lido") : "Novo"}</span></button>`;
+        return `<button class="jlcap ${feito ? "feito" : "novo"}" data-cap="${c.id}"><span class="jln">${c.n}</span><div><b>${esc(c.titulo)}</b><small>${esc(c.resumo)} Ponto de vista: ${esc(c.ponto)}.</small></div><span class="jlquando">${emPrevia(c.libera) ? "Prévia" : feito ? esc(fins.join(" · ") || "Lido") : "Novo"}</span></button>`;
     });
     $("jlCaps").innerHTML = gaveta(caps, 3, "caps", n => n === 1 ? "Ver mais 1 capítulo" : `Ver mais ${n} capítulos`);
     let novos = 0;
