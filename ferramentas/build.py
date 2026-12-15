@@ -10,6 +10,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -45,17 +46,35 @@ def build() -> None:
                 break
     else:
         print("Go não encontrado: mantive o motor.wasm que já estava na pasta wasm/.")
+    versionar_index()
     gerar_sw()
     print("Build pronto.")
 
 
+REF = re.compile(r'(href|src)="((?:css|dist|icones)/[^"?]+|config\.js|manifest\.webmanifest)(?:\?v=[0-9a-f]*)?"')
+
+
+def versionar_index() -> None:
+    """Põe ?v=<hash> em cada CSS e JS do index.html. Arquivo mudou, endereço muda, e
+    nenhum navegador fica preso numa cópia antiga guardada."""
+    idx = RAIZ / "index.html"
+    def troca(m: re.Match) -> str:
+        arq = RAIZ / m.group(2)
+        v = hashlib.sha256(arq.read_bytes()).hexdigest()[:8] if arq.exists() else "0"
+        return f'{m.group(1)}="{m.group(2)}?v={v}"'
+    idx.write_text(REF.sub(troca, idx.read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
+
+
 def gerar_sw() -> None:
     """Escreve sw.js com a lista de arquivos do jogo e uma versão que muda quando qualquer um muda."""
-    arquivos = ["./", "index.html", "config.js", "manifest.webmanifest", "wasm/wasm_exec.js"]
-    for padrao in ("css/*.css", "dist/**/*.js", "icones/*.png"):
-        arquivos += sorted(p.relative_to(RAIZ).as_posix() for p in RAIZ.glob(padrao))
+    # exatamente os endereços que o index.html pede (com ?v=), mais os carregados depois
+    html = (RAIZ / "index.html").read_text(encoding="utf-8")
+    pedidos = [m.group(0).split('"')[1] for m in REF.finditer(html)]
+    extras = ["wasm/wasm_exec.js", "icones/icone-192.png", "icones/icone-512.png", "icones/icone-mascara-512.png"]
+    arquivos = ["./", "index.html"] + list(dict.fromkeys(pedidos + extras))
     h = hashlib.sha256()
     for a in arquivos[1:] + ["wasm/motor.wasm"]:
+        a = a.split("?")[0]
         if (RAIZ / a).exists():
             h.update(a.encode()); h.update((RAIZ / a).read_bytes())
     modelo = (RAIZ / "ferramentas" / "sw-modelo.js").read_text(encoding="utf-8")

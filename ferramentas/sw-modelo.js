@@ -6,7 +6,8 @@ const CACHE = "mentalista-" + VERSAO;
 const ARQUIVOS = __ARQUIVOS__;
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ARQUIVOS)).then(() => self.skipWaiting()));
+  // cache: "reload" busca do servidor de verdade, nunca uma cópia velha guardada pelo navegador
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ARQUIVOS.map((u) => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (e) => {
@@ -33,12 +34,12 @@ self.addEventListener("fetch", (e) => {
   if (url.origin !== location.origin) return; // ranking e contas sempre pela rede
   // a página: tenta a rede primeiro para pegar atualizações, e usa a guardada sem internet
   if (req.mode === "navigate") {
-    e.respondWith(fetch(req).then((r) => { const copia = r.clone(); caches.open(CACHE).then((c) => c.put("./", copia)); return r; })
+    e.respondWith(fetch(req, { cache: "no-store" }).then((r) => { const copia = r.clone(); caches.open(CACHE).then((c) => c.put("./", copia)); return r; })
       .catch(() => caches.match("./").then((r) => r || caches.match("index.html"))));
     return;
   }
   // o resto: guardado primeiro (rápido e sem internet), rede se faltar
-  e.respondWith(caches.match(req, { ignoreSearch: true }).then((r) => r || fetch(req).then((resp) => {
+  e.respondWith(caches.match(req).then((r) => r || fetch(req).then((resp) => {
     if (resp.ok) { const copia = resp.clone(); caches.open(CACHE).then((c) => c.put(req, copia)); }
     return resp;
   })));

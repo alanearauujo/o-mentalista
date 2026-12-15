@@ -1,57 +1,57 @@
 /* Service worker gerado por ferramentas/build.py. Não edite sw.js direto: edite ferramentas/sw-modelo.js.
    Guarda o jogo no aparelho para abrir sem internet. A versão muda a cada build,
    então quem já instalou recebe a atualização sozinho na próxima abertura. */
-const VERSAO = "60ad97718e99";
+const VERSAO = "46cf7785ba12";
 const CACHE = "mentalista-" + VERSAO;
 const ARQUIVOS = [
   "./",
   "index.html",
-  "config.js",
-  "manifest.webmanifest",
+  "manifest.webmanifest?v=ac8ffeb5",
+  "icones/favicon.png?v=2c7109e6",
+  "icones/icone-apple-180.png?v=7eb10287",
+  "css/base.css?v=0a4b8ffe",
+  "css/telas.css?v=1473750b",
+  "css/skins.css?v=7f91fba2",
+  "css/novos.css?v=dac515ca",
+  "css/expansao.css?v=240037ad",
+  "config.js?v=30c1e24a",
+  "dist/dados/perguntas.js?v=3449de04",
+  "dist/core/banco.js?v=139540b1",
+  "dist/core/estado.js?v=b669c581",
+  "dist/core/som.js?v=28a3e59b",
+  "dist/core/conquistas.js?v=bc8fb46a",
+  "dist/core/menu.js?v=22abb9b9",
+  "dist/modos/quiz.js?v=5b21acbc",
+  "dist/modos/palacio.js?v=47bb36ab",
+  "dist/modos/mural.js?v=fca54bdc",
+  "dist/modos/interrogatorio.js?v=3bd7fde7",
+  "dist/core/emblemas.js?v=f6a28118",
+  "dist/core/dossies.js?v=55ea876d",
+  "dist/core/progresso.js?v=c05541d2",
+  "dist/modos/lisbon.js?v=728db5aa",
+  "dist/modos/caso-aleatorio.js?v=ecb5f00a",
+  "dist/core/progressao.js?v=86c8c56d",
+  "dist/modos/xicaras.js?v=7a65dc87",
+  "dist/modos/pendulo.js?v=a66a3f69",
+  "dist/core/motor.js?v=0ec2d92a",
+  "dist/core/placar.js?v=31125a38",
+  "dist/modos/cena.js?v=d234f3f8",
+  "dist/modos/historia-arte.js?v=3d8b00c1",
+  "dist/modos/historia.js?v=171b5451",
+  "dist/modos/arco.js?v=15f074e9",
+  "dist/core/nuvem.js?v=4b9c10c1",
+  "dist/core/abas.js?v=5f67a96b",
+  "dist/core/app.js?v=cdaf9582",
+  "dist/main.js?v=26d4b908",
   "wasm/wasm_exec.js",
-  "css/base.css",
-  "css/expansao.css",
-  "css/novos.css",
-  "css/skins.css",
-  "css/telas.css",
-  "dist/core/abas.js",
-  "dist/core/app.js",
-  "dist/core/banco.js",
-  "dist/core/conquistas.js",
-  "dist/core/dossies.js",
-  "dist/core/emblemas.js",
-  "dist/core/estado.js",
-  "dist/core/menu.js",
-  "dist/core/motor.js",
-  "dist/core/nuvem.js",
-  "dist/core/placar.js",
-  "dist/core/progressao.js",
-  "dist/core/progresso.js",
-  "dist/core/som.js",
-  "dist/dados/perguntas.js",
-  "dist/main.js",
-  "dist/modos/arco.js",
-  "dist/modos/caso-aleatorio.js",
-  "dist/modos/cena.js",
-  "dist/modos/historia-arte.js",
-  "dist/modos/historia.js",
-  "dist/modos/interrogatorio.js",
-  "dist/modos/lisbon.js",
-  "dist/modos/mural.js",
-  "dist/modos/palacio.js",
-  "dist/modos/pendulo.js",
-  "dist/modos/quiz.js",
-  "dist/modos/xicaras.js",
-  "dist/tipos.js",
-  "icones/favicon.png",
   "icones/icone-192.png",
   "icones/icone-512.png",
-  "icones/icone-apple-180.png",
   "icones/icone-mascara-512.png"
 ];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ARQUIVOS)).then(() => self.skipWaiting()));
+  // cache: "reload" busca do servidor de verdade, nunca uma cópia velha guardada pelo navegador
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ARQUIVOS.map((u) => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (e) => {
@@ -78,12 +78,12 @@ self.addEventListener("fetch", (e) => {
   if (url.origin !== location.origin) return; // ranking e contas sempre pela rede
   // a página: tenta a rede primeiro para pegar atualizações, e usa a guardada sem internet
   if (req.mode === "navigate") {
-    e.respondWith(fetch(req).then((r) => { const copia = r.clone(); caches.open(CACHE).then((c) => c.put("./", copia)); return r; })
+    e.respondWith(fetch(req, { cache: "no-store" }).then((r) => { const copia = r.clone(); caches.open(CACHE).then((c) => c.put("./", copia)); return r; })
       .catch(() => caches.match("./").then((r) => r || caches.match("index.html"))));
     return;
   }
   // o resto: guardado primeiro (rápido e sem internet), rede se faltar
-  e.respondWith(caches.match(req, { ignoreSearch: true }).then((r) => r || fetch(req).then((resp) => {
+  e.respondWith(caches.match(req).then((r) => r || fetch(req).then((resp) => {
     if (resp.ok) { const copia = resp.clone(); caches.open(CACHE).then((c) => c.put(req, copia)); }
     return resp;
   })));
