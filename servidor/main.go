@@ -24,6 +24,7 @@ package main
 
 import (
 	"crypto/rand"
+	"crypto/subtle"
 	_ "embed"
 	"encoding/json"
 	"errors"
@@ -31,9 +32,11 @@ import (
 	"net"
 	"net/http"
 	"os"
+	"os/signal"
 	"strconv"
 	"strings"
 	"sync"
+	"syscall"
 	"time"
 )
 
@@ -107,6 +110,8 @@ type Config struct {
 	JanelaPlacar time.Duration // intervalo mínimo entre envios do mesmo IP
 	LimiteEntrar int           // tentativas de login por minuto por IP
 	LimiteContas int           // contas novas por hora por IP
+	Estatisticas *Estatisticas // nil = estatísticas desligadas
+	StatsSenha   string        // senha da página de estatísticas (STATS_SENHA)
 }
 
 func NovoServidor(c Config) http.Handler {
@@ -136,6 +141,46 @@ func NovoServidor(c Config) http.Handler {
 	}
 
 	mux := http.NewServeMux()
+	eventos := novoLimitador(120, time.Minute)
+	tentativasStats := novoLimitador(10, time.Minute)
+	mux.HandleFunc("POST /api/evento", func(w http.ResponseWriter, r *http.Request) {
+		permitida := false
+		for _, o := range c.Origens {
+			if o = strings.TrimSpace(o); o == "*" || o == r.Header.Get("Origin") {
+				permitida = true
+			}
+		}
+		if c.Estatisticas == nil || !permitida || !eventos.permite(ipDe(r)) {
+			w.WriteHeader(http.StatusNoContent)
+			return
+		}
+		r.Body = http.MaxBytesReader(w, r.Body, 512)
+		var ev Evento
+		if json.NewDecoder(r.Body).Decode(&ev) == nil {
+			c.Estatisticas.Registrar(ev)
+		}
+		w.WriteHeader(http.StatusNoContent)
+	})
+	mux.HandleFunc("GET /api/estatisticas", func(w http.ResponseWriter, r *http.Request) {
+		if c.Estatisticas == nil || c.StatsSenha == "" {
+			erro(w, 503, "estatísticas desligadas: falta a STATS_SENHA no servidor")
+			return
+		}
+		if !tentativasStats.permite(ipDe(r)) {
+			erro(w, 429, "muitas tentativas, espere um minuto")
+			return
+		}
+		dada := strings.TrimPrefix(r.Header.Get("Authorization"), "Bearer ")
+		if subtle.ConstantTimeCompare([]byte(dada), []byte(c.StatsSenha)) != 1 {
+			erro(w, 401, "senha errada")
+			return
+		}
+		n, _ := strconv.Atoi(r.URL.Query().Get("dias"))
+		if n < 1 || n > 90 {
+			n = 30
+		}
+		responder(w, 200, map[string]any{"dias": c.Estatisticas.Resumo(n)})
+	})
 	mux.HandleFunc("GET /saude", func(w http.ResponseWriter, r *http.Request) {
 		responder(w, 200, map[string]string{"status": "ok"})
 	})
@@ -424,7 +469,20 @@ func main() {
 	if o := os.Getenv("ORIGENS"); o != "" {
 		origens = strings.Split(o, ",")
 	}
-	h := NovoServidor(Config{Placar: placar, Progressos: NovosProgressos(arm), Contas: contas, Assinador: Assinador{segredo}, Origens: origens, JanelaPlacar: 3 * time.Second, LimiteEntrar: 8, LimiteContas: 5})
+	stats := NovasEstatisticas(arm)
+	go func() {
+		for range time.Tick(30 * time.Second) {
+			stats.Salvar()
+		}
+	}()
+	go func() {
+		sinal := make(chan os.Signal, 1)
+		signal.Notify(sinal, syscall.SIGTERM, os.Interrupt)
+		<-sinal
+		stats.Salvar()
+		os.Exit(0)
+	}()
+	h := NovoServidor(Config{Estatisticas: stats, StatsSenha: os.Getenv("STATS_SENHA"), Placar: placar, Progressos: NovosProgressos(arm), Contas: contas, Assinador: Assinador{segredo}, Origens: origens, JanelaPlacar: 3 * time.Second, LimiteEntrar: 8, LimiteContas: 5})
 	srv := &http.Server{Addr: ":" + porta, Handler: h, ReadHeaderTimeout: 5 * time.Second}
 	log.Printf("ranking no ar na porta %s · armazenamento: %s · %d contas", porta, arm.Nome(), contas.Total())
 	log.Fatal(srv.ListenAndServe())

@@ -9,6 +9,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"strings"
 	"sync"
 	"time"
 )
@@ -47,9 +48,12 @@ func (a *ArmazemMemoria) Gravar(k string, v []byte) error {
 
 type ArmazemArquivo struct{ pasta string }
 
+// arquivoDe troca ":" (proibido em nome de arquivo no Windows) por "_".
+func arquivoDe(k string) string { return strings.ReplaceAll(k, ":", "_") }
+
 func (a ArmazemArquivo) Nome() string { return "arquivos em " + a.pasta }
 func (a ArmazemArquivo) Ler(k string) ([]byte, bool, error) {
-	b, err := os.ReadFile(filepath.Join(a.pasta, k+".json"))
+	b, err := os.ReadFile(filepath.Join(a.pasta, arquivoDe(k)+".json"))
 	if errors.Is(err, os.ErrNotExist) {
 		return nil, false, nil
 	}
@@ -59,11 +63,11 @@ func (a ArmazemArquivo) Gravar(k string, v []byte) error {
 	if err := os.MkdirAll(a.pasta, 0o755); err != nil {
 		return err
 	}
-	tmp := filepath.Join(a.pasta, k+".json.tmp")
+	tmp := filepath.Join(a.pasta, arquivoDe(k)+".json.tmp")
 	if err := os.WriteFile(tmp, v, 0o600); err != nil {
 		return err
 	}
-	return os.Rename(tmp, filepath.Join(a.pasta, k+".json"))
+	return os.Rename(tmp, filepath.Join(a.pasta, arquivoDe(k)+".json"))
 }
 
 // ----- Upstash Redis pela API REST (produção, gratuito e permanente) -----

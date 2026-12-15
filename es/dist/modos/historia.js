@@ -79,6 +79,8 @@ function abrirCapitulo(id) {
         toast(`Archivo bloqueado: ${esc(falta)}`);
         return;
     }
+    if (typeof statCap === "function")
+        statCap(cap.id);
     const anterior = cap.arco ? (P.arco || {})[cap.id] || 0 : 0;
     HS = { cap, no: "inicio", conf: 0, vinc: vinculoTotal() - anterior, ganho: 0, pistas: [], fila: [], digitando: false, timer: 0, texto: "" };
     fresh = [];

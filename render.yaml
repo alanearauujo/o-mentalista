@@ -5,7 +5,7 @@ services:
   - type: web
     name: mentalist4fun
     runtime: static
-    buildCommand: mkdir -p _site && cp -r index.html config.js css dist wasm icones manifest.webmanifest sw.js en es _site/
+    buildCommand: mkdir -p _site && cp -r index.html config.js css dist wasm icones manifest.webmanifest sw.js estatisticas.html en es _site/
     staticPublishPath: ./_site
     headers:
       # a página e o service worker sempre conferem se há versão nova
@@ -41,4 +41,7 @@ services:
       - key: UPSTASH_REDIS_REST_URL
         sync: false
       - key: UPSTASH_REDIS_REST_TOKEN
+        sync: false
+      # Senha da página de estatísticas (mentalist4fun.onrender.com/estatisticas.html).
+      - key: STATS_SENHA
         sync: false

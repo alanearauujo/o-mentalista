@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Estatísticas · Arquivo CBI</title>
+<link rel="icon" href="icones/favicon.png">
+<style>
+  :root{--bg:#14110d;--panel:#1e1a14;--line:#3a3226;--ink:#efe6d6;--muted:#a89c86;--gold:#e8c25a;--red:#c8161d;--blue:#6a9ad0}
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  body{margin:0;background:radial-gradient(ellipse at 50% -20%,#2a2218,var(--bg) 60%);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 18px 60px}
+  h1{font:700 28px Georgia,serif;margin:0 0 4px;color:var(--gold)}
+  .sub{color:var(--muted);margin:0 0 22px}
+  .entrar{max-width:360px;margin:12vh auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;gap:12px}
+  input,select,button{font:inherit;border-radius:8px;border:1px solid var(--line);background:#0f0d0a;color:var(--ink);padding:10px 12px;min-height:44px}
+  button{background:var(--gold);color:#1a140a;font-weight:700;border:0;cursor:pointer}
+  button.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .msg{color:#ff8a8a;min-height:1.2em;margin:0}
+  .barra{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .card small{color:var(--muted);display:block}
+  .card b{font-size:28px;display:block;margin-top:2px}
+  .card span{color:var(--muted);font-size:13px}
+  .grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+  .bloco{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+  .bloco h2{font-size:15px;margin:0 0 12px;color:var(--gold);letter-spacing:.02em}
+  .lista{display:grid;gap:7px}
+  .linha{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:14px}
+  .linha i{grid-column:1/-1;display:block;height:7px;border-radius:4px;background:#2a241a;overflow:hidden}
+  .linha i em{display:block;height:100%;background:var(--gold);border-radius:4px}
+  .vazio{color:var(--muted);font-size:14px}
+  svg text{fill:var(--muted);font-size:11px}
+  .legenda{display:flex;gap:16px;font-size:13px;color:var(--muted);margin-top:6px}
+  .legenda b{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+  .nota{color:var(--muted);font-size:13px;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <form class="entrar" id="entrar">
+    <h1>Estatísticas</h1>
+    <p class="sub" style="margin:0">Só para quem cuida do jogo.</p>
+    <input id="senha" type="password" placeholder="Senha" autocomplete="current-password" required>
+    <button>Entrar</button>
+    <p class="msg" id="msg" aria-live="polite"></p>
+  </form>
+
+  <main id="painel" hidden>
+    <h1>Estatísticas do jogo</h1>
+    <p class="sub" id="periodoTxt"></p>
+    <div class="barra">
+      <select id="dias" aria-label="Período"><option value="7">Últimos 7 dias</option><option value="30" selected>Últimos 30 dias</option><option value="90">Últimos 90 dias</option></select>
+      <button class="sec" id="atualizar" type="button">Atualizar</button>
+      <button class="sec" id="sair" type="button">Sair</button>
+    </div>
+    <div class="cards" id="cards"></div>
+    <div class="bloco"><h2>Visitas e pessoas por dia</h2><div id="grafico"></div>
+      <div class="legenda"><span><b style="background:var(--gold)"></b>Visitas</span><span><b style="background:var(--blue)"></b>Pessoas diferentes</span></div></div>
+    <div class="grade">
+      <div class="bloco"><h2>Modos abertos</h2><div class="lista" id="modos"></div></div>
+      <div class="bloco"><h2>Histórias abertas</h2><div class="lista" id="caps"></div></div>
+      <div class="bloco"><h2>Idioma</h2><div class="lista" id="idioma"></div></div>
+      <div class="bloco"><h2>Aparelho</h2><div class="lista" id="disp"></div></div>
+    </div>
+    <p class="nota">Visita = cada vez que o jogo é aberto. Pessoas = aparelhos diferentes no dia (somados no período, uma mesma pessoa conta uma vez por dia). Tempo = tempo com o jogo na tela, sem contar quando a aba fica escondida. Não é guardado IP nem nada que identifique quem jogou.</p>
+  </main>
+</div>
+<script src="config.js"></script>
+<script>
+"use strict";
+const API = String(window.PLACAR_URL || "").replace(/\/+$/, "");
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const MODOS = { play: "Perguntas", end: "Resultado das perguntas", mem: "Palácio da memória", mural: "Mural de dedução", inv: "Sala de interrogatório", lis: "Lisbon no comando", shell: "Mão rápida", pend: "Pêndulo", cena: "Cena do crime", hist: "Histórias (todas)" };
+const CAPS = {"safra":"Safra amarga","medium":"A médium de Sacramento","lisbon":"Pelos olhos de Lisbon","jl1":"J&L 1 · Um pônei no estacionamento","jlcasados":"J&L 2 · Casados por um fim de semana","jl2":"J&L 3 · Chá às três da manhã","jlcama":"J&L 4 · Uma cama só","jl3":"J&L 5 · De guarda","jlirmaos":"J&L 6 · O irmão caçula","jl4":"J&L 7 · Sob o visco","jlxicara":"J&L 8 · Cacos","jldanca":"J&L 9 · Dois pra lá, dois pra cá","jl5":"J&L 10 · O que não foi dito","jl6":"J&L 11 · Tyger, tyger","jl7":"J&L 12 · Meias de lã","x_menino":"Arquivo · O menino prodígio","x_teresa":"Arquivo · A mais velha","x_regra":"Arquivo · Regra número doze","x_sofa":"Arquivo · Como o sofá chegou","x_leitura":"Arquivo · Aula de leitura fria","x_ilha":"Arquivo · Dois anos de areia","x_academia":"Arquivo · A menor da turma","x_chefia":"Arquivo · A primeira equipe","x_folga":"Arquivo · Dia de folga","x_tv":"Arquivo · O vidente da TV","x_primeira":"Arquivo · A primeira vez que ele a viu","x_natal":"Arquivo · Truques de Natal","x_novato":"Arquivo · Primeiro dia do novato"};
+const IDIOMAS = { pt: "Português", en: "Inglês", es: "Espanhol" };
+const DISP = { cel: "Celular ou tablet", pc: "Computador" };
+let senha = sessionStorage.getItem("stats-senha") || "";
+
+async function carregar() {
+  if (!API) { $("msg").textContent = "O endereço do servidor não está configurado (config.js)."; return; }
+  $("msg").textContent = "Carregando... (o servidor pode levar 30 segundos para acordar)";
+  let r;
+  try { r = await fetch(API + "/api/estatisticas?dias=" + $("dias").value, { headers: { Authorization: "Bearer " + senha } }); }
+  catch (e) { $("msg").textContent = "Não consegui falar com o servidor. Tente de novo."; return; }
+  const dados = await r.json().catch(() => ({}));
+  if (!r.ok) {
+    $("msg").textContent = dados.erro || "Erro " + r.status;
+    if (r.status === 401) { sessionStorage.removeItem("stats-senha"); senha = ""; }
+    $("painel").hidden = true; $("entrar").hidden = false; return;
+  }
+  sessionStorage.setItem("stats-senha", senha);
+  $("entrar").hidden = true; $("painel").hidden = false; $("msg").textContent = "";
+  desenhar(dados.dias || []);
+}
+
+function soma(dias, campo) {
+  const t = {};
+  for (const d of dias) for (const [k, v] of Object.entries(d[campo] || {})) t[k] = (t[k] || 0) + v;
+  return t;
+}
+function lista(el, tot, nomes) {
+  const itens = Object.entries(tot).sort((a, b) => b[1] - a[1]);
+  if (!itens.length) { $(el).innerHTML = '<p class="vazio">Nada ainda neste período.</p>'; return; }
+  const max = itens[0][1], total = itens.reduce((s, x) => s + x[1], 0);
+  $(el).innerHTML = itens.slice(0, 15).map(([k, v]) => `<div class="linha"><span>${esc(nomes[k] || k)}</span><b>${v} <small style="color:var(--muted);font-weight:400">${Math.round(v / total * 100)}%</small></b><i><em style="width:${v / max * 100}%"></em></i></div>`).join("");
+}
+const fmtTempo = s => s < 60 ? Math.round(s) + " s" : s < 3600 ? Math.round(s / 60) + " min" : (s / 3600).toFixed(1).replace(".", ",") + " h";
+const fmtData = d => d.slice(8, 10) + "/" + d.slice(5, 7);
+
+function desenhar(dias) {
+  const visitas = dias.reduce((s, d) => s + d.visitas, 0), pessoas = dias.reduce((s, d) => s + d.pessoas, 0);
+  const tSeg = dias.reduce((s, d) => s + d.tempoSeg, 0), tN = dias.reduce((s, d) => s + d.tempoN, 0);
+  const hoje = dias[dias.length - 1] || { visitas: 0, pessoas: 0 };
+  $("periodoTxt").textContent = dias.length ? `De ${fmtData(dias[0].data)} a ${fmtData(hoje.data)} · horário de Brasília` : "";
+  $("cards").innerHTML = [
+    ["Visitas no período", visitas, `${hoje.visitas} hoje`],
+    ["Pessoas (somadas por dia)", pessoas, `${hoje.pessoas} hoje`],
+    ["Tempo médio por sessão", tN ? fmtTempo(tSeg / tN) : "—", `${tN} sessões medidas`],
+    ["Tempo total jogado", fmtTempo(tSeg), "com o jogo na tela"],
+  ].map(([t, v, x]) => `<div class="card"><small>${t}</small><b>${v}</b><span>${x}</span></div>`).join("");
+  grafico(dias);
+  lista("modos", soma(dias, "modos"), MODOS);
+  lista("caps", soma(dias, "caps"), CAPS);
+  lista("idioma", soma(dias, "idioma"), IDIOMAS);
+  lista("disp", soma(dias, "disp"), DISP);
+}
+
+function grafico(dias) {
+  const W = 1000, H = 240, pe = 36, pb = 26, pt = 10, n = dias.length || 1;
+  const max = Math.max(4, ...dias.map(d => d.visitas));
+  const passo = Math.pow(10, Math.floor(Math.log10(max))), topo = Math.ceil(max / passo) * passo;
+  const larg = (W - pe) / n, y = v => pt + (H - pt - pb) * (1 - v / topo);
+  let g = "";
+  for (let i = 0; i <= 4; i++) { const v = topo * i / 4, yy = y(v); g += `<line x1="${pe}" x2="${W}" y1="${yy}" y2="${yy}" stroke="#2e281e"/><text x="${pe - 6}" y="${yy + 4}" text-anchor="end">${Math.round(v)}</text>`; }
+  dias.forEach((d, i) => {
+    const x = pe + i * larg, b = Math.max(2, larg * .7);
+    g += `<rect x="${x + (larg - b) / 2}" y="${y(d.visitas)}" width="${b}" height="${H - pb - y(d.visitas)}" rx="2" fill="#e8c25a"><title>${fmtData(d.data)}: ${d.visitas} visitas, ${d.pessoas} pessoas</title></rect>`;
+    const rotulo = n <= 10 || i % Math.ceil(n / 10) === 0 || i === n - 1;
+    if (rotulo) g += `<text x="${x + larg / 2}" y="${H - 8}" text-anchor="middle">${fmtData(d.data)}</text>`;
+  });
+  const pts = dias.map((d, i) => `${pe + i * larg + larg / 2},${y(d.pessoas)}`).join(" ");
+  g += `<polyline points="${pts}" fill="none" stroke="#6a9ad0" stroke-width="2.5" stroke-linejoin="round"/>`;
+  dias.forEach((d, i) => { g += `<circle cx="${pe + i * larg + larg / 2}" cy="${y(d.pessoas)}" r="3" fill="#6a9ad0"/>`; });
+  $("grafico").innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Visitas e pessoas por dia">${g}</svg>`;
+}
+
+$("entrar").onsubmit = e => { e.preventDefault(); senha = $("senha").value; carregar(); };
+$("dias").onchange = carregar;
+$("atualizar").onclick = carregar;
+$("sair").onclick = () => { sessionStorage.removeItem("stats-senha"); senha = ""; $("painel").hidden = true; $("entrar").hidden = false; $("senha").value = ""; };
+if (senha) carregar();
+</script>
+</body>
+</html>

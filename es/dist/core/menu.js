@@ -40,7 +40,8 @@ function renderMenu() {
     $("honor").hidden = !P.honor;
     $("cases").innerHTML = CASES.map(c => { const s = P.inv[c.id]; return `<button class="file" data-c="${c.id}"><b>${esc(c.t)}</b><span class="${s ? "ok" : ""}">${s ? "★".repeat(s) + "☆".repeat(3 - s) : "Pendiente"}</span></button>`; }).join("");
 }
-const show = id => { for (const s of ["menu", "play", "mem", "end", "mural", "inv", "lis", "shell", "pend", "cena", "hist"]) {
+const show = id => { if (typeof statModo === "function")
+    statModo(id); for (const s of ["menu", "play", "mem", "end", "mural", "inv", "lis", "shell", "pend", "cena", "hist"]) {
     const el = $(s);
     el.hidden = s !== id;
     if (s === id) {

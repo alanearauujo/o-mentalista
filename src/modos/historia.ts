@@ -81,6 +81,7 @@ function abrirCapitulo(id: string) {
   const cap = todosCapitulos().find(c => c.id === id)!;
   if (cap.libera && cap.libera > today()) { toast(`Este capítulo chega em <b>${dataBonita(cap.libera)}</b>`); return; }
   const falta = cap.requer?.(); if (falta) { toast(`Arquivo trancado: ${esc(falta)}`); return; }
+  if (typeof statCap === "function") statCap(cap.id);
   const anterior = cap.arco ? ((P as any).arco || {})[cap.id] || 0 : 0;
   HS = { cap, no: "inicio", conf: 0, vinc: vinculoTotal() - anterior, ganho: 0, pistas: [], fila: [], digitando: false, timer: 0, texto: "" };
   fresh = []; show("hist"); $("hsCap").textContent = cap.arco ? `Jane & Lisbon · ${cap.n}. ${cap.titulo}` : cap.extra ? `Arquivo não exibido · ${cap.titulo}` : `Capítulo ${cap.n} · ${cap.titulo}`;

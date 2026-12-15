@@ -19,7 +19,7 @@ function renderMenu(){
   $("shellTxt").textContent=`Recorde: ${P.best.shell||0} rodadas`;$("pendTxt").textContent=`Recorde: ${P.best.pend||0} pontos`;$("honor").hidden=!P.honor;
   $("cases").innerHTML=CASES.map(c=>{const s=P.inv[c.id];return`<button class="file" data-c="${c.id}"><b>${esc(c.t)}</b><span class="${s?"ok":""}">${s?"★".repeat(s)+"☆".repeat(3-s):"Em aberto"}</span></button>`}).join("");
 }
-const show=id=>{for(const s of ["menu","play","mem","end","mural","inv","lis","shell","pend","cena","hist"]){const el=$(s);el.hidden=s!==id;if(s===id){el.classList.remove("enter");void el.offsetWidth;el.classList.add("enter")}}scrollTo(0,0)};
+const show=id=>{if(typeof statModo==="function")statModo(id);for(const s of ["menu","play","mem","end","mural","inv","lis","shell","pend","cena","hist"]){const el=$(s);el.hidden=s!==id;if(s===id){el.classList.remove("enter");void el.offsetWidth;el.classList.add("enter")}}scrollTo(0,0)};
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function confetti(){
   if(RM)return;const c=$("confetti"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;

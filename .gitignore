@@ -7,3 +7,4 @@ dados/placar.json
 node_modules/
 servidor/dados/
 __pycache__/
+dados/stats_*
