@@ -69,6 +69,8 @@
 .hcena.l-motel{background:radial-gradient(ellipse at 30% 30%,#5a1a2a 0%,#120608 70%)}
 .hcena.l-madrugada{background:linear-gradient(180deg,#0c1628 0%,#1c2a3a 70%,#0a0e14 100%)}
 .hcena.l-amanhecer{background:linear-gradient(180deg,#f2b27a 0%,#a8606a 45%,#2a2a3a 100%)}
+.harte{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hcena::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0,transparent 18%,transparent 55%,rgba(0,0,0,.55) 100%);pointer-events:none}
 .hpart{position:absolute;inset:-20%;opacity:.5;pointer-events:none}
 .l-chuva .hpart,.l-madrugada .hpart{background:repeating-linear-gradient(105deg,transparent 0 14px,#9fb4d055 14px 15px);animation:chuva .5s linear infinite}
 @keyframes chuva{to{transform:translate(-40px,80px)}}

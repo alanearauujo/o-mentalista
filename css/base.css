@@ -23,4 +23,4 @@ button:active:not(:disabled){transform:scale(.97)}
 .stamp.go{animation:stamp .5s cubic-bezier(.2,1.6,.4,1) .15s forwards}
 .stamp.ok{color:var(--gold);border-color:var(--gold)}
 @keyframes stamp{from{opacity:0;transform:rotate(-8deg) scale(2.4)}to{opacity:.95;transform:rotate(-8deg) scale(1)}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.smile .draw,.hero .smile .drip{stroke-dashoffset:0!important}.stamp.go{opacity:.95}}

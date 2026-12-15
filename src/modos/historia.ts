@@ -82,7 +82,7 @@ function abrirCapitulo(id: string) {
 }
 function irPara(id: string) {
   if (!HS) return; HS.no = id; const no = HS.cap.nos[id];
-  $("hsCena").className = "hcena l-" + no.l; $("hsEsc").innerHTML = ""; $("hsFim").hidden = true; $("hsCaixa").hidden = false;
+  $("hsCena").className = "hcena l-" + no.l; arteHistoria(no.l); $("hsEsc").innerHTML = ""; $("hsFim").hidden = true; $("hsCaixa").hidden = false;
   if (no.fim) return fimCapitulo(no);
   HS.fila = [...(no.f || [])]; proxFala(); hudHist();
 }

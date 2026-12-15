@@ -81,6 +81,7 @@ function irPara(id) {
     HS.no = id;
     const no = HS.cap.nos[id];
     $("hsCena").className = "hcena l-" + no.l;
+    arteHistoria(no.l);
     $("hsEsc").innerHTML = "";
     $("hsFim").hidden = true;
     $("hsCaixa").hidden = false;
