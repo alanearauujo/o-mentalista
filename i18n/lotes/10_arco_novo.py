@@ -146,9 +146,9 @@ T = [
 "Lo dije UNA vez. En un coche. A las dos de la mañana. Estaba prácticamente dormida."
 ],
 [
-"Eu sei. Você ronca um pouquinho, aliás.",
-"I know. You snore a little, by the way.",
-"Lo sé. Roncas un poquito, por cierto."
+"Eu sei. Você ronca um pouco, aliás.",
+"I know. You snore a bit, by the way.",
+"Lo sé. Roncas un poco, por cierto."
 ],
 [
 "Jane.",
@@ -251,9 +251,9 @@ T = [
 "Regla uno: nada de apodos cariñosos. Regla dos: solo me tocas si alguien está mirando. Regla tres: nada de hipnosis. A nadie."
 ],
 [
-"Combinado, meu bem.",
-"Deal, sweetheart.",
-"Trato hecho, cariño."
+"Combinado, querida.",
+"Deal, darling.",
+"Trato hecho, querida."
 ],
 [
 "JANE.",
@@ -416,6 +416,46 @@ T = [
 "A oscuras, te quitas la alianza prestada y te quedas mirándola. Tardas en dejarla en la mesilla."
 ],
 [
+"Três da manhã. Você acorda sem motivo nenhum, com a sensação de que tem mais alguém acordado. Na sala, à luz do que sobrou da lareira, o Jane tá sentado no sofá. De pijama.",
+"Three in the morning. You wake up for no reason at all, with the feeling that someone else is awake too. In the living room, by the last of the firelight, Jane is sitting on the couch. In pajamas.",
+"Las tres de la mañana. Te despiertas sin ningún motivo, con la sensación de que alguien más está despierto. En el salón, a la luz de lo que queda de la chimenea, Jane está sentado en el sofá. En pijama."
+],
+[
+"Pijama. Azul, listrado, abotoado até o pescoço. Em todos esses anos eu nunca vi o Jane de pijama. Eu achava que ele dormia de terno. De colete, inclusive.",
+"Pajamas. Blue, striped, buttoned all the way up. In all these years I've never seen Jane in pajamas. I thought he slept in his suit. Vest included.",
+"Pijama. Azul, de rayas, abotonado hasta el cuello. En todos estos años nunca he visto a Jane en pijama. Creía que dormía de traje. Con chaleco, incluso."
+],
+[
+"Lisbon? Por que você tá acordada?",
+"Lisbon? Why are you awake?",
+"¿Lisbon? ¿Por qué estás despierta?"
+],
+[
+"Você fica parada no meio da sala. Um segundo. Dois. Tempo demais. Ele percebe. Claro que ele percebe.",
+"You stand frozen in the middle of the room. One second. Two. Too long. He notices. Of course he notices.",
+"Te quedas quieta en medio del salón. Un segundo. Dos. Demasiado. Él se da cuenta. Claro que se da cuenta."
+],
+[
+"Não é da sua conta.",
+"None of your business.",
+"No es asunto tuyo."
+],
+[
+"Você vira as costas, volta pro quarto e fecha a porta. Depois encosta nela, de olhos fechados, o coração batendo no ouvido.",
+"You turn around, go back to the bedroom and shut the door. Then you lean against it, eyes closed, your heartbeat loud in your ears.",
+"Te das la vuelta, vuelves al cuarto y cierras la puerta. Después te apoyas en ella, con los ojos cerrados, el corazón latiéndote en los oídos."
+],
+[
+"Isso é demais. Ele é só o meu consultor. Meu parceiro. Só isso. Eu devo tá na crise dos trinta, completamente maluca, perdendo a cabeça por causa de um pijama listrado às três da manhã.",
+"This is too much. He's just my consultant. My partner. That's all. I must be having my thirties crisis, completely losing it, falling apart over a pair of striped pajamas at three in the morning.",
+"Esto es demasiado. Es solo mi consultor. Mi compañero. Nada más. Debo de estar en la crisis de los treinta, completamente loca, perdiendo la cabeza por un pijama de rayas a las tres de la mañana."
+],
+[
+"Do outro lado da porta, bem baixinho, a voz dele: \"Boa noite, Lisbon.\" Ele sabia que você ainda tava ali.",
+"From the other side of the door, very quietly, his voice: \"Good night, Lisbon.\" He knew you were still standing there.",
+"Al otro lado de la puerta, muy bajito, su voz: \"Buenas noches, Lisbon.\" Sabía que seguías ahí."
+],
+[
 "RECÉM-CASADOS",
 "NEWLYWEDS",
 "RECIÉN CASADOS"
@@ -501,9 +541,9 @@ T = [
 "Llevas años diciéndome eso. Empiezo a pensar que es un cumplido."
 ],
 [
-"É. É um pouco. Ele não pode saber disso nunca.",
-"It is. A little. He can never, ever know that.",
-"Lo es. Un poco. No puede saberlo jamás."
+"É. É um pouco. Ele nunca vai saber disso.",
+"It is. A little. He's never going to know that.",
+"Lo es. Un poco. Nunca lo va a saber."
 ],
 [
 "Silêncio. Só a chuva batendo no teto. O cheiro do chá dele misturado com o do seu café. Dez minutos depois, quem quebra o silêncio é você.",
