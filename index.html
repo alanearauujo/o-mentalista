@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>O Mentalista: o caso Red John</title>
-<meta name="claude:search" content="Jogo de fã em português sobre a série O Mentalista, com quiz em quatro níveis, campanha contra os sete suspeitos do Red John, mural de dedução, sala de interrogatório, modo Lisbon com cartas para deslizar, jogo das xícaras, pêndulo de hipnose, palácio da memória e casos aleatórios. Tem níveis, moedas de prata, missões diárias, loja de temas e conquistas. Visual de arquivo policial escuro, com pasta parda e o sorriso vermelho, que muda conforme o tema.">
+<meta name="claude:search" content="Jogo de fã em português sobre a série O Mentalista, com quiz em quatro níveis, campanha contra os sete suspeitos do Red John, modo história com escolhas e finais, cena do crime desenhada em canvas com lupa, mural de dedução, sala de interrogatório com casos gerados por um motor em Go, modo Lisbon com cartas para deslizar, minijogos, ranking, níveis, missões, loja de temas e conquistas. Visual de arquivo policial escuro com pasta parda e o sorriso vermelho.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/telas.css">
 <link rel="stylesheet" href="css/skins.css">
 <link rel="stylesheet" href="css/novos.css">
+<link rel="stylesheet" href="css/expansao.css">
 </head>
 <body>
 
@@ -35,13 +36,25 @@
   </div>
 </section>
 
+<section class="band hist-band"><div class="wrap">
+  <h2>Modo história</h2>
+  <p>Capítulos curtos com falas, escolhas e finais diferentes. Um deles é contado do ponto de vista de Lisbon.</p>
+  <div class="files caps" id="histLista"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Cena do crime</h2>
+  <p>Passeie a lupa pelo cenário, encontre as pistas e monte a dedução. Funciona com mouse ou com o dedo.</p>
+  <div class="files cenasl" id="cenasLista"></div>
+</div></section>
+
 <section class="band"><div class="wrap">
   <h2>Outros olhares</h2>
   <p>A mesma história vista de outros ângulos, e modos que não acabam nunca.</p>
   <div class="views">
     <button class="view lis" id="goLis"><svg viewBox="0 0 48 48" class="ico"><path d="M10 6c4 14 24 14 28 0"/><path d="M24 20v22M17 28h14"/></svg><strong>Lisbon no comando</strong><small>Você é Teresa Lisbon. Deslize as cartas para decidir e equilibre a chefia, a equipe, a imprensa e a paciência com Jane.</small><em id="lisTxt">Recorde: 0 dias</em></button>
     <button class="view" id="goSurv"><svg viewBox="0 0 48 48" class="ico"><circle cx="24" cy="26" r="15"/><path d="M24 26V17M24 6v5M19 6h10"/></svg><strong>Sobrevivência</strong><small>Perguntas sem fim. A dificuldade sobe e o tempo encolhe até o terceiro erro.</small><em id="survTxt">Recorde: 0 pts</em></button>
-    <button class="view" id="goRand"><svg viewBox="0 0 48 48" class="ico"><rect x="8" y="8" width="32" height="32" rx="5"/><circle cx="17" cy="17" r="2"/><circle cx="31" cy="31" r="2"/><circle cx="24" cy="24" r="2"/></svg><strong>Caso aleatório</strong><small>Um crime novo montado na hora: lugar, vítima, suspeitos, provas e motivo. Infinitos casos para a sala de interrogatório.</small><em id="randTxt">Resolvidos: 0</em></button>
+    <button class="view" id="goRand"><svg viewBox="0 0 48 48" class="ico"><rect x="8" y="8" width="32" height="32" rx="5"/><circle cx="17" cy="17" r="2"/><circle cx="31" cy="31" r="2"/><circle cx="24" cy="24" r="2"/></svg><strong>Caso aleatório</strong><small>Um crime novo montado na hora: lugar, vítima, suspeitos, provas e motivo. Infinitos casos para a sala de interrogatório.</small><em id="randTxt">Resolvidos: 0</em><span class="motor" id="motorTag">Gerador em JavaScript</span></button>
     <button class="view" id="goShell"><svg viewBox="0 0 48 48" class="ico"><path d="M8 38h32l-5-24H13z"/><path d="M13 14h22"/><circle cx="24" cy="43" r="3"/></svg><strong>Mão rápida</strong><small>O truque das xícaras. Siga a moeda de prata enquanto elas trocam de lugar cada vez mais rápido.</small><em id="shellTxt">Recorde: 0 rodadas</em></button>
     <button class="view" id="goPend"><svg viewBox="0 0 48 48" class="ico"><path d="M24 4v22"/><circle cx="24" cy="33" r="9"/><path d="M24 29v4l3 2"/></svg><strong>Pêndulo</strong><small>Hipnose por reflexo. Toque quando o relógio passar pelo centro. Ele acelera a cada acerto.</small><em id="pendTxt">Recorde: 0 pontos</em></button>
   </div>
@@ -60,6 +73,14 @@
     <div class="shop" id="shopSkins"></div>
     <h3 class="shoph">Marca na parede</h3>
     <div class="shop" id="shopMarks"></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Ranking</h2>
+  <div class="rk">
+    <div><div class="rkabas" id="rkAbas" role="tablist"></div><ol class="rklista" id="rkLista"></ol><p class="rkst" id="rkStatus"></p></div>
+    <label class="rknick"><span>Seu nome no ranking</span><input id="rkNick" maxlength="16" autocomplete="nickname" placeholder="Ex.: Alane"><small>De 2 a 16 letras ou números. Só aparece se você preencher.</small></label>
   </div>
 </div></section>
 
@@ -169,6 +190,29 @@
 
 <section id="epi" hidden><div><svg viewBox="0 0 48 48" class="ico cup" id="epiCup"><path d="M10 20h22v8a11 11 0 0 1-22 0z"/><path d="M32 22h4a4 4 0 0 1 0 8h-4"/><path d="M6 40h32"/><path d="M17 8c-2 3 2 5 0 8M24 8c-2 3 2 5 0 8"/></svg><div id="epiTxt"></div><button class="again" id="epiOk" hidden style="padding:8px 22px;font-weight:700;margin-top:18px">Fechar o arquivo</button></div></section>
 
+<section id="cena" hidden><div class="wrap">
+  <div class="hud"><span class="lvtag">Cena do crime</span><span id="cnT"></span><span>Pistas <b id="cnN">0</b></span><span>Essenciais <b id="cnEss">0</b></span><button class="quit" id="cnSair">Sair</button></div>
+  <p class="cnintro" id="cnIntro"></p>
+  <div class="cnwrap">
+    <div class="cnpalco"><canvas id="cnCanvas" aria-label="Cena do crime. Toque nos objetos para examinar."></canvas><canvas id="cnLupa" class="lupa" width="320" height="320" aria-hidden="true"></canvas></div>
+    <aside class="caderno" id="cnCaderno"><h3>Caderno</h3><ol id="cnLista"></ol></aside>
+  </div>
+  <p class="shmsg cnmsg" id="cnMsg" aria-live="polite"></p>
+  <div class="tools" id="cnExp"><button class="tool" id="cnDica">Leitura fria · Jane aponta uma pista (2)</button><button class="next" id="cnResolver" disabled>Fazer a dedução</button></div>
+  <div class="cnded" id="cnDed" hidden><h3>Dedução</h3><div id="cnPerg"></div><div id="cnFim" class="done"></div></div>
+</div></section>
+
+<section id="hist" hidden>
+  <div class="hcena" id="hsCena"><div class="hpart"></div></div>
+  <div class="wrap hwrap">
+    <div class="hud"><span class="lvtag" id="hsCap"></span><span>Confiança de Lisbon <b id="hsConf">0</b></span><span class="hconf"><i id="hsConfBar"></i></span><span>Pistas <b id="hsPis">0</b></span><button class="quit" id="hsSair">Sair</button></div>
+    <div class="hspacer"></div>
+    <div class="hesc-lista" id="hsEsc"></div>
+    <div class="hcaixa" id="hsCaixa"><div class="hemb" id="hsEmb"></div><div class="hcorpo"><b id="hsNome"></b><p id="hsTexto"></p></div><button class="hmais" id="hsMais">Continuar ▸</button></div>
+    <div class="hfim" id="hsFim" hidden><span class="stamp" id="hsStamp"></span><h2 id="hsFimT"></h2><p id="hsFimX"></p><p class="hinfo" id="hsFimInfo"></p><div class="row"><button class="again" id="hsProx">Próximo capítulo</button><button class="home" id="hsDenovo">Jogar de novo</button><button class="home" id="hsMenu">Menu</button></div></div>
+  </div>
+</section>
+
 <section id="shell" hidden><div class="wrap">
   <div class="hud"><span class="lvtag">Mão rápida</span><span>Rodada <b id="shR">1</b></span><span>Vitórias <b id="shW">0</b></span><span>Recorde <b id="shB">0</b></span><button class="quit" id="shQuit">Sair</button></div>
   <div class="table"><div class="cups" id="cups"></div></div>
@@ -219,23 +263,29 @@
 
 <footer>Jogo de fã sobre <i>The Mentalist</i> (CBS, 2008–2015), sem ligação com a emissora. Perguntas conferidas em fontes de fãs e enciclopédias.</footer>
 
-<script src="js/data/perguntas.js"></script>
-<script src="js/core/estado.js"></script>
-<script src="js/core/som.js"></script>
-<script src="js/core/conquistas.js"></script>
-<script src="js/core/menu.js"></script>
-<script src="js/modos/quiz.js"></script>
-<script src="js/modos/palacio.js"></script>
-<script src="js/modos/mural.js"></script>
-<script src="js/modos/interrogatorio.js"></script>
-<script src="js/core/emblemas.js"></script>
-<script src="js/core/dossies.js"></script>
-<script src="js/core/progresso.js"></script>
-<script src="js/modos/lisbon.js"></script>
-<script src="js/modos/caso-aleatorio.js"></script>
-<script src="js/core/progressao.js"></script>
-<script src="js/modos/xicaras.js"></script>
-<script src="js/modos/pendulo.js"></script>
-<script src="js/main.js"></script>
+<script src="config.js"></script>
+<script src="dist/dados/perguntas.js"></script>
+<script src="dist/core/banco.js"></script>
+<script src="dist/core/estado.js"></script>
+<script src="dist/core/som.js"></script>
+<script src="dist/core/conquistas.js"></script>
+<script src="dist/core/menu.js"></script>
+<script src="dist/modos/quiz.js"></script>
+<script src="dist/modos/palacio.js"></script>
+<script src="dist/modos/mural.js"></script>
+<script src="dist/modos/interrogatorio.js"></script>
+<script src="dist/core/emblemas.js"></script>
+<script src="dist/core/dossies.js"></script>
+<script src="dist/core/progresso.js"></script>
+<script src="dist/modos/lisbon.js"></script>
+<script src="dist/modos/caso-aleatorio.js"></script>
+<script src="dist/core/progressao.js"></script>
+<script src="dist/modos/xicaras.js"></script>
+<script src="dist/modos/pendulo.js"></script>
+<script src="dist/core/motor.js"></script>
+<script src="dist/core/placar.js"></script>
+<script src="dist/modos/cena.js"></script>
+<script src="dist/modos/historia.js"></script>
+<script src="dist/main.js"></script>
 </body>
 </html>

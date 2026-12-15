@@ -1,4 +1,9 @@
+
+*.log
 .DS_Store
 Thumbs.db
+_site/
+dados/placar.json
 node_modules/
-*.log
+servidor/dados/
+__pycache__/

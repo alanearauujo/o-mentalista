@@ -1,0 +1,16 @@
+{
+  "name": "o-mentalista",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Jogo de fã de The Mentalist: quiz, investigação, modo história e cena do crime.",
+  "scripts": {
+    "build": "python ferramentas/build.py",
+    "test": "python ferramentas/build.py testes",
+    "dev": "python ferramentas/build.py servir",
+    "tipos": "tsc -p . --noEmit",
+    "watch": "tsc -p . --watch"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2"
+  }
+}

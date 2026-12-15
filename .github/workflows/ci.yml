@@ -1,0 +1,32 @@
+name: Testes
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - name: Banco de perguntas (Python)
+        run: python -m unittest discover -s ferramentas -v
+      - name: Motor e servidor (Go)
+        run: |
+          go vet ./...
+          go test ./...
+      - name: Build completo
+        run: python ferramentas/build.py
+      - name: O que está no repositório bate com o build
+        run: git diff --stat --exit-code -- dist src/dados

@@ -1,0 +1,21 @@
+/* ===== Estado salvo ===== */
+const KEY="mentalista-v2";
+const DEF={seen:{},best:{},ach:{},stats:{games:0,answered:0,correct:0,tea:0},daily:{},sound:true,nosp:false,mem:0,mural:{},inv:{},lis:{best:0,ends:{}},rand:0,dos:{},honor:false,xp:0,coins:0,skin:"cbi",mark:"tinta",owned:{cbi:1,tinta:1},miss:{}};
+let P:Salvo;
+try{P=Object.assign(structuredClone(DEF),JSON.parse(localStorage.getItem(KEY))||{})}catch(e){P=structuredClone(DEF)}
+try{const old=JSON.parse(localStorage.getItem("mentalista-best"));if(old&&old.m>P.mem)P.mem=old.m}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+
+const $=(id:string):any=>document.getElementById(id);
+const shuf=<T,>(a:T[],r:()=>number=Math.random):T[]=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=r()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LV={f:{n:"Recruta",t:25,m:1,d:"Para quem viu a 1ª temporada"},m:{n:"Agente",t:20,m:1.5,d:"Fã que acompanhou a caçada"},d:{n:"Consultor",t:18,m:2,d:"Detalhes, atores e bastidores"},l:{n:"Mentalista",t:12,m:3,d:"Episódios, nomes e minúcias"}};
+const pool=lv=>Q.filter(q=>q.lv===lv&&!(P.nosp&&q.sp));
+
+/* sorteio sem repetição: usa as nunca vistas primeiro, e só recicla quando acabam */
+function pick(lv:Nivel,n:number,avoid:Set<string>):Pergunta[]{
+  const p=pool(lv).filter(q=>!avoid.has(q.id));
+  let fresh=shuf(p.filter(q=>!P.seen[q.id]));
+  if(fresh.length<n){p.forEach(q=>delete P.seen[q.id]);fresh=[...fresh,...shuf(p.filter(q=>!fresh.includes(q)))]}
+  const out=fresh.slice(0,n);out.forEach(q=>avoid.add(q.id));return out;
+}

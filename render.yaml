@@ -1,0 +1,13 @@
+# Blueprint do Render (render.com) para o servidor do ranking.
+# No painel do Render: New > Blueprint > escolha este repositório.
+services:
+  - type: web
+    name: o-mentalista-placar
+    runtime: docker
+    dockerfilePath: ./servidor/Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /saude
+    envVars:
+      - key: ORIGENS
+        value: https://alanearauujo.github.io

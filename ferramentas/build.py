@@ -1,0 +1,65 @@
+#!/usr/bin/env python3
+"""Build completo do jogo, igual no Windows, no Mac, no Linux e no GitHub Actions.
+
+  python ferramentas/build.py          gera perguntas, compila TypeScript e o motor em Go
+  python ferramentas/build.py testes   roda todos os testes (Python e Go) e a checagem de tipos
+  python ferramentas/build.py servir   abre o jogo em http://localhost:8000 (o motor em Go precisa disso)
+"""
+from __future__ import annotations
+
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+
+
+def rodar(cmd: list[str], **kw) -> None:
+    print("$", " ".join(cmd))
+    subprocess.run(cmd, cwd=RAIZ, check=True, shell=os.name == "nt" and cmd[0] in ("npx", "tsc"), **kw)
+
+
+def tsc() -> list[str]:
+    local = RAIZ / "node_modules" / ".bin" / ("tsc.cmd" if os.name == "nt" else "tsc")
+    if local.exists():
+        return [str(local)]
+    return ["tsc"] if shutil.which("tsc") else ["npx", "--yes", "tsc"]
+
+
+def build() -> None:
+    rodar([sys.executable, "ferramentas/perguntas.py", "gerar"])
+    shutil.rmtree(RAIZ / "dist", ignore_errors=True)
+    rodar(tsc() + ["-p", "."])
+    if shutil.which("go"):
+        env = dict(os.environ, GOOS="js", GOARCH="wasm")
+        (RAIZ / "wasm").mkdir(exist_ok=True)
+        rodar(["go", "build", "-trimpath", "-ldflags=-s -w", "-o", "wasm/motor.wasm", "./motor"], env=env)
+        goroot = subprocess.run(["go", "env", "GOROOT"], capture_output=True, text=True, check=True).stdout.strip()
+        for origem in (Path(goroot) / "lib" / "wasm" / "wasm_exec.js", Path(goroot) / "misc" / "wasm" / "wasm_exec.js"):
+            if origem.exists():
+                shutil.copy(origem, RAIZ / "wasm" / "wasm_exec.js")
+                break
+    else:
+        print("Go não encontrado: mantive o motor.wasm que já estava na pasta wasm/.")
+    print("Build pronto.")
+
+
+def testes() -> None:
+    rodar([sys.executable, "ferramentas/perguntas.py", "validar"])
+    rodar([sys.executable, "-m", "unittest", "discover", "-s", "ferramentas", "-v"])
+    rodar(tsc() + ["-p", ".", "--noEmit"])
+    if shutil.which("go"):
+        rodar(["go", "vet", "./..."])
+        rodar(["go", "test", "./..."])
+    print("Todos os testes passaram.")
+
+
+def servir() -> None:
+    print("Abra http://localhost:8000 no navegador (Ctrl+C para parar).")
+    subprocess.run([sys.executable, "-m", "http.server", "8000"], cwd=RAIZ)
+
+
+if __name__ == "__main__":
+    {"testes": testes, "servir": servir}.get(sys.argv[1] if len(sys.argv) > 1 else "", build)()

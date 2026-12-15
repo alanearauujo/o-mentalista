@@ -1,13 +1,10 @@
 # O Mentalista: o caso Red John
 
-Jogo de fã em português sobre a série *The Mentalist* (CBS, 2008–2015). Roda direto no navegador, sem instalar nada e sem servidor.
+Jogo de fã em português sobre a série *The Mentalist* (CBS, 2008–2015). Roda no navegador, no computador e no celular.
 
-## Como jogar
+**Jogar:** https://alanearauujo.github.io/o-mentalista
 
-- **Online:** pelo GitHub Pages do repositório.
-- **No computador:** abra o `index.html` com dois cliques, ou no VS Code use a extensão **Live Server** (botão *Go Live*, no canto inferior direito).
-
-## O que tem no jogo
+## Modos de jogo
 
 | Modo | Ideia |
 | --- | --- |
@@ -15,52 +12,101 @@ Jogo de fã em português sobre a série *The Mentalist* (CBS, 2008–2015). Rod
 | Interrogatório | 10 perguntas em 4 níveis, de Recruta a Mentalista |
 | Caso do dia | 8 perguntas iguais para todo mundo no mesmo dia |
 | Sobrevivência | Perguntas sem fim, com o tempo encolhendo |
+| **Modo história** | Romance visual em capítulos, com escolhas e finais; um capítulo é pelos olhos de Lisbon |
+| **Cena do crime** | Cenários desenhados em canvas: lupa, pistas, caderno e dedução |
 | Mural da dedução | Lacunas no estilo *Golden Idol*, confirmadas de 3 em 3 como em *Obra Dinn* |
-| Sala de interrogatório | Verdade, dúvida ou mentira com provas (*L.A. Noire* e *Ace Attorney*) e leitura fria por dados (*Disco Elysium*) |
-| Caso aleatório | Gerador de crimes infinitos para a sala de interrogatório |
+| Sala de interrogatório | Verdade, dúvida ou mentira com provas (*L.A. Noire*, *Ace Attorney*) e leitura fria por dados (*Disco Elysium*) |
+| Caso aleatório | Crimes infinitos gerados pelo **motor em Go (WebAssembly)**, com solução única garantida |
 | Lisbon no comando | Cartas para deslizar no estilo *Reigns*, com 4 medidores e 8 finais |
-| Mão rápida | O truque das xícaras: siga a moeda de prata |
-| Pêndulo | Hipnose por reflexo: toque quando o relógio passar pelo centro |
-| Palácio da memória | Decore onde está cada evidência na mansão |
+| Mão rápida e Pêndulo | Minijogos de reflexo e atenção |
+| Palácio da memória | Decore onde está cada evidência |
 
-Além disso: níveis e patentes, moedas de prata, missões diárias, loja de temas e de "marcas na parede", 12 dossiês colecionáveis, conquistas e um epílogo para quem fecha 100% do arquivo.
+E ainda: níveis e patentes, moedas de prata, missões diárias, loja de temas, 12 dossiês, mais de 40 conquistas, **ranking** (local e online) e um epílogo para quem fecha 100%.
 
-O progresso fica salvo no navegador (`localStorage`).
+## Tecnologias
 
-## Estrutura do projeto
+| Parte | Linguagem | Onde |
+| --- | --- | --- |
+| Jogo | TypeScript, compilado para JavaScript | `src/` → `dist/` |
+| Motor de casos | Go, compilado para WebAssembly | `motor/` → `wasm/` |
+| Servidor do ranking | Go (API HTTP) | `servidor/` |
+| Banco de perguntas e build | Python | `ferramentas/`, `dados/perguntas.json` |
+| Visual | HTML, CSS e Canvas 2D | `index.html`, `css/` |
+| Testes e publicação | GitHub Actions | `.github/workflows/` |
 
-```
-index.html            telas do jogo (só marcação)
-css/
-  base.css            variáveis de cor, tipografia e efeitos globais
-  telas.css           estilos de cada tela
-  skins.css           temas de cor e estilos do sorriso
-  novos.css           topo com nível e moedas, loja, missões, minijogos
-js/
-  data/perguntas.js   banco de perguntas (fácil de ampliar)
-  core/               estado salvo, som, conquistas, menu, dossiês, progressão
-  modos/              um arquivo por modo de jogo
-  main.js             liga os botões e inicia o jogo
-```
+## Como rodar
 
-Os scripts são carregados em ordem pelo `index.html` e compartilham o mesmo escopo global, então o jogo abre até com dois cliques no arquivo, sem precisar de servidor.
+**Só jogar:** abra o `index.html` com dois cliques. Tudo funciona, menos o motor em Go: nesse caso os casos aleatórios usam o gerador em JavaScript.
 
-### Como adicionar perguntas
+**Desenvolver** (precisa de Python 3, Node 22 e Go 1.24):
 
-Em `js/data/perguntas.js`, acrescente uma linha ao array `RAW`:
-
-```js
-['m','m','Pergunta?',['Resposta certa','Errada 1','Errada 2','Errada 3'],'Explicação curta.'],
+```bash
+npm install          # instala o TypeScript
+npm run build        # gera perguntas, compila TypeScript e o motor em Go
+npm test             # testes em Python e Go e checagem de tipos
+npm run dev          # abre em http://localhost:8000, já com o motor em Go
 ```
 
-- 1º campo, nível: `f` Recruta, `m` Agente, `d` Consultor, `l` Mentalista
-- 2º campo, tipo: `m` múltipla escolha (a 1ª opção é a certa), `v` verdadeiro ou falso (use `true`/`false` no lugar das opções), `o` ordenar (opções na ordem certa)
-- Um `1` no final marca a pergunta como spoiler pesado.
+No VS Code, `npm run watch` recompila o TypeScript a cada vez que você salva.
 
-### Como criar um tema
+## Estrutura
 
-Em `css/skins.css`, copie um bloco `[data-skin=...]` e troque as cores. Depois registre o tema no array `SKINS` em `js/core/progressao.js`, com nome, preço e as três cores da amostra.
+```
+index.html                telas do jogo
+config.js                 endereço do servidor de ranking (opcional)
+css/                      base, telas, skins, expansão
+src/                      código TypeScript (scripts clássicos, carregados em ordem)
+  tipos.ts                tipos compartilhados
+  dados/perguntas.ts      GERADO a partir de dados/perguntas.json
+  core/                   estado, som, menu, progressão, ranking, ponte com o motor
+  modos/                  um arquivo por modo de jogo
+dist/                     JavaScript compilado (fica no repositório para abrir com dois cliques)
+dados/perguntas.json      banco de perguntas: a fonte de verdade
+motor/                    motor de casos em Go + testes
+wasm/                     motor compilado e o wasm_exec.js do Go
+servidor/                 API do ranking em Go + testes + Dockerfile
+ferramentas/              validador de perguntas, build e testes em Python
+```
+
+## Como acrescentar conteúdo
+
+**Perguntas:** edite `dados/perguntas.json` e rode `npm run build`. O validador recusa pergunta repetida, opção duplicada, nível inválido, explicação longa demais e outros erros.
+
+```json
+{ "nivel": "m", "tipo": "m", "pergunta": "Pergunta?", "opcoes": ["Certa", "Errada", "Errada", "Errada"], "explicacao": "Curta." }
+```
+
+`nivel`: `f` Recruta, `m` Agente, `d` Consultor, `l` Mentalista. `tipo`: `m` múltipla escolha, `v` verdadeiro ou falso (use `"resposta": true`), `o` ordenar. `"spoiler": true` esconde a pergunta no modo sem spoilers.
+
+**Capítulos da história:** acrescente um objeto em `CAPITULOS`, em `src/modos/historia.ts`. Cada nó tem falas, escolhas (com efeito na confiança e nas pistas) e pode desviar por condição.
+
+**Cenas do crime:** acrescente um objeto em `CENAS`, em `src/modos/cena.ts`, com uma função de desenho em canvas, as pistas (posição e raio) e as perguntas.
+
+**Temas:** copie um bloco de `css/skins.css` e registre em `SKINS`, em `src/core/progressao.ts`.
+
+## O motor em Go
+
+`motor/caso.go` gera crimes a partir de uma semente. Cada suspeito é avaliado em três condições: esteve na cena, deixou vestígio, tinha motivo. O culpado tem as três provadas e cada inocente tem um álibi provado. Os testes geram 9.000 casos e conferem que todos têm exatamente um culpado dedutível.
+
+```bash
+go run ./motor -semente 42 -dificuldade 3   # mostra um caso e o culpado deduzido
+go test ./motor -bench .                   # testes e velocidade
+```
+
+## Ranking online
+
+O jogo sempre guarda o ranking no aparelho. Para o ranking entre jogadores, hospede o servidor de `servidor/`:
+
+1. Crie uma conta grátis no [Render](https://render.com), clique em **New → Blueprint** e escolha este repositório. O `render.yaml` já configura tudo.
+2. Copie o endereço que o Render der, por exemplo `https://o-mentalista-placar.onrender.com`.
+3. Coloque esse endereço em `config.js`: `window.PLACAR_URL = "https://...";` e envie para o GitHub.
+
+Para rodar o servidor no seu computador: `go run ./servidor` (porta 8080). No plano grátis do Render o disco não é permanente; para guardar o ranking para sempre, use um disco persistente ou outro serviço com volume.
+
+## Publicação
+
+Cada envio para `main` roda os testes (`Testes`) e publica o site (`Publicar no GitHub Pages`). Na primeira vez, em **Settings → Pages**, escolha **Source: GitHub Actions**.
 
 ## Créditos
 
-Projeto de fã sem fins comerciais e sem ligação com a CBS ou a Warner Bros. Os fatos sobre a série foram conferidos em enciclopédias e wikis de fãs. Os personagens aparecem como dossiês com emblemas, sem retratos.
+Projeto de fã sem fins comerciais e sem ligação com a CBS ou a Warner Bros. Fatos sobre a série conferidos em enciclopédias e wikis de fãs. Os personagens aparecem como emblemas e dossiês, sem retratos. Os casos, a cena do crime e os capítulos da história são originais.
