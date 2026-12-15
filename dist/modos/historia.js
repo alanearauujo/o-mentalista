@@ -100,10 +100,14 @@ function irPara(id) {
     const av = $("hsAv");
     av.hidden = !HS.cap.avatar;
     if (HS.cap.avatar) {
-        av.innerHTML = avatarSVG(avatarCodigo(), no.ex);
-        av.classList.remove("entra");
-        void av.offsetWidth;
-        av.classList.add("entra");
+        const nova = HS.avLugar !== no.l;
+        HS.avLugar = no.l;
+        av.innerHTML = avatarCorpo(avatarCodigo(), no.ex);
+        if (nova) {
+            av.classList.remove("entra");
+            void av.offsetWidth;
+            av.classList.add("entra");
+        }
     }
     if (no.fim)
         return fimCapitulo(no);
@@ -310,3 +314,5 @@ document.addEventListener("keydown", e => {
     }
 });
 ACH.push(["hist1", "Primeiro capítulo", "Termine um capítulo do modo história"], ["histall", "Temporada completa", "Termine todos os capítulos"], ["histfins", "Todos os caminhos", "Veja todos os finais de um capítulo"]);
+$("hsAv").addEventListener("animationend", (e) => { if (e.target === $("hsAv"))
+    $("hsAv").classList.remove("entra", "pula"); });

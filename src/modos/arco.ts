@@ -10,51 +10,50 @@ const VINC_INEVITAVEL = 26;
 const ARCO: Capitulo[] = [
   {
     id: "jl1", n: 1, arco: true, libera: "2026-12-15", titulo: "Um pônei no estacionamento", ponto: "Lisbon",
-    resumo: "É o aniversário de Lisbon, e ela fez questão de que ninguém soubesse.", pistas: {},
+    resumo: "É aniversário da Lisbon. Ela escondeu de todo mundo. Quase todo mundo.", pistas: {},
     nos: {
-      inicio: { l: "escritorio", f: [["Narrador", "CBI, fim de expediente. É o seu aniversário, e você fez questão de que ninguém soubesse."], ["Lisbon (pensando)", "Mais um ano. Mais uma pilha de relatórios. Perfeito."], ["Jane", "Lisbon, tem um minuto? Uma coisa no estacionamento precisa da sua atenção."], ["Lisbon", "Se for outro suspeito trancado no meu carro, Jane..."]], e: [{ t: "Ir até o estacionamento", ir: "estac" }, { t: "Dizer que está ocupada", ir: "ocupada" }] },
-      ocupada: { l: "escritorio", f: [["Lisbon", "Estou ocupada."], ["Jane", "Você está fingindo que está ocupada. É diferente. Está virando a mesma página há dez minutos."], ["Lisbon", "...Cinco minutos."]], ir: "estac" },
-      estac: { l: "estacionamento", f: [["Narrador", "No meio do estacionamento, amarrado num poste, um pônei branco mastiga a grama do canteiro."], ["Lisbon", "Jane. Isso é um cavalo."], ["Jane", "É um pônei. Você me contou uma vez que pedia um pônei todo aniversário quando era criança. E nunca ganhou."]], e: [{ t: "Rir, apesar de tudo", ir: "riso", v: 1 }, { t: "Lembrar que é proibido animal no estacionamento", ir: "regra" }, { t: "Perguntar como ele lembrou disso", ir: "sabia", v: 2 }] },
-      riso: { l: "estacionamento", f: [["Narrador", "Você ri. Não a risada educada do escritório: a outra, que ninguém do CBI ouviu ainda."], ["Jane", "Pronto. Era só isso que eu queria."]], ir: "fim" },
-      regra: { l: "estacionamento", f: [["Lisbon", "Isso fere umas quatro normas."], ["Jane", "Cinco. Contei no caminho."], ["Lisbon (pensando)", "Ele lembrou. De uma coisa que eu disse uma vez, anos atrás, quase sem querer."]], ir: "fim" },
-      sabia: { l: "estacionamento", f: [["Lisbon", "Eu contei isso uma única vez. Num carro, às duas da manhã, quase dormindo."], ["Jane", "Eu presto atenção, Lisbon. Principalmente em você."], ["Narrador", "Ele diz isso como quem comenta o tempo. Você passa o resto da noite pensando na frase."]], ir: "fim" },
+      inicio: { l: "escritorio", f: [["Narrador", "CBI, sete da noite. O andar quase vazio. Hoje você faz anos e não contou pra ninguém. Do jeito que você gosta."], ["Lisbon (pensando)", "Mais um ano. Mais uma pilha de relatório. Tá ótimo. Tá tudo ótimo."], ["Jane", "Lisbon. Tem um minutinho? Tem uma coisa no estacionamento que precisa muito de você."], ["Lisbon", "Se for outro suspeito trancado no porta-malas do meu carro, eu juro, Jane..."], ["Jane", "Não é. Dessa vez é bem pior. Vem."]], e: [{ t: "Ir atrás dele", ir: "estac" }, { t: "\"Tô ocupada.\"", ir: "ocupada" }] },
+      ocupada: { l: "escritorio", f: [["Lisbon", "Tô ocupada."], ["Jane", "Você tá fingindo que tá ocupada. Tá virando a mesma página faz dez minutos. E mordendo a tampa da caneta, que é o que você faz quando tá triste e não quer admitir."], ["Lisbon (pensando)", "Eu odeio quando ele faz isso. Eu odeio mais ainda quando ele acerta."], ["Lisbon", "...Cinco minutos. E tira esse sorriso da cara."]], ir: "estac" },
+      estac: { l: "estacionamento", f: [["Narrador", "Debaixo do único poste que funciona, amarrado num cone laranja, um pônei branco mastiga a grama do canteiro. Tem um laço vermelho torto no pescoço."], ["Lisbon", "Jane. Isso é um cavalo."], ["Jane", "É um pônei. Feliz aniversário, Teresa."], ["Lisbon (pensando)", "Teresa. Ele quase nunca diz o meu nome. E como é que ele sabe que é hoje?"], ["Jane", "Uma vez, numa tocaia às duas da manhã, você me contou que pedia um pônei todo aniversário. Todo ano. E todo ano não vinha."]], e: [{ t: "Rir. Rir de verdade.", ir: "riso", v: 1 }, { t: "\"Animal no estacionamento é proibido, Jane.\"", ir: "regra" }, { t: "\"Você lembrou disso?\"", ir: "sabia", v: 2 }] },
+      riso: { l: "estacionamento", f: [["Narrador", "Você ri. Não a risada educada de escritório. A outra. A que escapa, que dobra você no meio, que ninguém no CBI ouviu ainda."], ["Jane", "Pronto. Era isso. Era só isso que eu queria ver."], ["Narrador", "Ele não tá olhando pro pônei. Tá olhando pra você. Como se tivesse ganhado alguma coisa."]], ir: "fim" },
+      regra: { l: "estacionamento", f: [["Lisbon", "Isso fere umas quatro normas, Jane."], ["Jane", "Cinco. Contei no caminho. Uma delas eu nem sabia que existia."], ["Narrador", "O pônei encosta o focinho no seu ombro. Você tenta manter a cara de chefe. Não dura nem três segundos."], ["Lisbon (pensando)", "Ele lembrou. De uma coisa que eu disse uma vez, quase dormindo, anos atrás."]], ir: "fim" },
+      sabia: { l: "estacionamento", f: [["Lisbon", "Eu falei isso UMA vez. Num carro. Às duas da manhã. Eu tava praticamente dormindo."], ["Jane", "Eu sei. Você ronca um pouquinho, aliás."], ["Lisbon", "Jane."], ["Jane", "Eu presto atenção, Lisbon. Em tudo. Mas em você eu presto mais."], ["Narrador", "Ele diz isso olhando pro pônei, do jeito que se comenta a previsão do tempo. Você vai passar a noite inteira repetindo a frase na cabeça."]], ir: "fim" },
       fim: { l: "estacionamento", se: { vinc: 2, sim: "fimBom", nao: "fimLeve" } },
-      fimBom: { l: "estacionamento", fim: { tipo: "bom", selo: "GUARDADO", t: "A foto no monitor", x: "O pônei foi devolvido no dia seguinte, com um bilhete de desculpas para o zelador. A foto dele, porém, ficou presa no canto do seu monitor. Jane notou. Não disse nada. Sorriu." } },
-      fimLeve: { l: "escritorio", fim: { tipo: "medio", selo: "ARQUIVADO", t: "Normas e pôneis", x: "O pônei foi devolvido e você escreveu um relatório de duas páginas sobre animais em área federal. Jane leu o relatório inteiro, rindo. Você também, depois, sozinha." } },
+      fimBom: { l: "estacionamento", fim: { tipo: "bom", selo: "GUARDADO", t: "A foto no monitor", x: "O pônei voltou pro dono no dia seguinte, com um bilhete de desculpas pro zelador. A foto dele, não. Ficou presa no canto do seu monitor, do lado do crucifixo. Jane viu. Não falou nada. Só sorriu pro chá dele, o resto da semana." } },
+      fimLeve: { l: "escritorio", fim: { tipo: "medio", selo: "ARQUIVADO", t: "Normas e pôneis", x: "O pônei foi devolvido e você escreveu um relatório de duas páginas sobre animais em área do governo. Jane leu tudo em voz alta, imitando a sua voz. Você jogou um grampeador nele. Depois, sozinha, leu de novo e riu." } },
     },
   },
   {
     id: "jlcasados", n: 2, arco: true, libera: "2026-12-16", titulo: "Casados por um fim de semana", ponto: "Lisbon",
-    resumo: "Um marido morre num retiro para casais em crise. Só entra quem é casado. Sobrou a chefe e o consultor.",
-    teaser: "Um retiro para casais, uma aliança falsa e um terapeuta que faz perguntas demais.", pistas: {},
+    resumo: "Um retiro só pra casais. Um morto no lago. E uma aliança falsa que pesa mais do que devia.", teaser: "Um retiro para casais, uma aliança falsa e uma terapeuta que pergunta demais.", pistas: {},
     nos: {
-      inicio: { l: "escritorio", f: [["Narrador", "Lago Tahoe. Um homem apareceu afogado no Retiro Harmonia, um lugar caro onde casais em crise vão tentar se salvar."], ["Lisbon", "O retiro só aceita casais. Rigsby e Van Pelt estão... ocupados com outro caso."], ["Cho", "Eu não caso com ele, chefe."], ["Jane", "Ninguém te pediu, Cho. Lisbon, parece que sobrou a gente. Eu sempre quis uma lua de mel com investigação de homicídio."]], e: [{ t: "Aceitar, mas com regras", ir: "regras", v: 1 }, { t: "Aceitar sem discutir, para acabar logo", ir: "logo" }] },
-      regras: { l: "escritorio", f: [["Lisbon", "Regra um: nada de apelidos carinhosos. Regra dois: só encosta em mim se tiver alguém olhando. Regra três: nada de hipnose."], ["Jane", "Concordo com tudo."], ["Lisbon (pensando)", "Ele concordou rápido demais. Ele nunca concorda rápido."]], ir: "chegada" },
-      logo: { l: "escritorio", f: [["Lisbon", "Tudo bem. É trabalho."], ["Jane", "Claro. Trabalho. Vou buscar as alianças."], ["Lisbon", "Você tem alianças?"], ["Jane", "Eu tenho muitas coisas, Lisbon."]], ir: "chegada" },
-      chegada: { l: "retiro", f: [["Narrador", "Um chalé de madeira, lareira acesa, cheiro de pinho. A terapeuta, doutora Hollis, sorri demais."], ["Hollis", "Antes de tudo: como vocês se conheceram?"]], e: [{ t: "Deixar Jane inventar uma história", ir: "inventa" }, { t: "Contar a verdade, disfarçada", ir: "verdade", v: 2 }] },
-      inventa: { l: "retiro", f: [["Jane", "Paris, primavera. Ela me prendeu por roubar um croissant. Foi amor à primeira algema."], ["Narrador", "Os outros casais riem. A doutora Hollis anota alguma coisa. Você chuta o tornozelo dele por baixo da mesa."], ["Jane (baixinho)", "Viu? Química."]], ir: "exercicio" },
-      verdade: { l: "retiro", f: [["Lisbon", "Ele apareceu no meu trabalho. Irritante, convencido, sem limite nenhum. E nunca mais foi embora."], ["Hollis", "E você queria que ele fosse?"], ["Lisbon", "No começo, todo dia."], ["Narrador", "Você não termina a frase. Jane, ao seu lado, para de sorrir pela primeira vez no dia."]], ir: "exercicio" },
-      exercicio: { l: "retiro", f: [["Hollis", "Exercício de confiança. Ela cai para trás, de olhos fechados. Ele segura."], ["Jane (baixinho)", "Eu seguro, Lisbon. Prometo."]], e: [{ t: "Cair sem olhar", ir: "cai", v: 1 }, { t: "Recusar: \"Eu não caio\"", ir: "recusa" }] },
-      cai: { l: "retiro", f: [["Narrador", "Você cai. Ele segura. E fica segurando um segundo a mais do que o exercício pedia."], ["Jane (no seu ouvido)", "A doutora não piscou quando falou do lago. Quem não pisca está ensaiado."], ["Lisbon (pensando)", "Ele usou o exercício para me passar uma pista. Claro que usou. Então por que o meu coração não desacelera?"]], ir: "solucao" },
-      recusa: { l: "retiro", f: [["Lisbon", "Eu não caio."], ["Jane", "Então eu caio."], ["Narrador", "Ele se joga para trás sem aviso. Você o segura por reflexo, os dois quase no chão. A sala inteira aplaude."], ["Jane (rindo)", "Olha só. Você me pegou. E, daqui de baixo, dá para ver que a aliança da doutora deixou marca, mas ela não usa mais."]], ir: "solucao" },
-      solucao: { l: "retiro", f: [["Narrador", "Na manhã seguinte, a doutora Hollis confessa: o morto descobriu que ela cobrava dos casais por sessões que nunca aconteciam."], ["Narrador", "O retiro fecha. Mas ainda falta uma noite no chalé. Um quarto. Uma cama. Um sofá curto demais."], ["Jane", "O sofá é meu. Eu tenho experiência profissional com sofás."]], se: { vinc: 4, sim: "fimBom", nao: "fimLeve" } },
-      fimBom: { l: "retiro", fim: { tipo: "bom", selo: "RECÉM-CASADOS", t: "O bilhete", x: "De manhã, o sofá estava vazio e havia chá na mesa. Junto, um bilhete: \"Melhor casamento que eu já fingi. J.\" Você dobrou o papel em quatro e guardou na carteira. Não sabe bem por quê." } },
-      fimLeve: { l: "escritorio", fim: { tipo: "medio", selo: "DIVORCIADOS", t: "Curto e intenso", x: "De volta ao CBI, Rigsby pergunta como foi o casamento. \"Curto\", você responde. \"Intenso\", Jane responde ao mesmo tempo. Cho não levanta os olhos do livro, mas vira a página devagar demais." } },
+      inicio: { l: "escritorio", f: [["Narrador", "Lago Tahoe. Um homem apareceu boiando no Retiro Harmonia, um lugar caríssimo onde casais em crise vão tentar se salvar."], ["Lisbon", "O retiro só aceita casal. Rigsby e Van Pelt estão... ocupados."], ["Cho", "Eu não caso com ele, chefe."], ["Jane", "Ninguém te pediu, Cho. Bom, Lisbon. Parece que sobrou a gente."], ["Lisbon (pensando)", "Ele tá feliz demais com isso. Por que ele tá feliz demais com isso?"]], e: [{ t: "Topar, mas com regras", ir: "regras", v: 1 }, { t: "\"É trabalho. Só trabalho.\"", ir: "logo" }] },
+      regras: { l: "escritorio", f: [["Lisbon", "Regra um: nada de apelidinho. Regra dois: só encosta em mim se tiver alguém olhando. Regra três: nada de hipnose. Em ninguém."], ["Jane", "Combinado, meu bem."], ["Lisbon", "JANE."], ["Jane", "Tava testando a regra um. Ela funciona."]], ir: "chegada" },
+      logo: { l: "escritorio", f: [["Lisbon", "Tá. É trabalho. Só trabalho."], ["Jane", "Claro. Trabalho. Vou buscar as alianças."], ["Lisbon", "Como assim você TEM alianças?"], ["Jane", "Eu tenho muitas coisas, Lisbon. Você só nunca pergunta."]], ir: "chegada" },
+      chegada: { l: "retiro", f: [["Narrador", "Chalé de madeira, lareira acesa, cheiro de pinho. A aliança no seu dedo é emprestada e mesmo assim parece quente. A terapeuta, doutora Hollis, sorri demais."], ["Hollis", "Pra começar: como vocês se conheceram?"]], e: [{ t: "Deixar o Jane inventar", ir: "inventa" }, { t: "Contar a verdade, disfarçada", ir: "verdade", v: 2 }] },
+      inventa: { l: "retiro", f: [["Jane", "Paris. Primavera. Ela me prendeu por roubar um croissant. Foi amor à primeira algema."], ["Narrador", "Os outros casais riem. A doutora anota alguma coisa. Você chuta o tornozelo dele por baixo da mesa. Ele nem pisca."], ["Jane (baixinho)", "Viu? Química."]], ir: "exercicio" },
+      verdade: { l: "retiro", f: [["Lisbon", "Ele apareceu no meu trabalho. Irritante, convencido, sem limite nenhum. Bagunçou tudo. E nunca mais foi embora."], ["Hollis", "E você queria que ele fosse?"], ["Lisbon", "No começo? Todo santo dia. Agora..."], ["Narrador", "Você não termina. A sala inteira espera. Do seu lado, pela primeira vez no dia, o Jane parou de sorrir. Ele tá esperando também."]], ir: "exercicio" },
+      exercicio: { l: "retiro", f: [["Hollis", "Exercício de confiança. Ela cai pra trás, de olhos fechados. Ele segura."], ["Jane (baixinho)", "Eu te seguro, Lisbon. Sempre."]], e: [{ t: "Cair sem olhar", ir: "cai", v: 1 }, { t: "\"Eu não caio.\"", ir: "recusa" }] },
+      cai: { l: "retiro", f: [["Narrador", "Você fecha os olhos e cai. As mãos dele estão lá antes de você chegar no meio do caminho. E ficam. Um segundo a mais do que o exercício pedia. Dois."], ["Jane (no seu ouvido)", "A doutora não piscou quando falou do lago. Quem não pisca ensaiou."], ["Lisbon (pensando)", "Ele usou o exercício pra me passar uma pista. Claro que usou. Então por que o meu coração tá desse jeito?"]], ir: "solucao" },
+      recusa: { l: "retiro", f: [["Lisbon", "Eu não caio."], ["Jane", "Então caio eu."], ["Narrador", "Ele se joga pra trás sem aviso. Você segura por reflexo, os dois quase no chão, você rindo de raiva. A sala aplaude de pé."], ["Jane (rindo)", "Olha só. Você me pegou. E daqui de baixo dá pra ver que a aliança da doutora deixou marca, mas ela não usa mais."]], ir: "solucao" },
+      solucao: { l: "retiro", f: [["Narrador", "De manhã, a doutora Hollis confessa: o morto tinha descoberto que ela cobrava dos casais por sessões que nunca aconteceram."], ["Narrador", "Caso fechado. Mas ainda falta uma noite no chalé. Um quarto. Uma cama. E um sofá curto demais pra um homem daquele tamanho."], ["Jane", "O sofá é meu. Eu tenho experiência profissional com sofá."], ["Narrador", "No escuro, você tira a aliança emprestada e fica olhando pra ela. Demora pra colocar na mesinha."]], se: { vinc: 4, sim: "fimBom", nao: "fimLeve" } },
+      fimBom: { l: "retiro", fim: { tipo: "bom", selo: "RECÉM-CASADOS", t: "O bilhete", x: "De manhã, o sofá tava vazio e tinha chá na mesa. Do lado, um bilhete: \"Melhor casamento que eu já fingi. Pena que acabou. J.\" Você dobrou o papel em quatro e guardou na carteira. Ainda tá lá." } },
+      fimLeve: { l: "escritorio", fim: { tipo: "medio", selo: "DIVORCIADOS", t: "Curto e intenso", x: "De volta ao CBI, o Rigsby pergunta como foi o casamento. \"Curto\", você responde. \"Intenso\", o Jane responde ao mesmo tempo. O Cho não tira o olho do livro. Mas vira a página devagar demais." } },
     },
   },
   {
     id: "jl2", n: 3, arco: true, libera: "2026-12-17", titulo: "Chá às três da manhã", ponto: "Lisbon",
-    resumo: "Uma tocaia na chuva. O suspeito não aparece. A conversa vai para onde não devia.", teaser: "Uma tocaia, um carro apertado e uma pergunta que você nunca teve coragem de fazer.", pistas: {},
+    resumo: "Uma tocaia na chuva. O suspeito não aparece. A conversa vai pra onde não devia.", teaser: "Uma tocaia, um carro apertado e a pergunta que você nunca teve coragem de fazer.", pistas: {},
     nos: {
-      inicio: { l: "chuva", f: [["Narrador", "Tocaia numa rua vazia de Sacramento. O suspeito não aparece há quatro horas, e a chuva não para."], ["Jane", "Você trouxe café, eu trouxe chá. Podíamos fingir que é um encontro."], ["Lisbon", "Não podíamos."], ["Jane", "Já estamos fingindo que é uma tocaia."]], e: [{ t: "Rir da piada", ir: "piada", v: 1 }, { t: "Mandar ele ficar quieto e vigiar a porta", ir: "quieto" }] },
-      piada: { l: "chuva", f: [["Lisbon", "Você é impossível."], ["Jane", "Você me diz isso há anos. Começo a achar que é um elogio."]], ir: "conversa" },
-      quieto: { l: "chuva", f: [["Narrador", "Silêncio. Só a chuva no teto do carro. Dez minutos depois, é você quem fala primeiro."]], ir: "conversa" },
-      conversa: { l: "chuva", f: [["Lisbon", "Por que você ainda usa a aliança, Jane?"], ["Narrador", "Ele demora para responder. Gira o anel no dedo, devagar."]], e: [{ t: "Esperar a resposta, sem pressa", ir: "espera", v: 2 }, { t: "Pedir desculpas e mudar de assunto", ir: "desculpa" }] },
-      espera: { l: "chuva", f: [["Jane", "Porque tirar seria dizer que acabou. E eu não sei se tenho permissão para isso. Ainda."], ["Lisbon (pensando)", "Ainda. Ele disse ainda."], ["Narrador", "Ele vira o rosto para você. A distância entre os bancos parece menor do que era uma hora atrás."]], ir: "interrompe" },
-      desculpa: { l: "chuva", f: [["Lisbon", "Desculpa. Não é da minha conta."], ["Jane", "Tudo bem. Um dia eu te conto. Prometo."]], ir: "interrompe" },
-      interrompe: { l: "chuva", f: [["Narrador", "Uma luz acende no prédio da frente. O suspeito sai pela porta lateral."], ["Lisbon", "É ele. Vamos."], ["Jane", "Claro. Bem na hora."]], se: { vinc: 5, sim: "fimBom", nao: "fimLeve" } },
-      fimBom: { l: "amanhecer", fim: { tipo: "bom", selo: "QUASE", t: "Três linhas no relatório", x: "O suspeito foi preso antes do amanhecer. No relatório, a tocaia ocupa três linhas. Na sua memória, ocupa muito mais." } },
-      fimLeve: { l: "escritorio", fim: { tipo: "medio", selo: "SÓ UMA TOCAIA", t: "Só uma tocaia", x: "O suspeito foi preso. Jane dormiu no sofá do CBI, como sempre. Você ficou olhando para a aliança dele mais tempo do que devia." } },
+      inicio: { l: "chuva", f: [["Narrador", "Tocaia numa rua vazia de Sacramento. Quatro horas sem o suspeito aparecer. A chuva não para e os vidros do carro estão embaçados de dentro pra fora."], ["Jane", "Você trouxe café, eu trouxe chá. A gente podia fingir que é um encontro."], ["Lisbon", "A gente não podia."], ["Jane", "A gente já tá fingindo que é uma tocaia."]], e: [{ t: "Rir, mesmo sem querer", ir: "piada", v: 1 }, { t: "\"Fica quieto e olha a porta.\"", ir: "quieto" }] },
+      piada: { l: "chuva", f: [["Lisbon", "Você é impossível."], ["Jane", "Você me diz isso faz anos. Tô começando a achar que é um elogio."], ["Lisbon (pensando)", "É. É um pouco. Ele não pode saber disso nunca."]], ir: "conversa" },
+      quieto: { l: "chuva", f: [["Narrador", "Silêncio. Só a chuva batendo no teto. O cheiro do chá dele misturado com o do seu café. Dez minutos depois, quem quebra o silêncio é você."]], ir: "conversa" },
+      conversa: { l: "chuva", f: [["Lisbon", "Jane. Por que você ainda usa a aliança?"], ["Narrador", "Ele demora. Gira o anel no dedo, devagar, do jeito que faz quando acha que ninguém tá vendo. Você sempre vê."]], e: [{ t: "Esperar. Sem pressa nenhuma.", ir: "espera", v: 2 }, { t: "\"Desculpa. Esquece.\"", ir: "desculpa" }] },
+      espera: { l: "chuva", f: [["Jane", "Porque tirar seria dizer que acabou. Que elas se foram de vez. E eu ainda não sei se tenho permissão pra isso."], ["Jane", "Ainda."], ["Lisbon (pensando)", "Ainda. Ele disse ainda."], ["Narrador", "Ele vira o rosto pra você. Os olhos dele tão molhados e ele não esconde. A distância entre os bancos parece bem menor do que uma hora atrás."], ["Narrador", "Você não diz nada. Só encosta a mão no braço dele. Ele cobre a sua mão com a dele."]], ir: "interrompe" },
+      desculpa: { l: "chuva", f: [["Lisbon", "Desculpa. Não é da minha conta. Esquece."], ["Jane", "Não. Tudo bem. Um dia eu te conto, Lisbon. Prometo. Você vai ser a primeira."]], ir: "interrompe" },
+      interrompe: { l: "chuva", f: [["Narrador", "Uma luz acende no prédio da frente. O suspeito sai pela porta lateral, de capuz."], ["Lisbon", "É ele. Vamos."], ["Jane", "Claro. Bem na hora."]], se: { vinc: 5, sim: "fimBom", nao: "fimLeve" } },
+      fimBom: { l: "amanhecer", fim: { tipo: "bom", selo: "QUASE", t: "Três linhas no relatório", x: "O suspeito foi preso antes do sol nascer. No relatório, a tocaia ocupa três linhas. Na sua memória, ocupa a noite inteira. A mão dele em cima da sua. O \"ainda\"." } },
+      fimLeve: { l: "escritorio", fim: { tipo: "medio", selo: "SÓ UMA TOCAIA", t: "Só uma tocaia", x: "O suspeito foi preso. O Jane dormiu no sofá do CBI, como sempre. Você ficou olhando a aliança no dedo dele por muito mais tempo do que devia." } },
     },
   },
   {
@@ -268,21 +267,37 @@ function renderArco() {
   const v = vinculoTotal(), a = (P as any).arco || {};
   $("jlVinc").textContent = String(v); $("jlNivel").textContent = nivelVinculo(v);
   requestAnimationFrame(() => $("jlFio").style.width = Math.min(100, v / VINCULO_MAX * 100) + "%");
-  $("jlCaps").innerHTML = ARCO.map(c => {
+  const caps = ARCO.map(c => {
     const aberto = !c.libera || c.libera <= today(), feito = a[c.id] !== undefined, tem = !!c.nos.inicio;
     const fins = P.historia?.[c.id] ? Object.keys(P.historia[c.id].fins).map(f => c.nos[f]?.fim?.selo).filter(Boolean) : [];
     if (!aberto || !tem) return `<div class="jlcap tranc"><span class="jln">${c.n}</span><div><b>${esc(c.titulo)}</b><small>${esc(c.teaser || c.resumo)}</small></div><span class="jlquando" data-libera="${c.libera}">${aberto ? "em breve" : "Chega " + faltaPara(c.libera!)}</span></div>`;
     return `<button class="jlcap ${feito ? "feito" : "novo"}" data-cap="${c.id}"><span class="jln">${c.n}</span><div><b>${esc(c.titulo)}</b><small>${esc(c.resumo)} Ponto de vista: ${esc(c.ponto)}.</small></div><span class="jlquando">${feito ? esc(fins.join(" · ") || "Lido") : "Novo"}</span></button>`;
-  }).join("");
+  });
+  $("jlCaps").innerHTML = gaveta(caps, 3, "caps", n => n === 1 ? "Ver mais 1 capítulo" : `Ver mais ${n} capítulos`);
   let novos = 0; (P as any).momentos = (P as any).momentos || {};
-  $("jlMom").innerHTML = MOMENTOS.map(m => {
+  const moms = MOMENTOS.map(m => {
     const ok = m.ok(); if (ok && !(P as any).momentos[m.id]) { (P as any).momentos[m.id] = 1; novos++; }
-    return ok ? `<button class="jlmom" data-m="${m.id}">${ico("tea")}<b>${esc(m.t)}</b></button>` : `<div class="jlmom tranc">${ico("lock")}<b>${esc(m.t)}</b><small>${esc(m.cond)}</small></div>`;
-  }).join("");
+    return { ok, h: ok ? `<button class="jlmom" data-m="${m.id}">${ico("tea")}<b>${esc(m.t)}</b></button>` : `<div class="jlmom tranc">${ico("lock")}<b>${esc(m.t)}</b><small>${esc(m.cond)}</small></div>` };
+  });
+  /* os já abertos vêm primeiro */
+  $("jlMom").innerHTML = gaveta([...moms.filter(m => m.ok), ...moms.filter(m => !m.ok)].map(m => m.h), 4, "moms", n => n === 1 ? "Ver mais 1 momento" : `Ver mais ${n} momentos`);
   $("jlMomN").textContent = `${MOMENTOS.filter(m => m.ok()).length}/${MOMENTOS.length}`;
   if (typeof renderExtras === "function") renderExtras();
   if (novos) { save(); toast(novos > 1 ? `${novos} momentos novos de Jane & Lisbon` : "Momento novo de Jane & Lisbon desbloqueado"); }
 }
+/* lista curta com o resto guardado numa gaveta meio transparente, que abre no clique */
+const gavetaAberta: Record<string, boolean> = {};
+function gaveta(itens: string[], mostra: number, chave: string, rotulo: (n: number) => string): string {
+  if (itens.length <= mostra + 1) return itens.join("");
+  const resto = itens.length - mostra, aberta = !!gavetaAberta[chave];
+  return itens.slice(0, mostra).join("") + `<div class="gaveta ${aberta ? "aberta" : ""}" data-gaveta="${chave}"><div class="gaveta-itens" ${aberta ? "" : "inert"}>${itens.slice(mostra).join("")}</div><button class="gaveta-btn" aria-expanded="${aberta}">${aberta ? "Mostrar menos" : esc(rotulo(resto))}</button></div>`;
+}
+document.addEventListener("click", (e: MouseEvent) => {
+  const b = (e.target as HTMLElement).closest<HTMLElement>(".gaveta-btn, .gaveta:not(.aberta) .gaveta-itens"); if (!b) return;
+  const g = b.closest<HTMLElement>(".gaveta")!, k = g.dataset.gaveta!;
+  e.preventDefault(); e.stopPropagation(); gavetaAberta[k] = !gavetaAberta[k]; SFX.click(); renderArco();
+  if (!gavetaAberta[k]) document.querySelector(`[data-gaveta="${k}"]`)?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+}, true);
 function abrirMomento(id: string) {
   const m = MOMENTOS.find(x => x.id === id)!; const o = $("momento");
   $("momT").textContent = m.t; $("momTxt").innerHTML = m.f.map((f, i) => `<p style="animation-delay:${i * 600}ms"><b>${esc(f[0])}</b> ${esc(f[1])}</p>`).join("");

@@ -37,3 +37,7 @@ T += [
 ("Recorde: 0 dias", "Best: 0 days", "Récord: 0 días"),
 ]
 T += [("Ranking online ·", "Online leaderboard ·", "Ranking en línea ·"), ("jogador", "player", "jugador"), ("jogadores", "players", "jugadores")]
+T += [("Ver mais", "Show", "Ver"), ("capítulos", "more chapters", "capítulos más"), ("Ver mais 1 capítulo", "Show 1 more chapter", "Ver 1 capítulo más"),
+      ("Ver mais 1 momento", "Show 1 more moment", "Ver 1 momento más"), ("Mostrar menos", "Show less", "Mostrar menos"),
+      ("Silhueta", "Build", "Silueta"), ("Reta", "Straight", "Recta"), ("Curvilínea", "Curvy", "Curvilínea"), ("Seu agente", "Your agent", "Tu agente")]
+T += [("momentos", "more moments", "momentos más")]

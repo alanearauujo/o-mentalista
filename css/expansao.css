@@ -230,22 +230,25 @@ button.xcard:hover{transform:rotate(-.6deg) translateY(-3px);box-shadow:0 10px 2
 .aved{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
 @media(max-width:700px){.aved{grid-template-columns:minmax(0,1fr)}}
 .avlado{display:grid;gap:12px;justify-items:center}
-.avprevia{width:200px;height:200px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 4px var(--title),0 18px 40px #0008;animation:avres 4s ease-in-out infinite}
+.avprevia{width:190px;height:400px;border-radius:16px;overflow:hidden;cursor:pointer;background:radial-gradient(ellipse at 50% 30%,#3a3226,#15110c 75%);box-shadow:0 0 0 2px var(--title),0 18px 40px #0008;display:grid;place-items:end center;padding:10px 0 4px}
+.avprevia .avcorpo{height:100%;width:auto;animation:avres 4s ease-in-out infinite}
 @keyframes avres{50%{transform:translateY(-4px)}}
 .avabas{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .avabas .chip.on{background:var(--title);color:var(--dark);border-color:var(--title)}
 .avitens{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
 .avitem{display:grid;justify-items:center;gap:4px;padding:8px 6px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:12px;line-height:1.2;text-align:center;min-height:44px}
-.avitem svg{width:64px;height:64px;border-radius:50%}
+.avitem .avsvg{width:64px;height:64px;border-radius:50%}
+.avitem .avcorpo{width:auto;height:110px}
 .avitem.on{border-color:var(--title);box-shadow:0 0 0 2px var(--title) inset}
 .avitem.preco svg{filter:grayscale(.7) brightness(.8)}
 .avitem small{color:var(--gold);font-weight:700}
 .avitem:hover{transform:translateY(-2px)}
 .hemb .avsvg{border-radius:50%}
-.hsav{position:absolute;right:clamp(12px,6vw,90px);top:clamp(84px,13vh,130px);width:clamp(110px,16vw,190px);height:clamp(110px,16vw,190px);border-radius:50%;overflow:hidden;box-shadow:0 0 0 4px var(--title),0 20px 40px #000a;z-index:2;transition:transform .3s}
-.hsav.entra{animation:aventra .5s cubic-bezier(.2,1.4,.4,1)}
+.hsav{position:absolute;left:clamp(4px,7vw,120px);bottom:clamp(150px,24vh,230px);height:clamp(200px,40vh,400px);aspect-ratio:200/480;z-index:2;transition:transform .3s,filter .3s;filter:drop-shadow(0 14px 18px #000a)}
+.hsav .avcorpo{width:100%;height:100%}
+.hsav.entra{animation:avchega 1.6s linear}
 .hsav.pula{animation:avpula .5s cubic-bezier(.2,1.6,.4,1)}
-.hsav.falando{transform:scale(1.06);box-shadow:0 0 0 4px var(--red),0 20px 40px #000a}
+.hsav.falando{transform:scale(1.05);filter:drop-shadow(0 0 14px #e8c25a88) drop-shadow(0 14px 18px #000a)}
 @keyframes aventra{from{transform:translateY(40px) scale(.7);opacity:0}}
 @keyframes avpula{40%{transform:translateY(-18px)}}
 @media (prefers-reduced-motion:reduce){.avprevia,.hsav,.hsav.entra,.hsav.pula{animation:none}}
@@ -253,3 +256,35 @@ button.xcard:hover{transform:rotate(-.6deg) translateY(-3px);box-shadow:0 10px 2
 .idiomas span{font-weight:700;margin-right:4px}
 .idiomas .chip.on{background:var(--title);color:var(--dark);border-color:var(--title)}
 footer .idiomas{justify-content:center;margin:10px 0 0}
+
+/* agente de corpo inteiro: andar */
+.avcorpo .avpl,.avcorpo .avpr,.avcorpo .avbl,.avcorpo .avbr,.avcorpo .avsaia{transform-box:view-box}
+.anda .avpl,.entra .avpl{animation:avpasso .8s ease-in-out infinite}
+.anda .avpr,.entra .avpr{animation:avpasso .8s ease-in-out infinite;animation-delay:-.4s}
+.anda .avbl,.entra .avbl{animation:avbraco .8s ease-in-out infinite;animation-delay:-.4s}
+.anda .avbr,.entra .avbr{animation:avbraco .8s ease-in-out infinite}
+.anda .avbob,.entra .avbob{animation:avsobe .4s ease-in-out infinite}
+.anda .avsaia,.entra .avsaia{animation:avsaia .8s ease-in-out infinite}
+.anda .avchao,.entra .avchao{animation:avsombra .4s ease-in-out infinite}
+@keyframes avpasso{0%,100%{transform:rotate(14deg)}50%{transform:rotate(-14deg)}}
+@keyframes avbraco{0%,100%{transform:rotate(12deg)}50%{transform:rotate(-12deg)}}
+@keyframes avsobe{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes avsaia{0%,100%{transform:skewX(3deg)}50%{transform:skewX(-3deg)}}
+@keyframes avsombra{0%,100%{opacity:1}50%{opacity:.7}}
+@keyframes avchega{0%{transform:translateX(-70vw)}85%{transform:translateX(0)}100%{transform:translateX(0)}}
+.avprevia.anda .avcorpo{animation:avpasseio 2.6s ease-in-out}
+@keyframes avpasseio{0%{transform:translateX(0)}25%{transform:translateX(-60px)}75%{transform:translateX(60px)}100%{transform:translateX(0)}}
+@media (prefers-reduced-motion:reduce){.anda *,.entra *,.hsav.entra,.avprevia.anda .avcorpo{animation:none!important}}
+
+/* gaveta: lista curta, o resto meio transparente até abrir */
+.gaveta{grid-column:1/-1;position:relative}
+.gaveta-itens{display:grid;gap:inherit;gap:10px}
+#jlMom .gaveta-itens{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.gaveta:not(.aberta) .gaveta-itens{max-height:150px;overflow:hidden;opacity:.45;cursor:pointer;-webkit-mask-image:linear-gradient(#000 0%,transparent 100%);mask-image:linear-gradient(#000 0%,transparent 100%);transition:opacity .3s}
+.gaveta:not(.aberta) .gaveta-itens:hover{opacity:.7}
+.gaveta.aberta .gaveta-itens{animation:gavabre .4s ease-out}
+@keyframes gavabre{from{opacity:.4;transform:translateY(-6px)}}
+.gaveta-btn{display:block;margin:10px auto 0;padding:10px 18px;min-height:44px;border-radius:999px;border:1px solid var(--title);background:var(--panel);color:var(--title);font:inherit;font-weight:700;cursor:pointer}
+.gaveta:not(.aberta) .gaveta-btn{margin-top:-34px;position:relative}
+.gaveta-btn:hover{background:var(--title);color:var(--bg)}
+@media (max-width:600px){.hsav{bottom:calc(30vh + 10px);height:34vh}}

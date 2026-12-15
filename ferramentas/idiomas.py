@@ -157,7 +157,7 @@ TECLAS = {"Enter", "Escape", "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", 
 SOLTAS = {  # palavras minúsculas soltas que aparecem na tela
     "janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro",
     "dezembro", "sobe", "cai", "jogador", "jogadores", "moedas", "pts", "dias", "rodadas", "acertos", "pontos", "de",
-    "em", "e", "ou", "perguntas", "vistas", "disponível", "agora", "hoje", "ontem", "ligado", "desligado",
+    "em", "e", "ou", "momentos", "perguntas", "vistas", "disponível", "agora", "hoje", "ontem", "ligado", "desligado",
     "biblioteca", "adega", "estufa", "garagem", "cozinha"}
 
 

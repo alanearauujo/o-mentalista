@@ -1,0 +1,201 @@
+"""Reescrita dos 3 primeiros capítulos do arco Jane & Lisbon.
+Cada texto vem em (pt, en, es). Gera o trecho TS dos capítulos e o lote de tradução.
+Uso: python3 ferramentas/arco_novo.py"""
+from __future__ import annotations
+import json, re
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+N = "Narrador"; L = "Lisbon"; J = "Jane"; LP = "Lisbon (pensando)"; JB = "Jane (baixinho)"
+
+def t(pt, en, es): return (pt, en, es)
+
+CAPS = [
+ dict(id="jl1", n=1, libera="2026-12-15", ponto="Lisbon",
+  titulo=t("Um pônei no estacionamento", "A pony in the parking lot", "Un poni en el aparcamiento"),
+  resumo=t("É aniversário da Lisbon. Ela escondeu de todo mundo. Quase todo mundo.", "It's Lisbon's birthday. She hid it from everyone. Almost everyone.", "Es el cumpleaños de Lisbon. Se lo ocultó a todo el mundo. A casi todo el mundo."),
+  nos={
+   "inicio": dict(l="escritorio", f=[
+     (N, t("CBI, sete da noite. O andar quase vazio. Hoje você faz anos e não contou pra ninguém. Do jeito que você gosta.", "CBI, seven p.m. The floor's almost empty. It's your birthday and you didn't tell a soul. Just how you like it.", "CBI, siete de la tarde. La planta casi vacía. Hoy cumples años y no se lo has dicho a nadie. Como a ti te gusta.")),
+     (LP, t("Mais um ano. Mais uma pilha de relatório. Tá ótimo. Tá tudo ótimo.", "Another year. Another stack of reports. It's fine. Everything's fine.", "Un año más. Otra pila de informes. Está bien. Está todo bien.")),
+     (J, t("Lisbon. Tem um minutinho? Tem uma coisa no estacionamento que precisa muito de você.", "Lisbon. Got a sec? There's something in the parking lot that really needs you.", "Lisbon. ¿Tienes un segundito? Hay algo en el aparcamiento que te necesita muchísimo.")),
+     (L, t("Se for outro suspeito trancado no porta-malas do meu carro, eu juro, Jane...", "If it's another suspect locked in the trunk of my car, I swear, Jane...", "Si es otro sospechoso encerrado en el maletero de mi coche, te lo juro, Jane...")),
+     (J, t("Não é. Dessa vez é bem pior. Vem.", "It's not. This time it's much worse. Come on.", "No lo es. Esta vez es mucho peor. Ven.")),
+    ], e=[(t("Ir atrás dele", "Follow him", "Ir tras él"), "estac", 0), (t("\"Tô ocupada.\"", "\"I'm busy.\"", "\"Estoy ocupada.\""), "ocupada", 0)]),
+   "ocupada": dict(l="escritorio", f=[
+     (L, t("Tô ocupada.", "I'm busy.", "Estoy ocupada.")),
+     (J, t("Você tá fingindo que tá ocupada. Tá virando a mesma página faz dez minutos. E mordendo a tampa da caneta, que é o que você faz quando tá triste e não quer admitir.", "You're pretending to be busy. You've been turning the same page for ten minutes. And chewing on your pen cap, which is what you do when you're sad and won't admit it.", "Estás fingiendo que estás ocupada. Llevas diez minutos pasando la misma página. Y mordiendo el capuchón del boli, que es lo que haces cuando estás triste y no lo quieres admitir.")),
+     (LP, t("Eu odeio quando ele faz isso. Eu odeio mais ainda quando ele acerta.", "I hate it when he does that. I hate it even more when he's right.", "Odio cuando hace eso. Lo odio todavía más cuando acierta.")),
+     (L, t("...Cinco minutos. E tira esse sorriso da cara.", "...Five minutes. And wipe that smile off your face.", "...Cinco minutos. Y quita esa sonrisa de la cara.")),
+    ], ir="estac"),
+   "estac": dict(l="estacionamento", f=[
+     (N, t("Debaixo do único poste que funciona, amarrado num cone laranja, um pônei branco mastiga a grama do canteiro. Tem um laço vermelho torto no pescoço.", "Under the only working streetlight, tied to an orange cone, a white pony is munching the grass in the planter. There's a crooked red bow around its neck.", "Bajo la única farola que funciona, atado a un cono naranja, un poni blanco mordisquea el césped del parterre. Lleva un lazo rojo torcido al cuello.")),
+     (L, t("Jane. Isso é um cavalo.", "Jane. That's a horse.", "Jane. Eso es un caballo.")),
+     (J, t("É um pônei. Feliz aniversário, Teresa.", "It's a pony. Happy birthday, Teresa.", "Es un poni. Feliz cumpleaños, Teresa.")),
+     (LP, t("Teresa. Ele quase nunca diz o meu nome. E como é que ele sabe que é hoje?", "Teresa. He almost never says my name. And how does he know it's today?", "Teresa. Casi nunca dice mi nombre. ¿Y cómo sabe que es hoy?")),
+     (J, t("Uma vez, numa tocaia às duas da manhã, você me contou que pedia um pônei todo aniversário. Todo ano. E todo ano não vinha.", "Once, on a stakeout at two in the morning, you told me you asked for a pony every birthday. Every year. And every year it didn't come.", "Una vez, en una vigilancia a las dos de la mañana, me contaste que pedías un poni en cada cumpleaños. Cada año. Y cada año no llegaba.")),
+    ], e=[(t("Rir. Rir de verdade.", "Laugh. Really laugh.", "Reír. Reír de verdad."), "riso", 1), (t("\"Animal no estacionamento é proibido, Jane.\"", "\"Animals in the parking lot are against the rules, Jane.\"", "\"Los animales en el aparcamiento están prohibidos, Jane.\""), "regra", 0), (t("\"Você lembrou disso?\"", "\"You remembered that?\"", "\"¿Te acordaste de eso?\""), "sabia", 2)]),
+   "riso": dict(l="estacionamento", f=[
+     (N, t("Você ri. Não a risada educada de escritório. A outra. A que escapa, que dobra você no meio, que ninguém no CBI ouviu ainda.", "You laugh. Not the polite office laugh. The other one. The one that escapes, that folds you in half, that no one at the CBI has heard yet.", "Te ríes. No con la risa educada de la oficina. Con la otra. La que se escapa, la que te dobla por la mitad, la que nadie en el CBI ha oído todavía.")),
+     (J, t("Pronto. Era isso. Era só isso que eu queria ver.", "There. That's it. That's all I wanted to see.", "Ya está. Eso. Solo quería ver eso.")),
+     (N, t("Ele não tá olhando pro pônei. Tá olhando pra você. Como se tivesse ganhado alguma coisa.", "He's not looking at the pony. He's looking at you. Like he's the one who got a present.", "No está mirando al poni. Te está mirando a ti. Como si el regalo fuera para él.")),
+    ], ir="fim"),
+   "regra": dict(l="estacionamento", f=[
+     (L, t("Isso fere umas quatro normas, Jane.", "That breaks about four regulations, Jane.", "Eso infringe unas cuatro normas, Jane.")),
+     (J, t("Cinco. Contei no caminho. Uma delas eu nem sabia que existia.", "Five. I counted on the way. One of them I didn't even know existed.", "Cinco. Las conté por el camino. Una ni sabía que existía.")),
+     (N, t("O pônei encosta o focinho no seu ombro. Você tenta manter a cara de chefe. Não dura nem três segundos.", "The pony nudges your shoulder with its nose. You try to keep your boss face on. It doesn't last three seconds.", "El poni te empuja el hombro con el hocico. Intentas mantener la cara de jefa. No dura ni tres segundos.")),
+     (LP, t("Ele lembrou. De uma coisa que eu disse uma vez, quase dormindo, anos atrás.", "He remembered. Something I said once, half asleep, years ago.", "Se acordó. De algo que dije una vez, medio dormida, hace años.")),
+    ], ir="fim"),
+   "sabia": dict(l="estacionamento", f=[
+     (L, t("Eu falei isso UMA vez. Num carro. Às duas da manhã. Eu tava praticamente dormindo.", "I said that ONCE. In a car. At two in the morning. I was basically asleep.", "Lo dije UNA vez. En un coche. A las dos de la mañana. Estaba prácticamente dormida.")),
+     (J, t("Eu sei. Você ronca um pouquinho, aliás.", "I know. You snore a little, by the way.", "Lo sé. Roncas un poquito, por cierto.")),
+     (L, t("Jane.", "Jane.", "Jane.")),
+     (J, t("Eu presto atenção, Lisbon. Em tudo. Mas em você eu presto mais.", "I pay attention, Lisbon. To everything. But to you, more.", "Presto atención, Lisbon. A todo. Pero a ti, más.")),
+     (N, t("Ele diz isso olhando pro pônei, do jeito que se comenta a previsão do tempo. Você vai passar a noite inteira repetindo a frase na cabeça.", "He says it looking at the pony, the way you'd mention the weather. You'll spend the whole night replaying it in your head.", "Lo dice mirando al poni, como quien comenta el tiempo. Vas a pasarte toda la noche repitiendo la frase en la cabeza.")),
+    ], ir="fim"),
+   "fim": dict(l="estacionamento", se=(2, "fimBom", "fimLeve")),
+   "fimBom": dict(l="estacionamento", fim=("bom", t("GUARDADO", "KEPT", "GUARDADO"), t("A foto no monitor", "The photo on the monitor", "La foto en el monitor"), t("O pônei voltou pro dono no dia seguinte, com um bilhete de desculpas pro zelador. A foto dele, não. Ficou presa no canto do seu monitor, do lado do crucifixo. Jane viu. Não falou nada. Só sorriu pro chá dele, o resto da semana.", "The pony went back to its owner the next day, with an apology note for the janitor. Its photo didn't. It stayed taped to the corner of your monitor, next to the crucifix. Jane saw it. He didn't say a word. He just smiled into his tea the rest of the week.", "El poni volvió con su dueño al día siguiente, con una nota de disculpa para el conserje. Su foto, no. Se quedó pegada en la esquina de tu monitor, junto al crucifijo. Jane la vio. No dijo nada. Solo le sonrió a su té el resto de la semana."))),
+   "fimLeve": dict(l="escritorio", fim=("medio", t("ARQUIVADO", "FILED", "ARCHIVADO"), t("Normas e pôneis", "Regulations and ponies", "Normas y ponis"), t("O pônei foi devolvido e você escreveu um relatório de duas páginas sobre animais em área do governo. Jane leu tudo em voz alta, imitando a sua voz. Você jogou um grampeador nele. Depois, sozinha, leu de novo e riu.", "The pony was returned and you wrote a two-page report on animals on state property. Jane read the whole thing out loud, imitating your voice. You threw a stapler at him. Later, alone, you read it again and laughed.", "El poni fue devuelto y escribiste un informe de dos páginas sobre animales en dependencias oficiales. Jane lo leyó entero en voz alta, imitando tu voz. Le tiraste una grapadora. Después, a solas, lo releíste y te reíste."))),
+  }),
+ dict(id="jlcasados", n=2, libera="2026-12-16", ponto="Lisbon",
+  titulo=t("Casados por um fim de semana", "Married for a weekend", "Casados por un fin de semana"),
+  resumo=t("Um retiro só pra casais. Um morto no lago. E uma aliança falsa que pesa mais do que devia.", "A couples-only retreat. A dead man in the lake. And a fake ring that weighs more than it should.", "Un retiro solo para parejas. Un muerto en el lago. Y una alianza falsa que pesa más de lo que debería."),
+  teaser=t("Um retiro para casais, uma aliança falsa e uma terapeuta que pergunta demais.", "A couples' retreat, a fake ring and a therapist who asks too much.", "Un retiro para parejas, una alianza falsa y una terapeuta que pregunta demasiado."),
+  nos={
+   "inicio": dict(l="escritorio", f=[
+     (N, t("Lago Tahoe. Um homem apareceu boiando no Retiro Harmonia, um lugar caríssimo onde casais em crise vão tentar se salvar.", "Lake Tahoe. A man turned up floating at the Harmony Retreat, a very expensive place where couples in crisis go to try to save themselves.", "Lago Tahoe. Un hombre apareció flotando en el Retiro Armonía, un sitio carísimo adonde van las parejas en crisis a intentar salvarse.")),
+     (L, t("O retiro só aceita casal. Rigsby e Van Pelt estão... ocupados.", "The retreat only takes couples. Rigsby and Van Pelt are... busy.", "El retiro solo acepta parejas. Rigsby y Van Pelt están... ocupados.")),
+     ("Cho", t("Eu não caso com ele, chefe.", "I'm not marrying him, boss.", "Yo no me caso con él, jefa.")),
+     (J, t("Ninguém te pediu, Cho. Bom, Lisbon. Parece que sobrou a gente.", "Nobody asked you, Cho. Well, Lisbon. Looks like it's us.", "Nadie te lo ha pedido, Cho. Bueno, Lisbon. Parece que quedamos nosotros.")),
+     (LP, t("Ele tá feliz demais com isso. Por que ele tá feliz demais com isso?", "He's way too happy about this. Why is he way too happy about this?", "Está demasiado contento con esto. ¿Por qué está demasiado contento con esto?")),
+    ], e=[(t("Topar, mas com regras", "Agree, but with rules", "Aceptar, pero con reglas"), "regras", 1), (t("\"É trabalho. Só trabalho.\"", "\"It's work. Just work.\"", "\"Es trabajo. Solo trabajo.\""), "logo", 0)]),
+   "regras": dict(l="escritorio", f=[
+     (L, t("Regra um: nada de apelidinho. Regra dois: só encosta em mim se tiver alguém olhando. Regra três: nada de hipnose. Em ninguém.", "Rule one: no pet names. Rule two: you only touch me if someone's watching. Rule three: no hypnosis. On anyone.", "Regla uno: nada de apodos cariñosos. Regla dos: solo me tocas si alguien está mirando. Regla tres: nada de hipnosis. A nadie.")),
+     (J, t("Combinado, meu bem.", "Deal, sweetheart.", "Trato hecho, cariño.")),
+     (L, t("JANE.", "JANE.", "JANE.")),
+     (J, t("Tava testando a regra um. Ela funciona.", "Just testing rule one. It works.", "Estaba probando la regla uno. Funciona.")),
+    ], ir="chegada"),
+   "logo": dict(l="escritorio", f=[
+     (L, t("Tá. É trabalho. Só trabalho.", "Fine. It's work. Just work.", "Vale. Es trabajo. Solo trabajo.")),
+     (J, t("Claro. Trabalho. Vou buscar as alianças.", "Of course. Work. I'll go get the rings.", "Claro. Trabajo. Voy a por las alianzas.")),
+     (L, t("Como assim você TEM alianças?", "What do you mean you HAVE rings?", "¿Cómo que TIENES alianzas?")),
+     (J, t("Eu tenho muitas coisas, Lisbon. Você só nunca pergunta.", "I have lots of things, Lisbon. You just never ask.", "Tengo muchas cosas, Lisbon. Tú nunca preguntas.")),
+    ], ir="chegada"),
+   "chegada": dict(l="retiro", f=[
+     (N, t("Chalé de madeira, lareira acesa, cheiro de pinho. A aliança no seu dedo é emprestada e mesmo assim parece quente. A terapeuta, doutora Hollis, sorri demais.", "A log cabin, a fire going, the smell of pine. The ring on your finger is borrowed and it still feels warm. The therapist, Dr. Hollis, smiles too much.", "Cabaña de madera, chimenea encendida, olor a pino. La alianza en tu dedo es prestada y aun así parece caliente. La terapeuta, la doctora Hollis, sonríe demasiado.")),
+     ("Hollis", t("Pra começar: como vocês se conheceram?", "To start: how did you two meet?", "Para empezar: ¿cómo os conocisteis?")),
+    ], e=[(t("Deixar o Jane inventar", "Let Jane make it up", "Dejar que Jane se lo invente"), "inventa", 0), (t("Contar a verdade, disfarçada", "Tell the truth, in disguise", "Contar la verdad, disfrazada"), "verdade", 2)]),
+   "inventa": dict(l="retiro", f=[
+     (J, t("Paris. Primavera. Ela me prendeu por roubar um croissant. Foi amor à primeira algema.", "Paris. Springtime. She arrested me for stealing a croissant. It was love at first handcuff.", "París. Primavera. Me detuvo por robar un cruasán. Fue amor a primera esposa.")),
+     (N, t("Os outros casais riem. A doutora anota alguma coisa. Você chuta o tornozelo dele por baixo da mesa. Ele nem pisca.", "The other couples laugh. The doctor writes something down. You kick his ankle under the table. He doesn't even blink.", "Las otras parejas se ríen. La doctora anota algo. Le das una patada en el tobillo por debajo de la mesa. Ni parpadea.")),
+     (JB, t("Viu? Química.", "See? Chemistry.", "¿Ves? Química.")),
+    ], ir="exercicio"),
+   "verdade": dict(l="retiro", f=[
+     (L, t("Ele apareceu no meu trabalho. Irritante, convencido, sem limite nenhum. Bagunçou tudo. E nunca mais foi embora.", "He showed up at my job. Annoying, smug, zero boundaries. Turned everything upside down. And never left.", "Apareció en mi trabajo. Irritante, creído, sin ningún límite. Lo puso todo patas arriba. Y nunca más se fue.")),
+     ("Hollis", t("E você queria que ele fosse?", "And did you want him to?", "¿Y querías que se fuera?")),
+     (L, t("No começo? Todo santo dia. Agora...", "At first? Every single day. Now...", "¿Al principio? Cada santo día. Ahora...")),
+     (N, t("Você não termina. A sala inteira espera. Do seu lado, pela primeira vez no dia, o Jane parou de sorrir. Ele tá esperando também.", "You don't finish. The whole room waits. Next to you, for the first time all day, Jane has stopped smiling. He's waiting too.", "No terminas. Toda la sala espera. A tu lado, por primera vez en todo el día, Jane ha dejado de sonreír. Él también espera.")),
+    ], ir="exercicio"),
+   "exercicio": dict(l="retiro", f=[
+     ("Hollis", t("Exercício de confiança. Ela cai pra trás, de olhos fechados. Ele segura.", "Trust exercise. She falls backward, eyes closed. He catches her.", "Ejercicio de confianza. Ella cae hacia atrás, con los ojos cerrados. Él la sujeta.")),
+     (JB, t("Eu te seguro, Lisbon. Sempre.", "I've got you, Lisbon. Always.", "Te sujeto, Lisbon. Siempre.")),
+    ], e=[(t("Cair sem olhar", "Fall without looking", "Caer sin mirar"), "cai", 1), (t("\"Eu não caio.\"", "\"I don't fall.\"", "\"Yo no caigo.\""), "recusa", 0)]),
+   "cai": dict(l="retiro", f=[
+     (N, t("Você fecha os olhos e cai. As mãos dele estão lá antes de você chegar no meio do caminho. E ficam. Um segundo a mais do que o exercício pedia. Dois.", "You close your eyes and fall. His hands are there before you're halfway down. And they stay. One second longer than the exercise called for. Two.", "Cierras los ojos y caes. Sus manos están ahí antes de que llegues a la mitad. Y se quedan. Un segundo más de lo que pedía el ejercicio. Dos.")),
+     ("Jane (no seu ouvido)", t("A doutora não piscou quando falou do lago. Quem não pisca ensaiou.", "The doctor didn't blink when she talked about the lake. People who don't blink have rehearsed.", "La doctora no parpadeó al hablar del lago. Quien no parpadea ha ensayado.")),
+     (LP, t("Ele usou o exercício pra me passar uma pista. Claro que usou. Então por que o meu coração tá desse jeito?", "He used the exercise to slip me a clue. Of course he did. So why is my heart doing this?", "Usó el ejercicio para pasarme una pista. Claro que sí. Entonces, ¿por qué el corazón me va así?")),
+    ], ir="solucao"),
+   "recusa": dict(l="retiro", f=[
+     (L, t("Eu não caio.", "I don't fall.", "Yo no caigo.")),
+     (J, t("Então caio eu.", "Then I will.", "Entonces caigo yo.")),
+     (N, t("Ele se joga pra trás sem aviso. Você segura por reflexo, os dois quase no chão, você rindo de raiva. A sala aplaude de pé.", "He throws himself backward without warning. You catch him on reflex, both of you nearly on the floor, you laughing out of sheer anger. The room gives a standing ovation.", "Se tira hacia atrás sin avisar. Lo sujetas por reflejo, los dos casi en el suelo, tú riéndote de pura rabia. La sala aplaude de pie.")),
+     ("Jane (rindo)", t("Olha só. Você me pegou. E daqui de baixo dá pra ver que a aliança da doutora deixou marca, mas ela não usa mais.", "Look at that. You caught me. And from down here I can see the doctor's ring left a mark, but she doesn't wear it anymore.", "Mira tú. Me has pillado. Y desde aquí abajo se ve que la alianza de la doctora dejó marca, pero ya no la lleva.")),
+    ], ir="solucao"),
+   "solucao": dict(l="retiro", f=[
+     (N, t("De manhã, a doutora Hollis confessa: o morto tinha descoberto que ela cobrava dos casais por sessões que nunca aconteceram.", "In the morning, Dr. Hollis confesses: the dead man had found out she was billing couples for sessions that never happened.", "Por la mañana, la doctora Hollis confiesa: el muerto había descubierto que cobraba a las parejas sesiones que nunca existieron.")),
+     (N, t("Caso fechado. Mas ainda falta uma noite no chalé. Um quarto. Uma cama. E um sofá curto demais pra um homem daquele tamanho.", "Case closed. But there's still one night left in the cabin. One room. One bed. And a couch far too short for a man that tall.", "Caso cerrado. Pero aún queda una noche en la cabaña. Una habitación. Una cama. Y un sofá demasiado corto para un hombre de ese tamaño.")),
+     (J, t("O sofá é meu. Eu tenho experiência profissional com sofá.", "The couch is mine. I have professional experience with couches.", "El sofá es mío. Tengo experiencia profesional con sofás.")),
+     (N, t("No escuro, você tira a aliança emprestada e fica olhando pra ela. Demora pra colocar na mesinha.", "In the dark, you take off the borrowed ring and stare at it. It takes you a while to put it on the nightstand.", "A oscuras, te quitas la alianza prestada y te quedas mirándola. Tardas en dejarla en la mesilla.")),
+    ], se=(4, "fimBom", "fimLeve")),
+   "fimBom": dict(l="retiro", fim=("bom", t("RECÉM-CASADOS", "NEWLYWEDS", "RECIÉN CASADOS"), t("O bilhete", "The note", "La nota"), t("De manhã, o sofá tava vazio e tinha chá na mesa. Do lado, um bilhete: \"Melhor casamento que eu já fingi. Pena que acabou. J.\" Você dobrou o papel em quatro e guardou na carteira. Ainda tá lá.", "In the morning the couch was empty and there was tea on the table. Next to it, a note: \"Best marriage I've ever faked. Shame it's over. J.\" You folded the paper in four and put it in your wallet. It's still there.", "Por la mañana el sofá estaba vacío y había té en la mesa. Al lado, una nota: \"El mejor matrimonio que he fingido. Lástima que se acabó. J.\" Doblaste el papel en cuatro y lo guardaste en la cartera. Sigue ahí."))),
+   "fimLeve": dict(l="escritorio", fim=("medio", t("DIVORCIADOS", "DIVORCED", "DIVORCIADOS"), t("Curto e intenso", "Short and intense", "Corto e intenso"), t("De volta ao CBI, o Rigsby pergunta como foi o casamento. \"Curto\", você responde. \"Intenso\", o Jane responde ao mesmo tempo. O Cho não tira o olho do livro. Mas vira a página devagar demais.", "Back at the CBI, Rigsby asks how the marriage went. \"Short,\" you answer. \"Intense,\" Jane answers at the same time. Cho doesn't look up from his book. But he turns the page way too slowly.", "De vuelta en el CBI, Rigsby pregunta qué tal el matrimonio. \"Corto\", respondes. \"Intenso\", responde Jane a la vez. Cho no levanta la vista del libro. Pero pasa la página demasiado despacio."))),
+  }),
+ dict(id="jl2", n=3, libera="2026-12-17", ponto="Lisbon",
+  titulo=t("Chá às três da manhã", "Tea at three in the morning", "Té a las tres de la mañana"),
+  resumo=t("Uma tocaia na chuva. O suspeito não aparece. A conversa vai pra onde não devia.", "A stakeout in the rain. The suspect doesn't show. The conversation goes where it shouldn't.", "Una vigilancia bajo la lluvia. El sospechoso no aparece. La conversación va adonde no debía."),
+  teaser=t("Uma tocaia, um carro apertado e a pergunta que você nunca teve coragem de fazer.", "A stakeout, a cramped car and the question you never had the nerve to ask.", "Una vigilancia, un coche estrecho y la pregunta que nunca te atreviste a hacer."),
+  nos={
+   "inicio": dict(l="chuva", f=[
+     (N, t("Tocaia numa rua vazia de Sacramento. Quatro horas sem o suspeito aparecer. A chuva não para e os vidros do carro estão embaçados de dentro pra fora.", "A stakeout on an empty Sacramento street. Four hours and no sign of the suspect. The rain won't stop and the car windows are fogged from the inside.", "Vigilancia en una calle vacía de Sacramento. Cuatro horas sin rastro del sospechoso. La lluvia no para y los cristales del coche están empañados por dentro.")),
+     (J, t("Você trouxe café, eu trouxe chá. A gente podia fingir que é um encontro.", "You brought coffee, I brought tea. We could pretend it's a date.", "Tú trajiste café, yo traje té. Podríamos fingir que es una cita.")),
+     (L, t("A gente não podia.", "We couldn't.", "No podríamos.")),
+     (J, t("A gente já tá fingindo que é uma tocaia.", "We're already pretending it's a stakeout.", "Ya estamos fingiendo que es una vigilancia.")),
+    ], e=[(t("Rir, mesmo sem querer", "Laugh, even though you don't want to", "Reírte, aunque no quieras"), "piada", 1), (t("\"Fica quieto e olha a porta.\"", "\"Be quiet and watch the door.\"", "\"Cállate y vigila la puerta.\""), "quieto", 0)]),
+   "piada": dict(l="chuva", f=[
+     (L, t("Você é impossível.", "You're impossible.", "Eres imposible.")),
+     (J, t("Você me diz isso faz anos. Tô começando a achar que é um elogio.", "You've been saying that for years. I'm starting to think it's a compliment.", "Llevas años diciéndome eso. Empiezo a pensar que es un cumplido.")),
+     (LP, t("É. É um pouco. Ele não pode saber disso nunca.", "It is. A little. He can never, ever know that.", "Lo es. Un poco. No puede saberlo jamás.")),
+    ], ir="conversa"),
+   "quieto": dict(l="chuva", f=[
+     (N, t("Silêncio. Só a chuva batendo no teto. O cheiro do chá dele misturado com o do seu café. Dez minutos depois, quem quebra o silêncio é você.", "Silence. Just the rain drumming on the roof. The smell of his tea mixed with your coffee. Ten minutes later, you're the one who breaks the silence.", "Silencio. Solo la lluvia golpeando el techo. El olor de su té mezclado con el de tu café. Diez minutos después, quien rompe el silencio eres tú.")),
+    ], ir="conversa"),
+   "conversa": dict(l="chuva", f=[
+     (L, t("Jane. Por que você ainda usa a aliança?", "Jane. Why do you still wear the ring?", "Jane. ¿Por qué sigues llevando la alianza?")),
+     (N, t("Ele demora. Gira o anel no dedo, devagar, do jeito que faz quando acha que ninguém tá vendo. Você sempre vê.", "He takes his time. He turns the ring on his finger, slowly, the way he does when he thinks nobody's looking. You always are.", "Tarda. Gira el anillo en el dedo, despacio, como hace cuando cree que nadie lo ve. Tú siempre lo ves.")),
+    ], e=[(t("Esperar. Sem pressa nenhuma.", "Wait. No rush at all.", "Esperar. Sin ninguna prisa."), "espera", 2), (t("\"Desculpa. Esquece.\"", "\"Sorry. Forget it.\"", "\"Perdona. Olvídalo.\""), "desculpa", 0)]),
+   "espera": dict(l="chuva", f=[
+     (J, t("Porque tirar seria dizer que acabou. Que elas se foram de vez. E eu ainda não sei se tenho permissão pra isso.", "Because taking it off would mean it's over. That they're really gone. And I still don't know if I'm allowed that.", "Porque quitármela sería decir que se acabó. Que se fueron de verdad. Y todavía no sé si tengo permiso para eso.")),
+     (J, t("Ainda.", "Yet.", "Todavía.")),
+     (LP, t("Ainda. Ele disse ainda.", "Yet. He said yet.", "Todavía. Ha dicho todavía.")),
+     (N, t("Ele vira o rosto pra você. Os olhos dele tão molhados e ele não esconde. A distância entre os bancos parece bem menor do que uma hora atrás.", "He turns to face you. His eyes are wet and he doesn't hide it. The space between the seats feels a lot smaller than it did an hour ago.", "Gira la cara hacia ti. Tiene los ojos húmedos y no lo esconde. La distancia entre los asientos parece mucho menor que hace una hora.")),
+     (N, t("Você não diz nada. Só encosta a mão no braço dele. Ele cobre a sua mão com a dele.", "You don't say anything. You just rest your hand on his arm. He covers it with his.", "No dices nada. Solo le apoyas la mano en el brazo. Él la cubre con la suya.")),
+    ], ir="interrompe"),
+   "desculpa": dict(l="chuva", f=[
+     (L, t("Desculpa. Não é da minha conta. Esquece.", "Sorry. It's none of my business. Forget it.", "Perdona. No es asunto mío. Olvídalo.")),
+     (J, t("Não. Tudo bem. Um dia eu te conto, Lisbon. Prometo. Você vai ser a primeira.", "No. It's okay. Someday I'll tell you, Lisbon. I promise. You'll be the first.", "No. No pasa nada. Un día te lo cuento, Lisbon. Te lo prometo. Serás la primera.")),
+    ], ir="interrompe"),
+   "interrompe": dict(l="chuva", f=[
+     (N, t("Uma luz acende no prédio da frente. O suspeito sai pela porta lateral, de capuz.", "A light comes on in the building across the street. The suspect slips out the side door, hood up.", "Se enciende una luz en el edificio de enfrente. El sospechoso sale por la puerta lateral, con capucha.")),
+     (L, t("É ele. Vamos.", "That's him. Let's go.", "Es él. Vamos.")),
+     (J, t("Claro. Bem na hora.", "Of course. Right on time.", "Claro. Justo a tiempo.")),
+    ], se=(5, "fimBom", "fimLeve")),
+   "fimBom": dict(l="amanhecer", fim=("bom", t("QUASE", "ALMOST", "CASI"), t("Três linhas no relatório", "Three lines in the report", "Tres líneas en el informe"), t("O suspeito foi preso antes do sol nascer. No relatório, a tocaia ocupa três linhas. Na sua memória, ocupa a noite inteira. A mão dele em cima da sua. O \"ainda\".", "The suspect was arrested before sunrise. In the report, the stakeout takes up three lines. In your memory, it takes up the whole night. His hand over yours. That \"yet.\"", "El sospechoso fue detenido antes del amanecer. En el informe, la vigilancia ocupa tres líneas. En tu memoria, ocupa la noche entera. Su mano sobre la tuya. Ese \"todavía\"."))),
+   "fimLeve": dict(l="escritorio", fim=("medio", t("SÓ UMA TOCAIA", "JUST A STAKEOUT", "SOLO UNA VIGILANCIA"), t("Só uma tocaia", "Just a stakeout", "Solo una vigilancia"), t("O suspeito foi preso. O Jane dormiu no sofá do CBI, como sempre. Você ficou olhando a aliança no dedo dele por muito mais tempo do que devia.", "The suspect was arrested. Jane slept on the CBI couch, as always. You kept looking at the ring on his finger for much longer than you should have.", "El sospechoso fue detenido. Jane durmió en el sofá del CBI, como siempre. Tú te quedaste mirando la alianza de su dedo mucho más tiempo del debido."))),
+  }),
+]
+
+def js(s): return json.dumps(s, ensure_ascii=False)
+
+def ts_cap(c) -> str:
+    linhas = [f'  {{\n    id: "{c["id"]}", n: {c["n"]}, arco: true, libera: "{c["libera"]}", titulo: {js(c["titulo"][0])}, ponto: "{c["ponto"]}",',
+              f'    resumo: {js(c["resumo"][0])},' + (f' teaser: {js(c["teaser"][0])},' if "teaser" in c else "") + ' pistas: {},', '    nos: {']
+    for k, n in c["nos"].items():
+        p = [f'l: "{n["l"]}"']
+        if "f" in n: p.append("f: [" + ", ".join(f"[{js(q)}, {js(x[0])}]" for q, x in n["f"]) + "]")
+        if "e" in n: p.append("e: [" + ", ".join("{ t: " + js(x[0]) + f', ir: "{ir}"' + (f", v: {v}" if v else "") + " }" for x, ir, v in n["e"]) + "]")
+        if "ir" in n: p.append(f'ir: "{n["ir"]}"')
+        if "se" in n: v, a, b = n["se"]; p.append(f'se: {{ vinc: {v}, sim: "{a}", nao: "{b}" }}')
+        if "fim" in n: tp, selo, tt, x = n["fim"]; p.append(f'fim: {{ tipo: "{tp}", selo: {js(selo[0])}, t: {js(tt[0])}, x: {js(x[0])} }}')
+        linhas.append(f"      {k}: {{ " + ", ".join(p) + " },")
+    linhas += ["    },", "  },"]
+    return "\n".join(linhas)
+
+def triplas(c):
+    out = [c["titulo"], c["resumo"]] + ([c["teaser"]] if "teaser" in c else [])
+    for n in c["nos"].values():
+        out += [x for _, x in n.get("f", [])] + [x for x, _, _ in n.get("e", [])]
+        if "fim" in n: out += list(n["fim"][1:])
+    return out
+
+if __name__ == "__main__":
+    arq = RAIZ / "src/modos/arco.ts"; s = arq.read_text(encoding="utf-8")
+    ini = s.index('  {\n    id: "jl1"'); fim = s.index('  {\n    id: "jlcama"')
+    s = s[:ini] + "\n".join(ts_cap(c) for c in CAPS) + "\n" + s[fim:]
+    arq.write_text(s, encoding="utf-8")
+    vistos, lote = set(), []
+    for c in CAPS:
+        for tr in triplas(c):
+            if tr[0] not in vistos: vistos.add(tr[0]); lote.append(tr)
+    falantes = {("Jane (no seu ouvido)",): ("Jane (in your ear)", "Jane (al oído)")}
+    (RAIZ / "i18n/lotes/10_arco_novo.py").write_text("# gerado por ferramentas/arco_novo.py\nT = " + json.dumps([list(x) for x in lote], ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
+    print(len(lote), "textos")

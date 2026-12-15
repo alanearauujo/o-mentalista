@@ -90,7 +90,7 @@ function irPara(id: string) {
   if (!HS) return; HS.no = id; const no = HS.cap.nos[id];
   $("hsCena").className = "hcena l-" + no.l; arteHistoria(no.l); $("hsEsc").innerHTML = ""; $("hsFim").hidden = true; $("hsCaixa").hidden = false;
   const av = $("hsAv"); av.hidden = !HS.cap.avatar;
-  if (HS.cap.avatar) { av.innerHTML = avatarSVG(avatarCodigo(), no.ex); av.classList.remove("entra"); void av.offsetWidth; av.classList.add("entra"); }
+  if (HS.cap.avatar) { const nova = (HS as any).avLugar !== no.l; (HS as any).avLugar = no.l; av.innerHTML = avatarCorpo(avatarCodigo(), no.ex); if (nova) { av.classList.remove("entra"); void av.offsetWidth; av.classList.add("entra"); } }
   if (no.fim) return fimCapitulo(no);
   HS.fila = [...(no.f || [])]; proxFala(); hudHist();
 }
@@ -180,3 +180,4 @@ document.addEventListener("keydown", e => {
   const n = +e.key; if (n >= 1 && n <= 4) { const b = $("hsEsc").children[n - 1] as HTMLElement; if (b) b.click(); }
 });
 ACH.push(["hist1", "Primeiro capítulo", "Termine um capítulo do modo história"], ["histall", "Temporada completa", "Termine todos os capítulos"], ["histfins", "Todos os caminhos", "Veja todos os finais de um capítulo"]);
+$("hsAv").addEventListener("animationend", (e: AnimationEvent) => { if (e.target === $("hsAv")) $("hsAv").classList.remove("entra", "pula"); });

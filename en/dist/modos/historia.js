@@ -100,10 +100,14 @@ function irPara(id) {
     const av = $("hsAv");
     av.hidden = !HS.cap.avatar;
     if (HS.cap.avatar) {
-        av.innerHTML = avatarSVG(avatarCodigo(), no.ex);
-        av.classList.remove("entra");
-        void av.offsetWidth;
-        av.classList.add("entra");
+        const nova = HS.avLugar !== no.l;
+        HS.avLugar = no.l;
+        av.innerHTML = avatarCorpo(avatarCodigo(), no.ex);
+        if (nova) {
+            av.classList.remove("entra");
+            void av.offsetWidth;
+            av.classList.add("entra");
+        }
     }
     if (no.fim)
         return fimCapitulo(no);
@@ -310,3 +314,5 @@ document.addEventListener("keydown", e => {
     }
 });
 ACH.push(["hist1", "First chapter", "Finish a story mode chapter"], ["histall", "Full season", "Finish every chapter"], ["histfins", "Every path", "See every ending of a chapter"]);
+$("hsAv").addEventListener("animationend", (e) => { if (e.target === $("hsAv"))
+    $("hsAv").classList.remove("entra", "pula"); });
