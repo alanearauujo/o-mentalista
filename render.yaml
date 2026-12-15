@@ -5,7 +5,7 @@ services:
   - type: web
     name: mentalist4fun
     runtime: static
-    buildCommand: mkdir -p _site && cp -r index.html config.js css dist wasm icones manifest.webmanifest sw.js _site/
+    buildCommand: mkdir -p _site && cp -r index.html config.js css dist wasm icones manifest.webmanifest sw.js en es _site/
     staticPublishPath: ./_site
     headers:
       # a página e o service worker sempre conferem se há versão nova

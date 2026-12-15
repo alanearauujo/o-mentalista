@@ -1,0 +1,468 @@
+"use strict";
+/* ===== Arco Jane & Lisbon: slow burn em capítulos liberados por data =====
+   Cada escolha pode mudar o VÍNCULO entre os dois, que vale de um capítulo para o
+   outro. Os finais de cada capítulo dependem do vínculo acumulado.
+   Para publicar uma atualização: escreva um capítulo novo em ARCO com a data em
+   "libera". Antes da data, ele aparece trancado, com contagem regressiva e teaser. */
+const VINCULO_MAX = 39;
+const VINC_INEVITAVEL = 26;
+const ARCO = [
+    {
+        id: "jl1", n: 1, arco: true, libera: "2026-12-15", titulo: "A pony in the parking lot", ponto: "Lisbon",
+        resumo: "It's Lisbon's birthday, and she made sure nobody knew.", pistas: {},
+        nos: {
+            inicio: { l: "escritorio", f: [["Narrator", "CBI, end of the workday. It's your birthday, and you made sure nobody knew."], ["Lisbon (thinking)", "Another year. Another stack of reports. Perfect."], ["Jane", "Lisbon, got a minute? Something in the parking lot needs your attention."], ["Lisbon", "If it's another suspect locked in my car, Jane..."]], e: [{ t: "Go to the parking lot", ir: "estac" }, { t: "Say you're busy", ir: "ocupada" }] },
+            ocupada: { l: "escritorio", f: [["Lisbon", "I'm busy."], ["Jane", "You're pretending to be busy. It's different. You've been turning the same page for ten minutes."], ["Lisbon", "...Cinco minutos."]], ir: "estac" },
+            estac: { l: "estacionamento", f: [["Narrator", "In the middle of the parking lot, tied to a post, a white pony is munching the grass in the planter."], ["Lisbon", "Jane. That's a horse."], ["Jane", "It's a pony. You told me once that you asked for a pony every birthday as a kid. And never got one."]], e: [{ t: "Laugh, despite everything", ir: "riso", v: 1 }, { t: "Point out that animals aren't allowed in the parking lot", ir: "regra" }, { t: "Ask how he remembered that", ir: "sabia", v: 2 }] },
+            riso: { l: "estacionamento", f: [["Narrator", "You laugh. Not the polite office laugh: the other one, the one nobody at the CBI has heard yet."], ["Jane", "There. That's all I wanted."]], ir: "fim" },
+            regra: { l: "estacionamento", f: [["Lisbon", "That breaks about four regulations."], ["Jane", "Five. I counted on the way."], ["Lisbon (thinking)", "He remembered. Something I said once, years ago, almost by accident."]], ir: "fim" },
+            sabia: { l: "estacionamento", f: [["Lisbon", "I told you that one single time. In a car, at two in the morning, half asleep."], ["Jane", "I pay attention, Lisbon. Especially to you."], ["Narrator", "He says it like he's commenting on the weather. You spend the rest of the night thinking about it."]], ir: "fim" },
+            fim: { l: "estacionamento", se: { vinc: 2, sim: "fimBom", nao: "fimLeve" } },
+            fimBom: { l: "estacionamento", fim: { tipo: "bom", selo: "KEPT", t: "The photo on the monitor", x: "The pony was returned the next day, with an apology note for the janitor. Its photo, though, stayed taped to the corner of your monitor. Jane noticed. He didn't say anything. He smiled." } },
+            fimLeve: { l: "escritorio", fim: { tipo: "medio", selo: "FILED", t: "Regulations and ponies", x: "The pony was returned and you wrote a two-page report on animals on state property. Jane read the whole thing, laughing. So did you, later, alone." } },
+        },
+    },
+    {
+        id: "jlcasados", n: 2, arco: true, libera: "2026-12-16", titulo: "Married for a weekend", ponto: "Lisbon",
+        resumo: "A husband dies at a retreat for couples in crisis. Only married couples get in. That leaves the boss and the consultant.",
+        teaser: "A couples' retreat, a fake ring and a therapist who asks too many questions.", pistas: {},
+        nos: {
+            inicio: { l: "escritorio", f: [["Narrator", "Lake Tahoe. A man turned up drowned at the Harmony Retreat, a pricey place where couples in crisis go to try to save themselves."], ["Lisbon", "The retreat only takes couples. Rigsby and Van Pelt are... busy with another case."], ["Cho", "I'm not marrying him, boss."], ["Jane", "Nobody asked you, Cho. Lisbon, looks like it's us. I've always wanted a honeymoon with a homicide investigation."]], e: [{ t: "Agree, but with rules", ir: "regras", v: 1 }, { t: "Agree without arguing, to get it over with", ir: "logo" }] },
+            regras: { l: "escritorio", f: [["Lisbon", "Rule one: no pet names. Rule two: you only touch me if someone's watching. Rule three: no hypnosis."], ["Jane", "I agree to all of it."], ["Lisbon (thinking)", "He agreed too fast. He never agrees fast."]], ir: "chegada" },
+            logo: { l: "escritorio", f: [["Lisbon", "Fine. It's work."], ["Jane", "Sure. Work. I'll get the rings."], ["Lisbon", "You have rings?"], ["Jane", "I have many things, Lisbon."]], ir: "chegada" },
+            chegada: { l: "retiro", f: [["Narrator", "A log cabin, a fire going, the smell of pine. The therapist, Dr. Hollis, smiles too much."], ["Hollis", "First things first: how did you two meet?"]], e: [{ t: "Let Jane make up a story", ir: "inventa" }, { t: "Tell the truth, in disguise", ir: "verdade", v: 2 }] },
+            inventa: { l: "retiro", f: [["Jane", "Paris, springtime. She arrested me for stealing a croissant. It was love at first handcuff."], ["Narrator", "The other couples laugh. Dr. Hollis writes something down. You kick his ankle under the table."], ["Jane (quietly)", "See? Chemistry."]], ir: "exercicio" },
+            verdade: { l: "retiro", f: [["Lisbon", "He showed up at my job. Annoying, smug, no boundaries at all. And he never left."], ["Hollis", "And did you want him to?"], ["Lisbon", "At first, every day."], ["Narrator", "You don't finish the sentence. Jane, beside you, stops smiling for the first time all day."]], ir: "exercicio" },
+            exercicio: { l: "retiro", f: [["Hollis", "Trust exercise. She falls backward, eyes closed. He catches her."], ["Jane (quietly)", "I'll catch you, Lisbon. I promise."]], e: [{ t: "Fall without looking", ir: "cai", v: 1 }, { t: "Refuse: \"I don't fall\"", ir: "recusa" }] },
+            cai: { l: "retiro", f: [["Narrator", "You fall. He catches you. And holds on one second longer than the exercise called for."], ["Jane (in your ear)", "The doctor didn't blink when she talked about the lake. People who don't blink have rehearsed."], ["Lisbon (thinking)", "He used the exercise to slip me a clue. Of course he did. So why won't my heart slow down?"]], ir: "solucao" },
+            recusa: { l: "retiro", f: [["Lisbon", "I don't fall."], ["Jane", "Then I'll fall."], ["Narrator", "He throws himself backward without warning. You catch him on reflex, both of you nearly on the floor. The whole room applauds."], ["Jane (laughing)", "Look at that. You caught me. And from down here I can see the doctor's ring left a mark, but she doesn't wear it anymore."]], ir: "solucao" },
+            solucao: { l: "retiro", f: [["Narrator", "The next morning, Dr. Hollis confesses: the dead man found out she was billing couples for sessions that never happened."], ["Narrator", "The retreat closes. But there's still one night left in the cabin. One room. One bed. One couch that's too short."], ["Jane", "The couch is mine. I have professional experience with couches."]], se: { vinc: 4, sim: "fimBom", nao: "fimLeve" } },
+            fimBom: { l: "retiro", fim: { tipo: "bom", selo: "RECÉM-CASADOS", t: "The note", x: "In the morning the couch was empty and there was tea on the table. Next to it, a note: \"Best marriage I've ever faked. J.\" You folded the paper in four and put it in your wallet. You're not quite sure why." } },
+            fimLeve: { l: "escritorio", fim: { tipo: "medio", selo: "DIVORCED", t: "Short and intense", x: "Back at the CBI, Rigsby asks how the marriage went. \"Short,\" you answer. \"Intense,\" Jane answers at the same time. Cho doesn't look up from his book, but he turns the page much too slowly." } },
+        },
+    },
+    {
+        id: "jl2", n: 3, arco: true, libera: "2026-12-17", titulo: "Tea at three in the morning", ponto: "Lisbon",
+        resumo: "A stakeout in the rain. The suspect doesn't show. The conversation goes where it shouldn't.", teaser: "A stakeout, a cramped car and a question you never had the nerve to ask.", pistas: {},
+        nos: {
+            inicio: { l: "chuva", f: [["Narrator", "A stakeout on an empty Sacramento street. The suspect hasn't shown in four hours, and the rain won't stop."], ["Jane", "You brought coffee, I brought tea. We could pretend it's a date."], ["Lisbon", "We couldn't."], ["Jane", "We're already pretending it's a stakeout."]], e: [{ t: "Laugh at the joke", ir: "piada", v: 1 }, { t: "Tell him to be quiet and watch the door", ir: "quieto" }] },
+            piada: { l: "chuva", f: [["Lisbon", "You're impossible."], ["Jane", "You've been telling me that for years. I'm starting to think it's a compliment."]], ir: "conversa" },
+            quieto: { l: "chuva", f: [["Narrator", "Silence. Just the rain on the car roof. Ten minutes later, you're the one who speaks first."]], ir: "conversa" },
+            conversa: { l: "chuva", f: [["Lisbon", "Why do you still wear the ring, Jane?"], ["Narrator", "He takes a while to answer. He turns the ring on his finger, slowly."]], e: [{ t: "Wait for the answer, no rush", ir: "espera", v: 2 }, { t: "Apologize and change the subject", ir: "desculpa" }] },
+            espera: { l: "chuva", f: [["Jane", "Because taking it off would mean it's over. And I don't know if I'm allowed that. Yet."], ["Lisbon (thinking)", "Yet. He said yet."], ["Narrator", "He turns to face you. The space between the seats seems smaller than it was an hour ago."]], ir: "interrompe" },
+            desculpa: { l: "chuva", f: [["Lisbon", "Sorry. It's none of my business."], ["Jane", "It's fine. Someday I'll tell you. I promise."]], ir: "interrompe" },
+            interrompe: { l: "chuva", f: [["Narrator", "A light comes on in the building across the street. The suspect comes out the side door."], ["Lisbon", "That's him. Let's go."], ["Jane", "Of course. Right on time."]], se: { vinc: 5, sim: "fimBom", nao: "fimLeve" } },
+            fimBom: { l: "amanhecer", fim: { tipo: "bom", selo: "ALMOST", t: "Three lines in the report", x: "The suspect was arrested before dawn. In the report, the stakeout takes up three lines. In your memory, it takes up a lot more." } },
+            fimLeve: { l: "escritorio", fim: { tipo: "medio", selo: "JUST A STAKEOUT", t: "Just a stakeout", x: "The suspect was arrested. Jane slept on the CBI couch, as always. You kept looking at his ring longer than you should have." } },
+        },
+    },
+    {
+        id: "jlcama", n: 4, arco: true, libera: "2026-12-19", titulo: "Only one bed", ponto: "Jane",
+        resumo: "A blizzard closes the mountain road. The only open motel has one room left.",
+        teaser: "Snow, a mountain motel and a room with only one bed.", pistas: {},
+        nos: {
+            inicio: { l: "motel", f: [["Narrator", "Sierra Nevada, eleven at night. The blizzard closed the road back to Sacramento. The Blue Pine motel has one vacancy."], ["Desk clerk", "One room. One double bed. It's the last one."], ["Lisbon", "I'll sleep in the car."], ["Jane (thinking)", "It's twenty-five degrees out. She's going to sleep in the car out of pure stubbornness. And she'll manage it."]], e: [{ t: "Offer to take the floor", ir: "chao", v: 1 }, { t: "Joke about sharing", ir: "piada" }, { t: "Go sleep in the car yourself", ir: "carro", v: 1 }] },
+            chao: { l: "motel", f: [["Jane", "I'll take the floor. You get the bed. It's my early Christmas present."], ["Lisbon", "You'll complain about your back tomorrow."], ["Jane", "I will. A lot. It's part of the present."]], ir: "quarto" },
+            piada: { l: "motel", f: [["Jane", "We could share. I promise to stay on my side. I don't even move in my sleep. I don't even sleep."], ["Narrator", "She throws the key at your chest hard enough to hurt."], ["Lisbon", "You're on the floor."]], ir: "quarto" },
+            carro: { l: "motel", f: [["Narrator", "You go to the car. It lasts twenty minutes. A knock on the fogged-up window."], ["Lisbon", "Get inside, idiot. You're blue."], ["Jane", "Is it a nice blue, at least?"], ["Lisbon", "Get in."]], ir: "quarto" },
+            quarto: { l: "motel", f: [["Narrator", "In the end, both of you in the bed, because the floor is concrete. She builds a wall of pillows down the middle. With engineering."], ["Lisbon", "This is the border. Cross it, you get shot."], ["Narrator", "Lights out. Snow against the window. A long while later, her voice in the dark."], ["Lisbon", "Jane. Do you sleep? Really, I mean."]], e: [{ t: "Tell the truth", ir: "verdade", v: 2 }, { t: "Deflect with a carnival story", ir: "historia" }] },
+            verdade: { l: "motel", f: [["Jane", "Not much. Since my family... the silence is too loud. I lie there listening."], ["Jane", "The only nights I really sleep are on the CBI couch. There's the sound of people. There's you typing in your office, swearing at the printer."], ["Narrator", "She doesn't answer. But over the wall, a hand appears. Just the hand, open, waiting."]], ir: "manha" },
+            historia: { l: "motel", f: [["Jane", "At the carnival there was a bearded lady who snored so loud the lion complained. Once the lion ran away just to get some sleep."], ["Narrator", "She laughs in the dark. Laughs again. Then her breathing slows. She's asleep."], ["Jane (thinking)", "I stay awake watching the snow fall. It's not bad. It's the first sleepless night I don't want to escape."]], ir: "manha" },
+            manha: { l: "amanhecer", f: [["Narrator", "Morning. Sun on the snow. The wall of pillows is entirely on the floor. Nobody knows who knocked it down. They both know."]], e: [{ t: "Pretend you didn't see", ir: "finge", v: 1 }, { t: "Comment on the fallen wall", ir: "comenta" }] },
+            finge: { l: "amanhecer", f: [["Jane", "Coffee? I mean, tea for me, coffee for you. I'll see if the machine in the lobby works."], ["Lisbon (relieved)", "Sure."]], se: { vinc: 8, sim: "fimBom", nao: "fimLeve" } },
+            comenta: { l: "amanhecer", f: [["Jane", "The border fell during the night. I demand an investigation."], ["Lisbon", "One more word and you're walking home."]], se: { vinc: 8, sim: "fimBom", nao: "fimLeve" } },
+            fimBom: { l: "amanhecer", fim: { tipo: "bom", selo: "SIX HOURS", t: "He slept", x: "Six hours straight. It had been years. He doesn't tell her. In the car on the way back, she smiles at the road and doesn't say anything either. She knows." } },
+            fimLeve: { l: "chuva", fim: { tipo: "medio", selo: "SNOW", t: "A quiet drive back", x: "The road reopens at noon. You drive back in silence. Somewhere in the mountains, she takes off her scarf and puts it around your neck without a word." } },
+        },
+    },
+    {
+        id: "jl3", n: 5, arco: true, libera: "2026-12-20", titulo: "Keeping watch", ponto: "Jane",
+        resumo: "A raid goes wrong and Lisbon ends up in the hospital. This time, Jane is the one who doesn't know what to do.", teaser: "A grazing shot. A hospital corridor. Jane, with no tricks up his sleeve.", pistas: {},
+        nos: {
+            inicio: { l: "escritorio", f: [["Narrator", "A raid on a warehouse in West Sacramento. Lisbon goes in first, as always."], ["Cho", "Shots fired! Lisbon's hit!"]], ir: "hosp" },
+            hosp: { l: "hospital", f: [["Narrator", "Mercy Hospital, eleven at night. Her arm is bandaged. Nothing serious, the doctor said. Jane didn't hear half of what the doctor said."], ["Lisbon", "Stop looking at me like that. It just grazed me."], ["Jane", "You went in before backup."]], e: [{ t: "Argue with her", ir: "briga" }, { t: "Sit in silence by the bed", ir: "silencio", v: 1 }, { t: "Admit you were scared", ir: "medo", v: 2 }] },
+            briga: { l: "hospital", f: [["Jane", "You could have died over a second-rate dealer."], ["Lisbon", "It's my job, Jane. You don't get to tell me what to do."], ["Narrator", "He leaves the room. Five minutes later he comes back with two cups of tea."]], ir: "depois" },
+            silencio: { l: "hospital", f: [["Narrator", "He sits in the chair by the bed and says nothing for a long while. Neither does she. It's strangely comfortable."]], ir: "depois" },
+            medo: { l: "hospital", f: [["Jane", "I was scared, Teresa."], ["Narrator", "It's the first time in a long time he's called her by her first name. She notices. So does he."], ["Lisbon", "I'm fine. Promise me you won't do anything crazy over this."], ["Jane", "I don't make promises I can't keep."]], ir: "depois" },
+            depois: { l: "hospital", f: [["Narrator", "It's past midnight. The nurse says visiting hours are over."]], e: [{ t: "Jane leaves", ir: "embora" }, { t: "Jane talks the nurse into letting him stay", ir: "fica", v: 1 }] },
+            embora: { l: "hospital", f: [["Narrator", "He goes. At the door, he stops, turns and says:"], ["Jane", "Good night, Lisbon."], ["Narrator", "As if it meant more than good night."]], ir: "final" },
+            fica: { l: "hospital", f: [["Narrator", "Nobody knows what he told the nurse. He sleeps in the armchair, in his suit, head drooping onto his shoulder."], ["Lisbon (thinking)", "He's going to wake up with a stiff neck. I'm not going to wake him."]], ir: "final" },
+            final: { l: "hospital", se: { vinc: 10, sim: "fimBom", nao: "fimLeve" } },
+            fimBom: { l: "amanhecer", fim: { tipo: "bom", selo: "ON WATCH", t: "Coffee for three", x: "Cho showed up in the morning with coffee. He found Jane asleep in the armchair and Lisbon pretending to read a report. Cho said nothing. Cho never says anything. But he smiled, which is rare." } },
+            fimLeve: { l: "escritorio", fim: { tipo: "medio", selo: "MESSAGE", t: "A note on the desk", x: "Lisbon was discharged the next day. On her desk there was a box of tea and a note: \"Next time, wait for backup. J.\"" } },
+        },
+    },
+    {
+        id: "jlirmaos", n: 6, arco: true, libera: "2026-12-22", titulo: "The little brother", ponto: "Lisbon",
+        resumo: "Tommy shows up at the CBI with his daughter, days before Christmas. Lisbon is sure he's in trouble.",
+        teaser: "A brother, a curious niece and a question Jane answers when he thinks Lisbon isn't listening.", pistas: {},
+        nos: {
+            inicio: { l: "escritorio", f: [["Narrator", "Three days to Christmas. The elevator opens and out comes Tommy Lisbon, in a leather jacket, with fourteen-year-old Annie behind him."], ["Tommy", "Hey, sis. Surprise."], ["Lisbon (thinking)", "Tommy doesn't do surprises. Tommy does trouble."], ["Jane", "You must be the brother. I'm Jane. She talks about you a lot."], ["Lisbon", "I never talk about him."], ["Jane", "Exactly."]], e: [{ t: "Hug your brother", ir: "abraco" }, { t: "Ask right away what the problem is", ir: "problema" }] },
+            abraco: { l: "escritorio", f: [["Narrator", "He's been taller than you for twenty years, and still you manage to hug him like he's little."]], ir: "conversa" },
+            problema: { l: "escritorio", f: [["Lisbon", "How much do you owe, and to who?"], ["Tommy", "See, Annie? I told you she'd say that."], ["Annie", "You said she'd say it before hello."]], ir: "conversa" },
+            conversa: { l: "lanchonete", f: [["Narrator", "The diner on the corner. You step out to take a call. When you come back, Tommy is telling Jane everything."], ["Tommy", "She was twelve and made pancakes for three boys before school. Cut our hair. Signed our report cards better than our dad."], ["Jane", "And were the pancakes good?"], ["Tommy", "Terrible. We ate every one."]], e: [{ t: "Get mad that he told", ir: "brava" }, { t: "Laugh along", ir: "riso", v: 1 }] },
+            brava: { l: "lanchonete", f: [["Lisbon", "Tommy, enough."], ["Jane", "Sorry, my fault, I asked. I always ask."], ["Lisbon (thinking)", "He didn't ask. He listened. It's different, and it's worse."]], ir: "annie" },
+            riso: { l: "lanchonete", f: [["Lisbon", "The pancakes were great, you ingrate."], ["Tommy", "They were cement with syrup."], ["Narrator", "You laugh. It's been a long time since you laughed with him. Jane looks at you like someone discovering a new room in a house he thought he knew."]], ir: "annie" },
+            annie: { l: "lanchonete", f: [["Narrator", "You go to the counter for milkshakes. From the line, you hear Annie, with no filter at all."], ["Annie", "Are you and Aunt Teresa together?"]], e: [{ t: "Rush back and interrupt", ir: "interrompe" }, { t: "Stay quiet behind the jukebox and listen", ir: "escuta", v: 2 }] },
+            interrompe: { l: "lanchonete", f: [["Lisbon", "Milkshakes! Chocolate for everyone!"], ["Narrator", "Jane winks at you. Annie rolls her eyes. You'll never know what he was going to say. That's going to bother you all night."]], ir: "despedida" },
+            escuta: { l: "lanchonete", f: [["Jane", "Your aunt is the bravest person I know. I'm not good enough for her yet."], ["Annie", "Yet?"], ["Jane", "Don't tell her I said yet."], ["Narrator", "Behind the jukebox, holding three milkshakes, you forget to breathe for a moment."]], ir: "despedida" },
+            despedida: { l: "noite", f: [["Narrator", "In the end, Tommy didn't owe anyone money. He just missed you. Jane had read that in the first minute and said nothing, so you'd find out on your own."], ["Tommy (to Jane)", "Take care of her, okay?"]], e: [{ t: "\"I take care of myself.\"", ir: "sozinha" }, { t: "Say nothing, just look at Jane", ir: "olha", v: 1 }] },
+            sozinha: { l: "noite", f: [["Lisbon", "I take care of myself, Tommy."], ["Tommy", "I know, sis. That's the problem."]], se: { vinc: 12, sim: "fimBom", nao: "fimLeve" } },
+            olha: { l: "noite", f: [["Narrator", "You don't answer. You look at Jane. He looks back and nods, serious, like someone signing a contract."]], se: { vinc: 12, sim: "fimBom", nao: "fimLeve" } },
+            fimBom: { l: "escritorio", fim: { tipo: "bom", selo: "FAMILY", t: "Aunt Teresa and Patrick", x: "A week later a Christmas card arrives from Annie, addressed to \"Aunt Teresa and Patrick.\" You leave it on your desk. Jane notices the order of the names, and that you didn't cross either one out." } },
+            fimLeve: { l: "noite", fim: { tipo: "medio", selo: "VISIT", t: "A phone call", x: "After they leave, you call your other two brothers for the first time in a year. Jane stays outside your office, pretending not to listen, so you don't have to pretend you're not crying." } },
+        },
+    },
+    {
+        id: "jl4", n: 7, arco: true, libera: "2026-12-24", titulo: "Under the mistletoe", ponto: "Lisbon",
+        resumo: "The CBI holiday party. Lights, bad punch and a sprig of mistletoe in the wrong place.", teaser: "Christmas special. Someone hung mistletoe right over the punch table.", pistas: {},
+        nos: {
+            inicio: { l: "festa", f: [["Narrator", "The CBI holiday party. Blinking lights, bad punch, Rigsby on his third slice of pie."], ["Van Pelt", "Boss, you came! And in a dress!"], ["Lisbon", "It was the only clean thing I had."], ["Rigsby", "She's lying, Grace. I know that face."]], ir: "jane" },
+            jane: { l: "festa", f: [["Narrator", "Jane appears with two cups of punch and a suspicious smile."], ["Jane", "You look beautiful, Lisbon. It's not cold reading. Just an observation."]], e: [{ t: "Say thanks, awkwardly", ir: "obrig", v: 1 }, { t: "Return the compliment", ir: "elogio", v: 2 }, { t: "Ask what he's been up to", ir: "aprontou" }] },
+            obrig: { l: "festa", f: [["Lisbon", "...Obrigada."], ["Jane", "See? That didn't hurt."]], ir: "visco" },
+            elogio: { l: "festa", f: [["Lisbon", "You don't look so bad yourself, Jane."], ["Narrator", "He has no comeback. For the first time in CBI history, Patrick Jane has no comeback."]], ir: "visco" },
+            aprontou: { l: "festa", f: [["Lisbon", "What have you done?"], ["Jane", "Me? Nothing. I may have swapped the director's punch for grape juice."]], ir: "visco" },
+            visco: { l: "festa", f: [["Narrator", "Van Pelt points at the ceiling, laughing. The two of you are standing right under a sprig of mistletoe."], ["Rigsby", "Rules are rules, boss!"]], e: [{ t: "Kiss him on the cheek", ir: "rosto", v: 2 }, { t: "Step out from under the mistletoe, blushing", ir: "sair" }, { t: "Let him decide", ir: "decide", v: 1 }] },
+            rosto: { l: "festa", f: [["Narrator", "You lean in and give him a quick kiss on the cheek. The whole room applauds. Jane, for the second time tonight, has nothing to say."]], ir: "final" },
+            sair: { l: "festa", f: [["Lisbon", "Nobody's kissing anybody. Rigsby, one more word and you're working Christmas."], ["Jane (quietly)", "Coward."], ["Lisbon (quietly)", "Shut up, Jane."]], ir: "final" },
+            decide: { l: "festa", f: [["Narrator", "Jane looks at the mistletoe. Then at you. He takes your hand and kisses your fingers, like in an old movie."], ["Jane", "Merry Christmas, Teresa."]], ir: "final" },
+            final: { l: "festa", se: { vinc: 14, sim: "fimBom", nao: "fimLeve" } },
+            fimBom: { l: "festa", fim: { tipo: "bom", selo: "UNDER THE MISTLETOE", t: "The best silence of the year", x: "On the way out, he walked you to your car. You both stood in the parking lot for a while, saying nothing. It was the best silence of the year." } },
+            fimLeve: { l: "escritorio", fim: { tipo: "medio", selo: "BAD PUNCH", t: "Nobody mentioned it", x: "The party ended early, as always. The next day, nobody mentioned the mistletoe. Everybody thought about it." } },
+        },
+    },
+    {
+        id: "jlxicara", n: 8, arco: true, libera: "2026-12-27", titulo: "Pieces", ponto: "Lisbon",
+        resumo: "Jane used Lisbon as bait in a con without telling her. The case was solved. She didn't forgive him.",
+        teaser: "He solved the case. She didn't forgive him. And something breaks in the office.", pistas: {},
+        nos: {
+            inicio: { l: "escritorio", f: [["Narrator", "The art forger was arrested. Thanks to a fake tip that came from your phone. That you didn't send."], ["Cho", "Boss. It was Jane. He used your phone last night."], ["Lisbon (thinking)", "He used me as bait. Again. And, again, it worked. That's what bugs me most."]], e: [{ t: "Confront Jane in front of everyone", ir: "publico", v: -1 }, { t: "Call him into your office", ir: "sala" }] },
+            publico: { l: "escritorio", f: [["Lisbon", "Jane! Did you go through my phone?"], ["Narrator", "The whole room stops. Rigsby takes a sudden interest in a stapler. Van Pelt stares at the floor."], ["Jane", "Lisbon, can we talk about this..."], ["Lisbon", "Here. Now."]], ir: "cacos" },
+            sala: { l: "escritorio", f: [["Lisbon", "My office. Now."], ["Narrator", "He comes in with his cup in hand, like a shield. You shut the door. The blinds rattle."]], ir: "cacos" },
+            cacos: { l: "escritorio", f: [["Jane", "If I'd told you, you wouldn't have let me."], ["Lisbon", "Of course I wouldn't have! That's the whole point of telling me!"], ["Narrator", "You slam your hand on the desk. His blue cup, sitting on the edge, goes flying. The noise is small. The silence after is enormous."]], e: [{ t: "Apologize for the cup", ir: "desculpa", v: 1 }, { t: "Walk out without a word", ir: "sai", v: -1 }] },
+            desculpa: { l: "escritorio", f: [["Lisbon", "Jane, I... I'm sorry. The cup."], ["Jane", "It was just a cup."], ["Lisbon (thinking)", "It wasn't. He's been drinking tea from it for years. I know that. He knows I know."]], ir: "noite" },
+            sai: { l: "escritorio", f: [["Narrator", "You leave the office and leave Jane kneeling on the floor, carefully picking up the pieces, one by one."]], ir: "noite" },
+            noite: { l: "escritorio", f: [["Narrator", "Ten at night. The floor is empty. In the trash can by his couch, wrapped in a napkin, the blue pieces."]], e: [{ t: "Keep the pieces in your drawer", ir: "guarda", v: 2 }, { t: "Leave them where they are", ir: "lixo" }] },
+            guarda: { l: "escritorio", f: [["Narrator", "You take the napkin to your office and put it in the bottom drawer, the one that locks. You don't know what you're going to do with it. Yet."]], se: { vinc: 16, sim: "fimBom", nao: "fimLeve" } },
+            lixo: { l: "escritorio", f: [["Narrator", "You go home. In the morning the trash is empty. It wasn't the cleaners. The cleaners only come on Thursdays."]], se: { vinc: 16, sim: "fimBom", nao: "fimLeve" } },
+            fimBom: { l: "amanhecer", fim: { tipo: "bom", selo: "GLUE", t: "No tricks", x: "The next morning he apologizes with no tricks at all, for the first time. \"You're the one person I don't want to hide anything from. And the one I hide the most from.\" \"Why?\" \"Because you're the only one it matters to if you find out.\"" } },
+            fimLeve: { l: "chuva", fim: { tipo: "ruim", selo: "CRACKED", t: "Professional", x: "You work the next case in silence. Polite. Professional. It hurts more than if you'd yelled. He starts drinking tea from a paper cup, and you start hating paper cups." } },
+        },
+    },
+    {
+        id: "jldanca", n: 9, arco: true, libera: "2026-12-29", titulo: "Two steps forward, two steps back", ponto: "Jane",
+        resumo: "A charity ball, a suspect on the dance floor and an agent who swears she doesn't dance.",
+        teaser: "A gala ball. She swears she doesn't dance. He swears he'll teach her.", pistas: {},
+        nos: {
+            inicio: { l: "baile", f: [["Narrator", "A charity ball at a Sacramento hotel. Chandeliers, an orchestra, champagne. Somewhere in the ballroom, a man who may have killed his business partner."], ["Narrator", "Lisbon comes down the stairs in a dark green dress and heels, looking like she's about to arrest the heels for contempt."], ["Lisbon", "Not one word."]], e: [{ t: "Compliment the dress", ir: "elogio", v: 1 }, { t: "Compliment the gun hidden in her purse", ir: "arma" }] },
+            elogio: { l: "baile", f: [["Jane", "You look beautiful, Lisbon. It's not cold reading. It's a fact."], ["Lisbon", "I said not one word."], ["Jane", "That was seven. Sorry."], ["Jane (thinking)", "She blushed. She'll deny to her dying day that she blushed."]], ir: "pista" },
+            arma: { l: "baile", f: [["Jane", "Nice purse. About two pounds heavier than it should be. Glock?"], ["Lisbon", "Sig. And it's loaded, if you keep going."]], ir: "pista" },
+            pista: { l: "baile", f: [["Narrator", "The suspect, Gordon Ash, is on the dance floor with his partner's widow. The only way to get close without drawing attention is to dance too."], ["Lisbon", "I don't dance."], ["Jane", "Everyone dances. Some just haven't found out yet."]], e: [{ t: "Teach her slowly, counting the steps", ir: "ensina", v: 2 }, { t: "Tell her she just has to follow you", ir: "segue" }] },
+            ensina: { l: "baile", f: [["Jane", "One, two, three. One, two, three. Look at me, not your feet."], ["Narrator", "She steps on your foot three times. By the fourth song, she stops counting. By the fifth, she stops looking at her feet."], ["Jane (thinking)", "I should be reading the suspect. I'm reading her."]], ir: "suspeito" },
+            segue: { l: "baile", f: [["Jane", "Just follow me."], ["Lisbon", "I don't follow anybody."], ["Narrator", "She leads. Badly, forcefully, and in a way that works. You laugh so hard you nearly forget the suspect."]], ir: "suspeito" },
+            suspeito: { l: "baile", f: [["Narrator", "Over her shoulder, you see it: Ash holds the widow by the wrong side of her waist, the side with the scar she hides. They've known each other much longer than they say."], ["Jane (in her ear)", "They were together before the partner died. She's the motive."], ["Narrator", "The song ends. You don't let go right away."]], e: [{ t: "Let go and get back to the case", ir: "caso" }, { t: "Ask for one more song", ir: "outra", v: 1 }] },
+            caso: { l: "baile", f: [["Lisbon", "Cho, move in. Both of them."], ["Narrator", "Ash and the widow are led out the side door in cuffs. She takes off her shoes on the stairs and walks down barefoot, heels in hand."]], se: { vinc: 19, sim: "fimBom", nao: "fimLeve" } },
+            outra: { l: "baile", f: [["Jane", "One more?"], ["Narrator", "She doesn't answer. She just doesn't let go. On the radio, Cho's voice."], ["Cho", "Boss, the suspect is heading for the exit."], ["Lisbon", "Let him go."], ["Cho", "...Chefe?"], ["Lisbon", "I mean, get him! Get him! I'm coming!"]], se: { vinc: 19, sim: "fimBom", nao: "fimLeve" } },
+            fimBom: { l: "baile", fim: { tipo: "bom", selo: "ONE MORE SONG", t: "Counting steps", x: "On Monday you walk past her office and hear her humming softly, tapping her pen on the desk: one, two, three. She stops when she sees you. You pretend you didn't hear. You both know." } },
+            fimLeve: { l: "baile", fim: { tipo: "medio", selo: "SORE FEET", t: "Blisters", x: "The case closes before midnight. She complains about her blisters all week. You have a pair of hotel slippers delivered to her desk. She wears them, hidden, under the desk." } },
+        },
+    },
+    {
+        id: "jl5", n: 10, arco: true, libera: "2026-12-31", titulo: "What wasn't said", ponto: "Lisbon",
+        resumo: "New Year's Eve. The empty CBI, a rooftop and a sentence Jane has been rehearsing for years.", teaser: "New Year's special. Midnight on the CBI roof. A phone is going to ring.", pistas: {},
+        nos: {
+            inicio: { l: "escritorio", f: [["Narrator", "December 31, 11:40 p.m. The CBI is empty. Almost empty."], ["Lisbon (thinking)", "I thought I was the only one with nowhere to go."], ["Jane", "There's a better view up top. Trust me?"]], e: [{ t: "Go up to the roof", ir: "telhado" }, { t: "Say you're going home", ir: "casa", v: -1 }] },
+            casa: { l: "escritorio", f: [["Lisbon", "I'm going home, Jane. Happy New Year."], ["Narrator", "You get as far as the elevator. The doors open. You don't get in."]], ir: "telhado" },
+            telhado: { l: "telhado", f: [["Narrator", "On the roof, the whole city is waiting for midnight. Jane brought a teapot and two cups instead of champagne."], ["Jane", "I need to tell you something, Lisbon. I've been rehearsing it a long time."]], e: [{ t: "Let him talk", ir: "fala", v: 2 }, { t: "Say you already know", ir: "sabe", v: 1 }, { t: "Make a joke to escape", ir: "piada" }] },
+            fala: { l: "telhado", f: [["Jane", "For a long time I thought what kept me standing was revenge. It wasn't. It was you, pulling me back, every single day."]], ir: "fogos" },
+            sabe: { l: "telhado", f: [["Lisbon", "I know, Jane."], ["Jane", "Know what?"], ["Lisbon", "What you're going to say. You don't have to say it yet."]], ir: "fogos" },
+            piada: { l: "telhado", f: [["Lisbon", "If it's another confession about the punch, I already know."], ["Jane", "That wasn't it."], ["Narrator", "He laughs, but his eyes don't. You realize you ran from something important."]], ir: "fogos" },
+            fogos: { l: "telhado", f: [["Narrator", "Ten, nine, eight... The city counts along. He moves closer."]], e: [{ t: "Close your eyes", ir: "olhos", v: 2 }, { t: "Take his hand", ir: "mao", v: 1 }] },
+            olhos: { l: "telhado", f: [["Narrator", "Three, two... Jane's phone rings. Unknown number."]], ir: "telefone" },
+            mao: { l: "telhado", f: [["Narrator", "Your fingers meet. Three, two... Jane's phone rings. Unknown number."]], ir: "telefone" },
+            telefone: { l: "telhado", f: [["Jane", "...Alô?"], ["Narrator", "He listens for five seconds. The smile disappears. Fireworks burst over Sacramento, and he doesn't even look up."], ["Jane", "It was him. He knows where we are, Lisbon."]], se: { vinc: 21, sim: "fimBom", nao: "fimLeve" } },
+            fimBom: { l: "telhado", fim: { tipo: "bom", selo: "TO BE CONTINUED", t: "He didn't let go of your hand", x: "Neither of you got to say it. But as you ran down the stairs, he didn't let go of your hand. The next chapter arrives in January." } },
+            fimLeve: { l: "telhado", fim: { tipo: "medio", selo: "TO BE CONTINUED", t: "It stayed on the roof", x: "You both ran downstairs, each with a phone in hand. What was going to be said stayed on the roof, waiting. The next chapter arrives in January." } },
+        },
+    },
+    {
+        id: "jl6", n: 11, arco: true, libera: "2027-01-10", titulo: "Tyger, tyger", ponto: "Jane",
+        resumo: "Whoever called at midnight knows Jane's past. And knows where Lisbon lives.",
+        teaser: "Who called at midnight? And what was Jane going to say on the roof?", pistas: {},
+        nos: {
+            inicio: { l: "noite", f: [["Narrator", "January first, three a.m. You're on the CBI couch, replaying the call in your head."], ["Narrator", "The voice recited a line of William Blake: \"Tyger Tyger, burning bright, in the forests of the night.\" And then said just one thing: \"She looks pretty when she laughs.\""], ["Jane (thinking)", "She. Lisbon. He wants me to do what I always do: push her away, lie, protect her alone. It's my worst habit. He knows my worst habit."]], e: [{ t: "Tell Lisbon everything", ir: "conta", v: 2 }, { t: "Keep it from her and protect her alone", ir: "esconde", v: -2 }] },
+            conta: { l: "escritorio", f: [["Narrator", "You call at ten past three. She picks up on the first ring, as if she were awake too."], ["Lisbon", "Tell me everything. Slowly."], ["Narrator", "You tell her. She listens without interrupting. At the end, just one sentence."], ["Lisbon", "We get him together. Together, Jane."]], ir: "pista" },
+            esconde: { l: "escritorio", f: [["Narrator", "You ask Cho to watch her house in secret. At eight in the morning, she walks into the CBI with her phone in hand."], ["Lisbon", "Why did Cho's car spend the night on my street?"], ["Lisbon", "Again, Jane? After everything? Again?"]], ir: "pista" },
+            pista: { l: "escritorio", f: [["Van Pelt", "The call came from a pay phone at the Lowell Library, downtown. It's been closed for renovation for six months."], ["Jane", "Blake. There was a Blake book in my father's trailer, at the carnival. And there was a man who read that book to me. Years later, the stagehand on my show: Martin Greer. I fired him in front of everyone."], ["Lisbon", "So this is about you."], ["Jane", "Everything that's dangerous for you is about me. That's what I've never been able to fix."]], e: [{ t: "Go to the library with Lisbon", ir: "juntos", v: 1 }, { t: "Go ahead alone", ir: "sozinho" }] },
+            juntos: { l: "madrugada", f: [["Narrator", "In the car, she drives. You look at her hands on the wheel, steady."], ["Lisbon", "If you do anything crazy in there, I'll arrest you myself."], ["Jane", "That's the closest you've ever come to saying \"I care.\""], ["Lisbon", "Don't push it."]], ir: "biblioteca" },
+            sozinho: { l: "madrugada", f: [["Narrator", "You grab a cab before she notices. At the library door, a car brakes behind you."], ["Lisbon", "You don't learn. You never learn."], ["Jane", "How did you..."], ["Lisbon", "I know you, Jane. That's the part you forget."]], ir: "biblioteca" },
+            biblioteca: { l: "velas", f: [["Narrator", "Inside, candles burn among the plastic-covered shelves. In the middle of the hall, Martin Greer, older, thin, with a gun pointed at you."], ["Greer", "You made a fool of me in front of a thousand people. I lost everything. Now you'll learn what losing is."], ["Narrator", "Behind him, in the shadows, Lisbon moves without a sound. He hasn't seen her yet. You have."]], e: [{ t: "Read the man and disarm him with words", ir: "ler" }, { t: "Look at Lisbon and trust her", ir: "confia", v: 1 }] },
+            ler: { l: "velas", f: [["Jane", "Martin, your hand has been shaking for ten minutes. You don't want to shoot. You want someone to finally say sorry."], ["Jane", "I'm sorry. I was cruel. I was cruel to everyone back then."], ["Narrator", "He hesitates. It's the second Lisbon needed. She knocks the gun out of his hand with one sharp blow."]], ir: "escada" },
+            confia: { l: "velas", f: [["Narrator", "You say nothing. You just look at Lisbon over his shoulder. One look. She understands everything."], ["Narrator", "You take a step to the left. Greer follows. Lisbon comes out of the shadows on his blind side and takes him down before he can finish turning."], ["Lisbon", "Martin Greer, you're under arrest."]], ir: "escada" },
+            escada: { l: "amanhecer", f: [["Narrator", "Dawn. The two of you sitting on the library steps, waiting for the squad car. She picks a strip of plastic out of your hair."], ["Lisbon", "On the roof, you were going to say something. Before the phone."]], e: [{ t: "Finish the sentence", ir: "frase" }, { t: "\"Not yet.\"", ir: "ainda" }] },
+            frase: { l: "amanhecer", f: [["Jane", "I spent ten years thinking the only thing I had left was revenge."]], se: { vinc: 24, sim: "fimBom", nao: "fimMeio" } },
+            ainda: { l: "amanhecer", fim: { tipo: "medio", selo: "NOT YET", t: "Whole", x: "\"Not yet,\" he says. \"When I say it, I want to be whole.\" She looks at the sun rising behind the buildings. \"Then hurry up, Jane. I'm not a patient person.\" They both know that's a lie. She's the most patient person in the world. With him." } },
+            fimBom: { l: "amanhecer", fim: { tipo: "bom", selo: "ALMOST", t: "You were what was left", x: "\"I was wrong. There was you.\" She doesn't answer. She takes his hand on the cold step and doesn't let go, not when the squad car arrives, not when Cho gets out and pretends, with great effort, that he didn't see a thing." } },
+            fimMeio: { l: "amanhecer", fim: { tipo: "medio", selo: "LATER", t: "Interrupted again", x: "He opens his mouth to go on and her radio crackles: the squad car is here, and so is the press. \"Later,\" she says, standing up. \"You owe me the rest of that sentence, Jane.\" He's starting to think he always will." } },
+        },
+    },
+    {
+        id: "jl7", n: 12, arco: true, libera: "2027-01-24", titulo: "Wool socks", ponto: "?",
+        resumo: "He doesn't wear socks. She's decided to fix that.", teaser: "He doesn't wear socks. She's decided to fix that. And Cho has decided not to see anything.", pistas: {}, nos: {},
+    },
+];
+/* ----- vínculo ----- */
+function vinculoTotal() { const a = P.arco || {}; return Object.values(a).reduce((s, v) => s + (Number(v) || 0), 0); }
+function nivelVinculo(v) { return v >= VINC_INEVITAVEL ? "Inevitable" : v >= 15 ? "Almost" : v >= 6 ? "Partners" : "Colleagues"; }
+function dataBonita(d) {
+    const [a, m, dia] = d.split("-").map(Number), local = { en: "en-US", es: "es-ES" }[IDIOMA] || "pt-BR";
+    return new Date(a, m - 1, dia).toLocaleDateString(local, a !== new Date().getFullYear() ? { day: "numeric", month: "long", year: "numeric" } : { day: "numeric", month: "long" });
+}
+function faltaPara(d) {
+    const [a, m, dia] = d.split("-").map(Number), alvo = new Date(a, m - 1, dia).getTime(), ms = alvo - Date.now();
+    if (ms <= 0)
+        return "available";
+    const dd = Math.floor(ms / 864e5), hh = Math.floor(ms % 864e5 / 36e5), mm = Math.floor(ms % 36e5 / 6e4);
+    return dd ? `in ${dd}d ${hh}h` : hh ? `in ${hh}h ${mm}min` : `in ${mm}min`;
+}
+const feitoArco = (id) => (P.arco || {})[id] !== undefined;
+/* ----- momentos: cenas curtas desbloqueadas jogando os outros modos ----- */
+const MOMENTOS = [
+    { id: "sofa", t: "The couch", cond: "Play any game", ok: () => P.stats.games >= 1, f: [["Narrator", "Two a.m. Jane is asleep on the CBI's leather couch, shoes and all."], ["Lisbon (thinking)", "He's going to catch a cold."], ["Narrator", "You throw your coat over him and turn off the light. In the morning, the coat is folded on your chair, with a cup of tea beside it."]] },
+    { id: "casos", t: "He solves cases", cond: "Solve a case in the interrogation room", ok: () => Object.keys(P.inv || {}).length > 0 || P.rand > 0, f: [["Minelli", "Teresa, why does this man still work here?"], ["Lisbon", "He solves cases, sir."], ["Narrator", "On the other side of the glass, Jane gives a thumbs-up. You pretend you didn't see."]] },
+    { id: "cafe", t: "Coffee or tea", cond: "Claim the reward for a daily mission", ok: () => (P.stats.missions || 0) >= 1, f: [["Jane", "You take your coffee black because you think sugar is weakness."], ["Lisbon", "I take it black because I like it."], ["Narrator", "The next day there's a sugar packet next to your cup. You use it. You don't tell anyone."]] },
+    { id: "trinta", t: "Thirty days in charge", cond: "Stay 30 days in Lisbon in charge", ok: () => !!P.ach.lis30, f: [["Jane", "Thirty days without me getting suspended. That's a record, isn't it?"], ["Lisbon", "It is. And it's my doing."], ["Jane", "I know. Thank you."]] },
+    { id: "pistas", t: "Clue notebook", cond: "Solve a crime scene", ok: () => Object.keys(P.cenas || {}).length > 0, f: [["Narrator", "In Jane's notebook, among notes on the case, there's one line that doesn't belong."], ["Lisbon", "\"L. hates it when I touch the evidence. Touch less.\" Jane, what is this?"], ["Jane", "A personal improvement list. It's going well, don't you think?"]] },
+    { id: "moeda", t: "The coin", cond: "Win 5 rounds of Quick hands", ok: () => (P.best.shell || 0) >= 5, f: [["Jane", "Pick a cup."], ["Narrator", "You pick. The coin is there. He wasn't expecting you to get it right."], ["Jane", "Nobody ever gets it right."], ["Lisbon", "I pay attention, Jane. Especially to you."]] },
+    { id: "alianca", t: "The ring", cond: "Reach 8 bond in the arc", ok: () => vinculoTotal() >= 8, f: [["Narrator", "One ordinary morning, Jane turns his ring on his finger while reading the paper. He notices you're watching."], ["Jane", "Not yet, Lisbon."], ["Lisbon", "I didn't say anything."], ["Jane", "I know. Thank you for that too."]] },
+    { id: "fogos", t: "Midnight", cond: "Finish chapter 10 of the arc", ok: () => (P.arco || {}).jl5 !== undefined, f: [["Lisbon (thinking)", "I wish I'd heard the rest of that sentence."], ["Narrator", "On your desk, a cup of tea. On the saucer, a folded piece of paper, in his handwriting:"], ["Jane", "\"I'll finish the sentence. I promise.\""]] },
+    { id: "bilhete", t: "The note", cond: "Finish \"Married for a weekend\"", ok: () => feitoArco("jlcasados"), f: [["Narrator", "Team lunch. Lisbon opens her wallet to pay and a paper folded in four slides onto the table."], ["Jane", "Is that what I think it is?"], ["Lisbon", "It's a shopping list."], ["Jane", "In my handwriting."], ["Lisbon", "Eat your salad, Jane."]] },
+    { id: "muralha", t: "The wall", cond: "Finish \"Only one bed\"", ok: () => feitoArco("jlcama"), f: [["Narrator", "Months later, Lisbon finds a motel pillow in the drawer under the CBI couch. Pinned to it, a note."], ["Lisbon (reading)", "\"For border emergencies.\""], ["Narrator", "She should throw it away. She doesn't."]] },
+    { id: "domingo", t: "Sunday call", cond: "Finish \"The little brother\"", ok: () => feitoArco("jlirmaos"), f: [["Annie (on the phone)", "Hi, Aunt Teresa. Is Patrick there?"], ["Lisbon", "Why would Patrick be here on a Sunday?"], ["Annie", "I only asked if he's there. I didn't ask why. Interesting that you thought about why."], ["Lisbon (thinking)", "She spent one afternoon with him. One afternoon. And she already talks like him."]] },
+    { id: "cola", t: "Glue and patience", cond: "Finish \"Pieces\"", ok: () => feitoArco("jlxicara"), f: [["Narrator", "Eleven at night, her office, door locked. A magnifying glass, a tube of glue and thirty-one blue pieces spread out on a cloth."], ["Lisbon (thinking)", "Three pieces missing. I'll find them. Even if I have to go through the whole building's trash."], ["Narrator", "Outside, in the dark hallway, someone sees the light under the door and decides not to knock."]] },
+    { id: "passos", t: "One, two, three", cond: "Finish \"Two steps forward, two steps back\"", ok: () => feitoArco("jldanca"), f: [["Narrator", "The CBI elevator, just the two of them. Some background music is playing."], ["Jane", "One, two, three..."], ["Lisbon", "Don't even think about it."], ["Narrator", "She doesn't dance. But her foot keeps time until the elevator opens."]] },
+    { id: "postal", t: "The postcard", cond: "Finish the file \"The boy wonder\"", ok: () => !!P.historia?.x_menino, f: [["Jane", "When I was eleven, I read a woman just to tell her she could go see her son. I didn't charge her anything. My father didn't speak to me for a week."], ["Lisbon", "Why are you telling me this now?"], ["Jane", "Because it was the last time I used it for good, before I came to work with you."], ["Lisbon", "Then you're about thirty years behind. Better hurry."]] },
+    { id: "panquecas", t: "Pancakes", cond: "Finish the file \"The eldest\"", ok: () => !!P.historia?.x_teresa, f: [["Narrator", "The CBI kitchen, seven a.m. Smoke. Jane, in an apron, holding a frying pan with something black in it."], ["Jane", "It was supposed to be a pancake. I heard you used to make them."], ["Lisbon", "Move over. Lower heat. And wait for the bubbles, Jane. You never wait for anything."], ["Jane", "I am waiting, Lisbon. You have no idea how much."]] },
+    { id: "caixa", t: "The shoebox", cond: "Finish the file \"Two years of sand\"", ok: () => !!P.historia?.x_ilha, f: [["Narrator", "Years later, helping with a move, Jane takes a shoebox down from the top shelf. It doesn't close properly. It's full of envelopes with no return address."], ["Jane", "You kept all of them."], ["Lisbon", "Give me that."], ["Jane", "All of them, Lisbon."], ["Lisbon", "I said give me that."]] },
+    { id: "quinze", t: "Six inches", cond: "Finish the file \"The smallest in the class\"", ok: () => !!P.historia?.x_academia, f: [["Jane", "Top of your class at the academy. Who knew."], ["Lisbon", "Who told you that?"], ["Jane", "Nobody. You straighten your back every time someone taller walks into the room. You learn that early, the hard way."], ["Lisbon", "Go do some work, Jane."]] },
+    { id: "postit", t: "The sticky note", cond: "Finish the file \"The first team\"", ok: () => !!P.historia?.x_chefia, f: [["Narrator", "Under Lisbon's drawer, two sticky notes side by side. One yellowed with age. Another new, in different handwriting."], ["Lisbon (thinking)", "He went through my drawer. Again. I should be mad."], ["Narrator", "She doesn't take either one down."]] },
+    { id: "investigar", t: "Investigate", cond: "Finish the file \"The first time he saw her\"", ok: () => !!P.historia?.x_primeira, f: [["Narrator", "Lisbon finds an old notebook of Jane's left on the couch. First page: \"CBI: access obtained. Lisbon: unpredictable. Investigate.\""], ["Lisbon", "Investigate?"], ["Jane", "Still ongoing."], ["Lisbon", "It's been ten years, Jane."], ["Jane", "It's a complicated case."]] },
+];
+/* ----- falas entre os dois depois de fechar um caso, conforme o vínculo ----- */
+const FALAS = {
+    baixo: [["Lisbon", "Good work. Now go apologize to the suspect you hypnotized."], ["Jane", "Another case, Lisbon. You owe me a tea."], ["Lisbon", "Next time, warn me before you pretend to be psychic."], ["Jane", "You got stuck with the boring part of the report again. Shame."], ["Lisbon", "Don't smile like that, Jane. I'm still mad at you."]],
+    medio: [["Jane", "You saw the clue before I did. Don't tell anyone."], ["Lisbon", "Dinner? No, Jane. Burgers on the corner, which is different."], ["Jane", "We make a good team. You knock on the door, I climb in the window."], ["Lisbon", "Thanks for today. Don't get used to it."], ["Jane", "Tea? It's ready. On your desk. The way you won't admit you like it."]],
+    alto: [["Jane", "When all this is over, Lisbon, I have a question to ask you."], ["Lisbon", "You don't have to wait for me to finish the report. But I like it when you do."], ["Jane", "Case closed. Just one more to go."], ["Lisbon", "If you disappear again without telling me, I'll arrest you myself."], ["Jane", "You looked at me like that in the interrogation room. The suspect thought it was meant for him."]],
+};
+function falaJL() {
+    const v = vinculoTotal(), lista = FALAS[v >= 19 ? "alto" : v >= 6 ? "medio" : "baixo"], [q, t] = lista[Math.random() * lista.length | 0];
+    return `<div class="jlfala">${ico(q === "Jane" ? "tea" : "cross")}<p><b>${esc(q)}</b> ${esc(t)}</p></div>`;
+}
+/* ----- tela do arco no menu ----- */
+function renderArco() {
+    const v = vinculoTotal(), a = P.arco || {};
+    $("jlVinc").textContent = String(v);
+    $("jlNivel").textContent = nivelVinculo(v);
+    requestAnimationFrame(() => $("jlFio").style.width = Math.min(100, v / VINCULO_MAX * 100) + "%");
+    $("jlCaps").innerHTML = ARCO.map(c => {
+        const aberto = !c.libera || c.libera <= today(), feito = a[c.id] !== undefined, tem = !!c.nos.inicio;
+        const fins = P.historia?.[c.id] ? Object.keys(P.historia[c.id].fins).map(f => c.nos[f]?.fim?.selo).filter(Boolean) : [];
+        if (!aberto || !tem)
+            return `<div class="jlcap tranc"><span class="jln">${c.n}</span><div><b>${esc(c.titulo)}</b><small>${esc(c.teaser || c.resumo)}</small></div><span class="jlquando" data-libera="${c.libera}">${aberto ? "coming soon" : "Arrives " + faltaPara(c.libera)}</span></div>`;
+        return `<button class="jlcap ${feito ? "feito" : "novo"}" data-cap="${c.id}"><span class="jln">${c.n}</span><div><b>${esc(c.titulo)}</b><small>${esc(c.resumo)} Point of view: ${esc(c.ponto)}.</small></div><span class="jlquando">${feito ? esc(fins.join(" · ") || "Read") : "New"}</span></button>`;
+    }).join("");
+    let novos = 0;
+    P.momentos = P.momentos || {};
+    $("jlMom").innerHTML = MOMENTOS.map(m => {
+        const ok = m.ok();
+        if (ok && !P.momentos[m.id]) {
+            P.momentos[m.id] = 1;
+            novos++;
+        }
+        return ok ? `<button class="jlmom" data-m="${m.id}">${ico("tea")}<b>${esc(m.t)}</b></button>` : `<div class="jlmom tranc">${ico("lock")}<b>${esc(m.t)}</b><small>${esc(m.cond)}</small></div>`;
+    }).join("");
+    $("jlMomN").textContent = `${MOMENTOS.filter(m => m.ok()).length}/${MOMENTOS.length}`;
+    if (typeof renderExtras === "function")
+        renderExtras();
+    if (novos) {
+        save();
+        toast(novos > 1 ? `${novos} new Jane & Lisbon moments` : "New Jane & Lisbon moment unlocked");
+    }
+}
+function abrirMomento(id) {
+    const m = MOMENTOS.find(x => x.id === id);
+    const o = $("momento");
+    $("momT").textContent = m.t;
+    $("momTxt").innerHTML = m.f.map((f, i) => `<p style="animation-delay:${i * 600}ms"><b>${esc(f[0])}</b> ${esc(f[1])}</p>`).join("");
+    o.hidden = false;
+    $("momOk").focus();
+    SFX.click();
+}
+$("jlCaps").onclick = (e) => { const b = e.target.closest("button.jlcap"); if (b)
+    abrirCapitulo(b.dataset.cap); };
+$("jlMom").onclick = (e) => { const b = e.target.closest("button.jlmom"); if (b)
+    abrirMomento(b.dataset.m); };
+$("momOk").onclick = () => { $("momento").hidden = true; };
+$("momento").addEventListener("click", (e) => { if (e.target === $("momento"))
+    $("momento").hidden = true; });
+setInterval(() => { if ($("menu").hidden)
+    return; document.querySelectorAll(".jlquando[data-libera]").forEach(el => { const d = el.dataset.libera; if (d <= today())
+    renderArco();
+else
+    el.textContent = "Arrives " + faltaPara(d); }); }, 30000);
+ACH.push(["arco1", "It's begun", "Read the first Jane & Lisbon chapter"], ["arcoall", "Caught up", "Read every chapter of the arc released so far"], ["vinc12", "Inevitable", "Reach the Inevitable level between Jane and Lisbon"]);
+/* ----- cenários novos do arco ----- */
+Object.assign(LUGARES, {
+    estacionamento(c, t) {
+        ceu(c, ["#2a2a4a", "#a8606a", "#f0a868"], 520);
+        brilho(c, 1200, 500, 380, "rgba(255,180,110,A)", .45);
+        ret(c, 0, 300, 520, 220, "#3a3442");
+        for (let i = 0; i < 4; i++)
+            for (let k = 0; k < 6; k++)
+                ret(c, 30 + k * 80, 330 + i * 45, 40, 22, `rgba(255,220,150,${(i + k) % 3 ? .15 : .55})`);
+        ret(c, 0, 520, AW, 380, "#3a3438");
+        for (let x = 100; x < AW; x += 220)
+            ret(c, x, 640, 8, 160, "#d8d0b8");
+        for (const [x, cor] of [[160, "#5a2a2a"], [1260, "#2a3a5a"]]) {
+            ret(c, x, 700, 240, 70, cor);
+            poli(c, [x + 30, 700, x + 200, 700, x + 170, 650, x + 60, 650], cor);
+            circ(c, x + 50, 775, 22, "#111");
+            circ(c, x + 190, 775, 22, "#111");
+        }
+        linha(c, [980, 520, 980, 760], "#5a5a5a", 10);
+        ret(c, 960, 500, 40, 24, "#6a6a6a");
+        brilho(c, 980, 530, 160, "rgba(255,230,170,A)", .3 + .05 * Math.sin(t * 3));
+        const p = Math.sin(t * 2) * 3;
+        c.fillStyle = "#f4f0e8";
+        c.beginPath();
+        c.ellipse(760, 700 + p * .3, 90, 48, 0, 0, Math.PI * 2);
+        c.fill();
+        for (const lx of [700, 730, 795, 825])
+            ret(c, lx, 730, 14, 70, "#ece6da");
+        c.beginPath();
+        c.ellipse(850, 640 + p, 34, 52, .6, 0, Math.PI * 2);
+        c.fill();
+        c.beginPath();
+        c.ellipse(880, 600 + p, 38, 26, .2, 0, Math.PI * 2);
+        c.fill();
+        poli(c, [840, 600 + p, 830, 640 + p, 880, 600 + p], "#d8c8a8");
+        poli(c, [866, 578 + p, 872, 556 + p, 880, 580 + p], "#ece6da");
+        circ(c, 892, 596 + p, 4, "#222");
+        linha(c, [672, 690, 650, 740 + Math.sin(t * 4) * 10], "#d8c8a8", 10);
+        linha(c, [905, 615 + p, 980, 640], "#8a6a3a", 3);
+        c.save();
+        c.translate(560, 560);
+        c.rotate(-.05);
+        ret(c, 0, 0, 90, 60, "#c8161d");
+        poli(c, [45, 0, 30, -20, 45, -8, 60, -20], "#e8c25a");
+        ret(c, 40, 0, 10, 60, "#e8c25a");
+        c.restore();
+    },
+    hospital(c, t) {
+        ret(c, 0, 0, AW, AH, "#1c2a2e");
+        ret(c, 0, 640, AW, 260, "#16201f");
+        janelaLuz(c, 1060, 120, 380, 320, ["#06101e", "#14233a"]);
+        for (let i = 0; i < 25; i++)
+            circ(c, 1070 + (i * 61) % 360, 140 + (i * 37) % 280, 1.5, `rgba(255,220,150,${.3 + .3 * Math.sin(t + i)})`);
+        ret(c, 220, 520, 600, 60, "#d8e0e0");
+        ret(c, 200, 470, 140, 70, "#eef2f2");
+        ret(c, 220, 580, 16, 140, "#8a9a9a");
+        ret(c, 800, 580, 16, 140, "#8a9a9a");
+        ret(c, 330, 500, 480, 40, "#a8c0d0");
+        ret(c, 900, 200, 120, 90, "#0a1014");
+        const bip = (t * 1.2) % 1;
+        c.strokeStyle = "#3ad07a";
+        c.lineWidth = 3;
+        c.beginPath();
+        for (let x = 0; x < 110; x += 2) {
+            const fase = (x / 110 + bip) % 1;
+            c.lineTo(905 + x, 250 - (fase > .45 && fase < .5 ? 34 : fase > .5 && fase < .55 ? -16 : 0));
+        }
+        c.stroke();
+        linha(c, [960, 290, 960, 520], "#6a7a7a", 4);
+        ret(c, 930, 300, 60, 40, "rgba(200,230,255,.35)");
+        ret(c, 860, 560, 170, 140, "#4a3a3a");
+        ret(c, 850, 500, 190, 80, "#5a4646");
+        ret(c, 840, 560, 30, 150, "#5a4646");
+        ret(c, 1020, 560, 30, 150, "#5a4646");
+        ret(c, 980, 520, 30, 26, "#f2ede6");
+        ret(c, 974, 544, 42, 5, "#e6e0d6");
+        brilho(c, 520, 320, 380, "rgba(200,230,255,A)", .12);
+    },
+    festa(c, t) {
+        ret(c, 0, 0, AW, AH, "#1c1a24");
+        ret(c, 0, 640, AW, 260, "#15131a");
+        for (let i = 0; i < 46; i++) {
+            const x = i * 36, y = 70 + Math.sin(i * .6) * 24, cores = ["#ff4a4a", "#ffd24a", "#4aff8a", "#4ac8ff"], on = Math.sin(t * 3 + i) > 0;
+            if (i)
+                linha(c, [x - 36, 70 + Math.sin((i - 1) * .6) * 24, x, y], "#2a3a2a", 2);
+            circ(c, x, y + 8, 7, on ? cores[i % 4] : "#333");
+            if (on)
+                brilho(c, x, y + 8, 30, "rgba(255,240,200,A)", .25);
+        }
+        ret(c, 1180, 250, 16, 400, "#3a2a1a");
+        for (let k = 0; k < 5; k++)
+            poli(c, [1188, 240 + k * 70, 1188 - 70 - k * 18, 330 + k * 70, 1188 + 70 + k * 18, 330 + k * 70], "#1f4a2a");
+        for (let i = 0; i < 12; i++)
+            circ(c, 1130 + (i * 37) % 120, 300 + (i * 53) % 300, 8, ["#c8161d", "#e8c25a"][i % 2]);
+        poli(c, [1188, 200, 1196, 222, 1220, 222, 1200, 236, 1208, 260, 1188, 246, 1168, 260, 1176, 236, 1156, 222, 1180, 222], "#ffd24a");
+        ret(c, 360, 560, 520, 24, "#5a3a2a");
+        ret(c, 380, 584, 16, 120, "#4a2e22");
+        ret(c, 844, 584, 16, 120, "#4a2e22");
+        c.fillStyle = "#c8161d";
+        c.beginPath();
+        c.ellipse(520, 548, 70, 18, 0, 0, Math.PI * 2);
+        c.fill();
+        ret(c, 680, 500, 70, 60, "#e8e0d0");
+        ret(c, 680, 500, 70, 12, "#f4c0d0");
+        const sw = Math.sin(t * 1.5) * 4;
+        linha(c, [620, 0, 620 + sw, 230], "#888", 2);
+        for (let k = 0; k < 6; k++)
+            circ(c, 610 + sw + (k % 3) * 10, 240 + Math.floor(k / 3) * 12, 9, "#2a5a2a");
+        circ(c, 620 + sw, 252, 6, "#f4f0e8");
+        for (const [x, h] of [[260, 1], [1420, -1]]) {
+            c.fillStyle = "#0c0b10";
+            c.beginPath();
+            c.arc(x, 470, 46, 0, Math.PI * 2);
+            c.fill();
+            ret(c, x - 70, 510, 140, 230, "#0c0b10");
+        }
+    },
+    telhado(c, t) {
+        ceu(c, ["#04060e", "#0c1428", "#1a2440"], 620);
+        for (let i = 0; i < 70; i++)
+            circ(c, (i * 113) % AW, (i * 59) % 380, 1.2, `rgba(220,230,255,${.3 + .3 * Math.sin(t * 2 + i)})`);
+        for (let i = 0; i < 34; i++) {
+            const h = 80 + (i * 47) % 160;
+            ret(c, i * 50, 620 - h, 46, h, "#0a1020");
+            for (let k = 0; k < 4; k++)
+                ret(c, i * 50 + 8 + (k % 2) * 18, 640 - h + Math.floor(k / 2) * 30, 10, 12, `rgba(255,210,140,${(i + k) % 3 ? .1 : .6})`);
+        }
+        for (let f = 0; f < 4; f++) {
+            const ciclo = (t * .45 + f * .27) % 1, cx = 300 + f * 330, cy = 140 + (f % 2) * 90, cores = ["255,90,120", "255,210,90", "120,200,255", "200,140,255"][f];
+            if (ciclo < .2)
+                linha(c, [cx, 620, cx, 620 - (620 - cy) * ciclo / .2], `rgba(${cores},.7)`, 3);
+            else {
+                const k = (ciclo - .2) / .8;
+                for (let r = 0; r < 18; r++) {
+                    const a = r / 18 * Math.PI * 2;
+                    circ(c, cx + Math.cos(a) * k * 130, cy + Math.sin(a) * k * 130 + k * k * 40, 3.5 * (1 - k) + .5, `rgba(${cores},${1 - k})`);
+                }
+                brilho(c, cx, cy, 200 * k, `rgba(${cores},A)`, .25 * (1 - k));
+            }
+        }
+        ret(c, 0, 640, AW, 260, "#1a1c24");
+        ret(c, 0, 630, AW, 14, "#2a2c36");
+        ret(c, 640, 560, 26, 80, "#2a2c36");
+        ret(c, 930, 560, 26, 80, "#2a2c36");
+        for (const [x, s] of [[740, 1], [860, -1]]) {
+            c.fillStyle = "#06070c";
+            c.beginPath();
+            c.arc(x, 470, 26, 0, Math.PI * 2);
+            c.fill();
+            poli(c, [x - 40, 500, x + 40, 500, x + 34, 640, x - 34, 640], "#06070c");
+        }
+        ret(c, 790, 600, 22, 18, "#f2ede6");
+        ret(c, 784, 616, 34, 4, "#e6e0d6");
+    },
+});

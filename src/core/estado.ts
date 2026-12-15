@@ -12,6 +12,20 @@ if(location.hostname.endsWith("github.io")){
   try{const d=localStorage.getItem(KEY);if(d)destino+="#importar="+btoa(unescape(encodeURIComponent(d)))}catch(e){}
   location.replace(destino);
 }
+/* ===== Idioma =====
+   O jogo em português fica na raiz; /en e /es são cópias traduzidas no build
+   (ferramentas/idiomas.py). RAIZ aponta para os arquivos compartilhados. */
+const RAIZ:string=(window as any).RAIZ||"";
+const IDIOMA:string=(document.documentElement.lang||"pt-BR").slice(0,2);
+const tr=(s:string):string=>((window as any).TRAD||{})[s]||s;
+function irIdioma(l:string,salvar=true){
+  if(salvar)try{localStorage.setItem("mentalista-lang",l)}catch(e){}
+  if(l===IDIOMA)return;
+  location.href=RAIZ+(l==="pt"?"":l+"/")+location.hash;
+}
+(()=>{let l="";try{l=localStorage.getItem("mentalista-lang")||""}catch(e){}
+  if(!l&&IDIOMA==="pt"&&!RAIZ){const n=(navigator.language||"").slice(0,2);if(n==="en"||n==="es")l=n}
+  if(l&&l!==IDIOMA&&!location.hostname.endsWith("github.io")&&window.top===window)irIdioma(l,false);})();
 const save=()=>{(P as any).salvoEm=Date.now();try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}if(typeof nuvemAgendar==="function")nuvemAgendar()};
 
 const $=(id:string):any=>document.getElementById(id);

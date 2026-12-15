@@ -249,3 +249,7 @@ button.xcard:hover{transform:rotate(-.6deg) translateY(-3px);box-shadow:0 10px 2
 @keyframes aventra{from{transform:translateY(40px) scale(.7);opacity:0}}
 @keyframes avpula{40%{transform:translateY(-18px)}}
 @media (prefers-reduced-motion:reduce){.avprevia,.hsav,.hsav.entra,.hsav.pula{animation:none}}
+.idiomas{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px}
+.idiomas span{font-weight:700;margin-right:4px}
+.idiomas .chip.on{background:var(--title);color:var(--dark);border-color:var(--title)}
+footer .idiomas{justify-content:center;margin:10px 0 0}

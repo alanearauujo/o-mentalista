@@ -7,10 +7,8 @@ type Nivel = "f" | "m" | "d" | "l";
 /** m múltipla escolha, v verdadeiro ou falso, o ordenar */
 type TipoPergunta = "m" | "v" | "o";
 
-/** Linha do banco gerado: [nível, tipo, texto, opções ou resposta, explicação, spoiler?] */
-type LinhaPergunta =
-  | [Nivel, TipoPergunta, string, string[] | boolean, string]
-  | [Nivel, TipoPergunta, string, string[] | boolean, string, 1];
+/** Linha do banco gerado: [nível, tipo, texto, opções ou resposta, explicação, spoiler, id] */
+type LinhaPergunta = [Nivel, TipoPergunta, string, string[] | boolean, string, 0 | 1, string];
 
 interface Pergunta {
   id: string;

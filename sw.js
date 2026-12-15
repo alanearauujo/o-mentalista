@@ -1,7 +1,7 @@
 /* Service worker gerado por ferramentas/build.py. Não edite sw.js direto: edite ferramentas/sw-modelo.js.
    Guarda o jogo no aparelho para abrir sem internet. A versão muda a cada build,
    então quem já instalou recebe a atualização sozinho na próxima abertura. */
-const VERSAO = "6894455d2610";
+const VERSAO = "c7e10a271a7b";
 const CACHE = "mentalista-" + VERSAO;
 const ARQUIVOS = [
   "./",
@@ -13,11 +13,11 @@ const ARQUIVOS = [
   "css/telas.css?v=1473750b",
   "css/skins.css?v=7f91fba2",
   "css/novos.css?v=dac515ca",
-  "css/expansao.css?v=0f224bbf",
+  "css/expansao.css?v=e1f97c33",
   "config.js?v=30c1e24a",
-  "dist/dados/perguntas.js?v=bec2d2c2",
-  "dist/core/banco.js?v=139540b1",
-  "dist/core/estado.js?v=c8ab228c",
+  "dist/dados/perguntas.js?v=052dcde7",
+  "dist/core/banco.js?v=9602976a",
+  "dist/core/estado.js?v=b58e1ec8",
   "dist/core/som.js?v=28a3e59b",
   "dist/core/conquistas.js?v=bc8fb46a",
   "dist/core/menu.js?v=7533a0ea",
@@ -33,17 +33,17 @@ const ARQUIVOS = [
   "dist/core/progressao.js?v=86c8c56d",
   "dist/modos/xicaras.js?v=7a65dc87",
   "dist/modos/pendulo.js?v=a66a3f69",
-  "dist/core/motor.js?v=0ec2d92a",
-  "dist/core/placar.js?v=db21424e",
+  "dist/core/motor.js?v=e9ceeb03",
+  "dist/core/placar.js?v=f630e38f",
   "dist/modos/cena.js?v=d234f3f8",
   "dist/modos/historia-arte.js?v=3d8b00c1",
-  "dist/modos/historia.js?v=5a87ca8a",
+  "dist/modos/historia.js?v=a3295976",
   "dist/modos/extras.js?v=a24e3f93",
-  "dist/modos/arco.js?v=301b4e23",
+  "dist/modos/arco.js?v=748035d7",
   "dist/core/nuvem.js?v=e7e50696",
   "dist/core/avatar.js?v=fafd6331",
   "dist/core/abas.js?v=948d6042",
-  "dist/core/app.js?v=cdaf9582",
+  "dist/core/app.js?v=42b93abc",
   "dist/main.js?v=26d4b908",
   "wasm/wasm_exec.js",
   "icones/icone-192.png",
@@ -80,8 +80,8 @@ self.addEventListener("fetch", (e) => {
   if (url.origin !== location.origin) return; // ranking e contas sempre pela rede
   // a página: tenta a rede primeiro para pegar atualizações, e usa a guardada sem internet
   if (req.mode === "navigate") {
-    e.respondWith(fetch(req, { cache: "no-store" }).then((r) => { const copia = r.clone(); caches.open(CACHE).then((c) => c.put("./", copia)); return r; })
-      .catch(() => caches.match("./").then((r) => r || caches.match("index.html"))));
+    e.respondWith(fetch(req, { cache: "no-store" }).then((r) => { const copia = r.clone(); caches.open(CACHE).then((c) => c.put(req, copia)); return r; })
+      .catch(() => caches.match(req, { ignoreSearch: true }).then((r) => r || caches.match("./"))));
     return;
   }
   // o resto: guardado primeiro (rápido e sem internet), rede se faltar

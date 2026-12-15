@@ -72,7 +72,7 @@ const CAPITULOS: Capitulo[] = [
   },
 ];
 
-const FALANTE: Record<string, string> = { Jane: "tea", Lisbon: "cross", Cho: "book", Rigsby: "flame", "Van Pelt": "laptop", Narrador: "clip", Patrick: "eye", Teresa: "cross", Tommy: "people", Annie: "smile", Alex: "star", Hightower: "shield", Minelli: "building", Carta: "clip" };
+const FALANTE: Record<string, string> = { "Jane": "tea", "Lisbon": "cross", "Cho": "book", "Rigsby": "flame", "Van Pelt": "laptop", "Narrador": "clip", "Patrick": "eye", "Teresa": "cross", "Tommy": "people", "Annie": "smile", "Alex": "star", "Hightower": "shield", "Minelli": "building", "Carta": "clip", "Você": "eye" };
 interface EstadoHistoria { cap: Capitulo; no: string; conf: number; vinc: number; ganho: number; pistas: string[]; fila: [string, string][]; digitando: boolean; timer: number; texto: string }
 let HS: EstadoHistoria | null = null;
 
@@ -135,7 +135,7 @@ function depoisDasFalas(no: NoHistoria) {
 function escolher(i: number) {
   if (!HS) return; const e = HS.cap.nos[HS.no].e![i];
   if (e.v) { HS.vinc += e.v; HS.ganho += e.v; if (e.v > 0) track("vinculo", e.v); const fv = $("hsVinc"); fv.textContent = e.v > 0 ? "♥" : "·"; fv.className = "hvinc " + (e.v > 0 ? "sobe" : "desce"); void fv.offsetWidth; fv.classList.add("go"); tone(e.v > 0 ? 880 : 300, .3, "sine", .05); }
-  if (e.c) { HS.conf += e.c; const m = HS.cap.medidor; toast(m ? `${esc(m)} ${e.c > 0 ? "sobe" : "cai"}` : e.c > 0 ? "Lisbon confia mais em você." : "Lisbon não gostou disso."); (e.c > 0 ? SFX.ok : SFX.bad)(); }
+  if (e.c) { HS.conf += e.c; const m = HS.cap.medidor; toast(m ? `${esc(m)} ${e.c > 0 ? "▲" : "▼"}` : e.c > 0 ? "Lisbon confia mais em você." : "Lisbon não gostou disso."); (e.c > 0 ? SFX.ok : SFX.bad)(); }
   if (e.p && !HS.pistas.includes(e.p)) { HS.pistas.push(e.p); setTimeout(() => toast(`Pista anotada: <b>${esc(HS!.cap.pistas[e.p!])}</b>`), e.c ? 900 : 0); SFX.click(); }
   $("hsMais").hidden = false;
   if (HS.cap.avatar) { const av = $("hsAv"); av.classList.remove("pula"); void av.offsetWidth; av.classList.add("pula"); }

@@ -65,7 +65,7 @@ const CAPITULOS = [
         },
     },
 ];
-const FALANTE = { Jane: "tea", Lisbon: "cross", Cho: "book", Rigsby: "flame", "Van Pelt": "laptop", Narrador: "clip", Patrick: "eye", Teresa: "cross", Tommy: "people", Annie: "smile", Alex: "star", Hightower: "shield", Minelli: "building", Carta: "clip" };
+const FALANTE = { "Jane": "tea", "Lisbon": "cross", "Cho": "book", "Rigsby": "flame", "Van Pelt": "laptop", "Narrador": "clip", "Patrick": "eye", "Teresa": "cross", "Tommy": "people", "Annie": "smile", "Alex": "star", "Hightower": "shield", "Minelli": "building", "Carta": "clip", "Você": "eye" };
 let HS = null;
 const todosCapitulos = () => [...CAPITULOS, ...(typeof ARCO !== "undefined" ? ARCO : []), ...(typeof EXTRAS !== "undefined" ? EXTRAS : [])];
 function abrirCapitulo(id) {
@@ -205,7 +205,7 @@ function escolher(i) {
     if (e.c) {
         HS.conf += e.c;
         const m = HS.cap.medidor;
-        toast(m ? `${esc(m)} ${e.c > 0 ? "sobe" : "cai"}` : e.c > 0 ? "Lisbon confia mais em você." : "Lisbon não gostou disso.");
+        toast(m ? `${esc(m)} ${e.c > 0 ? "▲" : "▼"}` : e.c > 0 ? "Lisbon confia mais em você." : "Lisbon não gostou disso.");
         (e.c > 0 ? SFX.ok : SFX.bad)();
     }
     if (e.p && !HS.pistas.includes(e.p)) {

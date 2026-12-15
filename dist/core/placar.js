@@ -30,6 +30,8 @@ async function api(caminho, opcoes = {}) {
             dados = await r.json();
         }
         catch (e) { /* sem corpo */ }
+        if (dados && typeof dados.erro === "string")
+            dados.erro = tr(dados.erro);
         return { ok: r.ok, status: r.status, dados };
     }
     catch (e) {

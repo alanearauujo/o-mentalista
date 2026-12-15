@@ -24,6 +24,7 @@ async function api(caminho: string, opcoes: RequestInit = {}): Promise<{ ok: boo
     if (conta()) headers.Authorization = "Bearer " + conta()!.token;
     const r = await fetch(placarUrl() + caminho, { ...opcoes, headers, signal: ctl.signal });
     let dados: any = {}; try { dados = await r.json(); } catch (e) { /* sem corpo */ }
+    if (dados && typeof dados.erro === "string") dados.erro = tr(dados.erro);
     return { ok: r.ok, status: r.status, dados };
   } catch (e) { return { ok: false, status: 0, dados: { erro: "Sem conexão com o servidor. Ele pode estar acordando, tente em 30 segundos." } }; }
   finally { clearTimeout(t); }

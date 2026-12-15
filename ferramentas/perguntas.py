@@ -106,9 +106,9 @@ def para_ts(perguntas: list[dict]) -> str:
     linhas = []
     for p in perguntas:
         quarto = p["resposta"] if p["tipo"] == "v" else p["opcoes"]
-        item = [p["nivel"], p["tipo"], p["pergunta"], quarto, p["explicacao"]]
-        if p.get("spoiler"):
-            item.append(1)
+        # o id vai pronto, calculado do texto em português: assim a versão traduzida
+        # do jogo reconhece as mesmas perguntas já vistas
+        item = [p["nivel"], p["tipo"], p["pergunta"], quarto, p["explicacao"], 1 if p.get("spoiler") else 0, hash_js(p["pergunta"])]
         linhas.append("  " + json.dumps(item, ensure_ascii=False) + ",")
     corpo = "\n".join(linhas)
     return (

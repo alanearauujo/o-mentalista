@@ -48,6 +48,8 @@ def build() -> None:
         print("Go não encontrado: mantive o motor.wasm que já estava na pasta wasm/.")
     versionar_index()
     gerar_sw()
+    rodar([sys.executable, "ferramentas/idiomas.py", "extrair"])
+    rodar([sys.executable, "ferramentas/idiomas.py", "gerar"])
     print("Build pronto.")
 
 

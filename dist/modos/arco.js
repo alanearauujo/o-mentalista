@@ -214,8 +214,10 @@ const ARCO = [
 /* ----- vínculo ----- */
 function vinculoTotal() { const a = P.arco || {}; return Object.values(a).reduce((s, v) => s + (Number(v) || 0), 0); }
 function nivelVinculo(v) { return v >= VINC_INEVITAVEL ? "Inevitável" : v >= 15 ? "Quase" : v >= 6 ? "Parceiros" : "Colegas"; }
-const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
-function dataBonita(d) { const [a, m, dia] = d.split("-").map(Number); return `${dia} de ${MESES[m - 1]}${a !== new Date().getFullYear() ? " de " + a : ""}`; }
+function dataBonita(d) {
+    const [a, m, dia] = d.split("-").map(Number), local = { en: "en-US", es: "es-ES" }[IDIOMA] || "pt-BR";
+    return new Date(a, m - 1, dia).toLocaleDateString(local, a !== new Date().getFullYear() ? { day: "numeric", month: "long", year: "numeric" } : { day: "numeric", month: "long" });
+}
 function faltaPara(d) {
     const [a, m, dia] = d.split("-").map(Number), alvo = new Date(a, m - 1, dia).getTime(), ms = alvo - Date.now();
     if (ms <= 0)

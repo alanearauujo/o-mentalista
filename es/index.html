@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es" data-skin="cbi" data-mark="tinta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#12100e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="O Mentalista">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../manifest.webmanifest?v=ac8ffeb5">
+<link rel="icon" type="image/png" href="../icones/favicon.png?v=2c7109e6">
+<link rel="apple-touch-icon" href="../icones/icone-apple-180.png?v=7eb10287">
+<title>El Mentalista: el caso Red John</title>
+<meta name="claude:search" content="Juego de fans de El Mentalista: quiz en cuatro niveles, campaña contra los siete sospechosos de Red John, modo historia con decisiones y finales, escena del crimen dibujada con lupa, mural de deducción, sala de interrogatorios con casos creados por un motor en Go, modo Lisbon con cartas para deslizar, minijuegos, ranking, niveles, misiones, tienda de temas y logros.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/base.css?v=0a4b8ffe">
+<link rel="stylesheet" href="../css/telas.css?v=1473750b">
+<link rel="stylesheet" href="../css/skins.css?v=7f91fba2">
+<link rel="stylesheet" href="../css/novos.css?v=dac515ca">
+<link rel="stylesheet" href="../css/expansao.css?v=e1f97c33">
+</head>
+<body>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+<header><div class="wrap"><b>Archivo CBI · Caso RJ</b><div class="r"><div class="lvl" title="Nivel y rango"><span class="lvb" id="lvN">1</span><div class="lvt"><span id="lvRank">Becario</span><div class="lvx"><i id="lvBar"></i></div></div></div><span class="coins" id="coinBox" title="Monedas de plata"><i class="cn"></i><b id="coinN">0</b></span><span class="chip" id="honor" hidden style="border-color:var(--gold);color:var(--gold)">Mentalista honorario</span><span id="seenTxt"></span><button class="chip" id="snd" aria-pressed="true">Sonido activado</button></div></div></header>
+
+<main id="menu">
+<nav class="abas" id="abas" role="tablist" aria-label="Secciones del juego">
+  <button role="tab" data-a="jogar"><svg viewBox="0 0 48 48" class="ico"><circle cx="21" cy="21" r="12"/><path d="M30 30l11 11"/></svg><span>Jugar</span></button>
+  <button role="tab" data-a="historias"><svg viewBox="0 0 48 48" class="ico"><path d="M8 10h14a4 4 0 0 1 4 4v26a4 4 0 0 0-4-4H8zM40 10H28a4 4 0 0 0-2 4v26a4 4 0 0 1 4-4h10z"/></svg><span>Historias</span><i class="ponto" hidden></i></button>
+  <button role="tab" data-a="ranking"><svg viewBox="0 0 48 48" class="ico"><path d="M14 8h20v10a10 10 0 0 1-20 0zM14 12H7a7 7 0 0 0 7 9M34 12h7a7 7 0 0 1-7 9M24 28v8M16 42h16"/></svg><span>Ranking</span></button>
+  <button role="tab" data-a="perfil"><svg viewBox="0 0 48 48" class="ico"><circle cx="24" cy="17" r="8"/><path d="M9 42c2-9 8-13 15-13s13 4 15 13"/></svg><span>Perfil</span><i class="ponto" hidden></i></button>
+</nav>
+<section data-aba="jogar" class="wrap hero">
+  <svg class="smile" viewBox="0 0 200 200" aria-label="Rosto sorridente do Red John pintado em vermelho">
+    <g class="g on"><path class="draw" stroke-width="7" d="M100 22c44 0 77 32 77 76s-35 79-79 79S22 143 22 99 56 22 100 22z"/></g>
+    <g class="g on"><path class="draw" stroke-width="9" d="M73 70v22M128 68v22"/></g>
+    <g class="g on"><path class="draw" stroke-width="7" d="M58 118c12 26 70 30 86-2"/><path class="drip" stroke-width="4" d="M72 135v22M128 131v30M100 146v14M171 120v34"/></g>
+  </svg>
+  <div>
+    <h1>El caso Red John</h1>
+    <p>Piensa como Patrick Jane. Cada error pinta otro trazo de la sonrisa en la pared, y al tercero gana Red John.</p>
+    <div class="cta">
+      <button class="big red" id="goCamp"><strong>Caza de Red John</strong><small>Elimina a los 7 sospechosos, de Recluta a Mentalista</small></button>
+      <button class="big" id="goDaily"><strong>Caso del día</strong><small id="dailyTxt">8 preguntas, las mismas para todos hoy</small></button>
+    </div>
+    <div class="prog"><div class="top"><span>Archivo completo</span><b id="pctTxt">0%</b></div><div class="tr"><i id="pctBar"></i></div><small id="pctHint"></small><button class="big red" id="goEpi" hidden><strong>Abrir el epílogo</strong><small>Cerraste todos los archivos</small></button></div>
+  </div>
+</section>
+
+<section data-aba="jogar" class="band"><div class="wrap">
+  <h2>Otras miradas</h2>
+  <p>La misma historia vista desde otros ángulos, y modos que nunca terminan.</p>
+  <div class="views">
+    <button class="view lis" id="goLis"><svg viewBox="0 0 48 48" class="ico"><path d="M10 6c4 14 24 14 28 0"/><path d="M24 20v22M17 28h14"/></svg><strong>Lisbon al mando</strong><small>Eres Teresa Lisbon. Desliza las cartas para decidir y equilibra a los jefes, al equipo, a la prensa y tu paciencia con Jane.</small><em id="lisTxt">Récord: 0 días</em></button>
+    <button class="view" id="goSurv"><svg viewBox="0 0 48 48" class="ico"><circle cx="24" cy="26" r="15"/><path d="M24 26V17M24 6v5M19 6h10"/></svg><strong>Supervivencia</strong><small>Preguntas sin fin. La dificultad sube y el tiempo se encoge hasta el tercer error.</small><em id="survTxt">Récord: 0 pts</em></button>
+    <button class="view" id="goRand"><svg viewBox="0 0 48 48" class="ico"><rect x="8" y="8" width="32" height="32" rx="5"/><circle cx="17" cy="17" r="2"/><circle cx="31" cy="31" r="2"/><circle cx="24" cy="24" r="2"/></svg><strong>Caso aleatorio</strong><small>Un crimen nuevo montado al momento: lugar, víctima, sospechosos, pruebas y móvil. Casos infinitos para la sala de interrogatorios.</small><em id="randTxt">Resueltos: 0</em><span class="motor" id="motorTag">Generador en JavaScript</span></button>
+    <button class="view" id="goShell"><svg viewBox="0 0 48 48" class="ico"><path d="M8 38h32l-5-24H13z"/><path d="M13 14h22"/><circle cx="24" cy="43" r="3"/></svg><strong>Mano rápida</strong><small>El truco de las tazas. Sigue la moneda de plata mientras cambian de sitio cada vez más rápido.</small><em id="shellTxt">Récord: 0 rondas</em></button>
+    <button class="view" id="goPend"><svg viewBox="0 0 48 48" class="ico"><path d="M24 4v22"/><circle cx="24" cy="33" r="9"/><path d="M24 29v4l3 2"/></svg><strong>Péndulo</strong><small>Hipnosis por reflejos. Toca cuando el reloj pase por el centro. Acelera con cada acierto.</small><em id="pendTxt">Récord: 0 puntos</em></button>
+  </div>
+</div></section>
+
+<section data-aba="jogar" class="band"><div class="wrap">
+  <h2>Interrogatorio</h2>
+  <p>10 preguntas al azar del archivo. Las que ya viste solo vuelven cuando haya pasado todo el nivel.</p>
+  <div class="lv" id="levels"></div>
+</div></section>
+
+<section data-aba="jogar" class="band"><div class="wrap">
+  <h2>Investigación</h2>
+  <p>Dos modos de detective, inspirados en juegos premiados del género.</p>
+  <div class="inv-grid">
+    <div>
+      <h3>Mural de deducción</h3>
+      <div class="by">Inspirado en The Case of the Golden Idol y Return of the Obra Dinn</div>
+      <p>Completa el informe del caso arrastrando palabras a los huecos. El mural solo sella tus respuestas cuando tres están bien a la vez, así que adivinar no sirve.</p>
+      <div class="files" id="murals"></div>
+    </div>
+    <div>
+      <h3>Sala de interrogatorios</h3>
+      <div class="by">Inspirado en L.A. Noire, Ace Attorney y Disco Elysium</div>
+      <p>Casos originales. Escucha cada declaración y decide: verdad, duda o mentira. Para acusar de mentira, muestra la prueba. Usa la lectura en frío de Jane, que depende de los dados, y al final señala quién, cómo y por qué.</p>
+      <div class="files" id="cases"></div>
+    </div>
+  </div>
+</div></section>
+
+<section data-aba="jogar" class="band"><div class="wrap palacio">
+    <h2>Palacio de la memoria</h2>
+    <p>Memoriza en qué sala de la mansión está cada prueba. Cada ronda aparecen más salas, y un error derrumba el palacio.</p>
+    <button class="big" id="goMem" style="width:100%"><strong>Entrar en el palacio</strong><small id="memBest">Récord: 0 pruebas</small></button>
+</div></section>
+
+<section data-aba="historias" class="band jl-band"><div class="wrap">
+  <div class="jltopo">
+    <div><h2>Jane &amp; Lisbon</h2><p>Un arco en capítulos que llegan poco a poco. Cada decisión cambia el vínculo entre los dos, y el vínculo cambia los finales de los próximos capítulos.</p></div>
+    <div class="jlvinc" aria-label="Vínculo entre Jane y Lisbon"><span class="jlico"><svg viewBox="0 0 48 48" class="ico" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M10 20h22v8a11 11 0 0 1-22 0z"/><path d="M32 22h4a4 4 0 0 1 0 8h-4"/><path d="M6 40h32"/><path d="M17 8c-2 3 2 5 0 8M24 8c-2 3 2 5 0 8"/></svg></span><div class="jltrilho"><i id="jlFio"></i></div><span class="jlico"><svg viewBox="0 0 48 48" class="ico" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M10 6c4 14 24 14 28 0"/><path d="M24 20v22M17 28h14"/></svg></span><p><b id="jlVinc">0</b> de vínculo · <span id="jlNivel">Colegas</span></p></div>
+  </div>
+  <div class="jlcaps" id="jlCaps"></div>
+  <h3 class="jlh3">Momentos <span id="jlMomN"></span></h3>
+  <p class="jlsub">Escenas cortas entre los dos, desbloqueadas jugando los otros modos.</p>
+  <div class="jlmoms" id="jlMom"></div>
+</div></section>
+
+<section data-aba="historias" class="band x-band"><div class="wrap">
+  <h2>Archivos no emitidos <span class="xn" id="xN"></span></h2>
+  <p class="xsub">Lo que la serie dejó fuera de pantalla. Historias cortas, cada una desde un punto de vista distinto, y cada una desbloquea un Momento de Jane &amp; Lisbon.</p>
+  <div class="xlista" id="xLista"></div>
+</div></section>
+
+<section data-aba="historias" class="band hist-band"><div class="wrap">
+  <h2>Modo historia</h2>
+  <p>Capítulos cortos con diálogos, decisiones y finales distintos. Uno se cuenta desde el punto de vista de Lisbon.</p>
+  <div class="files caps" id="histLista"></div>
+</div></section>
+
+<section data-aba="historias" class="band"><div class="wrap">
+  <h2>Escena del crimen</h2>
+  <p>Pasa la lupa por el escenario, encuentra las pistas y arma la deducción. Funciona con ratón o con el dedo.</p>
+  <div class="files cenasl" id="cenasLista"></div>
+</div></section>
+
+<section data-aba="ranking" class="band"><div class="wrap">
+  <h2>Ranking</h2>
+  <div class="rk">
+    <div><div class="rkabas" id="rkAbas" role="tablist"></div><ol class="rklista" id="rkLista"></ol><p class="rkst" id="rkStatus"></p></div>
+    <div class="rknick" id="rkConta"></div>
+  </div>
+</div></section>
+
+<section data-aba="perfil" class="band av-band"><div class="wrap">
+  <h2>Tu agente</h2>
+  <p class="xsub">Arma tu propio agente del CBI. Aparece en el ranking junto a tu apodo y entra en escena en las historias marcadas con tu cara. Las piezas con precio se compran con las monedas del juego.</p>
+  <div class="aved" id="avEditor">
+    <div class="avlado"><div class="avprevia" id="avPrevia"></div><button class="chip" id="avSorte">Look al azar</button></div>
+    <div class="avpecas"><div class="avabas" id="avAbas" role="tablist" aria-label="Partes del avatar"></div><div class="avitens" id="avItens"></div></div>
+  </div>
+</div></section>
+
+<section data-aba="perfil" class="band"><div class="wrap two">
+  <div>
+    <h2>Misiones del día</h2>
+    <p id="misReset" style="color:var(--muted);margin:0 0 14px"></p>
+    <div class="missions" id="missions"></div>
+  </div>
+  <div>
+    <h2>Tienda</h2>
+    <p style="color:var(--muted);margin:0 0 14px">Gasta tus monedas de plata. En el ordenador, pasa el ratón sobre un tema para probarlo.</p>
+    <h3 class="shoph">Temas</h3>
+    <div class="shop" id="shopSkins"></div>
+    <h3 class="shoph">Marca en la pared</h3>
+    <div class="shop" id="shopMarks"></div>
+  </div>
+</div></section>
+
+<section data-aba="perfil" class="band"><div class="wrap">
+  <h2>Expedientes <span id="dosN" style="font-size:18px;color:var(--muted)"></span></h2>
+  <p>Cada personaje se desbloquea jugando. Toca una ficha para darle la vuelta.</p>
+  <div class="dos" id="dos"></div>
+</div></section>
+
+<section data-aba="perfil" class="band"><div class="wrap two">
+  <div>
+    <h2>Ajustes</h2>
+    <label class="opt-row"><input type="checkbox" id="nosp"><span><b>Sin spoilers fuertes</b><small>Quita las preguntas sobre la identidad de Red John, muertes importantes y el final.</small></span></label>
+    <label class="opt-row"><input type="checkbox" id="sndBox" checked><span><b>Efectos de sonido</b><small>Acierto, error, reloj y logros.</small></span></label>
+    <div class="idiomas" role="group" aria-label="Idioma"><span>Idioma</span><button class="chip" data-lang="pt">Português</button><button class="chip" data-lang="en">English</button><button class="chip" data-lang="es">Español</button></div>
+    <button class="chip" id="reset" style="margin-top:12px">Reiniciar progreso</button>
+    <div class="instalar" id="instalar" hidden><svg viewBox="0 0 48 48" class="ico"><rect x="13" y="4" width="22" height="40" rx="4"/><path d="M24 14v14M18 22l6 6 6-6M20 38h8"/></svg><div><b>Instalar el juego</b><small id="instTxt">Se abre como una app, a pantalla completa, y funciona sin internet.</small></div><button class="again" id="instBtn">Instalar</button></div>
+  </div>
+  <div>
+    <h2>Logros <span id="achN" style="font-size:18px;color:var(--muted)"></span></h2>
+    <p style="color:var(--muted);margin:0 0 14px">Se guardan en este dispositivo y, con cuenta, en la nube.</p>
+    <div class="ach" id="ach"></div>
+  </div>
+</div></section>
+</main>
+
+<section id="play" hidden><div class="wrap">
+  <div class="hud"><span class="lvtag" id="lvTag">Agente</span><span id="qnTxt">Pregunta <b id="qn">1</b>/<span id="qt">10</span></span><span>Puntos <b id="pts">0</b></span><span>Combo <b id="stk">x1</b></span><span>Tiempo <b id="tm">20</b>s</span><button class="quit" id="quit">Salir</button></div>
+  <div class="bar"><i id="tbar"></i></div>
+  <div class="stage">
+    <div class="side">
+      <svg class="smile" id="qsmile" viewBox="0 0 200 200" aria-label="Erros cometidos">
+        <g class="g"><path stroke-width="7" d="M100 22c44 0 77 32 77 76s-35 79-79 79S22 143 22 99 56 22 100 22z"/></g>
+        <g class="g"><path stroke-width="9" d="M73 70v22M128 68v22"/></g>
+        <g class="g"><path stroke-width="7" d="M58 118c12 26 70 30 86-2"/><path stroke-width="4" d="M72 135v22M128 131v30M100 146v14M171 120v34"/></g>
+      </svg>
+      <ul class="sus" id="sus" hidden></ul>
+    </div>
+    <div>
+      <div id="qbox">
+        <div class="card" id="card"><div class="tag"><span id="qtag">Prueba n.º 1</span><span id="qtype"></span></div><h2 id="qtext"></h2><p class="hint" id="qhint"></p><div class="opts" id="opts"></div><p class="why" id="why" aria-live="polite"></p></div>
+        <div class="tools">
+          <button class="tool" id="cold">Lectura en frío · quita 2 (<span id="coldN">2</span>)</button>
+          <button class="tool" id="tea">Té de Jane · +10 s (<span id="teaN">2</span>)</button>
+          <button class="tool" id="skip">"Él resuelve casos" · saltar (<span id="skipN">1</span>)</button>
+          <button class="next" id="next" hidden>Siguiente</button>
+        </div>
+      </div>
+      <div class="interlude" id="inter" hidden><h2 id="iTitle"></h2><p id="iText"></p><button class="next" id="iGo" style="margin:0">Continuar</button></div>
+    </div>
+  </div>
+</div></section>
+<div class="flash" id="flash"></div>
+
+<section id="mural" hidden><div class="wrap">
+  <div class="hud"><span class="lvtag">Mural de deducción</span><span>Selladas <b id="muOk">0</b>/<span id="muN">0</span></span><span>Pistas <b id="muH">0</b></span><button class="tool" id="muHint">Pedir pista</button><button class="tool" id="muClr">Borrar las no selladas</button><button class="quit" id="muQuit">Salir</button></div>
+  <div class="paper"><h2 id="muT"></h2><div id="muTxt"></div></div>
+  <p class="mmsg" id="muMsg" aria-live="polite"></p>
+  <div class="bank" id="muBank"></div>
+  <div class="done" id="muDone" hidden><h3>Archivo resuelto</h3><p id="muDoneTxt"></p><div class="row" style="justify-content:flex-start"><button class="again" id="muNext">Siguiente archivo</button><button class="home" id="muBack">Menú</button></div></div>
+</div></section>
+
+<section id="inv" hidden><div class="wrap">
+  <div class="hud"><span class="lvtag" id="ivT"></span><span id="ivStep"></span><span>Lecturas en frío <b id="ivObs">3</b></span><button class="quit" id="ivQuit">Salir</button></div>
+  <div class="inv">
+    <aside class="evs" id="evs"></aside>
+    <div id="ivMain"></div>
+  </div>
+</div></section>
+
+<section id="lis" hidden><div class="wrap">
+  <div class="hud"><span class="lvtag">Lisbon al mando</span><span>Día <b id="lDay">1</b></span><button class="quit" id="lQuit">Salir</button></div>
+  <div class="meters" id="meters" style="margin-top:22px"></div>
+  <div id="lPlay">
+    <div class="lstage" id="lStage"></div>
+    <div class="lchoices"><button id="lL"></button><button id="lR"></button></div>
+    <p class="lday">Arrastra la carta hacia los lados o usa las flechas del teclado.</p>
+  </div>
+  <div class="lend" id="lEnd" hidden><span class="stamp" id="lStamp">FIN DEL TURNO</span><h2 id="lEndT"></h2><p id="lEndX"></p><p class="lday">Duraste <b id="lEndD"></b> días al mando.</p><div class="row"><button class="again" id="lAgain">Nuevo turno</button><button class="home" id="lHome">Menú</button></div></div>
+</div></section>
+
+<section id="epi" hidden><div><svg viewBox="0 0 48 48" class="ico cup" id="epiCup"><path d="M10 20h22v8a11 11 0 0 1-22 0z"/><path d="M32 22h4a4 4 0 0 1 0 8h-4"/><path d="M6 40h32"/><path d="M17 8c-2 3 2 5 0 8M24 8c-2 3 2 5 0 8"/></svg><div id="epiTxt"></div><button class="again" id="epiOk" hidden style="padding:8px 22px;font-weight:700;margin-top:18px">Cerrar el archivo</button></div></section>
+
+<section id="cena" hidden><div class="wrap">
+  <div class="hud"><span class="lvtag">Escena del crimen</span><span id="cnT"></span><span>Pistas <b id="cnN">0</b></span><span>Esenciales <b id="cnEss">0</b></span><button class="quit" id="cnSair">Salir</button></div>
+  <p class="cnintro" id="cnIntro"></p>
+  <div class="cnwrap">
+    <div class="cnpalco"><canvas id="cnCanvas" aria-label="Escena del crimen. Toca los objetos para examinarlos."></canvas><canvas id="cnLupa" class="lupa" width="320" height="320" aria-hidden="true"></canvas></div>
+    <aside class="caderno" id="cnCaderno"><h3>Cuaderno</h3><ol id="cnLista"></ol></aside>
+  </div>
+  <p class="shmsg cnmsg" id="cnMsg" aria-live="polite"></p>
+  <div class="tools" id="cnExp"><button class="tool" id="cnDica">Lectura en frío · Jane señala una pista (2)</button><button class="next" id="cnResolver" disabled>Hacer la deducción</button></div>
+  <div class="cnded" id="cnDed" hidden><h3>Deducción</h3><div id="cnPerg"></div><div id="cnFim" class="done"></div></div>
+</div></section>
+
+<section id="hist" hidden>
+  <div class="hcena" id="hsCena"><canvas class="harte" id="hsArte" aria-hidden="true"></canvas><div class="hpart"></div><div class="hsav" id="hsAv" aria-hidden="true" hidden></div></div>
+  <div class="wrap hwrap">
+    <div class="hud"><span class="lvtag" id="hsCap"></span><span><span id="hsConfL">Confianza de Lisbon</span> <b id="hsConf">0</b></span><span class="hvinc" id="hsVinc" aria-hidden="true"></span><span class="hconf"><i id="hsConfBar"></i></span><span>Pistas <b id="hsPis">0</b></span><button class="quit" id="hsSair">Salir</button></div>
+    <div class="hspacer"></div>
+    <div class="hesc-lista" id="hsEsc"></div>
+    <div class="hcaixa" id="hsCaixa"><div class="hemb" id="hsEmb"></div><div class="hcorpo"><b id="hsNome"></b><p id="hsTexto"></p></div><button class="hmais" id="hsMais">Continuar ▸</button></div>
+    <div class="hfim" id="hsFim" hidden><span class="stamp" id="hsStamp"></span><h2 id="hsFimT"></h2><p id="hsFimX"></p><p class="hinfo" id="hsFimInfo"></p><div class="row"><button class="again" id="hsProx">Siguiente capítulo</button><button class="home" id="hsDenovo">Jugar de nuevo</button><button class="home" id="hsMenu">Menú</button></div></div>
+  </div>
+</section>
+
+<section id="shell" hidden><div class="wrap">
+  <div class="hud"><span class="lvtag">Mano rápida</span><span>Ronda <b id="shR">1</b></span><span>Victorias <b id="shW">0</b></span><span>Récord <b id="shB">0</b></span><button class="quit" id="shQuit">Salir</button></div>
+  <div class="table"><div class="cups" id="cups"></div></div>
+  <p class="shmsg" id="shMsg" aria-live="polite"></p>
+  <div class="row"><button class="again" id="shAgain" hidden>Jugar de nuevo</button></div>
+</div></section>
+
+<section id="pend" hidden><div class="wrap">
+  <div class="hud"><span class="lvtag">Péndulo</span><span>Puntos <b id="pdS">0</b></span><span>Récord <b id="pdB">0</b></span><span class="lives" id="pdL"></span><button class="quit" id="pdQuit">Salir</button></div>
+  <div class="pdstage" id="pdStage" role="button" tabindex="0" aria-label="Toca al ritmo del péndulo">
+    <div class="spiral"></div>
+    <svg viewBox="0 0 400 300" class="pdsvg" aria-hidden="true">
+      <path id="pdZone" class="zone"/>
+      <g id="pdArm"><path d="M200 20V170" class="chain"/><circle cx="200" cy="200" r="32" class="watch"/><circle cx="200" cy="200" r="24" class="face"/><path d="M200 200v-15M200 200l10 6" class="hands"/><circle cx="200" cy="166" r="5" class="watch"/></g>
+      <circle cx="200" cy="20" r="6" class="pivot"/>
+    </svg>
+  </div>
+  <p class="shmsg" id="pdMsg" aria-live="polite"></p>
+  <div class="row"><button class="again" id="pdAgain" hidden>Hipnotizar de nuevo</button></div>
+</div></section>
+
+<div id="lvup" hidden><div class="lubox"><div class="lubadge"><span id="luN">2</span></div><h2>¡Ascenso!</h2><p class="lur" id="luRank"></p><p class="lub" id="luBonus"></p><button class="again" id="luOk">Continuar</button></div></div>
+<div id="intro" aria-hidden="true"><div class="flap l"></div><div class="flap r"></div><div class="itx"><span>ARCHIVO CONFIDENCIAL</span><b>El caso Red John</b></div></div>
+
+<section id="mem" hidden><div class="wrap">
+  <div class="hud"><span>Ronda <b id="mr">1</b></span><span>Pruebas <b id="mp">0</b></span><span id="mphase">Memoriza</span><button class="quit" id="mquit">Salir</button></div>
+  <div class="bar"><i id="mbar"></i></div>
+  <p id="memMsg"></p>
+  <div class="rooms" id="rooms"></div>
+  <div class="opts" id="memOpts"></div>
+</div></section>
+
+<section id="end" hidden><div class="wrap">
+  <svg class="smile" id="esmile" viewBox="0 0 200 200" aria-hidden="true">
+    <g class="g"><path stroke-width="7" d="M100 22c44 0 77 32 77 76s-35 79-79 79S22 143 22 99 56 22 100 22z"/></g>
+    <g class="g"><path stroke-width="9" d="M73 70v22M128 68v22"/></g>
+    <g class="g"><path stroke-width="7" d="M58 118c12 26 70 30 86-2"/><path stroke-width="4" d="M72 135v22M128 131v30M100 146v14M171 120v34"/></g>
+  </svg>
+  <span class="stamp" id="eStamp"></span>
+  <h2 id="eTitle"></h2>
+  <div class="score" id="eScore"></div>
+  <p id="eText"></p>
+  <div class="stats" id="eStats"></div>
+  <div id="eJL"></div>
+  <div class="newach" id="eAch"></div>
+  <div class="row"><button class="again" id="again">Jugar de nuevo</button><button class="home" id="copy">Copiar resultado</button><button class="home" id="home">Menú</button></div>
+</div></section>
+<div class="toast" id="toast" hidden></div>
+<div id="momento" hidden><div class="mombox" role="dialog" aria-labelledby="momT"><span class="momsel">Momento</span><h3 id="momT"></h3><div id="momTxt"></div><button class="again" id="momOk">Cerrar</button></div></div>
+
+<footer>Juego de fans sobre <i>The Mentalist</i> (CBS, 2008–2015), sin relación con la cadena. Preguntas verificadas en fuentes de fans y enciclopedias.</footer>
+
+<script>window.RAIZ="../";window.TRAD={"JSON inválido": "JSON no válido", "o apelido precisa ter de 2 a 16 caracteres": "el apodo debe tener de 2 a 16 caracteres", "progresso grande demais ou inválido": "progreso demasiado grande o no válido", "calma, tente de novo daqui a pouco": "tranquilo, inténtalo de nuevo en un rato", "calma, um envio a cada poucos segundos": "tranquilo, un envío cada pocos segundos", "muitas contas criadas daqui, tente mais tarde": "demasiadas cuentas creadas desde aquí, inténtalo más tarde", "muitas tentativas, espere um minuto": "demasiados intentos, espera un minuto", "salvando rápido demais, tente daqui a pouco": "guardando demasiado rápido, inténtalo en un rato", "você já trocou o apelido muitas vezes, tente daqui a uma hora": "ya has cambiado el apodo demasiadas veces, inténtalo dentro de una hora", "não consegui ler agora, tente de novo": "no se pudo leer ahora, inténtalo de nuevo", "não consegui salvar agora, tente de novo": "no se pudo guardar ahora, inténtalo de nuevo", "a senha precisa ter de 6 a 72 caracteres": "la contraseña debe tener de 6 a 72 caracteres", "avatar inválido": "avatar no válido", "esse apelido já está em uso": "ese apodo ya está en uso", "esse nome já tem dono": "ese nombre ya tiene dueño", "modo desconhecido": "modo desconocido", "nome ou senha incorretos": "nombre o contraseña incorrectos", "nome precisa ter de 2 a 16 caracteres": "el nombre debe tener de 2 a 16 caracteres", "o progresso mudou em outro aparelho": "tu progreso cambió en otro dispositivo", "pontuação fora do limite": "puntuación fuera de límite", "progresso inválido": "progreso no válido", "sessão inválida ou expirada, entre de novo": "sesión no válida o caducada, vuelve a entrar"};</script>
+<script src="../config.js?v=30c1e24a"></script>
+<script src="dist/dados/perguntas.js?v=fabdc08a"></script>
+<script src="dist/core/banco.js?v=9602976a"></script>
+<script src="dist/core/estado.js?v=8e5a6361"></script>
+<script src="dist/core/som.js?v=238145db"></script>
+<script src="dist/core/conquistas.js?v=5da3d2f5"></script>
+<script src="dist/core/menu.js?v=de6b7159"></script>
+<script src="dist/modos/quiz.js?v=5514fd5a"></script>
+<script src="dist/modos/palacio.js?v=63c289bd"></script>
+<script src="dist/modos/mural.js?v=959c13e3"></script>
+<script src="dist/modos/interrogatorio.js?v=7f2d7783"></script>
+<script src="dist/core/emblemas.js?v=f6a28118"></script>
+<script src="dist/core/dossies.js?v=572c3362"></script>
+<script src="dist/core/progresso.js?v=dc5a33f4"></script>
+<script src="dist/modos/lisbon.js?v=d428d6ed"></script>
+<script src="dist/modos/caso-aleatorio.js?v=86009eb7"></script>
+<script src="dist/core/progressao.js?v=b97c28bd"></script>
+<script src="dist/modos/xicaras.js?v=5fe30047"></script>
+<script src="dist/modos/pendulo.js?v=457ba7ba"></script>
+<script src="dist/core/motor.js?v=26a7495a"></script>
+<script src="dist/core/placar.js?v=8bc1b052"></script>
+<script src="dist/modos/cena.js?v=1ade363d"></script>
+<script src="dist/modos/historia-arte.js?v=3d8b00c1"></script>
+<script src="dist/modos/historia.js?v=050973ec"></script>
+<script src="dist/modos/extras.js?v=9d23fd3a"></script>
+<script src="dist/modos/arco.js?v=2f67a7ad"></script>
+<script src="dist/core/nuvem.js?v=c59b3e80"></script>
+<script src="dist/core/avatar.js?v=09ea40cb"></script>
+<script src="dist/core/abas.js?v=948d6042"></script>
+<script src="dist/core/app.js?v=6e684710"></script>
+<script src="dist/main.js?v=cc997f5b"></script>
+</body>
+</html>

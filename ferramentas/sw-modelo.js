@@ -34,8 +34,8 @@ self.addEventListener("fetch", (e) => {
   if (url.origin !== location.origin) return; // ranking e contas sempre pela rede
   // a página: tenta a rede primeiro para pegar atualizações, e usa a guardada sem internet
   if (req.mode === "navigate") {
-    e.respondWith(fetch(req, { cache: "no-store" }).then((r) => { const copia = r.clone(); caches.open(CACHE).then((c) => c.put("./", copia)); return r; })
-      .catch(() => caches.match("./").then((r) => r || caches.match("index.html"))));
+    e.respondWith(fetch(req, { cache: "no-store" }).then((r) => { const copia = r.clone(); caches.open(CACHE).then((c) => c.put(req, copia)); return r; })
+      .catch(() => caches.match(req, { ignoreSearch: true }).then((r) => r || caches.match("./"))));
     return;
   }
   // o resto: guardado primeiro (rápido e sem internet), rede se faltar

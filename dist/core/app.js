@@ -37,7 +37,7 @@ $("instBtn").onclick = async () => {
 };
 if ("serviceWorker" in navigator && window.top === window && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
     const tinha = !!navigator.serviceWorker.controller;
-    navigator.serviceWorker.register("sw.js").catch(() => { });
+    navigator.serviceWorker.register(RAIZ + "sw.js").catch(() => { });
     navigator.serviceWorker.addEventListener("controllerchange", () => { if (tinha)
         toast("Atualização baixada. Ela aparece na próxima vez que você abrir o jogo."); });
 }
@@ -45,3 +45,9 @@ if (emApp())
     document.documentElement.classList.add("app");
 ACH.push(["app", "No bolso", "Instale o jogo no celular ou no computador"]);
 mostrarInstalar();
+/* seletor de idioma (Ajustes e rodapé) */
+document.querySelectorAll("[data-lang]").forEach(b => {
+    b.classList.toggle("on", b.dataset.lang === IDIOMA);
+    b.setAttribute("aria-pressed", String(b.dataset.lang === IDIOMA));
+    b.onclick = () => irIdioma(b.dataset.lang);
+});

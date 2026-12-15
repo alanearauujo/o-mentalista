@@ -12,11 +12,11 @@ function carregarMotor(): void {
   motorEstado = "carregando";
   renderMotor();
   const sc = document.createElement("script");
-  sc.src = "wasm/wasm_exec.js";
+  sc.src = RAIZ + "wasm/wasm_exec.js";
   sc.onload = async () => {
     try {
       const go = new window.Go();
-      const resp = await fetch("wasm/motor.wasm");
+      const resp = await fetch(RAIZ + "wasm/motor.wasm");
       if (!resp.ok) throw new Error("HTTP " + resp.status);
       const { instance } = await WebAssembly.instantiate(await resp.arrayBuffer(), go.importObject);
       go.run(instance); // o Go dispara o evento "motor-pronto"

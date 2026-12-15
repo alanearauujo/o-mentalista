@@ -1,0 +1,56 @@
+"use strict";
+let motorEstado = "apagado";
+function carregarMotor() {
+    if (motorEstado !== "apagado")
+        return;
+    if (location.protocol === "file:" || typeof WebAssembly !== "object")
+        return;
+    motorEstado = "carregando";
+    renderMotor();
+    const sc = document.createElement("script");
+    sc.src = RAIZ + "wasm/wasm_exec.js";
+    sc.onload = async () => {
+        try {
+            const go = new window.Go();
+            const resp = await fetch(RAIZ + "wasm/motor.wasm");
+            if (!resp.ok)
+                throw new Error("HTTP " + resp.status);
+            const { instance } = await WebAssembly.instantiate(await resp.arrayBuffer(), go.importObject);
+            go.run(instance); // o Go dispara o evento "motor-pronto"
+        }
+        catch (e) {
+            motorEstado = "falhou";
+            renderMotor();
+        }
+    };
+    sc.onerror = () => { motorEstado = "falhou"; renderMotor(); };
+    document.head.appendChild(sc);
+}
+addEventListener("motor-pronto", () => { motorEstado = "pronto"; renderMotor(); });
+function renderMotor() {
+    const el = $("motorTag");
+    if (!el)
+        return;
+    const txt = {
+        desligado: "Generador en JavaScript",
+        carregando: "Cargando el motor en Go...",
+        pronto: `Motor en Go ${window.mentalistaMotor ? window.mentalistaMotor.versao() : ""} · solución única garantizada`,
+        falhou: "Generador en JavaScript (el motor en Go no cargó aquí)",
+    };
+    el.textContent = txt[motorEstado];
+    el.dataset.estado = motorEstado;
+}
+/** Dificuldade sobe a cada 3 casos aleatórios resolvidos: 1 fácil, 2 médio, 3 difícil. */
+function dificuldadeAleatoria() { return 1 + Math.min(2, Math.floor(P.rand / 3)); }
+function casoAleatorio() {
+    if (window.mentalistaMotor) {
+        try {
+            const semente = Math.floor(Math.random() * 4294967295);
+            return JSON.parse(window.mentalistaMotor.gerarCaso(semente, dificuldadeAleatoria()));
+        }
+        catch (e) { /* cai para o gerador em JS */ }
+    }
+    return genCase();
+}
+/* carrega o motor quando o navegador estiver ocioso, para não atrasar a abertura */
+setTimeout(() => ("requestIdleCallback" in window ? window.requestIdleCallback(carregarMotor) : carregarMotor()), 2500);

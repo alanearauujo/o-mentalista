@@ -28,6 +28,36 @@ if (location.hostname.endsWith("github.io")) {
     catch (e) { }
     location.replace(destino);
 }
+/* ===== Idioma =====
+   O jogo em português fica na raiz; /en e /es são cópias traduzidas no build
+   (ferramentas/idiomas.py). RAIZ aponta para os arquivos compartilhados. */
+const RAIZ = window.RAIZ || "";
+const IDIOMA = (document.documentElement.lang || "pt-BR").slice(0, 2);
+const tr = (s) => (window.TRAD || {})[s] || s;
+function irIdioma(l, salvar = true) {
+    if (salvar)
+        try {
+            localStorage.setItem("mentalista-lang", l);
+        }
+        catch (e) { }
+    if (l === IDIOMA)
+        return;
+    location.href = RAIZ + (l === "pt" ? "" : l + "/") + location.hash;
+}
+(() => {
+    let l = "";
+    try {
+        l = localStorage.getItem("mentalista-lang") || "";
+    }
+    catch (e) { }
+    if (!l && IDIOMA === "pt" && !RAIZ) {
+        const n = (navigator.language || "").slice(0, 2);
+        if (n === "en" || n === "es")
+            l = n;
+    }
+    if (l && l !== IDIOMA && !location.hostname.endsWith("github.io") && window.top === window)
+        irIdioma(l, false);
+})();
 const save = () => { P.salvoEm = Date.now(); try {
     localStorage.setItem(KEY, JSON.stringify(P));
 }
