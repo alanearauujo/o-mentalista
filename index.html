@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-skin="cbi" data-mark="tinta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>O Mentalista: o caso Red John</title>
+<meta name="claude:search" content="Jogo de fã em português sobre a série O Mentalista, com quiz em quatro níveis, campanha contra os sete suspeitos do Red John, mural de dedução, sala de interrogatório, modo Lisbon com cartas para deslizar, jogo das xícaras, pêndulo de hipnose, palácio da memória e casos aleatórios. Tem níveis, moedas de prata, missões diárias, loja de temas e conquistas. Visual de arquivo policial escuro, com pasta parda e o sorriso vermelho, que muda conforme o tema.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/telas.css">
+<link rel="stylesheet" href="css/skins.css">
+<link rel="stylesheet" href="css/novos.css">
+</head>
+<body>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+<header><div class="wrap"><b>Arquivo CBI · Caso RJ</b><div class="r"><div class="lvl" title="Nível e patente"><span class="lvb" id="lvN">1</span><div class="lvt"><span id="lvRank">Estagiário</span><div class="lvx"><i id="lvBar"></i></div></div></div><span class="coins" id="coinBox" title="Moedas de prata"><i class="cn"></i><b id="coinN">0</b></span><span class="chip" id="honor" hidden style="border-color:var(--gold);color:var(--gold)">Mentalista honorário</span><span id="seenTxt"></span><button class="chip" id="snd" aria-pressed="true">Som ligado</button></div></div></header>
+
+<main id="menu">
+<section class="wrap hero">
+  <svg class="smile" viewBox="0 0 200 200" aria-label="Rosto sorridente do Red John pintado em vermelho">
+    <g class="g on"><path class="draw" stroke-width="7" d="M100 22c44 0 77 32 77 76s-35 79-79 79S22 143 22 99 56 22 100 22z"/></g>
+    <g class="g on"><path class="draw" stroke-width="9" d="M73 70v22M128 68v22"/></g>
+    <g class="g on"><path class="draw" stroke-width="7" d="M58 118c12 26 70 30 86-2"/><path class="drip" stroke-width="4" d="M72 135v22M128 131v30M100 146v14M171 120v34"/></g>
+  </svg>
+  <div>
+    <h1>O caso Red John</h1>
+    <p>Pense como Patrick Jane. Cada erro pinta mais um traço do sorriso na parede, e no terceiro Red John vence.</p>
+    <div class="cta">
+      <button class="big red" id="goCamp"><strong>Caça ao Red John</strong><small>Elimine os 7 suspeitos, do Recruta ao Mentalista</small></button>
+      <button class="big" id="goDaily"><strong>Caso do dia</strong><small id="dailyTxt">8 perguntas, as mesmas para todo mundo hoje</small></button>
+    </div>
+    <div class="prog"><div class="top"><span>Arquivo completo</span><b id="pctTxt">0%</b></div><div class="tr"><i id="pctBar"></i></div><small id="pctHint"></small><button class="big red" id="goEpi" hidden><strong>Abrir o epílogo</strong><small>Você fechou todos os arquivos</small></button></div>
+  </div>
+</section>
+
+<section class="band"><div class="wrap">
+  <h2>Outros olhares</h2>
+  <p>A mesma história vista de outros ângulos, e modos que não acabam nunca.</p>
+  <div class="views">
+    <button class="view lis" id="goLis"><svg viewBox="0 0 48 48" class="ico"><path d="M10 6c4 14 24 14 28 0"/><path d="M24 20v22M17 28h14"/></svg><strong>Lisbon no comando</strong><small>Você é Teresa Lisbon. Deslize as cartas para decidir e equilibre a chefia, a equipe, a imprensa e a paciência com Jane.</small><em id="lisTxt">Recorde: 0 dias</em></button>
+    <button class="view" id="goSurv"><svg viewBox="0 0 48 48" class="ico"><circle cx="24" cy="26" r="15"/><path d="M24 26V17M24 6v5M19 6h10"/></svg><strong>Sobrevivência</strong><small>Perguntas sem fim. A dificuldade sobe e o tempo encolhe até o terceiro erro.</small><em id="survTxt">Recorde: 0 pts</em></button>
+    <button class="view" id="goRand"><svg viewBox="0 0 48 48" class="ico"><rect x="8" y="8" width="32" height="32" rx="5"/><circle cx="17" cy="17" r="2"/><circle cx="31" cy="31" r="2"/><circle cx="24" cy="24" r="2"/></svg><strong>Caso aleatório</strong><small>Um crime novo montado na hora: lugar, vítima, suspeitos, provas e motivo. Infinitos casos para a sala de interrogatório.</small><em id="randTxt">Resolvidos: 0</em></button>
+    <button class="view" id="goShell"><svg viewBox="0 0 48 48" class="ico"><path d="M8 38h32l-5-24H13z"/><path d="M13 14h22"/><circle cx="24" cy="43" r="3"/></svg><strong>Mão rápida</strong><small>O truque das xícaras. Siga a moeda de prata enquanto elas trocam de lugar cada vez mais rápido.</small><em id="shellTxt">Recorde: 0 rodadas</em></button>
+    <button class="view" id="goPend"><svg viewBox="0 0 48 48" class="ico"><path d="M24 4v22"/><circle cx="24" cy="33" r="9"/><path d="M24 29v4l3 2"/></svg><strong>Pêndulo</strong><small>Hipnose por reflexo. Toque quando o relógio passar pelo centro. Ele acelera a cada acerto.</small><em id="pendTxt">Recorde: 0 pontos</em></button>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>Missões do dia</h2>
+    <p id="misReset" style="color:var(--muted);margin:0 0 14px"></p>
+    <div class="missions" id="missions"></div>
+  </div>
+  <div>
+    <h2>Loja</h2>
+    <p style="color:var(--muted);margin:0 0 14px">Gaste suas moedas de prata. No computador, passe o mouse sobre um tema para experimentar.</p>
+    <h3 class="shoph">Temas</h3>
+    <div class="shop" id="shopSkins"></div>
+    <h3 class="shoph">Marca na parede</h3>
+    <div class="shop" id="shopMarks"></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Dossiês <span id="dosN" style="font-size:18px;color:var(--muted)"></span></h2>
+  <p>Cada personagem é desbloqueado jogando. Toque numa ficha para virar.</p>
+  <div class="dos" id="dos"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Interrogatório</h2>
+  <p>10 perguntas sorteadas do arquivo. As que você já viu só voltam quando o nível inteiro tiver passado.</p>
+  <div class="lv" id="levels"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Investigação</h2>
+  <p>Dois modos de detetive, inspirados em jogos premiados do gênero.</p>
+  <div class="inv-grid">
+    <div>
+      <h3>Mural da dedução</h3>
+      <div class="by">Inspirado em The Case of the Golden Idol e Return of the Obra Dinn</div>
+      <p>Complete o relatório do caso arrastando palavras para as lacunas. O mural só carimba suas respostas quando três estiverem certas ao mesmo tempo, então chute não funciona.</p>
+      <div class="files" id="murals"></div>
+    </div>
+    <div>
+      <h3>Sala de interrogatório</h3>
+      <div class="by">Inspirado em L.A. Noire, Ace Attorney e Disco Elysium</div>
+      <p>Casos originais. Ouça cada depoimento e decida: verdade, dúvida ou mentira. Para acusar de mentira, mostre a prova. Use a leitura fria de Jane, que depende dos dados, e no fim aponte quem, como e por quê.</p>
+      <div class="files" id="cases"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>Palácio da memória</h2>
+    <p style="color:var(--muted);margin:0 0 14px">Decore em que sala da mansão está cada evidência. A cada rodada surgem mais salas, e um erro derruba o palácio.</p>
+    <button class="big" id="goMem" style="width:100%"><strong>Entrar no palácio</strong><small id="memBest">Recorde: 0 evidências</small></button>
+    <h2 style="margin-top:28px">Ajustes</h2>
+    <label class="opt-row"><input type="checkbox" id="nosp"><span><b>Sem spoilers pesados</b><small>Tira as perguntas sobre a identidade do Red John, mortes importantes e o final.</small></span></label>
+    <label class="opt-row"><input type="checkbox" id="sndBox" checked><span><b>Efeitos sonoros</b><small>Acerto, erro, relógio e conquistas.</small></span></label>
+    <button class="chip" id="reset" style="margin-top:12px">Zerar progresso</button>
+  </div>
+  <div>
+    <h2>Conquistas <span id="achN" style="font-size:18px;color:var(--muted)"></span></h2>
+    <p style="color:var(--muted);margin:0 0 14px">Ficam salvas neste navegador.</p>
+    <div class="ach" id="ach"></div>
+  </div>
+</div></section>
+</main>
+
+<section id="play" hidden><div class="wrap">
+  <div class="hud"><span class="lvtag" id="lvTag">Agente</span><span id="qnTxt">Pergunta <b id="qn">1</b>/<span id="qt">10</span></span><span>Pontos <b id="pts">0</b></span><span>Combo <b id="stk">x1</b></span><span>Tempo <b id="tm">20</b>s</span><button class="quit" id="quit">Sair</button></div>
+  <div class="bar"><i id="tbar"></i></div>
+  <div class="stage">
+    <div class="side">
+      <svg class="smile" id="qsmile" viewBox="0 0 200 200" aria-label="Erros cometidos">
+        <g class="g"><path stroke-width="7" d="M100 22c44 0 77 32 77 76s-35 79-79 79S22 143 22 99 56 22 100 22z"/></g>
+        <g class="g"><path stroke-width="9" d="M73 70v22M128 68v22"/></g>
+        <g class="g"><path stroke-width="7" d="M58 118c12 26 70 30 86-2"/><path stroke-width="4" d="M72 135v22M128 131v30M100 146v14M171 120v34"/></g>
+      </svg>
+      <ul class="sus" id="sus" hidden></ul>
+    </div>
+    <div>
+      <div id="qbox">
+        <div class="card" id="card"><div class="tag"><span id="qtag">Evidência nº 1</span><span id="qtype"></span></div><h2 id="qtext"></h2><p class="hint" id="qhint"></p><div class="opts" id="opts"></div><p class="why" id="why" aria-live="polite"></p></div>
+        <div class="tools">
+          <button class="tool" id="cold">Leitura fria · tira 2 (<span id="coldN">2</span>)</button>
+          <button class="tool" id="tea">Chá do Jane · +10 s (<span id="teaN">2</span>)</button>
+          <button class="tool" id="skip">"Ele resolve casos" · pular (<span id="skipN">1</span>)</button>
+          <button class="next" id="next" hidden>Próxima</button>
+        </div>
+      </div>
+      <div class="interlude" id="inter" hidden><h2 id="iTitle"></h2><p id="iText"></p><button class="next" id="iGo" style="margin:0">Continuar</button></div>
+    </div>
+  </div>
+</div></section>
+<div class="flash" id="flash"></div>
+
+<section id="mural" hidden><div class="wrap">
+  <div class="hud"><span class="lvtag">Mural da dedução</span><span>Carimbadas <b id="muOk">0</b>/<span id="muN">0</span></span><span>Dicas <b id="muH">0</b></span><button class="tool" id="muHint">Pedir dica</button><button class="tool" id="muClr">Limpar não carimbadas</button><button class="quit" id="muQuit">Sair</button></div>
+  <div class="paper"><h2 id="muT"></h2><div id="muTxt"></div></div>
+  <p class="mmsg" id="muMsg" aria-live="polite"></p>
+  <div class="bank" id="muBank"></div>
+  <div class="done" id="muDone" hidden><h3>Arquivo resolvido</h3><p id="muDoneTxt"></p><div class="row" style="justify-content:flex-start"><button class="again" id="muNext">Próximo arquivo</button><button class="home" id="muBack">Menu</button></div></div>
+</div></section>
+
+<section id="inv" hidden><div class="wrap">
+  <div class="hud"><span class="lvtag" id="ivT"></span><span id="ivStep"></span><span>Leituras frias <b id="ivObs">3</b></span><button class="quit" id="ivQuit">Sair</button></div>
+  <div class="inv">
+    <aside class="evs" id="evs"></aside>
+    <div id="ivMain"></div>
+  </div>
+</div></section>
+
+<section id="lis" hidden><div class="wrap">
+  <div class="hud"><span class="lvtag">Lisbon no comando</span><span>Dia <b id="lDay">1</b></span><button class="quit" id="lQuit">Sair</button></div>
+  <div class="meters" id="meters" style="margin-top:22px"></div>
+  <div id="lPlay">
+    <div class="lstage" id="lStage"></div>
+    <div class="lchoices"><button id="lL"></button><button id="lR"></button></div>
+    <p class="lday">Arraste a carta para os lados ou use as setas do teclado.</p>
+  </div>
+  <div class="lend" id="lEnd" hidden><span class="stamp" id="lStamp">FIM DO TURNO</span><h2 id="lEndT"></h2><p id="lEndX"></p><p class="lday">Você durou <b id="lEndD"></b> dias no comando.</p><div class="row"><button class="again" id="lAgain">Novo turno</button><button class="home" id="lHome">Menu</button></div></div>
+</div></section>
+
+<section id="epi" hidden><div><svg viewBox="0 0 48 48" class="ico cup" id="epiCup"><path d="M10 20h22v8a11 11 0 0 1-22 0z"/><path d="M32 22h4a4 4 0 0 1 0 8h-4"/><path d="M6 40h32"/><path d="M17 8c-2 3 2 5 0 8M24 8c-2 3 2 5 0 8"/></svg><div id="epiTxt"></div><button class="again" id="epiOk" hidden style="padding:8px 22px;font-weight:700;margin-top:18px">Fechar o arquivo</button></div></section>
+
+<section id="shell" hidden><div class="wrap">
+  <div class="hud"><span class="lvtag">Mão rápida</span><span>Rodada <b id="shR">1</b></span><span>Vitórias <b id="shW">0</b></span><span>Recorde <b id="shB">0</b></span><button class="quit" id="shQuit">Sair</button></div>
+  <div class="table"><div class="cups" id="cups"></div></div>
+  <p class="shmsg" id="shMsg" aria-live="polite"></p>
+  <div class="row"><button class="again" id="shAgain" hidden>Jogar de novo</button></div>
+</div></section>
+
+<section id="pend" hidden><div class="wrap">
+  <div class="hud"><span class="lvtag">Pêndulo</span><span>Pontos <b id="pdS">0</b></span><span>Recorde <b id="pdB">0</b></span><span class="lives" id="pdL"></span><button class="quit" id="pdQuit">Sair</button></div>
+  <div class="pdstage" id="pdStage" role="button" tabindex="0" aria-label="Toque no ritmo do pêndulo">
+    <div class="spiral"></div>
+    <svg viewBox="0 0 400 300" class="pdsvg" aria-hidden="true">
+      <path id="pdZone" class="zone"/>
+      <g id="pdArm"><path d="M200 20V170" class="chain"/><circle cx="200" cy="200" r="32" class="watch"/><circle cx="200" cy="200" r="24" class="face"/><path d="M200 200v-15M200 200l10 6" class="hands"/><circle cx="200" cy="166" r="5" class="watch"/></g>
+      <circle cx="200" cy="20" r="6" class="pivot"/>
+    </svg>
+  </div>
+  <p class="shmsg" id="pdMsg" aria-live="polite"></p>
+  <div class="row"><button class="again" id="pdAgain" hidden>Hipnotizar de novo</button></div>
+</div></section>
+
+<div id="lvup" hidden><div class="lubox"><div class="lubadge"><span id="luN">2</span></div><h2>Promoção!</h2><p class="lur" id="luRank"></p><p class="lub" id="luBonus"></p><button class="again" id="luOk">Continuar</button></div></div>
+<div id="intro" aria-hidden="true"><div class="flap l"></div><div class="flap r"></div><div class="itx"><span>ARQUIVO CONFIDENCIAL</span><b>O caso Red John</b></div></div>
+
+<section id="mem" hidden><div class="wrap">
+  <div class="hud"><span>Rodada <b id="mr">1</b></span><span>Evidências <b id="mp">0</b></span><span id="mphase">Decore</span><button class="quit" id="mquit">Sair</button></div>
+  <div class="bar"><i id="mbar"></i></div>
+  <p id="memMsg"></p>
+  <div class="rooms" id="rooms"></div>
+  <div class="opts" id="memOpts"></div>
+</div></section>
+
+<section id="end" hidden><div class="wrap">
+  <svg class="smile" id="esmile" viewBox="0 0 200 200" aria-hidden="true">
+    <g class="g"><path stroke-width="7" d="M100 22c44 0 77 32 77 76s-35 79-79 79S22 143 22 99 56 22 100 22z"/></g>
+    <g class="g"><path stroke-width="9" d="M73 70v22M128 68v22"/></g>
+    <g class="g"><path stroke-width="7" d="M58 118c12 26 70 30 86-2"/><path stroke-width="4" d="M72 135v22M128 131v30M100 146v14M171 120v34"/></g>
+  </svg>
+  <span class="stamp" id="eStamp"></span>
+  <h2 id="eTitle"></h2>
+  <div class="score" id="eScore"></div>
+  <p id="eText"></p>
+  <div class="stats" id="eStats"></div>
+  <div class="newach" id="eAch"></div>
+  <div class="row"><button class="again" id="again">Jogar de novo</button><button class="home" id="copy">Copiar resultado</button><button class="home" id="home">Menu</button></div>
+</div></section>
+<div class="toast" id="toast" hidden></div>
+
+<footer>Jogo de fã sobre <i>The Mentalist</i> (CBS, 2008–2015), sem ligação com a emissora. Perguntas conferidas em fontes de fãs e enciclopédias.</footer>
+
+<script src="js/data/perguntas.js"></script>
+<script src="js/core/estado.js"></script>
+<script src="js/core/som.js"></script>
+<script src="js/core/conquistas.js"></script>
+<script src="js/core/menu.js"></script>
+<script src="js/modos/quiz.js"></script>
+<script src="js/modos/palacio.js"></script>
+<script src="js/modos/mural.js"></script>
+<script src="js/modos/interrogatorio.js"></script>
+<script src="js/core/emblemas.js"></script>
+<script src="js/core/dossies.js"></script>
+<script src="js/core/progresso.js"></script>
+<script src="js/modos/lisbon.js"></script>
+<script src="js/modos/caso-aleatorio.js"></script>
+<script src="js/core/progressao.js"></script>
+<script src="js/modos/xicaras.js"></script>
+<script src="js/modos/pendulo.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

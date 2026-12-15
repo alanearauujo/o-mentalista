@@ -1,0 +1,21 @@
+/* Temas de cor. Cada tema só troca variáveis; o resto do CSS não muda. */
+[data-skin=fbi]{--bg:#0d1420;--panel:#152033;--line:#26354f;--manila:#c9d6e8;--paper:#eef3fa;--paper2:#d8e3f1;--ink:#e8eef7;--muted:#93a3ba;--red:#2f7de1;--gold:#f2c14e;--green:#2e8b57;--dark:#0d1420;--brown:#3d5577;--edge:#9fb4d0;--achbg:#1b2a40;--hdr:#070c14;--glow:#1a2d4a;--title:#c9d6e8}
+[data-skin=malibu]{--bg:#0b1a1c;--panel:#112628;--line:#1f3d40;--manila:#f0d9b5;--paper:#fbf1e1;--paper2:#f2e2c6;--ink:#f3ece0;--muted:#9bb3b0;--red:#ff6b4a;--gold:#ffc46b;--green:#2a9d8f;--dark:#10282a;--brown:#6b5a3e;--edge:#d9b98a;--achbg:#1c3332;--hdr:#061012;--glow:#133a3c;--title:#f0d9b5}
+[data-skin=sotao]{--bg:#17110b;--panel:#22190f;--line:#3d2e1c;--manila:#e8c48a;--paper:#f7e6c4;--paper2:#ecd5a8;--ink:#f3e6d0;--muted:#b09a7c;--red:#d4762c;--gold:#f0b75a;--green:#6b8e4e;--dark:#2a1c0e;--brown:#6e4f28;--edge:#c9a26a;--achbg:#33240f;--hdr:#0e0a06;--glow:#3a2610;--title:#e8c48a}
+[data-skin=napa]{--bg:#160b10;--panel:#221218;--line:#3c1f2a;--manila:#e7c6a4;--paper:#f8e9de;--paper2:#efd5c3;--ink:#f2e4e8;--muted:#b3949e;--red:#b0164a;--gold:#d9a35a;--green:#3f7a4a;--dark:#2a0f18;--brown:#6e3a40;--edge:#c99a82;--achbg:#2e1520;--hdr:#0d0508;--glow:#3d1222;--title:#e7c6a4}
+[data-skin=noir]{--bg:#0c0c0c;--panel:#161616;--line:#2c2c2c;--manila:#d9d9d9;--paper:#f2f2f2;--paper2:#e0e0e0;--ink:#ededed;--muted:#9a9a9a;--red:#e0161d;--gold:#f0f0f0;--green:#3d6b45;--dark:#111;--brown:#555;--edge:#aaa;--achbg:#222;--hdr:#050505;--glow:#1e1e1e;--title:#f0f0f0}
+[data-skin=noir] .smile,[data-skin=noir] .ico{filter:grayscale(.2)}
+[data-skin=visualize]{color-scheme:light;--bg:#f4f0e6;--panel:#fffdf8;--line:#ddd3bf;--manila:#e9dcc0;--paper:#fffdf7;--paper2:#f3e9d2;--ink:#1e1a14;--muted:#6e6658;--red:#9a6b00;--gold:#9a6b00;--green:#3d7a4f;--dark:#1e1a14;--brown:#6e5a2e;--edge:#cdb98a;--achbg:#f3ead3;--hdr:#fffdf8;--glow:#efe4c9;--title:#7a5a1e}
+[data-skin=visualize] body::after{background:radial-gradient(ellipse at 50% 35%,transparent 60%,#7a5a1e22 100%)}
+[data-skin=visualize] body::before{opacity:.04}
+
+/* Marca na parede: cor e efeito do sorriso */
+[data-mark=giz]{--mark:#efeae0}
+[data-mark=giz] .smile path{stroke-dasharray:14 3}
+[data-mark=ouro]{--mark:#e8c25a}
+[data-mark=ouro] .smile{filter:drop-shadow(0 0 4px #e8c25a88)}
+[data-mark=neon]{--mark:#ff2bd6}
+[data-mark=neon] .smile{filter:drop-shadow(0 0 6px #ff2bd6) drop-shadow(0 0 14px #ff2bd688)}
+[data-skin=visualize][data-mark=giz]{--mark:#5a5248}
+html{transition:background .4s}
+body{transition:background .4s,color .4s}

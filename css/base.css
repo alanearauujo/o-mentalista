@@ -1,0 +1,26 @@
+:root{color-scheme:dark;--dark:#241c10;--brown:#6b5122;--edge:#c9a865;--paper2:#ead9b2;--achbg:#2a2316;--hdr:#0b0a09;--glow:#3a1a14;--mark:var(--red);--title:#e3c88f;--bg:#121110;--panel:#1d1b18;--line:#36312a;--manila:#e3c88f;--paper:#f6ead0;--ink:#efe9df;--muted:#aaa092;--red:#c8161d;--green:#2f6b3a;--gold:#d9b55a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3,.type{font-family:"Special Elite","Courier New",monospace;font-weight:400;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:6px;min-height:44px;color:inherit;background:none}
+button:focus-visible,input:focus-visible+span{outline:3px solid var(--manila);outline-offset:2px}
+button:disabled{cursor:default}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+[hidden]{display:none!important}
+.smile path{fill:none;stroke:var(--mark);stroke-linecap:round;stroke-linejoin:round}
+.smile .g{opacity:.12;transition:opacity .4s}.smile .g.on{opacity:1}
+.smile .draw{stroke-dasharray:1000;stroke-dashoffset:1000;animation:draw 1.5s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:30;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:29;background:radial-gradient(ellipse at 50% 35%,transparent 55%,#0009 100%)}
+.enter{animation:enter .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes enter{from{opacity:0;transform:translateY(16px)}}
+button{transition:transform .12s,filter .15s,border-color .15s,background .15s}
+button:active:not(:disabled){transform:scale(.97)}
+.ico{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:25}
+.stamp{display:inline-block;font-family:"Special Elite",monospace;font-size:clamp(22px,4vw,34px);color:var(--red);border:4px solid var(--red);padding:4px 16px;border-radius:6px;transform:rotate(-8deg);opacity:0;letter-spacing:1px}
+.stamp.go{animation:stamp .5s cubic-bezier(.2,1.6,.4,1) .15s forwards}
+.stamp.ok{color:var(--gold);border-color:var(--gold)}
+@keyframes stamp{from{opacity:0;transform:rotate(-8deg) scale(2.4)}to{opacity:.95;transform:rotate(-8deg) scale(1)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
