@@ -32,6 +32,14 @@ async function api(caminho: string, opcoes: RequestInit = {}): Promise<{ ok: boo
 
 function sair(msg?: string) { delete (P as any).conta; delete (P as any).syncBase; gravarLocal(); if (typeof nuvemStatus === "function") nuvemStatus(""); placarOnline = {}; renderConta(); if (msg) toast(msg); }
 
+/* derruba o login em todos os aparelhos (útil se a senha vazou ou um aparelho sumiu) */
+async function sairTodos() {
+  if (!confirm("Sair desta conta em todos os aparelhos, inclusive neste?")) return;
+  const r = await api("/api/sair-todos", { method: "POST" });
+  if (r.ok || r.status === 401) { editandoApelido = false; sair("Você saiu da conta em todos os aparelhos."); }
+  else toast(esc(r.dados.erro || "Algo deu errado. Tente de novo."));
+}
+
 function guardarLocal(modo: string, pontos: number) {
   P.placarLocal = P.placarLocal || {};
   const lista = P.placarLocal[modo] = P.placarLocal[modo] || [];
@@ -95,7 +103,7 @@ function renderContaDentro(box: HTMLElement) {
     let mini = ""; try { mini = typeof avatarMini === "function" ? avatarMini(avatarCodigo()) : ""; } catch (e) { console.error(e); }
     box.innerHTML = `<div class="rkok">${mini}<div><small>Seu nome no ranking</small><b>${esc(ap)}</b>${outro ? `<small>Você entra com o login <b>${esc(String(c.nome))}</b>. Só você vê isso.</small>` : ""}</div></div>
       ${apelido}
-      <p class="rkst">Suas pontuações nos modos do ranking vão direto para a lista online.</p><p class="nuvem" id="nuvemSt" aria-live="polite"></p><button class="home" id="rkSair">Sair da conta</button>`;
+      <p class="rkst">Suas pontuações nos modos do ranking vão direto para a lista online.</p><p class="nuvem" id="nuvemSt" aria-live="polite"></p><button class="home" id="rkSair">Sair da conta</button> <button class="home" id="rkSairTodos">Sair de todos os aparelhos</button>`;
     if (editandoApelido) { const i = $("rkAp"); i.focus(); i.select(); }
     return;
   }
@@ -199,6 +207,7 @@ $("rkConta").addEventListener("submit", (e: SubmitEvent) => {
 $("rkConta").addEventListener("click", (e: MouseEvent) => {
   const id = (e.target as HTMLElement).id;
   if (id === "rkSair") { editandoApelido = false; sair("Você saiu da conta."); }
+  else if (id === "rkSairTodos") sairTodos();
   else if (id === "rkApTrocar") { editandoApelido = true; renderConta(); }
   else if (id === "rkApNao") { editandoApelido = false; renderConta(); }
 });

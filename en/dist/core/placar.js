@@ -44,6 +44,18 @@ async function api(caminho, opcoes = {}) {
 function sair(msg) { delete P.conta; delete P.syncBase; gravarLocal(); if (typeof nuvemStatus === "function")
     nuvemStatus(""); placarOnline = {}; renderConta(); if (msg)
     toast(msg); }
+/* derruba o login em todos os aparelhos (útil se a senha vazou ou um aparelho sumiu) */
+async function sairTodos() {
+    if (!confirm("Sign out of this account on every device, including this one?"))
+        return;
+    const r = await api("/api/sair-todos", { method: "POST" });
+    if (r.ok || r.status === 401) {
+        editandoApelido = false;
+        sair("You signed out on every device.");
+    }
+    else
+        toast(esc(r.dados.erro || "Something went wrong. Try again."));
+}
 function guardarLocal(modo, pontos) {
     P.placarLocal = P.placarLocal || {};
     const lista = P.placarLocal[modo] = P.placarLocal[modo] || [];
@@ -128,7 +140,7 @@ function renderContaDentro(box) {
             console.error(e);
         }
         box.innerHTML = `<div class="rkok">${mini}<div><small>Your leaderboard name</small><b>${esc(ap)}</b>${outro ? `<small>You sign in with the username <b>${esc(String(c.nome))}</b>. Só você vê isso.</small>` : ""}</div></div>
-      ${apelido}\n      <p class="rkst">Your scores in leaderboard modes go straight to the online list.</p><p class="nuvem" id="nuvemSt" aria-live="polite"></p><button class="home" id="rkSair">Sign out</button>`;
+      ${apelido}\n      <p class="rkst">Your scores in leaderboard modes go straight to the online list.</p><p class="nuvem" id="nuvemSt" aria-live="polite"></p><button class="home" id="rkSair">Sign out</button> <button class="home" id="rkSairTodos">Sign out everywhere</button>`;
         if (editandoApelido) {
             const i = $("rkAp");
             i.focus();
@@ -301,6 +313,8 @@ $("rkConta").addEventListener("click", (e) => {
         editandoApelido = false;
         sair("You signed out.");
     }
+    else if (id === "rkSairTodos")
+        sairTodos();
     else if (id === "rkApTrocar") {
         editandoApelido = true;
         renderConta();

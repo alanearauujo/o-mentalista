@@ -9,6 +9,12 @@ T = [
 ("Dizer a verdade", "Tell the truth", "Decir la verdad"), ("Paciência", "Patience", "Paciencia"),
 ("Português", "Português", "Português"), ("English", "English", "English"), ("Español", "Español", "Español"),
 # erros do servidor
+("__srv:muitas tentativas nesta conta, espere alguns minutos", "too many attempts on this account, wait a few minutes", "demasiados intentos en esta cuenta, espera unos minutos"),
+("__srv:o jogo chegou ao limite de contas, tente mais tarde", "the game has reached its account limit, try later", "el juego llegó al límite de cuentas, inténtalo más tarde"),
+("Sair de todos os aparelhos", "Sign out everywhere", "Cerrar sesión en todos los dispositivos"),
+("Sair desta conta em todos os aparelhos, inclusive neste?", "Sign out of this account on every device, including this one?", "¿Cerrar sesión de esta cuenta en todos los dispositivos, incluido este?"),
+("Você saiu da conta em todos os aparelhos.", "You signed out on every device.", "Cerraste sesión en todos los dispositivos."),
+("O jogo mudou de endereço e o seu progresso veio junto. Entre de novo na sua conta e salve este link!", "The game moved and your progress came along. Sign in to your account again and save this link!", "El juego cambió de dirección y tu progreso vino contigo. ¡Vuelve a entrar en tu cuenta y guarda este enlace!"),
 ("__srv:JSON inválido", "invalid JSON", "JSON no válido"),
 ("__srv:o apelido precisa ter de 2 a 16 caracteres", "the nickname must be 2 to 16 characters", "el apodo debe tener de 2 a 16 caracteres"),
 ("__srv:progresso grande demais ou inválido", "progress too large or invalid", "progreso demasiado grande o no válido"),

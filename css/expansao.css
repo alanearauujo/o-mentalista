@@ -116,7 +116,7 @@
 .rkok .ico{width:40px;height:40px;color:var(--gold)}
 .rkok small{display:block;color:var(--muted);font-size:13px}
 .rkok b{font-size:20px}
-#rkSair{padding:8px 16px;margin-top:6px}
+#rkSair,#rkSairTodos{padding:8px 16px;margin-top:6px}
 .rkok small b{font-size:inherit;color:var(--ink)}
 .rkaptrocar{margin:10px 0 2px;padding:6px 14px}
 .rkapform{display:grid;gap:10px;margin:12px 0 4px;padding:14px;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--panel) 70%,transparent)}

@@ -31,9 +31,8 @@ services:
     plan: free
     healthCheckPath: /saude
     envVars:
-      # o endereço antigo fica só durante a mudança; depois pode sair daqui
       - key: ORIGENS
-        value: https://mentalist4fun.onrender.com,https://alanearauujo.github.io
+        value: https://mentalist4fun.onrender.com
       # Gerado pelo próprio Render e guardado só lá: assina as sessões de login.
       - key: SEGREDO
         generateValue: true

@@ -6,9 +6,10 @@ COPY go.mod ./
 COPY servidor ./servidor
 RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /placar ./servidor
 
-FROM gcr.io/distroless/static-debian12
+# nonroot: o servidor não roda como administrador dentro do contêiner
+FROM gcr.io/distroless/static-debian12:nonroot
 COPY --from=build /placar /placar
-ENV PORT=8080 DADOS=/dados/placar.json
-VOLUME /dados
+# só usado sem Upstash (no Render grátis o disco se perde ao reiniciar de qualquer jeito)
+ENV PORT=8080 DADOS=/tmp/dados
 EXPOSE 8080
 ENTRYPOINT ["/placar"]

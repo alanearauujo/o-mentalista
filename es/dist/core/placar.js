@@ -44,6 +44,18 @@ async function api(caminho, opcoes = {}) {
 function sair(msg) { delete P.conta; delete P.syncBase; gravarLocal(); if (typeof nuvemStatus === "function")
     nuvemStatus(""); placarOnline = {}; renderConta(); if (msg)
     toast(msg); }
+/* derruba o login em todos os aparelhos (útil se a senha vazou ou um aparelho sumiu) */
+async function sairTodos() {
+    if (!confirm("¿Cerrar sesión de esta cuenta en todos los dispositivos, incluido este?"))
+        return;
+    const r = await api("/api/sair-todos", { method: "POST" });
+    if (r.ok || r.status === 401) {
+        editandoApelido = false;
+        sair("Cerraste sesión en todos los dispositivos.");
+    }
+    else
+        toast(esc(r.dados.erro || "Algo salió mal. Inténtalo de nuevo."));
+}
 function guardarLocal(modo, pontos) {
     P.placarLocal = P.placarLocal || {};
     const lista = P.placarLocal[modo] = P.placarLocal[modo] || [];
@@ -128,7 +140,7 @@ function renderContaDentro(box) {
             console.error(e);
         }
         box.innerHTML = `<div class="rkok">${mini}<div><small>Tu nombre en el ranking</small><b>${esc(ap)}</b>${outro ? `<small>Entras con el usuario <b>${esc(String(c.nome))}</b>. Só você vê isso.</small>` : ""}</div></div>
-      ${apelido}\n      <p class="rkst">Tus puntuaciones en los modos del ranking van directo a la lista en línea.</p><p class="nuvem" id="nuvemSt" aria-live="polite"></p><button class="home" id="rkSair">Cerrar sesión</button>`;
+      ${apelido}\n      <p class="rkst">Tus puntuaciones en los modos del ranking van directo a la lista en línea.</p><p class="nuvem" id="nuvemSt" aria-live="polite"></p><button class="home" id="rkSair">Cerrar sesión</button> <button class="home" id="rkSairTodos">Cerrar sesión en todos los dispositivos</button>`;
         if (editandoApelido) {
             const i = $("rkAp");
             i.focus();
@@ -301,6 +313,8 @@ $("rkConta").addEventListener("click", (e) => {
         editandoApelido = false;
         sair("Cerraste sesión.");
     }
+    else if (id === "rkSairTodos")
+        sairTodos();
     else if (id === "rkApTrocar") {
         editandoApelido = true;
         renderConta();

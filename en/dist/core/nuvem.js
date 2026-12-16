@@ -163,15 +163,15 @@ document.addEventListener("visibilitychange", () => {
 if (location.hash.startsWith("#importar=")) {
     try {
         const veio = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(10)))));
-        const contaVeio = veio.conta;
+        /* qualquer um pode montar um link desses: nunca entra numa conta por ele e não troca o que já existe aqui */
+        const tinhaConta = !!veio.conta;
         delete veio.conta;
         delete veio.syncBase;
-        trocarP(fundir(dadosParaNuvem(), veio, true));
-        if (!P.conta && contaVeio)
-            P.conta = contaVeio;
+        delete veio.salvoEm;
+        trocarP(fundir(dadosParaNuvem(), veio, false));
         P.salvoEm = Date.now();
         gravarLocal();
-        setTimeout(() => { redesenhar(); renderConta(); toast("The game moved to a new address and your progress came along. Save this link!"); }, 600);
+        setTimeout(() => { redesenhar(); renderConta(); toast(tinhaConta && !P.conta ? "The game moved and your progress came along. Sign in to your account again and save this link!" : "The game moved to a new address and your progress came along. Save this link!"); }, 600);
     }
     catch (e) { /* link quebrado: segue com o que tem aqui */ }
     try {

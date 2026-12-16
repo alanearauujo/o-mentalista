@@ -27,6 +27,7 @@ type Usuario struct {
 	Sal     []byte `json:"sal"`
 	Hash    []byte `json:"hash"`
 	Criado  string `json:"criado"`
+	Sessao  int    `json:"sessao,omitempty"` // versão dos logins; muda em "sair de todos os aparelhos"
 }
 
 type Contas struct {
@@ -40,7 +41,11 @@ var (
 	ErrSenhaCurta  = errors.New("a senha precisa ter de 6 a 72 caracteres")
 	ErrLoginErrado = errors.New("nome ou senha incorretos")
 	ErrApelidoUso  = errors.New("esse apelido já está em uso")
+	ErrContasCheio = errors.New("o jogo chegou ao limite de contas, tente mais tarde")
 )
+
+// maxContas segura o tamanho do registro de contas (ele é regravado inteiro a cada mudança).
+const maxContas = 20000
 
 func NovasContas(arm Armazem) (*Contas, error) {
 	c := &Contas{usuarios: map[string]Usuario{}, arm: arm}
@@ -80,6 +85,9 @@ func (c *Contas) Criar(nome, senha string) (string, error) {
 	chave := strings.ToLower(nome)
 	if _, existe := c.usuarios[chave]; existe || c.apelidoOcupado(chave, "") {
 		return "", ErrNomeEmUso
+	}
+	if len(c.usuarios) >= maxContas {
+		return "", ErrContasCheio
 	}
 	c.usuarios[chave] = u
 	if err := c.salvar(); err != nil {
@@ -201,6 +209,32 @@ func (c *Contas) TrocarApelido(nome, novo string) (string, error) {
 	return novo, nil
 }
 
+// Sessao devolve a versão atual dos logins da conta.
+func (c *Contas) Sessao(nome string) int {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	return c.usuarios[strings.ToLower(nome)].Sessao
+}
+
+// SairTodos invalida todos os tokens já emitidos para a conta.
+func (c *Contas) SairTodos(nome string) error {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	chave := strings.ToLower(nome)
+	u, ok := c.usuarios[chave]
+	if !ok {
+		return ErrToken
+	}
+	u.Sessao++
+	c.usuarios[chave] = u
+	if err := c.salvar(); err != nil {
+		u.Sessao--
+		c.usuarios[chave] = u
+		return err
+	}
+	return nil
+}
+
 func (c *Contas) Total() int { c.mu.Lock(); defer c.mu.Unlock(); return len(c.usuarios) }
 
 func (c *Contas) salvar() error {
@@ -220,12 +254,17 @@ type Assinador struct{ segredo []byte }
 type conteudoToken struct {
 	N string `json:"n"`
 	E int64  `json:"e"`
+	V int    `json:"v,omitempty"` // versão da sessão da conta (Contas.Sessao)
 }
 
 var ErrToken = errors.New("sessão inválida ou expirada, entre de novo")
 
 func (a Assinador) Emitir(nome string, validade time.Duration) string {
-	carga, _ := json.Marshal(conteudoToken{nome, time.Now().Add(validade).Unix()})
+	return a.EmitirV(nome, 0, validade)
+}
+
+func (a Assinador) EmitirV(nome string, versao int, validade time.Duration) string {
+	carga, _ := json.Marshal(conteudoToken{nome, time.Now().Add(validade).Unix(), versao})
 	c := base64.RawURLEncoding.EncodeToString(carga)
 	return c + "." + a.assinar(c)
 }
@@ -237,17 +276,23 @@ func (a Assinador) assinar(s string) string {
 }
 
 func (a Assinador) Validar(token string) (string, error) {
+	c, err := a.ler(token)
+	return c.N, err
+}
+
+// ler confere assinatura e validade e devolve o conteúdo do token.
+func (a Assinador) ler(token string) (conteudoToken, error) {
 	partes := strings.Split(token, ".")
 	if len(partes) != 2 || !hmac.Equal([]byte(a.assinar(partes[0])), []byte(partes[1])) {
-		return "", ErrToken
+		return conteudoToken{}, ErrToken
 	}
 	b, err := base64.RawURLEncoding.DecodeString(partes[0])
 	if err != nil {
-		return "", ErrToken
+		return conteudoToken{}, ErrToken
 	}
 	var c conteudoToken
 	if json.Unmarshal(b, &c) != nil || time.Now().Unix() > c.E || c.N == "" {
-		return "", ErrToken
+		return conteudoToken{}, ErrToken
 	}
-	return c.N, nil
+	return c, nil
 }

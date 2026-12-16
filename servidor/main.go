@@ -8,6 +8,7 @@
 //	GET  /api/placar/eu?modo=camp            posição de quem está logado (precisa de token)
 //	POST /api/avatar {"avatar"}               salva o boneco da conta (precisa de token)
 //	POST /api/apelido {"apelido"}             troca o nome que aparece no ranking (precisa de token)
+//	POST /api/sair-todos                     derruba o login em todos os aparelhos (precisa de token)
 //	POST /api/placar  {"modo","pontos"}      registra uma pontuação (precisa de token)
 //	GET  /api/progresso                      progresso salvo da conta (precisa de token)
 //	PUT  /api/progresso {"base","salvoEm","dados"} salva o progresso; 409 se outro aparelho salvou antes
@@ -72,15 +73,22 @@ func (l *limitador) permite(ip string) bool {
 		return false
 	}
 	l.marcas[ip] = append(recentes, agora)
-	if len(l.marcas) > 20000 {
-		l.marcas = map[string][]time.Time{}
+	if len(l.marcas) > 20000 { // limpa só quem já saiu da janela, sem zerar os limites de todos
+		for k, ts := range l.marcas {
+			if agora.Sub(ts[len(ts)-1]) >= l.janela {
+				delete(l.marcas, k)
+			}
+		}
 	}
 	return true
 }
 
+// ipDe usa o ÚLTIMO valor do X-Forwarded-For: é o que o proxy do Render acrescenta.
+// Os anteriores vêm de quem fez o pedido e podem ser inventados para driblar os limites.
 func ipDe(r *http.Request) string {
 	if f := r.Header.Get("X-Forwarded-For"); f != "" {
-		return strings.TrimSpace(strings.Split(f, ",")[0])
+		partes := strings.Split(f, ",")
+		return strings.TrimSpace(partes[len(partes)-1])
 	}
 	h, _, err := net.SplitHostPort(r.RemoteAddr)
 	if err != nil {
@@ -118,6 +126,7 @@ func NovoServidor(c Config) http.Handler {
 	envios := novoLimitador(1, c.JanelaPlacar)
 	logins := novoLimitador(c.LimiteEntrar, time.Minute)
 	criacoes := novoLimitador(c.LimiteContas, time.Hour)
+	loginsConta := novoLimitador(20, 10*time.Minute) // por conta, além do limite por IP
 	gravacoes := novoLimitador(30, time.Minute)
 	renomes := novoLimitador(5, time.Hour)
 
@@ -134,10 +143,14 @@ func NovoServidor(c Config) http.Handler {
 		if !strings.HasPrefix(h, "Bearer ") {
 			return "", ErrToken
 		}
-		return c.Assinador.Validar(strings.TrimPrefix(h, "Bearer "))
+		t, err := c.Assinador.ler(strings.TrimPrefix(h, "Bearer "))
+		if err != nil || t.V != c.Contas.Sessao(t.N) { // "sair de todos os aparelhos" muda a versão
+			return "", ErrToken
+		}
+		return t.N, nil
 	}
 	sessao := func(w http.ResponseWriter, status int, nome string) {
-		responder(w, status, map[string]string{"nome": nome, "apelido": c.Contas.Apelido(nome), "avatar": c.Contas.Avatar(nome), "token": c.Assinador.Emitir(nome, validadeSessao)})
+		responder(w, status, map[string]string{"nome": nome, "apelido": c.Contas.Apelido(nome), "avatar": c.Contas.Avatar(nome), "token": c.Assinador.EmitirV(nome, c.Contas.Sessao(nome), validadeSessao)})
 	}
 
 	mux := http.NewServeMux()
@@ -255,12 +268,18 @@ func NovoServidor(c Config) http.Handler {
 		if !lerCorpo(w, r, &in) {
 			return
 		}
+		if c.Placar.NomeOcupado(in.Nome, "") { // pontuação antiga, sem conta: ninguém pode tomar
+			erro(w, 409, ErrNomeEmUso.Error())
+			return
+		}
 		nome, err := c.Contas.Criar(in.Nome, in.Senha)
 		switch {
 		case errors.Is(err, ErrNomeEmUso):
 			erro(w, 409, err.Error())
 		case errors.Is(err, ErrNome), errors.Is(err, ErrSenhaCurta):
 			erro(w, 400, err.Error())
+		case errors.Is(err, ErrContasCheio):
+			erro(w, 503, err.Error())
 		case err != nil:
 			log.Printf("criar conta: %v", err)
 			erro(w, 503, "não consegui salvar agora, tente de novo")
@@ -277,6 +296,10 @@ func NovoServidor(c Config) http.Handler {
 		if !lerCorpo(w, r, &in) {
 			return
 		}
+		if !loginsConta.permite("c:" + strings.ToLower(LimparNome(in.Nome))) {
+			erro(w, 429, "muitas tentativas nesta conta, espere alguns minutos")
+			return
+		}
 		nome, err := c.Contas.Verificar(in.Nome, in.Senha)
 		if err != nil {
 			erro(w, 401, err.Error())
@@ -291,6 +314,19 @@ func NovoServidor(c Config) http.Handler {
 			return
 		}
 		responder(w, 200, map[string]string{"nome": nome, "apelido": c.Contas.Apelido(nome), "avatar": c.Contas.Avatar(nome)})
+	})
+	mux.HandleFunc("POST /api/sair-todos", func(w http.ResponseWriter, r *http.Request) {
+		nome, err := quem(r)
+		if err != nil {
+			erro(w, 401, err.Error())
+			return
+		}
+		if err := c.Contas.SairTodos(nome); err != nil {
+			log.Printf("sair de todos: %v", err)
+			erro(w, 503, "não consegui salvar agora, tente de novo")
+			return
+		}
+		w.WriteHeader(http.StatusNoContent)
 	})
 	mux.HandleFunc("POST /api/apelido", func(w http.ResponseWriter, r *http.Request) {
 		nome, err := quem(r)
