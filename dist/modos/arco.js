@@ -276,7 +276,7 @@ function renderArco() {
         const aberto = liberado(c.libera), feito = a[c.id] !== undefined, tem = !!c.nos.inicio;
         const fins = P.historia?.[c.id] ? Object.keys(P.historia[c.id].fins).map(f => c.nos[f]?.fim?.selo).filter(Boolean) : [];
         if (!aberto || !tem)
-            return `<div class="jlcap tranc"><span class="jln">${c.n}</span><div><b>${esc(c.titulo)}</b><small>${esc(c.teaser || c.resumo)}</small></div><span class="jlquando" data-libera="${c.libera}">${aberto ? "em breve" : "Chega " + faltaPara(c.libera)}</span></div>`;
+            return `<div class="jlcap tranc"><span class="jln">${c.n}</span><div><b>${esc(c.titulo)}</b><small>${esc(c.teaser || c.resumo)}</small>${c === proximoCap() ? `<button class="chip jllembra" data-lembrar="${c.id}">${esc(LEMBRE)}</button>` : ""}</div><span class="jlquando" data-libera="${c.libera}">${aberto ? "em breve" : "Chega " + faltaPara(c.libera)}</span></div>`;
         return `<button class="jlcap ${feito ? "feito" : "novo"}" data-cap="${c.id}"><span class="jln">${c.n}</span><div><b>${esc(c.titulo)}</b><small>${esc(c.resumo)} Ponto de vista: ${esc(c.ponto)}.</small></div><span class="jlquando">${emPrevia(c.libera) ? "Prévia" : feito ? esc(fins.join(" · ") || "Lido") : "Novo"}</span></button>`;
     });
     $("jlCaps").innerHTML = gaveta(caps, 3, "caps", n => n === 1 ? "Ver mais 1 capítulo" : `Ver mais ${n} capítulos`);
@@ -298,10 +298,72 @@ function renderArco() {
     $("jlMomN").textContent = `${MOMENTOS.filter(m => m.ok()).length}/${MOMENTOS.length}`;
     if (typeof renderExtras === "function")
         renderExtras();
+    renderDestaque();
     if (novos) {
         save();
         toast(novos > 1 ? `${novos} momentos novos de Jane & Lisbon` : "Momento novo de Jane & Lisbon desbloqueado");
     }
+}
+/* ----- destaque na aba Jogar: o capítulo novo para ler ou o próximo, com lembrete ----- */
+const LEMBRE = "Me lembre no dia";
+const proximoCap = () => ARCO.find(c => c.libera && !liberado(c.libera));
+function renderDestaque() {
+    const el = $("jlDestaque"), novo = ARCO.find(c => c.nos.inicio && liberado(c.libera) && !feitoArco(c.id)), prox = proximoCap();
+    el.hidden = !novo && !prox;
+    if (novo)
+        el.innerHTML = `<button class="jldest" data-cap="${novo.id}"><small>Jane &amp; Lisbon · capítulo novo</small><b>${novo.n}. ${esc(novo.titulo)}</b><span>${esc(novo.resumo)}</span></button>`;
+    else if (prox)
+        el.innerHTML = `<div class="jldest"><small>Jane &amp; Lisbon · próximo capítulo: ${esc(dataBonita(prox.libera))}</small><b>${prox.n}. ${esc(prox.titulo)}</b><span>${esc(prox.teaser || prox.resumo)}</span><button class="chip jllembra" data-lembrar="${prox.id}">${esc(LEMBRE)}</button></div>`;
+}
+$("jlDestaque").onclick = (e) => { const b = e.target.closest("button.jldest"); if (b)
+    abrirCapitulo(b.dataset.cap); };
+/* lembrete: baixa um evento de agenda (.ics) para o dia em que o capítulo chega. Nada vai para o servidor. */
+function lembrar(id) {
+    const c = ARCO.find(x => x.id === id);
+    if (!c?.libera)
+        return;
+    const [a, m, d] = c.libera.split("-").map(Number), dia = (dt) => dt.toISOString().slice(0, 10).replace(/-/g, "");
+    const tx = (s) => s.replace(/[\\,;]/g, x => "\\" + x);
+    const site = location.href.split("#")[0];
+    const linhas = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//mentalista//arco//PT", "BEGIN:VEVENT",
+        `UID:${c.id}@mentalista-arco`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").slice(0, 15)}Z`,
+        `DTSTART;VALUE=DATE:${dia(new Date(Date.UTC(a, m - 1, d)))}`, `DTEND;VALUE=DATE:${dia(new Date(Date.UTC(a, m - 1, d + 1)))}`,
+        `SUMMARY:${tx("Jane & Lisbon: " + c.titulo)}`, `DESCRIPTION:${tx((c.teaser || c.resumo) + " " + site)}`, `URL:${site}`,
+        "BEGIN:VALARM", "TRIGGER:PT9H", "ACTION:DISPLAY", `DESCRIPTION:${tx("Jane & Lisbon: " + c.titulo)}`, "END:VALARM",
+        "END:VEVENT", "END:VCALENDAR"];
+    /* linhas longas são dobradas (regra do formato .ics) */
+    const ics = linhas.map(l => l.replace(/(.{60})(?=.)/gu, "$1\r\n ")).join("\r\n");
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
+    link.download = `jane-lisbon-${c.n}.ics`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(link.href), 4000);
+    SFX.click();
+    toast("Abra o arquivo baixado para pôr o capítulo na sua agenda.");
+}
+document.addEventListener("click", (e) => { const b = e.target.closest("[data-lembrar]"); if (b) {
+    e.stopPropagation();
+    lembrar(b.dataset.lembrar);
+} });
+/* "Anteriormente…": ao abrir um capítulo ainda não lido, lembra como o anterior terminou para esta pessoa */
+function anteriormente(cap) {
+    if (feitoArco(cap.id))
+        return;
+    const ant = ARCO.find(c => c.n === cap.n - 1);
+    if (!ant || !feitoArco(ant.id))
+        return;
+    const reg = P.historia?.[ant.id], fins = Object.keys(reg?.fins || {});
+    const f = ant.nos[reg?.ult || fins.find(k => ant.nos[k]?.fim?.tipo === "bom") || fins[0]]?.fim;
+    if (!f)
+        return;
+    $("momSel").textContent = "Anteriormente…";
+    $("momT").textContent = ant.titulo;
+    $("momTxt").innerHTML = `<p><b>${esc(f.t)}.</b> ${esc(f.x)}</p><p class="momvinc">Vínculo entre os dois: <b>${esc(nivelVinculo(vinculoTotal()))}</b></p>`;
+    $("momOk").textContent = "Continuar";
+    $("momento").hidden = false;
+    $("momOk").focus();
 }
 /* lista curta com o resto guardado numa gaveta meio transparente, que abre no clique */
 const gavetaAberta = {};
@@ -327,6 +389,8 @@ document.addEventListener("click", (e) => {
 function abrirMomento(id) {
     const m = MOMENTOS.find(x => x.id === id);
     const o = $("momento");
+    $("momSel").textContent = "Momento";
+    $("momOk").textContent = "Fechar";
     $("momT").textContent = m.t;
     $("momTxt").innerHTML = m.f.map((f, i) => `<p style="animation-delay:${i * 600}ms"><b>${esc(f[0])}</b> ${esc(f[1])}</p>`).join("");
     o.hidden = false;

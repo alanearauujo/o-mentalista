@@ -86,6 +86,7 @@ function abrirCapitulo(id: string) {
   HS = { cap, no: "inicio", conf: 0, vinc: vinculoTotal() - anterior, ganho: 0, pistas: [], fila: [], digitando: false, timer: 0, texto: "" };
   fresh = []; show("hist"); $("hsCap").textContent = cap.arco ? `Jane & Lisbon · ${cap.n}. ${cap.titulo}` : cap.extra ? `Arquivo não exibido · ${cap.titulo}` : `Capítulo ${cap.n} · ${cap.titulo}`;
   $("hsConfL").textContent = cap.arco ? "Vínculo" : cap.medidor || "Confiança de Lisbon"; irPara("inicio");
+  if (cap.arco) anteriormente(cap);
 }
 function irPara(id: string) {
   if (!HS) return; HS.no = id; const no = HS.cap.nos[id];
@@ -151,7 +152,7 @@ function fimCapitulo(no: NoHistoria) {
     $("hsFimInfo").textContent = `Prévia: nada deste capítulo foi salvo. Vínculo que você teria: ${HS.vinc} (${HS.ganho >= 0 ? "+" : ""}${HS.ganho} neste capítulo).`;
     stamp($("hsStamp"), f.selo || "PRÉVIA", f.tipo === "bom"); $("hsProx").hidden = true; return;
   }
-  P.historia = P.historia || {}; const reg = P.historia[cap.id] = P.historia[cap.id] || { fins: {} }; reg.fins[HS.no] = 1; P.stats.games++;
+  P.historia = P.historia || {}; const reg = P.historia[cap.id] = P.historia[cap.id] || { fins: {} }; reg.fins[HS.no] = 1; reg.ult = HS.no; P.stats.games++;
   if (cap.arco) { (P as any).arco = (P as any).arco || {}; (P as any).arco[cap.id] = HS.ganho; unlock("arco1"); if (ARCO.filter(c => c.nos.inicio).every(c => (P as any).arco[c.id] !== undefined)) unlock("arcoall"); if (vinculoTotal() >= VINC_INEVITAVEL) unlock("vinc12"); }
   if (cap.extra) { unlock("lado1"); if (EXTRAS.every(c => P.historia![c.id])) unlock("lados"); }
   save();

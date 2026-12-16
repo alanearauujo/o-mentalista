@@ -309,9 +309,8 @@ def traduzir_html(html: str, tr: dict, lingua: str) -> str:
     corpo = corpo.replace('<html lang="pt-BR"', f'<html lang="{HTML_LANG[lingua]}"', 1)
     # os arquivos compartilhados ficam um nível acima
     corpo = re.sub(r'(href|src)="(css/|icones/|config\.js|manifest\.webmanifest)', r'\1="../\2', corpo)
-    trad = {k: v for k, v in tr.items() if k.startswith("__srv:")}
-    srv = {k[6:]: v for k, v in trad.items()}
-    cabeca = f'<script>window.RAIZ="../";window.TRAD={json.dumps(srv, ensure_ascii=False)};</script>\n'
+    # arquivo à parte (gerado em gerar), não <script> embutido: a CSP do site bloqueia código embutido
+    cabeca = '<script src="dist/idioma.js"></script>\n'
     corpo = corpo.replace("<script src=\"../config.js", cabeca + "<script src=\"../config.js", 1)
     return corpo
 
@@ -326,6 +325,8 @@ def gerar() -> None:
             alvo = destino / f.relative_to(RAIZ)
             alvo.parent.mkdir(parents=True, exist_ok=True)
             alvo.write_text(traduzir_js(f.read_text(encoding="utf-8"), tr), encoding="utf-8")
+        srv = {k[6:]: v for k, v in tr.items() if k.startswith("__srv:")}
+        (destino / "dist" / "idioma.js").write_text(f'window.RAIZ="../";window.TRAD={json.dumps(srv, ensure_ascii=False)};\n', encoding="utf-8")
         html = traduzir_html((RAIZ / "index.html").read_text(encoding="utf-8"), tr, lingua)
         # o JS traduzido é outro arquivo: versão pelo conteúdo dele, não pelo do português
         def versao(m: re.Match) -> str:

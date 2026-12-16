@@ -8,6 +8,15 @@ T = [
 ("pistas essenciais", "more essential clues", "pistas esenciales"),
 ("Dizer a verdade", "Tell the truth", "Decir la verdad"), ("Paciência", "Patience", "Paciencia"),
 ("Português", "Português", "Português"), ("English", "English", "English"), ("Español", "Español", "Español"),
+# arco: destaque, lembrete e "Anteriormente"
+("Me lembre no dia", "Remind me on the day", "Recuérdamelo ese día"),
+("Jane &amp; Lisbon · capítulo novo", "Jane &amp; Lisbon · new chapter", "Jane &amp; Lisbon · capítulo nuevo"),
+("Jane &amp; Lisbon · próximo capítulo:", "Jane &amp; Lisbon · next chapter:", "Jane &amp; Lisbon · próximo capítulo:"),
+("Jane & Lisbon:", "Jane & Lisbon:", "Jane & Lisbon:"),
+("Abra o arquivo baixado para pôr o capítulo na sua agenda.", "Open the downloaded file to add the chapter to your calendar.", "Abre el archivo descargado para añadir el capítulo a tu calendario."),
+("Vínculo entre os dois:", "Bond between them:", "Vínculo entre los dos:"),
+("Anteriormente…", "Previously…", "Anteriormente…"),
+("Momento", "Moment", "Momento"),
 # erros do servidor
 ("__srv:muitas tentativas nesta conta, espere alguns minutos", "too many attempts on this account, wait a few minutes", "demasiados intentos en esta cuenta, espera unos minutos"),
 ("__srv:o jogo chegou ao limite de contas, tente mais tarde", "the game has reached its account limit, try later", "el juego llegó al límite de cuentas, inténtalo más tarde"),

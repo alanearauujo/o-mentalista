@@ -88,6 +88,8 @@ function abrirCapitulo(id) {
     $("hsCap").textContent = cap.arco ? `Jane & Lisbon · ${cap.n}. ${cap.titulo}` : cap.extra ? `Archivo no emitido · ${cap.titulo}` : `Capítulo ${cap.n} · ${cap.titulo}`;
     $("hsConfL").textContent = cap.arco ? "Vínculo" : cap.medidor || "Confianza de Lisbon";
     irPara("inicio");
+    if (cap.arco)
+        anteriormente(cap);
 }
 function irPara(id) {
     if (!HS)
@@ -247,6 +249,7 @@ function fimCapitulo(no) {
     P.historia = P.historia || {};
     const reg = P.historia[cap.id] = P.historia[cap.id] || { fins: {} };
     reg.fins[HS.no] = 1;
+    reg.ult = HS.no;
     P.stats.games++;
     if (cap.arco) {
         P.arco = P.arco || {};

@@ -291,3 +291,15 @@ footer .idiomas{justify-content:center;margin:10px 0 0}
 
 .faixa-previa{position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:9999;background:#e8c25a;color:#1a140a;font:700 13px/1.3 system-ui,sans-serif;padding:8px 10px 8px 14px;border-radius:999px;box-shadow:0 6px 20px #0008;display:flex;gap:10px;align-items:center;max-width:calc(100vw - 16px)}
 .faixa-previa button{font:inherit;border:0;border-radius:999px;background:#1a140a;color:#e8c25a;padding:6px 10px;cursor:pointer;white-space:nowrap}
+
+/* destaque do arco na aba Jogar e lembrete */
+#jlDestaque{margin-top:16px}
+.jldest{display:grid;gap:4px;width:100%;text-align:left;padding:14px 16px;border:1px solid var(--edge);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit}
+button.jldest{cursor:pointer;transition:border-color .2s,transform .2s}
+button.jldest:hover,button.jldest:focus-visible{border-color:var(--red);transform:translateY(-2px)}
+.jldest small{font-family:"Special Elite",monospace;color:var(--title);font-size:13px}
+.jldest b{font-size:19px}
+.jldest span{color:var(--muted);font-size:14px}
+.jllembra{justify-self:start;margin-top:8px;font-size:13px}
+.jlcap .jllembra{display:block}
+.momvinc{font-size:14px;opacity:.75;margin:0}

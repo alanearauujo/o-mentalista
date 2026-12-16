@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="../css/telas.css?v=1473750b">
 <link rel="stylesheet" href="../css/skins.css?v=7f91fba2">
 <link rel="stylesheet" href="../css/novos.css?v=dac515ca">
-<link rel="stylesheet" href="../css/expansao.css?v=d78ab675">
+<link rel="stylesheet" href="../css/expansao.css?v=d5426594">
 </head>
 <body>
 
@@ -47,6 +47,7 @@
       <button class="big red" id="goCamp"><strong>Caza de Red John</strong><small>Elimina a los 7 sospechosos, de Recluta a Mentalista</small></button>
       <button class="big" id="goDaily"><strong>Caso del día</strong><small id="dailyTxt">8 preguntas, las mismas para todos hoy</small></button>
     </div>
+    <div id="jlDestaque" hidden></div>
     <div class="prog"><div class="top"><span>Archivo completo</span><b id="pctTxt">0%</b></div><div class="tr"><i id="pctBar"></i></div><small id="pctHint"></small><button class="big red" id="goEpi" hidden><strong>Abrir el epílogo</strong><small>Cerraste todos los archivos</small></button></div>
   </div>
 </section>
@@ -307,11 +308,11 @@
   <div class="row"><button class="again" id="again">Jugar de nuevo</button><button class="home" id="copy">Copiar resultado</button><button class="home" id="home">Menú</button></div>
 </div></section>
 <div class="toast" id="toast" hidden></div>
-<div id="momento" hidden><div class="mombox" role="dialog" aria-labelledby="momT"><span class="momsel">Momento</span><h3 id="momT"></h3><div id="momTxt"></div><button class="again" id="momOk">Cerrar</button></div></div>
+<div id="momento" hidden><div class="mombox" role="dialog" aria-labelledby="momT"><span class="momsel" id="momSel">Momento</span><h3 id="momT"></h3><div id="momTxt"></div><button class="again" id="momOk">Cerrar</button></div></div>
 
 <footer>Juego de fans sobre <i>The Mentalist</i> (CBS, 2008–2015), sin relación con la cadena. Preguntas verificadas en fuentes de fans y enciclopedias.</footer>
 
-<script>window.RAIZ="../";window.TRAD={"muitas tentativas nesta conta, espere alguns minutos": "demasiados intentos en esta cuenta, espera unos minutos", "o jogo chegou ao limite de contas, tente mais tarde": "el juego llegó al límite de cuentas, inténtalo más tarde", "JSON inválido": "JSON no válido", "o apelido precisa ter de 2 a 16 caracteres": "el apodo debe tener de 2 a 16 caracteres", "progresso grande demais ou inválido": "progreso demasiado grande o no válido", "calma, tente de novo daqui a pouco": "tranquilo, inténtalo de nuevo en un rato", "calma, um envio a cada poucos segundos": "tranquilo, un envío cada pocos segundos", "muitas contas criadas daqui, tente mais tarde": "demasiadas cuentas creadas desde aquí, inténtalo más tarde", "muitas tentativas, espere um minuto": "demasiados intentos, espera un minuto", "salvando rápido demais, tente daqui a pouco": "guardando demasiado rápido, inténtalo en un rato", "você já trocou o apelido muitas vezes, tente daqui a uma hora": "ya has cambiado el apodo demasiadas veces, inténtalo dentro de una hora", "não consegui ler agora, tente de novo": "no se pudo leer ahora, inténtalo de nuevo", "não consegui salvar agora, tente de novo": "no se pudo guardar ahora, inténtalo de nuevo", "a senha precisa ter de 6 a 72 caracteres": "la contraseña debe tener de 6 a 72 caracteres", "avatar inválido": "avatar no válido", "esse apelido já está em uso": "ese apodo ya está en uso", "esse nome já tem dono": "ese nombre ya tiene dueño", "modo desconhecido": "modo desconocido", "nome ou senha incorretos": "nombre o contraseña incorrectos", "nome precisa ter de 2 a 16 caracteres": "el nombre debe tener de 2 a 16 caracteres", "o progresso mudou em outro aparelho": "tu progreso cambió en otro dispositivo", "pontuação fora do limite": "puntuación fuera de límite", "progresso inválido": "progreso no válido", "sessão inválida ou expirada, entre de novo": "sesión no válida o caducada, vuelve a entrar"};</script>
+<script src="dist/idioma.js?v=e6943a39"></script>
 <script src="../config.js?v=30c1e24a"></script>
 <script src="dist/dados/perguntas.js?v=9ed679f5"></script>
 <script src="dist/core/banco.js?v=3562cf5f"></script>
@@ -336,9 +337,9 @@
 <script src="dist/core/placar.js?v=6f6fc1a1"></script>
 <script src="dist/modos/cena.js?v=ff2146e7"></script>
 <script src="dist/modos/historia-arte.js?v=2b7b348c"></script>
-<script src="dist/modos/historia.js?v=aeab3dd3"></script>
+<script src="dist/modos/historia.js?v=ba67b23f"></script>
 <script src="dist/modos/extras.js?v=e8b56b32"></script>
-<script src="dist/modos/arco.js?v=493f307c"></script>
+<script src="dist/modos/arco.js?v=0e1beeda"></script>
 <script src="dist/core/nuvem.js?v=de54e180"></script>
 <script src="dist/core/avatar.js?v=c17a59f0"></script>
 <script src="dist/core/abas.js?v=492d4bb8"></script>

@@ -43,6 +43,8 @@ python ferramentas/arco_novo.py      # aplica os capítulos do arco em src/modos
 
 Precisa de Python 3, Node (TypeScript via `npx tsc`) e Go (para o wasm e os testes do servidor).
 **Sempre rode o build depois de mudar `src/`**, porque o site usa `dist/`, `en/` e `es/` gerados.
+O `index.html` tem uma CSP: nada de `<script>` embutido nem `onclick="..."` no HTML (só arquivos .js), e
+servidor externo novo precisa entrar na CSP.
 
 Testes no navegador (Playwright, opcionais): sirva a raiz com `python -m http.server 8765` e rode
 `python ferramentas/navegador/jogar_capitulo.py jlcasados` (joga o capítulo em pt/en/es pelos dois caminhos)
