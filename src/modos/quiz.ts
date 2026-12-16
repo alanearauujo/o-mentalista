@@ -143,8 +143,8 @@ function endGame(){
   if(G.mode==="quiz"){
     key="q"+G.lv;P.best["done"+G.lv]=1;
     if(lost){t="Red John chegou primeiro";x="O sorriso ficou completo na parede."}
-    else if(G.ok===10){t="Você é o Patrick Jane";x="Leitura perfeita. Pode pegar o chá e deitar no sofá.";unlock("perfeito")}
-    else if(G.ok>=8){t="Nível Teresa Lisbon";x="Firme e certeira, faltou só o teatro do Jane."}
+    else if(G.ok===10){t="Você é Patrick Jane";x="Leitura perfeita. Pode pegar o chá e deitar no sofá.";unlock("perfeito")}
+    else if(G.ok>=8){t="Nível Teresa Lisbon";x="Firme e certeira, faltou só o teatro de Jane."}
     else if(G.ok>=5){t="Agente Rigsby";x="Bom trabalho de campo, mas alguns detalhes escaparam."}
     else{t="Você entrou na lista de suspeitos";x="Hora de rever a série com mais atenção."}
     if(G.lv==="l"&&G.ok>=7)unlock("lendario");

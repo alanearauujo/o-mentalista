@@ -2701,7 +2701,7 @@ T = [
 "Me dejaste en ridículo delante de mil personas. Lo perdí todo. Ahora vas a saber lo que es perder."
 ],
 [
-"Atrás dele, nas sombras, Lisbon se move sem fazer barulho. Ele ainda não viu. Você viu.",
+"Atrás dele, nas sombras, a Lisbon se move sem fazer barulho. Ele ainda não viu. Você viu.",
 "Behind him, in the shadows, Lisbon moves without a sound. He hasn't seen her yet. You have.",
 "Detrás de él, en las sombras, Lisbon se mueve sin hacer ruido. Él todavía no la ha visto. Tú sí."
 ],

@@ -283,13 +283,13 @@ function endGame() {
             x = "O sorriso ficou completo na parede.";
         }
         else if (G.ok === 10) {
-            t = "Você é o Patrick Jane";
+            t = "Você é Patrick Jane";
             x = "Leitura perfeita. Pode pegar o chá e deitar no sofá.";
             unlock("perfeito");
         }
         else if (G.ok >= 8) {
             t = "Nível Teresa Lisbon";
-            x = "Firme e certeira, faltou só o teatro do Jane.";
+            x = "Firme e certeira, faltou só o teatro de Jane.";
         }
         else if (G.ok >= 5) {
             t = "Agente Rigsby";

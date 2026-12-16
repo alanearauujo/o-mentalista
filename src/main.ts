@@ -9,6 +9,7 @@ $("home").onclick=()=>{renderMenu();show("menu")};
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText(G.share);toast("Resultado copiado")}catch(e){toast(esc(G.share))}};
 $("snd").onclick=()=>setSound(!P.sound);
 $("sndBox").onchange=e=>setSound(e.target.checked);
+$("musBox").onchange=e=>setMusica(e.target.checked);
 $("nosp").onchange=e=>{P.nosp=e.target.checked;save();renderMenu()};
 $("reset").onclick=()=>{if($("reset").dataset.c){trocarP({});save();setSound(true);renderMenu();$("reset").textContent="Zerar progresso";delete $("reset").dataset.c;toast("Progresso zerado")}else{$("reset").dataset.c=1;$("reset").textContent="Toque de novo para confirmar"}};
 setSound(P.sound);applySkin();renderMenu();

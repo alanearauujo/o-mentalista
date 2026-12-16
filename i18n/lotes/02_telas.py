@@ -82,7 +82,7 @@ T = [
 ("Sair", "Quit", "Salir"),
 ("Evidência nº 1", "Evidence no. 1", "Prueba n.º 1"),
 ("Leitura fria · tira 2 (", "Cold reading · removes 2 (", "Lectura en frío · quita 2 ("),
-("Chá do Jane · +10 s (", "Jane's tea · +10 s (", "Té de Jane · +10 s ("),
+("Chá de Jane · +10 s (", "Jane's tea · +10 s (", "Té de Jane · +10 s ("),
 ("\"Ele resolve casos\" · pular (", "\"He solves cases\" · skip (", "\"Él resuelve casos\" · saltar ("),
 ("Continuar", "Continue", "Continuar"),
 ("Carimbadas", "Stamped", "Selladas"),

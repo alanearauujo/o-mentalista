@@ -60,3 +60,6 @@ T += [("Sair da prévia", "Leave preview", "Salir de la vista previa"), ("Prévi
       ("Prévia: nada deste capítulo foi salvo. Vínculo que você teria:", "Preview: nothing from this chapter was saved. Bond you would have:", "Vista previa: nada de este capítulo se guardó. Vínculo que tendrías:"),
       ("neste capítulo).", "this chapter).", "en este capítulo)."),
       ("Modo prévia: capítulos futuros abertos, nada deles é salvo.", "Preview mode: future chapters unlocked, nothing from them is saved.", "Modo vista previa: capítulos futuros abiertos, nada de ellos se guarda.")]
+T += [("Trilha sonora", "Soundtrack", "Banda sonora"), ("Trilha sonora nas histórias", "Soundtrack in the stories", "Banda sonora en las historias"),
+      ("Música original que muda com cada cena e aperta nos momentos de tensão.", "Original music that changes with every scene and tightens in the tense moments.", "Música original que cambia con cada escena y aprieta en los momentos de tensión."),
+      ("ABERTO 24H", "OPEN 24H", "ABIERTO 24H"), ("MENTES & MISTÉRIOS", "MINDS & MYSTERIES", "MENTES Y MISTERIOS"), ("NO AR", "ON AIR", "AL AIRE")]

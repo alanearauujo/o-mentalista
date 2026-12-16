@@ -19,6 +19,7 @@ catch (e) {
 } };
 $("snd").onclick = () => setSound(!P.sound);
 $("sndBox").onchange = e => setSound(e.target.checked);
+$("musBox").onchange = e => setMusica(e.target.checked);
 $("nosp").onchange = e => { P.nosp = e.target.checked; save(); renderMenu(); };
 $("reset").onclick = () => { if ($("reset").dataset.c) {
     trocarP({});

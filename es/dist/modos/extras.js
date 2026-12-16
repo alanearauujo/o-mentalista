@@ -313,7 +313,7 @@ Object.assign(LUGARES, {
             brilho(c, 1400, 120, 70, "rgba(255,60,60,A)", .5);
         c.font = "bold 22px Arial";
         c.fillStyle = on ? "#ff6a6a" : "#6a2a2a";
-        c.fillText("EN EL AIRE", 1470, 128);
+        c.fillText("AL AIRE", 1470, 128);
         for (let i = 0; i < 28; i++) {
             const x = 40 + i * 58, y = 760 + (i % 2) * 40;
             c.fillStyle = "#07060a";

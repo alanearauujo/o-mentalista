@@ -224,34 +224,34 @@ CAPS = [
   resumo=t("Uma tocaia na chuva. O suspeito não aparece. A conversa vai pra onde não devia.", "A stakeout in the rain. The suspect doesn't show. The conversation goes where it shouldn't.", "Una vigilancia bajo la lluvia. El sospechoso no aparece. La conversación va adonde no debía."),
   teaser=t("Uma tocaia, um carro apertado e a pergunta que você nunca teve coragem de fazer.", "A stakeout, a cramped car and the question you never had the nerve to ask.", "Una vigilancia, un coche estrecho y la pregunta que nunca te atreviste a hacer."),
   nos={
-   "inicio": dict(l="chuva", f=[
+   "inicio": dict(l="carro", f=[
      (N, t("Tocaia numa rua vazia de Sacramento. Quatro horas sem o suspeito aparecer. A chuva não para e os vidros do carro estão embaçados de dentro pra fora.", "A stakeout on an empty Sacramento street. Four hours and no sign of the suspect. The rain won't stop and the car windows are fogged from the inside.", "Vigilancia en una calle vacía de Sacramento. Cuatro horas sin rastro del sospechoso. La lluvia no para y los cristales del coche están empañados por dentro.")),
      (J, t("Você trouxe café, eu trouxe chá. A gente podia fingir que é um encontro.", "You brought coffee, I brought tea. We could pretend it's a date.", "Tú trajiste café, yo traje té. Podríamos fingir que es una cita.")),
      (L, t("Não podia. E não vai.", "We couldn't. And we won't.", "No podríamos. Y no lo vamos a hacer.")),
      (J, t("A gente já está fingindo que é uma tocaia.", "We're already pretending it's a stakeout.", "Ya estamos fingiendo que es una vigilancia.")),
     ], e=[(t("Rir, mesmo sem querer", "Laugh, even though you don't want to", "Reírte, aunque no quieras"), "piada", 1), (t("\"Fica quieto e olha a porta.\"", "\"Be quiet and watch the door.\"", "\"Cállate y vigila la puerta.\""), "quieto", 0)]),
-   "piada": dict(l="chuva", f=[
+   "piada": dict(l="carro", f=[
      (L, t("Você é impossível.", "You're impossible.", "Eres imposible.")),
      (J, t("Você me diz isso faz anos. Estou começando a achar que é um elogio.", "You've been saying that for years. I'm starting to think it's a compliment.", "Llevas años diciéndome eso. Empiezo a pensar que es un cumplido.")),
      (LP, t("Talvez. Ele nunca vai saber disso.", "Maybe. He's never going to know that.", "Quizá. Nunca lo va a saber.")),
      (L, t("Alguém já te disse que você é muito presunçoso?", "Has anyone ever told you you're really full of yourself?", "¿Alguien te ha dicho alguna vez que eres muy engreído?")),
      (J, t("Você. Toda semana. Às vezes duas vezes no mesmo dia.", "You. Every week. Sometimes twice in the same day.", "Tú. Cada semana. A veces dos veces el mismo día.")),
     ], ir="conversa"),
-   "quieto": dict(l="chuva", f=[
+   "quieto": dict(l="carro", f=[
      (N, t("Ele ri sozinho e olha pela janela. Silêncio. Só a chuva batendo no teto. O cheiro do chá dele misturado com o do seu café. Dez minutos depois, quem quebra o silêncio é você.", "He laughs to himself and looks out the window. Silence. Just the rain drumming on the roof. The smell of his tea mixed with your coffee. Ten minutes later, you're the one who breaks the silence.", "Se ríe solo y mira por la ventana. Silencio. Solo la lluvia golpeando el techo. El olor de su té mezclado con el de tu café. Diez minutos después, eres tú quien rompe el silencio.")),
     ], ir="conversa"),
-   "conversa": dict(l="chuva", f=[
+   "conversa": dict(l="carro", f=[
      (L, t("Jane. Você tirou a aliança no Tahoe. Por que colocou de volta?", "Jane. You took the ring off at Tahoe. Why did you put it back on?", "Jane. Te quitaste la alianza en Tahoe. ¿Por qué te la volviste a poner?")),
      (N, t("Ele demora. Gira o anel no dedo, devagar, do jeito que faz quando acha que ninguém está vendo. Você sempre vê.", "He takes his time. He turns the ring on his finger, slowly, the way he does when he thinks nobody's looking. You always are.", "Tarda. Gira el anillo en el dedo, despacio, como hace cuando cree que nadie lo ve. Tú siempre lo ves.")),
     ], e=[(t("Esperar. Sem pressa nenhuma.", "Wait. No rush at all.", "Esperar. Sin ninguna prisa."), "espera", 2), (t("\"Desculpa. Esquece.\"", "\"Sorry. Forget it.\"", "\"Perdona. Olvídalo.\""), "desculpa", 1)]),
-   "espera": dict(l="chuva", f=[
+   "espera": dict(l="carro", f=[
      (J, t("Porque tirar seria dizer que acabou. Que elas se foram de vez. E eu ainda não sei se tenho permissão pra isso.", "Because taking it off would mean it's over. That they're really gone. And I still don't know if I'm allowed that.", "Porque quitármela sería decir que se acabó. Que se fueron de verdad. Y todavía no sé si tengo permiso para eso.")),
      (J, t("Ainda.", "Yet.", "Todavía.")),
      (LP, t("Ainda. Ele disse ainda.", "Yet. He said yet.", "Todavía. Ha dicho todavía.")),
      (N, t("Ele vira o rosto pra você. Os olhos dele estão molhados e ele não esconde. A distância entre os bancos parece bem menor do que uma hora atrás.", "He turns to face you. His eyes are wet and he doesn't hide it. The space between the seats feels a lot smaller than it did an hour ago.", "Gira la cara hacia ti. Tiene los ojos húmedos y no lo esconde. La distancia entre los asientos parece mucho menor que hace una hora.")),
      (N, t("Você não diz nada. Só encosta a mão no braço dele. Ele cobre a sua mão com a dele.", "You don't say anything. You just rest your hand on his arm. He covers it with his.", "No dices nada. Solo le apoyas la mano en el brazo. Él la cubre con la suya.")),
     ], ir="luzA"),
-   "desculpa": dict(l="chuva", f=[
+   "desculpa": dict(l="carro", f=[
      (L, t("Desculpa. Não é da minha conta. Esquece.", "Sorry. It's none of my business. Forget it.", "Perdona. No es asunto mío. Olvídalo.")),
      (J, t("Não. Tudo bem. Um dia eu te conto, Lisbon. Prometo. Você sabe que vai ser a primeira.", "No. It's okay. Someday I'll tell you, Lisbon. I promise. You know you'll be the first.", "No. No pasa nada. Un día te lo cuento, Lisbon. Te lo prometo. Sabes que serás la primera.")),
      (N, t("Ele olha pra você. Não pro anel, não pra rua. Pra você.", "He looks at you. Not at the ring, not at the street. At you.", "Te mira. No al anillo, no a la calle. A ti.")),
@@ -263,7 +263,7 @@ CAPS = [
      (N, t("Ele se vira de repente. Abre a boca. Hesita. Você olha nos olhos dele.", "He turns suddenly. Opens his mouth. Hesitates. You look him in the eye.", "Se gira de repente. Abre la boca. Duda. Lo miras a los ojos.")),
      (J, t("Teresa...", "Teresa...", "Teresa...")),
     ], ir="luzB"),
-   "luzA": dict(l="chuva", f=[
+   "luzA": dict(l="carro", f=[
      (N, t("Uma luz acende no prédio da frente. O suspeito sai pela porta lateral, de capuz.", "A light comes on in the building across the street. The suspect slips out the side door, hood up.", "Se enciende una luz en el edificio de enfrente. El sospechoso sale por la puerta lateral, con capucha.")),
      (L, t("É ele. Vamos.", "That's him. Let's go.", "Es él. Vamos.")),
      (J, t("Claro. Bem na hora.", "Of course. Right on time.", "Claro. Justo a tiempo.")),
@@ -279,7 +279,7 @@ CAPS = [
      (N, t("Jane se abaixa do seu lado e segura o seu pulso. Não diz nada. Só segura, até a sua mão parar.", "Jane crouches beside you and holds your wrist. He doesn't say anything. He just holds it, until your hand goes still.", "Jane se agacha a tu lado y te sujeta la muñeca. No dice nada. Solo la sujeta, hasta que la mano se te queda quieta.")),
      (N, t("Clique. A algema fecha.", "Click. The cuff closes.", "Clic. La esposa se cierra.")),
     ], ir="bilheteA"),
-   "bilheteA": dict(l="chuva", f=[
+   "bilheteA": dict(l="parabrisa", f=[
      (N, t("Com o suspeito já na viatura, você volta pro carro pra pegar o rádio. Cacos de vidro no banco de trás. E, preso no limpador do para-brisa, encharcado, um papel dobrado.", "With the suspect already in the cruiser, you go back to the car for the radio. Broken glass on the back seat. And, tucked under the windshield wiper, soaked through, a folded piece of paper.", "Con el sospechoso ya en el patrullero, vuelves al coche a por la radio. Cristales rotos en el asiento de atrás. Y, sujeto bajo el limpiaparabrisas, empapado, un papel doblado.")),
      (N, t("A letra é a mesma do verso da foto do Tahoe.", "The handwriting is the same as on the back of the Tahoe photo.", "La letra es la misma que la del reverso de la foto de Tahoe.")),
      (N, t("\"Ainda, Teresa?\"", "\"Yet, Teresa?\"", "\"¿Todavía, Teresa?\"")),
@@ -287,7 +287,7 @@ CAPS = [
      (N, t("Você olha pra rua. Vazia. Só a chuva. Lá do outro lado, Jane conversa com Cho e procura você com os olhos.", "You look down the street. Empty. Just the rain. Across the way, Jane is talking to Cho and searching for you with his eyes.", "Miras la calle. Vacía. Solo la lluvia. Al otro lado, Jane habla con Cho y te busca con la mirada.")),
      (N, t("Você amassa o papel e enfia no bolso antes que ele veja.", "You crumple the paper and shove it in your pocket before he sees.", "Arrugas el papel y te lo metes en el bolsillo antes de que él lo vea.")),
     ], se=(5, "fimBom", "fimLeve")),
-   "luzB": dict(l="chuva", f=[
+   "luzB": dict(l="carro", f=[
      (N, t("Uma luz acende no prédio da frente. O suspeito sai pela porta lateral, de capuz.", "A light comes on in the building across the street. The suspect slips out the side door, hood up.", "Se enciende una luz en el edificio de enfrente. El sospechoso sale por la puerta lateral, con capucha.")),
      (L, t("É ele. Vamos.", "That's him. Let's go.", "Es él. Vamos.")),
      (J, t("Claro. Bem na hora.", "Of course. Right on time.", "Claro. Justo a tiempo.")),
@@ -303,7 +303,7 @@ CAPS = [
      (N, t("Jane se abaixa do seu lado e segura o seu pulso. Não diz nada. Só segura, até a sua mão parar.", "Jane crouches beside you and holds your wrist. He doesn't say anything. He just holds it, until your hand goes still.", "Jane se agacha a tu lado y te sujeta la muñeca. No dice nada. Solo la sujeta, hasta que la mano se te queda quieta.")),
      (N, t("Clique. A algema fecha.", "Click. The cuff closes.", "Clic. La esposa se cierra.")),
     ], ir="bilheteB"),
-   "bilheteB": dict(l="chuva", f=[
+   "bilheteB": dict(l="parabrisa", f=[
      (N, t("Com o suspeito já na viatura, você volta pro carro pra pegar o rádio. Cacos de vidro no banco de trás. E, preso no limpador do para-brisa, encharcado, um papel dobrado.", "With the suspect already in the cruiser, you go back to the car for the radio. Broken glass on the back seat. And, tucked under the windshield wiper, soaked through, a folded piece of paper.", "Con el sospechoso ya en el patrullero, vuelves al coche a por la radio. Cristales rotos en el asiento de atrás. Y, sujeto bajo el limpiaparabrisas, empapado, un papel doblado.")),
      (N, t("A letra é a mesma do verso da foto do Tahoe.", "The handwriting is the same as on the back of the Tahoe photo.", "La letra es la misma que la del reverso de la foto de Tahoe.")),
      (N, t("\"O que ele ia dizer, Teresa?\"", "\"What was he going to say, Teresa?\"", "\"¿Qué iba a decir él, Teresa?\"")),

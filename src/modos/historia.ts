@@ -26,7 +26,7 @@ const CAPITULOS: Capitulo[] = [
       vinho: { l: "adega", f: [["Lisbon", "Sério, Jane? Numa cena de crime?"], ["Jane", "O barril 12 foi aberto ontem à noite. O lacre ainda está úmido, e alguém tentou limpar a torneira."], ["Lisbon", "...Anota isso, Cho."]], ir: "escritorio" },
       escritorio: { l: "escritorio", f: [["Rigsby", "Chefe, o enólogo, Tom Ruiz, diz que passou a noite em casa."], ["Van Pelt", "Mas o celular dele conectou na antena da vinícola às 23h10."], ["Lisbon", "Isso basta para trazer ele."], ["Jane", "Basta para ele chamar um advogado."]], e: [{ t: "Prender Tom agora", ir: "pressa" }, { t: "Deixar Jane armar uma cilada", ir: "cilada", c: 1 }] },
       pressa: { l: "escritorio", f: [["Narrador", "Tom é levado algemado. Na sala de interrogatório, ele só repete que estava em casa."]], se: { pistas: 3, sim: "fimMedio", nao: "fimRuim" } },
-      cilada: { l: "adega", f: [["Jane", "Amanhã cedo a perícia vai abrir o barril 12. Disseram que tem algo estranho lá dentro."], ["Lisbon", "Se der errado, é você que explica ao xerife."]], e: [{ t: "Esperar escondidos na adega", ir: "espera" }, { t: "Deixar só o Cho de vigia e ir dormir", ir: "cho", c: -1 }] },
+      cilada: { l: "adega", f: [["Jane", "Amanhã cedo a perícia vai abrir o barril 12. Disseram que tem algo estranho lá dentro."], ["Lisbon", "Se der errado, é você que explica ao xerife."]], e: [{ t: "Esperar escondidos na adega", ir: "espera" }, { t: "Deixar só Cho de vigia e ir dormir", ir: "cho", c: -1 }] },
       espera: { l: "noite", f: [["Narrador", "Duas da manhã. Passos. O facho de uma lanterna."], ["Narrador", "Tom Ruiz abre a torneira do barril 12 e começa a esvaziá-lo no ralo."], ["Jane", "Ninguém esvazia um barril às duas da manhã por amor ao vinho."], ["Lisbon", "Tom Ruiz, mãos onde eu possa ver."]], se: { pistas: 2, conf: 1, sim: "fimBom", nao: "fimMedio" } },
       cho: { l: "escritorio", f: [["Cho", "Ele apareceu às duas. Eu prendi. Vocês perderam a parte boa."], ["Lisbon", "Da próxima vez eu fico."]], se: { pistas: 2, sim: "fimMedio", nao: "fimRuim" } },
       fimBom: { l: "vinha", fim: { tipo: "bom", t: "Caso encerrado", x: "Tom confessou. Dentro do barril 12 estava a garrafa usada no crime. Paul ia vender a vinícola, e Tom perderia tudo o que construiu ali." } },
@@ -62,7 +62,7 @@ const CAPITULOS: Capitulo[] = [
       sozinha: { l: "motel", f: [["Narrador", "Quarto 12. A porta está entreaberta. Na mesa, uma xícara de chá ainda morna."], ["Lisbon (pensando)", "Ele esteve aqui há pouco tempo."]], e: [{ t: "Revistar o quarto", ir: "bilhete", p: "bilhete" }, { t: "Chamar reforço pelo rádio", ir: "ponte" }] },
       bilhete: { l: "motel", f: [["Narrador", "Embaixo do pires, um guardanapo dobrado: \"Confie em mim. Rio Vermelho, 6h.\""], ["Lisbon (pensando)", "Típico. Ele pede confiança quando já sumiu."]], ir: "ponte" },
       equipe: { l: "motel", f: [["Rigsby", "Chefe, o recepcionista viu Jane sair com um homem de terno."], ["Cho", "Placa parcial: 7C. A Van Pelt está buscando."]], e: [{ t: "Seguir a pista da placa", ir: "ponte", p: "placa" }] },
-      ponte: { l: "madrugada", f: [["Van Pelt", "Achei o carro. Está indo para a ponte do Rio Vermelho."], ["Lisbon (pensando)", "Se eu chegar fazendo barulho, perco a testemunha. Se eu esperar demais, posso perder o Jane."]], e: [{ t: "Chegar com a sirene ligada", ir: "sirene", c: -1 }, { t: "Chegar em silêncio e observar", ir: "observa" }] },
+      ponte: { l: "madrugada", f: [["Van Pelt", "Achei o carro. Está indo para a ponte do Rio Vermelho."], ["Lisbon (pensando)", "Se eu chegar fazendo barulho, perco a testemunha. Se eu esperar demais, posso perder Jane."]], e: [{ t: "Chegar com a sirene ligada", ir: "sirene", c: -1 }, { t: "Chegar em silêncio e observar", ir: "observa" }] },
       sirene: { l: "madrugada", f: [["Narrador", "O homem de terno foge pela margem. Jane aparece sozinho, molhado e irritado."], ["Jane", "Eu estava a três frases de uma confissão, Lisbon."]], ir: "fimMedio" },
       observa: { l: "madrugada", f: [["Narrador", "Do alto da ponte, você vê Jane conversando com o homem. O homem fala. Jane escuta."]], e: [{ t: "Esperar o sinal de Jane", ir: "sinal" }, { t: "Descer agora", ir: "fimMedio" }] },
       sinal: { l: "madrugada", f: [["Narrador", "Jane coça a orelha. É o sinal que vocês combinaram anos atrás, e que você achava que ele tinha esquecido."], ["Lisbon", "Agora."]], se: { conf: 1, sim: "fimBom", nao: "fimMedio" } },
@@ -90,7 +90,7 @@ function abrirCapitulo(id: string) {
 }
 function irPara(id: string) {
   if (!HS) return; HS.no = id; const no = HS.cap.nos[id];
-  $("hsCena").className = "hcena l-" + no.l; arteHistoria(no.l); $("hsEsc").innerHTML = ""; $("hsFim").hidden = true; $("hsCaixa").hidden = false;
+  $("hsCena").className = "hcena l-" + no.l; arteHistoria(no.l); if (typeof trilhaLugar === "function") trilhaLugar(no.l); $("hsEsc").innerHTML = ""; $("hsFim").hidden = true; $("hsCaixa").hidden = false;
   const av = $("hsAv"); av.hidden = !HS.cap.avatar;
   if (HS.cap.avatar) { const nova = (HS as any).avLugar !== no.l; (HS as any).avLugar = no.l; av.innerHTML = avatarCorpo(avatarCodigo(), no.ex); if (nova) { av.classList.remove("entra"); void av.offsetWidth; av.classList.add("entra"); } }
   if (no.fim) return fimCapitulo(no);
@@ -107,6 +107,8 @@ function proxFala() {
   const fala = HS.fila.shift();
   if (!fala) return depoisDasFalas(no);
   const [quem, texto] = fala, base = quem.split(" (")[0];
+  /* a trilha e a cena reagem ao que está sendo dito (tiro, bilhete, toque, pensamento...) */
+  if (typeof trilhaFala === "function") cenaFx(trilhaFala(quem, texto));
   $("hsNome").textContent = quem; $("hsEmb").innerHTML = base === "Você" ? avatarSVG(avatarCodigo()) : ico(FALANTE[base] || "people");
   if (HS.cap.avatar) $("hsAv").classList.toggle("falando", base === "Você");
   $("hsCaixa").dataset.quem = base === "Narrador" ? "narr" : "fala";
@@ -146,6 +148,7 @@ function escolher(i: number) {
 function fimCapitulo(no: NoHistoria) {
   if (!HS) return; const f = no.fim!, cap = HS.cap;
   $("hsCaixa").hidden = true; $("hsEsc").innerHTML = ""; $("hsFim").hidden = false;
+  if (typeof trilhaFim === "function") trilhaFim(f.tipo, f.selo === "CONTINUA");
   if (emPrevia(cap.libera)) {
     /* prévia: mostra o final e não grava nada (nem vínculo, nem conquista, nem XP) */
     $("hsFimT").textContent = f.t; $("hsFimX").textContent = f.x;
@@ -180,7 +183,9 @@ $("hsCaixa").addEventListener("click", (e: MouseEvent) => { if ((e.target as HTM
 $("hsEsc").onclick = (e: MouseEvent) => { const b = (e.target as HTMLElement).closest<HTMLElement>(".hesc"); if (b) escolher(+b.dataset.i!); };
 $("hsDenovo").onclick = () => { if (HS) abrirCapitulo(HS.cap.id); };
 $("hsProx").onclick = () => abrirCapitulo($("hsProx").dataset.c);
-$("hsSair").onclick = $("hsMenu").onclick = () => { if (HS) clearInterval(HS.timer); renderMenu(); show("menu"); };
+$("hsSair").onclick = $("hsMenu").onclick = () => { if (HS) clearInterval(HS.timer); if (typeof trilhaParar === "function") trilhaParar(); renderMenu(); show("menu"); };
+$("hsMus").onclick = () => setMusica((P as any).musica === false);
+
 $("histLista").onclick = (e: MouseEvent) => { const b = (e.target as HTMLElement).closest<HTMLElement>(".file"); if (b) abrirCapitulo(b.dataset.cap!); };
 document.addEventListener("keydown", e => {
   if ($("hist").hidden || !HS) return;

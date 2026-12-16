@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="../css/telas.css?v=1473750b">
 <link rel="stylesheet" href="../css/skins.css?v=7f91fba2">
 <link rel="stylesheet" href="../css/novos.css?v=dac515ca">
-<link rel="stylesheet" href="../css/expansao.css?v=3e73a7d9">
+<link rel="stylesheet" href="../css/expansao.css?v=52088c18">
 </head>
 <body>
 
@@ -168,6 +168,7 @@
     <h2>Ajustes</h2>
     <label class="opt-row"><input type="checkbox" id="nosp"><span><b>Sin spoilers fuertes</b><small>Quita las preguntas sobre la identidad de Red John, muertes importantes y el final.</small></span></label>
     <label class="opt-row"><input type="checkbox" id="sndBox" checked><span><b>Efectos de sonido</b><small>Acierto, error, reloj y logros.</small></span></label>
+    <label class="opt-row"><input type="checkbox" id="musBox" checked><span><b>Banda sonora en las historias</b><small>Música original que cambia con cada escena y aprieta en los momentos de tensión.</small></span></label>
     <div class="idiomas" role="group" aria-label="Idioma"><span>Idioma</span><button class="chip" data-lang="pt">Português</button><button class="chip" data-lang="en">English</button><button class="chip" data-lang="es">Español</button></div>
     <button class="chip" id="reset" style="margin-top:12px">Reiniciar progreso</button>
     <div class="instalar" id="instalar" hidden><svg viewBox="0 0 48 48" class="ico"><rect x="13" y="4" width="22" height="40" rx="4"/><path d="M24 14v14M18 22l6 6 6-6M20 38h8"/></svg><div><b>Instalar el juego</b><small id="instTxt">Se abre como una app, a pantalla completa, y funciona sin internet.</small></div><button class="again" id="instBtn">Instalar</button></div>
@@ -252,7 +253,7 @@
 <section id="hist" hidden>
   <div class="hcena" id="hsCena"><canvas class="harte" id="hsArte" aria-hidden="true"></canvas><div class="hpart"></div><div class="hsav" id="hsAv" aria-hidden="true" hidden></div></div>
   <div class="wrap hwrap">
-    <div class="hud"><span class="lvtag" id="hsCap"></span><span><span id="hsConfL">Confianza de Lisbon</span> <b id="hsConf">0</b></span><span class="hvinc" id="hsVinc" aria-hidden="true"></span><span class="hconf"><i id="hsConfBar"></i></span><span>Pistas <b id="hsPis">0</b></span><button class="quit" id="hsSair">Salir</button></div>
+    <div class="hud"><span class="lvtag" id="hsCap"></span><span><span id="hsConfL">Confianza de Lisbon</span> <b id="hsConf">0</b></span><span class="hvinc" id="hsVinc" aria-hidden="true"></span><span class="hconf"><i id="hsConfBar"></i></span><span>Pistas <b id="hsPis">0</b></span><button class="hmus" id="hsMus" aria-pressed="true" aria-label="Banda sonora" title="Banda sonora">♪</button><button class="quit" id="hsSair">Salir</button></div>
     <div class="hspacer"></div>
     <div class="hesc-lista" id="hsEsc"></div>
     <div class="hcaixa" id="hsCaixa"><div class="hemb" id="hsEmb"></div><div class="hcorpo"><b id="hsNome"></b><p id="hsTexto"></p></div><button class="hmais" id="hsMais">Continuar ▸</button></div>
@@ -336,14 +337,15 @@
 <script src="dist/core/motor.js?v=26a7495a"></script>
 <script src="dist/core/placar.js?v=78ba70ff"></script>
 <script src="dist/modos/cena.js?v=1ade363d"></script>
-<script src="dist/modos/historia-arte.js?v=3d8b00c1"></script>
-<script src="dist/modos/historia.js?v=c2fbc655"></script>
-<script src="dist/modos/extras.js?v=9d23fd3a"></script>
-<script src="dist/modos/arco.js?v=83f20a74"></script>
+<script src="dist/modos/historia-arte.js?v=785e6c80"></script>
+<script src="dist/modos/historia.js?v=001eaff4"></script>
+<script src="dist/core/trilha.js?v=915a6621"></script>
+<script src="dist/modos/extras.js?v=f7807e20"></script>
+<script src="dist/modos/arco.js?v=b9dcb66a"></script>
 <script src="dist/core/nuvem.js?v=db4700f9"></script>
 <script src="dist/core/avatar.js?v=804b27ff"></script>
 <script src="dist/core/abas.js?v=863e5f8a"></script>
 <script src="dist/core/app.js?v=0c3ec063"></script>
-<script src="dist/main.js?v=cc997f5b"></script>
+<script src="dist/main.js?v=d954119c"></script>
 </body>
 </html>

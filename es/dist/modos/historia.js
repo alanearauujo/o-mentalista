@@ -98,6 +98,8 @@ function irPara(id) {
     const no = HS.cap.nos[id];
     $("hsCena").className = "hcena l-" + no.l;
     arteHistoria(no.l);
+    if (typeof trilhaLugar === "function")
+        trilhaLugar(no.l);
     $("hsEsc").innerHTML = "";
     $("hsFim").hidden = true;
     $("hsCaixa").hidden = false;
@@ -147,6 +149,9 @@ function proxFala() {
     if (!fala)
         return depoisDasFalas(no);
     const [quem, texto] = fala, base = quem.split(" (")[0];
+    /* a trilha e a cena reagem ao que está sendo dito (tiro, bilhete, toque, pensamento...) */
+    if (typeof trilhaFala === "function")
+        cenaFx(trilhaFala(quem, texto));
     $("hsNome").textContent = quem;
     $("hsEmb").innerHTML = base === "Tú" ? avatarSVG(avatarCodigo()) : ico(FALANTE[base] || "people");
     if (HS.cap.avatar)
@@ -237,6 +242,8 @@ function fimCapitulo(no) {
     $("hsCaixa").hidden = true;
     $("hsEsc").innerHTML = "";
     $("hsFim").hidden = false;
+    if (typeof trilhaFim === "function")
+        trilhaFim(f.tipo, f.selo === "CONTINUARÁ");
     if (emPrevia(cap.libera)) {
         /* prévia: mostra o final e não grava nada (nem vínculo, nem conquista, nem XP) */
         $("hsFimT").textContent = f.t;
@@ -310,7 +317,9 @@ $("hsDenovo").onclick = () => { if (HS)
     abrirCapitulo(HS.cap.id); };
 $("hsProx").onclick = () => abrirCapitulo($("hsProx").dataset.c);
 $("hsSair").onclick = $("hsMenu").onclick = () => { if (HS)
-    clearInterval(HS.timer); renderMenu(); show("menu"); };
+    clearInterval(HS.timer); if (typeof trilhaParar === "function")
+    trilhaParar(); renderMenu(); show("menu"); };
+$("hsMus").onclick = () => setMusica(P.musica === false);
 $("histLista").onclick = (e) => { const b = e.target.closest(".file"); if (b)
     abrirCapitulo(b.dataset.cap); };
 document.addEventListener("keydown", e => {

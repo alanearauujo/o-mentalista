@@ -13,7 +13,7 @@ const ACH = [
     ["diario", "Plantão do dia", "Termine o caso do dia"],
     ["sequencia", "Três plantões", "Faça o caso do dia 3 dias seguidos"],
     ["arquivo", "Arquivo completo", "Veja 90% das perguntas do jogo"],
-    ["cha", "Bule cheio", "Use o chá do Jane 10 vezes"],
+    ["cha", "Bule cheio", "Use o chá de Jane 10 vezes"],
     ["todos", "Todos os níveis", "Termine um interrogatório em cada nível"],
     ["mural1", "Primeiro carimbo", "Resolva um arquivo do mural"],
     ["muralall", "Mural completo", "Resolva todos os arquivos do mural"],

@@ -131,8 +131,9 @@ const LUGARES: Record<string, (c: CanvasRenderingContext2D, t: number) => void> 
 };
 
 let arteRaf = 0, arteT0 = 0, arteLugar = "";
+let arteUlt = 0;
 function arteHistoria(lugar: string) {
-  if (lugar !== arteLugar) { arteLugar = lugar; arteT0 = performance.now(); }
+  if (lugar !== arteLugar) { arteLugar = lugar; arteT0 = performance.now(); FXC.trincas = []; FXC.janela = false; FXC.proxRaio = 0; }
   cancelAnimationFrame(arteRaf);
   const desenhar = (now: number) => {
     const cv: HTMLCanvasElement = $("hsArte"); if (!cv || $("hist").hidden) return;
@@ -140,9 +141,106 @@ function arteHistoria(lugar: string) {
     if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
     const c = cv.getContext("2d")!, k = Math.max(cv.width / AW, cv.height / AH);
     c.setTransform(k, 0, 0, k, (cv.width - AW * k) / 2, (cv.height - AH * k) / 2 - (cv.height < AH * k ? (AH * k - cv.height) * .1 : 0));
-    (LUGARES[arteLugar] || LUGARES.escritorio)(c, RM ? 30 : (now - arteT0) / 1000);
+    const tt = RM ? 30 : (now - arteT0) / 1000, dt = Math.min(.1, Math.max(0, (now - (arteUlt || now)) / 1000)); arteUlt = now;
+    (LUGARES[arteLugar] || LUGARES.escritorio)(c, tt);
+    desenharFx(c, tt, RM ? 1 : dt);
     if (!RM) arteRaf = requestAnimationFrame(desenhar);
   };
   arteRaf = requestAnimationFrame(desenhar);
 }
 addEventListener("resize", () => { if (arteLugar && !$("hist").hidden) arteHistoria(arteLugar); });
+
+/* ===== Cenários novos e efeitos de cena =====
+   hr(i): número "aleatório" fixo por índice, para gotas, janelas e luzes não pularem entre quadros. */
+const hr = (i: number) => { const x = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); };
+const FXC = { flash: 0, flashCor: "255,255,255", sangue: 0, foco: 0, calor: 0, trincas: [] as number[][][], janela: false, proxRaio: 0, raio: 0 };
+
+function gotasVidro(c: CanvasRenderingContext2D, t: number, n: number, x0 = 0, y0 = 0, w = AW, h = AH, escala = 1) {
+  for (let i = 0; i < n; i++) {
+    const desce = hr(i * 3) < .3, vel = 8 + hr(i * 5) * 30;
+    const x = x0 + hr(i) * w, y = y0 + ((hr(i * 7) * h + (desce ? t * vel : 0)) % h), r = (2 + hr(i * 11) * 5) * escala;
+    if (desce) linha(c, [x, y - r * 6, x, y], "rgba(190,210,230,.12)", r * .8);
+    circ(c, x, y, r, "rgba(150,170,190,.28)"); circ(c, x - r * .3, y - r * .3, r * .35, "rgba(255,255,255,.45)");
+  }
+}
+function fumaca(c: CanvasRenderingContext2D, x: number, y: number, t: number, n = 3) {
+  for (let i = 0; i < n; i++) { const sy = y - i * 16 - ((t * 22) % 20); c.strokeStyle = `rgba(255,255,255,${.28 - i * .07})`; c.lineWidth = 3; c.beginPath(); c.moveTo(x + i * 6, sy + 12); c.quadraticCurveTo(x - 8 + i * 6 + Math.sin(t * 2 + i) * 4, sy, x + 4 + i * 6, sy - 12); c.stroke(); }
+}
+function predios(c: CanvasRenderingContext2D, base: number, cor: string, t: number, semente: number, luzes = .25) {
+  for (let i = 0; i < 26; i++) {
+    const w = 50 + hr(i + semente) * 70, x = i * 64 - 30, h = 120 + hr(i * 3 + semente) * 260; ret(c, x, base - h, w, h, cor);
+    for (let yy = base - h + 16; yy < base - 20; yy += 26) for (let xx = x + 8; xx < x + w - 12; xx += 18)
+      if (hr(xx * 7 + yy + semente) < luzes) ret(c, xx, yy, 8, 12, `rgba(255,214,150,${.5 + .3 * Math.sin(t * .5 + xx)})`);
+  }
+}
+
+Object.assign(LUGARES, {
+  /* dentro do carro, de madrugada, olhando a rua pela chuva */
+  carro(c: CanvasRenderingContext2D, t: number) {
+    ceu(c, ["#04060b", "#0e1520", "#1a2230"], 620);
+    predios(c, 600, "#070a10", t, 3, .08);
+    /* o prédio do suspeito, na frente */
+    ret(c, 980, 250, 300, 350, "#0b0f17"); for (let k = 0; k < 4; k++) for (let j = 0; j < 5; j++) ret(c, 1000 + j * 56, 280 + k * 74, 30, 40, "#05070b");
+    if (FXC.janela) { brilho(c, 1127, 452, 220, "rgba(255,210,140,A)", .45); ret(c, 1112, 432, 30, 40, "#ffd890"); }
+    for (const x of [300, 760, 1420]) { linha(c, [x, 620, x, 300], "#10151c", 8); brilho(c, x + 30, 300, 200, "rgba(255,200,120,A)", .35); circ(c, x + 30, 302, 10, "#ffe2a8"); }
+    ret(c, 0, 600, AW, 300, "#0a0d13"); for (let i = 0; i < 20; i++) linha(c, [(i * 97 + t * 15) % AW, 640 + (i % 6) * 40, (i * 97 + t * 15) % AW + 60, 640 + (i % 6) * 40], "rgba(255,210,150,.08)", 2);
+    /* vidro: gotas e embaçado das bordas */
+    gotasVidro(c, t, 90, 160, 60, 1280, 560);
+    const emb = c.createRadialGradient(800, 380, 260, 800, 380, 820); emb.addColorStop(0, "rgba(180,195,210,0)"); emb.addColorStop(1, "rgba(180,195,210,.38)"); ret(c, 0, 0, AW, 680, emb);
+    /* limpador passa de vez em quando */
+    const ciclo = t % 9; if (ciclo < 1.2) { const a = Math.PI * (1.05 - Math.sin(ciclo / 1.2 * Math.PI) * .75); linha(c, [520, 690, 520 + Math.cos(a) * 640, 690 + Math.sin(a) * 640], "#05070a", 10); }
+    /* estrutura do carro */
+    poli(c, [0, 0, 200, 0, 130, 700, 0, 760], "#06080c"); poli(c, [AW, 0, 1400, 0, 1470, 700, AW, 760], "#06080c"); ret(c, 0, 0, AW, 60, "#06080c");
+    ret(c, 720, 60, 160, 50, "#0c0f14"); ret(c, 728, 66, 144, 38, "#1b2230");
+    c.fillStyle = "#0b0d12"; c.beginPath(); c.moveTo(0, 700); c.quadraticCurveTo(800, 610, AW, 700); c.lineTo(AW, AH); c.lineTo(0, AH); c.closePath(); c.fill();
+    c.strokeStyle = "#141820"; c.lineWidth = 26; c.beginPath(); c.arc(330, 900, 230, Math.PI * 1.1, Math.PI * 1.9); c.stroke();
+    /* rádio: 3:00 piscando, e as duas bebidas no painel */
+    ret(c, 760, 690, 120, 44, "#05080a"); c.fillStyle = `rgba(90,230,200,${.75 + .25 * Math.sin(t * 3)})`; c.font = "bold 30px 'Courier New', monospace"; c.textAlign = "center"; c.fillText(Math.floor(t) % 2 ? "3:00" : "3 00", 820, 724); c.textAlign = "left";
+    brilho(c, 820, 712, 140, "rgba(90,230,200,A)", .12);
+    poli(c, [1040, 700, 1100, 700, 1092, 640, 1048, 640], "#e8e0d0"); ret(c, 1046, 640, 50, 10, "#c9b48a"); fumaca(c, 1066, 620, t);
+    ret(c, 560, 650, 56, 50, "#d8ccb8"); c.strokeStyle = "#d8ccb8"; c.lineWidth = 7; c.beginPath(); c.arc(620, 674, 14, -1.3, 1.3); c.stroke(); linha(c, [574, 650, 568, 690], "#c9a35a", 2); ret(c, 562, 688, 12, 14, "#c9a35a"); fumaca(c, 586, 630, t + 1);
+  },
+  /* o para-brisa de perto, depois do tiro: o papel preso no limpador */
+  parabrisa(c: CanvasRenderingContext2D, t: number) {
+    ret(c, 0, 0, AW, AH, "#05070b");
+    for (let i = 0; i < 26; i++) { const azul = i % 2, p = .5 + .5 * Math.sin(t * 6 + (azul ? Math.PI : 0)); brilho(c, hr(i) * AW, 120 + hr(i * 4) * 400, 70 + hr(i * 9) * 90, azul ? "rgba(60,110,255,A)" : "rgba(255,40,50,A)", .22 * p); }
+    for (let i = 0; i < 16; i++) brilho(c, hr(i + 50) * AW, 200 + hr(i * 2 + 50) * 300, 50 + hr(i * 3) * 50, "rgba(255,210,150,A)", .15);
+    gotasVidro(c, t, 70, 0, 0, AW, AH, 2.2);
+    c.save(); c.translate(820, 610); c.rotate(-.18 + Math.sin(t * 1.7) * .012);
+    ret(c, -190, -110, 380, 220, "#d9d3c4"); ret(c, -190, -110, 380, 220, "rgba(120,130,140,.25)"); linha(c, [-190, 0, 190, 0], "rgba(90,90,90,.35)", 3);
+    for (let i = 0; i < 7; i++) { c.fillStyle = "rgba(80,90,100,.18)"; c.beginPath(); c.ellipse(-150 + hr(i + 9) * 300, -80 + hr(i + 3) * 160, 20 + hr(i) * 30, 12 + hr(i * 2) * 18, 0, 0, Math.PI * 2); c.fill(); }
+    c.restore();
+    linha(c, [140, 900, 1500, 520], "#020304", 22); linha(c, [140, 900, 1500, 520], "#1a1d22", 6);
+    brilho(c, 820, 600, 420, "rgba(255,255,255,A)", .06);
+  },
+});
+
+/* ---- efeitos por cima do cenário, disparados pelas falas ---- */
+function cenaFx(fx: string[]) {
+  const cena = $("hsCena");
+  cena.classList.toggle("pensando", fx.includes("pensando"));
+  for (const f of fx) {
+    if (f === "tiro") { FXC.flash = 1; FXC.flashCor = "255,250,235"; if (!RM) { cena.classList.remove("tremor"); void cena.offsetWidth; cena.classList.add("tremor"); } }
+    if (f === "vidro") { const ox = 500 + Math.random() * 600, oy = 250 + Math.random() * 300, raios: number[][] = []; for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2 + Math.random() * .3; let x = ox, y = oy; const pts = [x, y]; for (let k = 0; k < 4; k++) { x += Math.cos(a + (Math.random() - .5) * .6) * (60 + Math.random() * 90); y += Math.sin(a + (Math.random() - .5) * .6) * (60 + Math.random() * 90); pts.push(x, y); } raios.push(pts); } for (let r = 1; r <= 3; r++) { const anel: number[] = []; for (let i = 0; i <= 14; i++) { const a = i / 14 * Math.PI * 2; anel.push(ox + Math.cos(a) * r * 55 * (0.8 + Math.random() * .4), oy + Math.sin(a) * r * 55 * (0.8 + Math.random() * .4)); } raios.push(anel); } FXC.trincas.push(raios); }
+    if (f === "sangue") FXC.sangue = 1;
+    if (f === "foco" || f === "corte") FXC.foco = 1;
+    if (f === "toque") FXC.calor = 1;
+    if (f === "raio") { FXC.raio = 1; }
+    if (f === "janela") FXC.janela = true;
+  }
+}
+function desenharFx(c: CanvasRenderingContext2D, t: number, dt: number) {
+  /* relâmpago sozinho nas cenas de chuva */
+  if (["chuva", "carro", "parabrisa"].includes(arteLugar) && !RM) {
+    if (!FXC.proxRaio) FXC.proxRaio = t + 6 + Math.random() * 10;
+    if (t > FXC.proxRaio) { FXC.raio = 1; FXC.proxRaio = t + 12 + Math.random() * 16; if (typeof trilhaRaio === "function") trilhaRaio(); }
+  }
+  if (FXC.raio > 0) { const a = FXC.raio > .7 ? .55 : FXC.raio > .55 ? 0 : FXC.raio * .5; ret(c, 0, 0, AW, AH, `rgba(220,230,255,${a})`); FXC.raio = Math.max(0, FXC.raio - dt * 1.6); }
+  for (const raios of FXC.trincas) for (const pts of raios) { linha(c, pts, "rgba(0,0,0,.5)", 4); linha(c, pts, "rgba(235,245,255,.75)", 1.6); }
+  if (FXC.calor > 0) { brilho(c, 800, 500, 900, "rgba(255,170,90,A)", .22 * FXC.calor); FXC.calor = Math.max(0, FXC.calor - dt * .12); }
+  if (FXC.foco > 0) { const g = c.createRadialGradient(800, 470, 120, 800, 470, 900); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, `rgba(0,0,0,${.85 * FXC.foco})`); ret(c, 0, 0, AW, AH, g); FXC.foco = Math.max(0, FXC.foco - dt * .08); }
+  if (FXC.sangue > 0) { const p = .7 + .3 * Math.sin(t * 3); const g = c.createRadialGradient(800, 450, 250, 800, 450, 950); g.addColorStop(0, "rgba(120,0,10,0)"); g.addColorStop(1, `rgba(150,0,12,${.7 * FXC.sangue * p})`); ret(c, 0, 0, AW, AH, g);
+    for (let i = 0; i < 9; i++) { const x = 40 + hr(i + 3) * 1520, h = (60 + hr(i) * 160) * Math.min(1, (1 - FXC.sangue) * 3 + .3); linha(c, [x, 0, x, h], `rgba(140,0,10,${.55 * FXC.sangue})`, 6 + hr(i * 2) * 8); circ(c, x, h, 6 + hr(i * 2) * 5, `rgba(140,0,10,${.55 * FXC.sangue})`); }
+    FXC.sangue = Math.max(0, FXC.sangue - dt * .06); }
+  if (FXC.flash > 0) { ret(c, 0, 0, AW, AH, `rgba(${FXC.flashCor},${FXC.flash})`); FXC.flash = Math.max(0, FXC.flash - dt * 2.2); }
+}

@@ -76,6 +76,16 @@ ou `python ferramentas/navegador/testar_previa.py`.
   colocou de volta?"; resolver no cap. 11 o nome dito às 3h; o Cho ver a foto; pistas do fotógrafo em cada
   capítulo; definir se o cap. 12 tem "eu te amo" ou mantém o slow burn.
 
+## Trilha sonora e efeitos de cena
+
+- `src/core/trilha.ts`: música **original** gerada com WebAudio (nada gravado, nada da série). `CLIMAS` dá a
+  cada lugar (`l` do nó) um tom, acordes, timbre e ambiente (chuva, lareira, mar...). A tensão sobe com deixas
+  no texto (`DEIXAS`: tiro, bilhete, sorriso vermelho, toque, três da manhã, "Teresa..." etc.).
+  Ligar/desligar: botão ♪ na história e opção nos Ajustes (`P.musica`).
+- `src/modos/historia-arte.ts`: cenários em canvas (`LUGARES`; outros lugares são desenhados em `arco.ts` e
+  `extras.ts`) e efeitos por cima (`cenaFx`/`desenharFx`: flash, tremor, vidro trincado, vinheta vermelha,
+  foco, calor, relâmpago). Lugar novo precisa de desenho **e** de um clima em `CLIMAS`.
+
 ## Servidor e dados
 
 - Armazenamento: Upstash Redis (REST) quando `UPSTASH_REDIS_REST_URL`/`TOKEN` existem; senão arquivo em
