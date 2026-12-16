@@ -435,7 +435,10 @@ addEventListener("resize", () => { if (arteLugar && !$("hist").hidden)
 /* ===== Cenários novos e efeitos de cena =====
    hr(i): número "aleatório" fixo por índice, para gotas, janelas e luzes não pularem entre quadros. */
 const hr = (i) => { const x = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); };
-const FXC = { flash: 0, flashCor: "255,255,255", sangue: 0, foco: 0, calor: 0, trincas: [], janela: false, proxRaio: 0, raio: 0 };
+/* cada efeito guarda a HORA em que começou; a intensidade sai do tempo que passou, então nada fica
+   preso na tela mesmo se a animação parar (celular economizando bateria, "reduzir movimento"). */
+const FXC = { flashT: 0, flashCor: "255,255,255", sangueT: 0, focoT: 0, calorT: 0, trincas: [], janela: false, proxRaio: 0, raioT: 0 };
+const fxIdade = (t0) => t0 ? (performance.now() - t0) / 1000 : 99;
 function gotasVidro(c, t, n, x0 = 0, y0 = 0, w = AW, h = AH, escala = 1) {
     for (let i = 0; i < n; i++) {
         const desce = hr(i * 3) < .3, vel = 8 + hr(i * 5) * 30;
@@ -575,7 +578,8 @@ function cenaFx(fx) {
     cena.classList.toggle("pensando", fx.includes("pensando"));
     for (const f of fx) {
         if (f === "tiro") {
-            FXC.flash = 1;
+            if (!RM)
+                FXC.flashT = performance.now();
             FXC.flashCor = "255,250,235";
             if (!RM) {
                 cena.classList.remove("tremor");
@@ -607,17 +611,17 @@ function cenaFx(fx) {
             FXC.trincas.push(raios);
         }
         if (f === "sangue")
-            FXC.sangue = 1;
+            FXC.sangueT = performance.now();
         if (f === "foco" || f === "corte")
-            FXC.foco = 1;
+            FXC.focoT = performance.now();
         if (f === "toque")
-            FXC.calor = 1;
-        if (f === "raio") {
-            FXC.raio = 1;
-        }
+            FXC.calorT = performance.now();
+        if (f === "raio" && !RM)
+            FXC.raioT = performance.now();
         if (f === "janela")
             FXC.janela = true;
     }
+    fxRedesenhar();
 }
 function desenharFx(c, t, dt) {
     /* relâmpago sozinho nas cenas de chuva */
@@ -625,48 +629,49 @@ function desenharFx(c, t, dt) {
         if (!FXC.proxRaio)
             FXC.proxRaio = t + 6 + Math.random() * 10;
         if (t > FXC.proxRaio) {
-            FXC.raio = 1;
+            FXC.raioT = performance.now();
             FXC.proxRaio = t + 12 + Math.random() * 16;
             if (typeof trilhaRaio === "function")
                 trilhaRaio();
         }
     }
-    if (FXC.raio > 0) {
-        const a = FXC.raio > .7 ? .55 : FXC.raio > .55 ? 0 : FXC.raio * .5;
+    const raio = fxIdade(FXC.raioT);
+    if (raio < .7) {
+        const a = raio < .18 ? .55 : raio < .28 ? 0 : .35 * (1 - raio / .7);
         ret(c, 0, 0, AW, AH, `rgba(220,230,255,${a})`);
-        FXC.raio = Math.max(0, FXC.raio - dt * 1.6);
     }
     for (const raios of FXC.trincas)
         for (const pts of raios) {
             linha(c, pts, "rgba(0,0,0,.5)", 4);
             linha(c, pts, "rgba(235,245,255,.75)", 1.6);
         }
-    if (FXC.calor > 0) {
-        brilho(c, 800, 500, 900, "rgba(255,170,90,A)", .22 * FXC.calor);
-        FXC.calor = Math.max(0, FXC.calor - dt * .12);
-    }
-    if (FXC.foco > 0) {
+    const calor = Math.max(0, 1 - fxIdade(FXC.calorT) / 8);
+    if (calor > 0)
+        brilho(c, 800, 500, 900, "rgba(255,170,90,A)", .22 * calor);
+    const foco = Math.max(0, 1 - fxIdade(FXC.focoT) / 12);
+    if (foco > 0) {
         const g = c.createRadialGradient(800, 470, 120, 800, 470, 900);
         g.addColorStop(0, "rgba(0,0,0,0)");
-        g.addColorStop(1, `rgba(0,0,0,${.85 * FXC.foco})`);
+        g.addColorStop(1, `rgba(0,0,0,${.85 * foco})`);
         ret(c, 0, 0, AW, AH, g);
-        FXC.foco = Math.max(0, FXC.foco - dt * .08);
     }
-    if (FXC.sangue > 0) {
+    const sangue = Math.max(0, 1 - fxIdade(FXC.sangueT) / 16);
+    if (sangue > 0) {
         const p = .7 + .3 * Math.sin(t * 3);
         const g = c.createRadialGradient(800, 450, 250, 800, 450, 950);
         g.addColorStop(0, "rgba(120,0,10,0)");
-        g.addColorStop(1, `rgba(150,0,12,${.7 * FXC.sangue * p})`);
+        g.addColorStop(1, `rgba(150,0,12,${.7 * sangue * p})`);
         ret(c, 0, 0, AW, AH, g);
         for (let i = 0; i < 9; i++) {
-            const x = 40 + hr(i + 3) * 1520, h = (60 + hr(i) * 160) * Math.min(1, (1 - FXC.sangue) * 3 + .3);
-            linha(c, [x, 0, x, h], `rgba(140,0,10,${.55 * FXC.sangue})`, 6 + hr(i * 2) * 8);
-            circ(c, x, h, 6 + hr(i * 2) * 5, `rgba(140,0,10,${.55 * FXC.sangue})`);
+            const x = 40 + hr(i + 3) * 1520, h = (60 + hr(i) * 160) * Math.min(1, (1 - sangue) * 3 + .3);
+            linha(c, [x, 0, x, h], `rgba(140,0,10,${.55 * sangue})`, 6 + hr(i * 2) * 8);
+            circ(c, x, h, 6 + hr(i * 2) * 5, `rgba(140,0,10,${.55 * sangue})`);
         }
-        FXC.sangue = Math.max(0, FXC.sangue - dt * .06);
     }
-    if (FXC.flash > 0) {
-        ret(c, 0, 0, AW, AH, `rgba(${FXC.flashCor},${FXC.flash})`);
-        FXC.flash = Math.max(0, FXC.flash - dt * 2.2);
-    }
+    const flash = Math.max(0, 1 - fxIdade(FXC.flashT) / .45);
+    if (flash > 0)
+        ret(c, 0, 0, AW, AH, `rgba(${FXC.flashCor},${flash})`);
 }
+/* sem animação contínua (reduzir movimento), redesenha uma vez quando um efeito entra */
+function fxRedesenhar() { if (RM && arteLugar && !$("hist").hidden)
+    arteHistoria(arteLugar); }

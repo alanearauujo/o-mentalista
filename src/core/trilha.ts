@@ -64,7 +64,9 @@ function trilhaAudio(): AudioContext | null {
       for (let i = 0; i < n; i++) { const w = Math.random() * 2 - 1; ult = (ult + .02 * w) / 1.02; d[i] = i % 2 ? w * .6 : ult * 3; }
       TRL.ruido = b;
     }
-    if (TRL.ac!.state === "suspended") TRL.ac!.resume();
+    /* iPhone: sem isso o WebAudio fica mudo com a chave de silencioso */
+    try { const ses = (navigator as any).audioSession; if (ses && ses.type !== "playback") ses.type = "playback"; } catch (e) { }
+    if (TRL.ac!.state !== "running") TRL.ac!.resume();
     return TRL.ac;
   } catch (e) { return null; }
 }
@@ -159,7 +161,7 @@ function trCompor() {
 }
 
 function trilhaLugar(lugar: string) {
-  if (!trilhaLigada() || RM) return;
+  if (!trilhaLigada()) return;
   const ac = trilhaAudio(); if (!ac) return;
   const c = CLIMAS[lugar] || CLIMAS.escritorio;
   if (lugar !== TRL.lugar) {
@@ -243,3 +245,5 @@ function trilhaUI() {
   if (b) { b.setAttribute("aria-pressed", String(on)); b.classList.toggle("off", !on); } if (box) box.checked = on;
 }
 trilhaUI();
+/* alguns celulares só liberam o som num toque: qualquer toque na história destrava */
+document.addEventListener("pointerdown", () => { if (!$("hist").hidden && trilhaLigada()) { const ac = trilhaAudio(); if (ac && HS && !TRL.timer) trilhaLugar(HS.cap.nos[HS.no].l); } }, { passive: true });
