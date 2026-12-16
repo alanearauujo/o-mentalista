@@ -21,6 +21,16 @@ services:
       - path: /*
         name: X-Content-Type-Options
         value: nosniff
+      # outro site não pode abrir o jogo escondido dentro dele (clickjacking)
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: Strict-Transport-Security
+        value: max-age=31536000
 
   # O ranking, as contas e o progresso na nuvem.
   - type: web

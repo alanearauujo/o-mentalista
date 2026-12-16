@@ -100,6 +100,7 @@ func ipDe(r *http.Request) string {
 func responder(w http.ResponseWriter, status int, v any) {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.Header().Set("Cache-Control", "no-store")
+	w.Header().Set("X-Content-Type-Options", "nosniff")
 	w.WriteHeader(status)
 	_ = json.NewEncoder(w).Encode(v)
 }
@@ -519,7 +520,7 @@ func main() {
 		os.Exit(0)
 	}()
 	h := NovoServidor(Config{Estatisticas: stats, StatsSenha: os.Getenv("STATS_SENHA"), Placar: placar, Progressos: NovosProgressos(arm), Contas: contas, Assinador: Assinador{segredo}, Origens: origens, JanelaPlacar: 3 * time.Second, LimiteEntrar: 8, LimiteContas: 5})
-	srv := &http.Server{Addr: ":" + porta, Handler: h, ReadHeaderTimeout: 5 * time.Second}
+	srv := &http.Server{Addr: ":" + porta, Handler: h, ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 15 * time.Second, WriteTimeout: 30 * time.Second, IdleTimeout: 60 * time.Second}
 	log.Printf("ranking no ar na porta %s · armazenamento: %s · %d contas", porta, arm.Nome(), contas.Total())
 	log.Fatal(srv.ListenAndServe())
 }

@@ -1,6 +1,7 @@
 # Servidor do ranking. Build a partir da raiz do repositório:
 #   docker build -f servidor/Dockerfile -t mentalista-placar .
-FROM golang:1.24-alpine AS build
+# Go com suporte de segurança em dia (o 1.24 já não recebe correções)
+FROM golang:1.27-alpine AS build
 WORKDIR /src
 COPY go.mod ./
 COPY servidor ./servidor

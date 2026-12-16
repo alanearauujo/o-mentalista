@@ -45,11 +45,28 @@ function fundir(a, b, bMaisNovo) {
         return a;
     return bMaisNovo ? b : a;
 }
+/* progresso que vem de fora (nuvem ou link #importar, que qualquer um monta) não pode virar HTML na tela */
+const PERIGO = /[<>"'&`]/g;
+function limparDados(v) {
+    if (typeof v === "string")
+        return v.replace(PERIGO, "");
+    if (typeof v === "number" || typeof v === "boolean")
+        return v;
+    if (Array.isArray(v))
+        return v.map(limparDados);
+    if (!v || typeof v !== "object")
+        return null;
+    const r = {};
+    for (const k of Object.keys(v))
+        if (k !== "__proto__" && !/[<>"'&`]/.test(k))
+            r[k] = limparDados(v[k]);
+    return r;
+}
 function trocarP(novo) {
     const conta = P.conta;
     for (const k of Object.keys(P))
         delete P[k];
-    Object.assign(P, structuredClone(DEF), novo);
+    Object.assign(P, structuredClone(DEF), limparDados(novo));
     if (conta)
         P.conta = conta;
 }
