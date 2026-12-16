@@ -851,9 +851,9 @@ T = [
 "Tú trajiste café, yo traje té. Podríamos fingir que es una cita."
 ],
 [
-"A gente não podia.",
-"We couldn't.",
-"No podríamos."
+"Não podia. E não vai.",
+"We couldn't. And we won't.",
+"No podríamos. Y no lo vamos a hacer."
 ],
 [
 "A gente já está fingindo que é uma tocaia.",
@@ -881,19 +881,29 @@ T = [
 "Llevas años diciéndome eso. Empiezo a pensar que es un cumplido."
 ],
 [
-"É. É um pouco. Ele nunca vai saber disso.",
-"It is. A little. He's never going to know that.",
-"Lo es. Un poco. Nunca lo va a saber."
+"Talvez. Ele nunca vai saber disso.",
+"Maybe. He's never going to know that.",
+"Quizá. Nunca lo va a saber."
 ],
 [
-"Silêncio. Só a chuva batendo no teto. O cheiro do chá dele misturado com o do seu café. Dez minutos depois, quem quebra o silêncio é você.",
-"Silence. Just the rain drumming on the roof. The smell of his tea mixed with your coffee. Ten minutes later, you're the one who breaks the silence.",
-"Silencio. Solo la lluvia golpeando el techo. El olor de su té mezclado con el de tu café. Diez minutos después, quien rompe el silencio eres tú."
+"Alguém já te disse que você é muito presunçoso?",
+"Has anyone ever told you you're really full of yourself?",
+"¿Alguien te ha dicho alguna vez que eres muy engreído?"
 ],
 [
-"Jane. Por que você ainda usa a aliança?",
-"Jane. Why do you still wear the ring?",
-"Jane. ¿Por qué sigues llevando la alianza?"
+"Você. Toda semana. Às vezes duas vezes no mesmo dia.",
+"You. Every week. Sometimes twice in the same day.",
+"Tú. Cada semana. A veces dos veces el mismo día."
+],
+[
+"Ele ri sozinho e olha pela janela. Silêncio. Só a chuva batendo no teto. O cheiro do chá dele misturado com o do seu café. Dez minutos depois, quem quebra o silêncio é você.",
+"He laughs to himself and looks out the window. Silence. Just the rain drumming on the roof. The smell of his tea mixed with your coffee. Ten minutes later, you're the one who breaks the silence.",
+"Se ríe solo y mira por la ventana. Silencio. Solo la lluvia golpeando el techo. El olor de su té mezclado con el de tu café. Diez minutos después, eres tú quien rompe el silencio."
+],
+[
+"Jane. Você tirou a aliança no Tahoe. Por que colocou de volta?",
+"Jane. You took the ring off at Tahoe. Why did you put it back on?",
+"Jane. Te quitaste la alianza en Tahoe. ¿Por qué te la volviste a poner?"
 ],
 [
 "Ele demora. Gira o anel no dedo, devagar, do jeito que faz quando acha que ninguém está vendo. Você sempre vê.",
@@ -941,9 +951,49 @@ T = [
 "Perdona. No es asunto mío. Olvídalo."
 ],
 [
-"Não. Tudo bem. Um dia eu te conto, Lisbon. Prometo. Você vai ser a primeira.",
-"No. It's okay. Someday I'll tell you, Lisbon. I promise. You'll be the first.",
-"No. No pasa nada. Un día te lo cuento, Lisbon. Te lo prometo. Serás la primera."
+"Não. Tudo bem. Um dia eu te conto, Lisbon. Prometo. Você sabe que vai ser a primeira.",
+"No. It's okay. Someday I'll tell you, Lisbon. I promise. You know you'll be the first.",
+"No. No pasa nada. Un día te lo cuento, Lisbon. Te lo prometo. Sabes que serás la primera."
+],
+[
+"Ele olha pra você. Não pro anel, não pra rua. Pra você.",
+"He looks at you. Not at the ring, not at the street. At you.",
+"Te mira. No al anillo, no a la calle. A ti."
+],
+[
+"Eu me importo muito com você, Teresa. Mas eu ainda não consigo deixar elas irem. Eu ainda estou quebrado.",
+"I care about you a lot, Teresa. But I still can't let them go. I'm still broken.",
+"Me importas mucho, Teresa. Pero todavía no consigo dejarlas ir. Todavía estoy roto."
+],
+[
+"Você sabe que somos parceiros. Pode contar comigo. É pra isso que servem parceiros.",
+"You know we're partners. You can count on me. That's what partners are for.",
+"Sabes que somos compañeros. Puedes contar conmigo. Para eso están los compañeros."
+],
+[
+"Sim. Parceiros.",
+"Yes. Partners.",
+"Sí. Compañeros."
+],
+[
+"Ele desvia o olhar pra janela.",
+"He looks away, out the window.",
+"Aparta la mirada hacia la ventana."
+],
+[
+"Eu queria sair desse carro agora. Abrir a porta e andar na chuva até isso passar.",
+"I want out of this car right now. Open the door and walk in the rain until this passes.",
+"Quiero salir de este coche ahora mismo. Abrir la puerta y caminar bajo la lluvia hasta que esto pase."
+],
+[
+"Ele se vira de repente. Abre a boca. Hesita. Você olha nos olhos dele.",
+"He turns suddenly. Opens his mouth. Hesitates. You look him in the eye.",
+"Se gira de repente. Abre la boca. Duda. Lo miras a los ojos."
+],
+[
+"Teresa...",
+"Teresa...",
+"Teresa..."
 ],
 [
 "Uma luz acende no prédio da frente. O suspeito sai pela porta lateral, de capuz.",
@@ -961,6 +1011,91 @@ T = [
 "Claro. Justo a tiempo."
 ],
 [
+"Vocês saem do carro. A chuva gelada bate na cara. Você grita \"CBI!\" e o suspeito se vira.",
+"You both get out of the car. The icy rain hits your face. You shout \"CBI!\" and the suspect turns.",
+"Salís del coche. La lluvia helada te golpea la cara. Gritas \"¡CBI!\" y el sospechoso se gira."
+],
+[
+"Ele não corre. Ele atira.",
+"He doesn't run. He fires.",
+"No corre. Dispara."
+],
+[
+"Antes de você alcançar a arma, o Jane te puxa pelo casaco pra trás do carro. O vidro de trás explode em cima de vocês dois.",
+"Before you can reach your gun, Jane yanks you by the coat behind the car. The rear window explodes over both of you.",
+"Antes de que alcances el arma, Jane tira de tu abrigo y te arrastra detrás del coche. La luna trasera estalla sobre los dos."
+],
+[
+"Lisbon! Você está bem?",
+"Lisbon! Are you okay?",
+"¡Lisbon! ¿Estás bien?"
+],
+[
+"Fica abaixado!",
+"Stay down!",
+"¡Quédate agachado!"
+],
+[
+"Você dá a volta pelo capô e derruba o suspeito na calçada molhada. A arma dele sai rodando pela água. As sirenes do Cho e do Rigsby dobram a esquina.",
+"You go around the hood and take the suspect down on the wet sidewalk. His gun goes spinning across the water. Cho's and Rigsby's sirens round the corner.",
+"Rodeas el capó y derribas al sospechoso en la acera mojada. Su arma sale girando por el agua. Las sirenas de Cho y Rigsby doblan la esquina."
+],
+[
+"Na hora de algemar, a sua mão treme. A algema não fecha. Você tenta de novo. Não fecha.",
+"When you go to cuff him, your hand shakes. The cuff won't close. You try again. It won't close.",
+"Al ir a esposarlo, te tiembla la mano. La esposa no cierra. Lo intentas otra vez. No cierra."
+],
+[
+"O Jane se abaixa do seu lado e segura o seu pulso. Não diz nada. Só segura, até a sua mão parar.",
+"Jane crouches beside you and holds your wrist. He doesn't say anything. He just holds it, until your hand goes still.",
+"Jane se agacha a tu lado y te sujeta la muñeca. No dice nada. Solo la sujeta, hasta que la mano se te queda quieta."
+],
+[
+"Clique. A algema fecha.",
+"Click. The cuff closes.",
+"Clic. La esposa se cierra."
+],
+[
+"Com o suspeito já na viatura, você volta pro carro pra pegar o rádio. Cacos de vidro no banco de trás. E, preso no limpador do para-brisa, encharcado, um papel dobrado.",
+"With the suspect already in the cruiser, you go back to the car for the radio. Broken glass on the back seat. And, tucked under the windshield wiper, soaked through, a folded piece of paper.",
+"Con el sospechoso ya en el patrullero, vuelves al coche a por la radio. Cristales rotos en el asiento de atrás. Y, sujeto bajo el limpiaparabrisas, empapado, un papel doblado."
+],
+[
+"A letra é a mesma do verso da foto do Tahoe.",
+"The handwriting is the same as on the back of the Tahoe photo.",
+"La letra es la misma que la del reverso de la foto de Tahoe."
+],
+[
+"\"Ainda, Teresa?\"",
+"\"Yet, Teresa?\"",
+"\"¿Todavía, Teresa?\""
+],
+[
+"Ainda. A palavra dele. Dita baixinho, dentro do carro, com os vidros fechados e a chuva batendo. Alguém estava perto o bastante pra ouvir.",
+"Yet. His word. Said quietly, inside the car, with the windows shut and the rain pounding. Someone was close enough to hear.",
+"Todavía. Su palabra. Dicha en voz baja, dentro del coche, con los cristales cerrados y la lluvia golpeando. Alguien estaba lo bastante cerca para oírla."
+],
+[
+"Você olha pra rua. Vazia. Só a chuva. Lá do outro lado, o Jane conversa com o Cho e procura você com os olhos.",
+"You look down the street. Empty. Just the rain. Across the way, Jane is talking to Cho and searching for you with his eyes.",
+"Miras la calle. Vacía. Solo la lluvia. Al otro lado, Jane habla con Cho y te busca con la mirada."
+],
+[
+"Você amassa o papel e enfia no bolso antes que ele veja.",
+"You crumple the paper and shove it in your pocket before he sees.",
+"Arrugas el papel y te lo metes en el bolsillo antes de que él lo vea."
+],
+[
+"\"O que ele ia dizer, Teresa?\"",
+"\"What was he going to say, Teresa?\"",
+"\"¿Qué iba a decir él, Teresa?\""
+],
+[
+"Ele disse o meu nome dentro do carro. Com os vidros fechados e a chuva batendo. Alguém estava perto o bastante pra ouvir.",
+"He said my name inside the car. With the windows shut and the rain pounding. Someone was close enough to hear.",
+"Dijo mi nombre dentro del coche. Con los cristales cerrados y la lluvia golpeando. Alguien estaba lo bastante cerca para oírlo."
+],
+[
 "QUASE",
 "ALMOST",
 "CASI"
@@ -971,9 +1106,9 @@ T = [
 "Tres líneas en el informe"
 ],
 [
-"O suspeito foi preso antes do sol nascer. No relatório, a tocaia ocupa três linhas. Na sua memória, ocupa a noite inteira. A mão dele em cima da sua. O \"ainda\".",
-"The suspect was arrested before sunrise. In the report, the stakeout takes up three lines. In your memory, it takes up the whole night. His hand over yours. That \"yet.\"",
-"El sospechoso fue detenido antes del amanecer. En el informe, la vigilancia ocupa tres líneas. En tu memoria, ocupa la noche entera. Su mano sobre la tuya. Ese \"todavía\"."
+"O suspeito foi preso antes do sol nascer. No relatório, a tocaia ocupa três linhas, e o tiro, uma. Na sua memória, ocupa a noite inteira: a mão dele no seu pulso até a algema fechar. E um papel molhado no seu bolso, que você não mostrou pra ninguém. Nem pra ele.",
+"The suspect was arrested before sunrise. In the report, the stakeout takes up three lines, and the shot, one. In your memory, it takes up the whole night: his hand on your wrist until the cuff closed. And a wet piece of paper in your pocket that you haven't shown anyone. Not even him.",
+"El sospechoso fue detenido antes del amanecer. En el informe, la vigilancia ocupa tres líneas, y el disparo, una. En tu memoria, ocupa la noche entera: su mano en tu muñeca hasta que la esposa se cerró. Y un papel mojado en tu bolsillo que no le has enseñado a nadie. Ni siquiera a él."
 ],
 [
 "SÓ UMA TOCAIA",
@@ -986,9 +1121,9 @@ T = [
 "Solo una vigilancia"
 ],
 [
-"O suspeito foi preso. O Jane dormiu no sofá do CBI, como sempre. Você ficou olhando a aliança no dedo dele por muito mais tempo do que devia.",
-"The suspect was arrested. Jane slept on the CBI couch, as always. You kept looking at the ring on his finger for much longer than you should have.",
-"El sospechoso fue detenido. Jane durmió en el sofá del CBI, como siempre. Tú te quedaste mirando la alianza de su dedo mucho más tiempo del debido."
+"O suspeito foi preso. O Jane dormiu no sofá do CBI, como sempre. Você passou a noite acordada na sua sala, com o papel secando em cima da mesa, olhando a letra. Não contou pra ele.",
+"The suspect was arrested. Jane slept on the CBI couch, as always. You spent the night awake in your office, the paper drying on your desk, staring at the handwriting. You didn't tell him.",
+"El sospechoso fue detenido. Jane durmió en el sofá del CBI, como siempre. Tú pasaste la noche despierta en tu despacho, con el papel secándose sobre la mesa, mirando la letra. No se lo contaste."
 ],
 [
 "Uma cama só",
