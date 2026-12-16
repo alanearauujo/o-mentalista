@@ -426,3 +426,30 @@ document.addEventListener("pointerdown", () => { if (!$("hist").hidden && trilha
     if (ac && HS && !TRL.timer)
         trilhaLugar(HS.cap.nos[HS.no].l);
 } }, { passive: true });
+/* botão "Testar som" nos Ajustes: toca um acorde e diz o que pode estar impedindo */
+document.getElementById("testeSom")?.addEventListener("click", () => {
+    const r = $("testeSomR");
+    r.textContent = "";
+    if (P.sound === false) {
+        r.textContent = "Los efectos de sonido están apagados. Marca \"Efectos de sonido\" arriba y prueba de nuevo.";
+        return;
+    }
+    const ac = trilhaAudio();
+    if (!ac) {
+        r.textContent = "Este navegador no dejó que el juego reprodujera sonido.";
+        return;
+    }
+    const t = ac.currentTime + .05;
+    TRL.mestre.gain.cancelScheduledValues(t);
+    TRL.mestre.gain.setValueAtTime(.55, t);
+    TRL.musica.gain.setValueAtTime(.9, t);
+    [0, 4, 7, 12].forEach((s, i) => trPiano(trM(60 + s), t + i * .15, .09));
+    setTimeout(() => {
+        if (!$("hist").hidden)
+            return;
+        TRL.mestre.gain.setValueAtTime(0, TRL.ac.currentTime);
+        r.textContent = ac.state === "running"
+            ? "El juego acaba de tocar 4 notas. Si no las oíste, sube el volumen multimedia del móvil (es distinto del volumen del timbre) y comprueba que no haya auriculares ni Bluetooth conectados."
+            : `El navegador está reteniendo el sonido (estado: ${ac.state}). Toca en cualquier parte de la página y prueba de nuevo.`;
+    }, 900);
+});

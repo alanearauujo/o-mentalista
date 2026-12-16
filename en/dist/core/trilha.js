@@ -426,3 +426,30 @@ document.addEventListener("pointerdown", () => { if (!$("hist").hidden && trilha
     if (ac && HS && !TRL.timer)
         trilhaLugar(HS.cap.nos[HS.no].l);
 } }, { passive: true });
+/* botão "Testar som" nos Ajustes: toca um acorde e diz o que pode estar impedindo */
+document.getElementById("testeSom")?.addEventListener("click", () => {
+    const r = $("testeSomR");
+    r.textContent = "";
+    if (P.sound === false) {
+        r.textContent = "Sound effects are off. Tick \"Sound effects\" above and test again.";
+        return;
+    }
+    const ac = trilhaAudio();
+    if (!ac) {
+        r.textContent = "This browser didn't let the game play sound.";
+        return;
+    }
+    const t = ac.currentTime + .05;
+    TRL.mestre.gain.cancelScheduledValues(t);
+    TRL.mestre.gain.setValueAtTime(.55, t);
+    TRL.musica.gain.setValueAtTime(.9, t);
+    [0, 4, 7, 12].forEach((s, i) => trPiano(trM(60 + s), t + i * .15, .09));
+    setTimeout(() => {
+        if (!$("hist").hidden)
+            return;
+        TRL.mestre.gain.setValueAtTime(0, TRL.ac.currentTime);
+        r.textContent = ac.state === "running"
+            ? "The game just played 4 notes. If you didn't hear them, turn up your phone's media volume (it's separate from the ringer volume) and check no headphones or Bluetooth are connected."
+            : `The browser is holding the sound back (state: ${ac.state}). Tap anywhere on the page and test again.`;
+    }, 900);
+});

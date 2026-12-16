@@ -316,3 +316,5 @@ button.jldest:hover,button.jldest:focus-visible{border-color:var(--red);transfor
 .hcena.l-academia{background:#1e2224}.hcena.l-telhado{background:#0a0e24}.hcena.l-hospital{background:#2a3a38}.hcena.l-praia{background:#a05a6a}
 .hcena.l-carnaval{background:#120a18}.hcena.l-estacionamento{background:#15181a}.hcena.l-cozinha{background:#33281e}.hcena.l-estudio{background:#0a0a12}
 @media (prefers-reduced-motion:reduce){.hcena.tremor{animation:none}}
+
+.testesom{display:flex;flex-direction:column;gap:6px;align-items:flex-start;margin:6px 0 10px}.testesom small{color:var(--muted);max-width:42ch}

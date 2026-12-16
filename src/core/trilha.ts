@@ -247,3 +247,18 @@ function trilhaUI() {
 trilhaUI();
 /* alguns celulares só liberam o som num toque: qualquer toque na história destrava */
 document.addEventListener("pointerdown", () => { if (!$("hist").hidden && trilhaLigada()) { const ac = trilhaAudio(); if (ac && HS && !TRL.timer) trilhaLugar(HS.cap.nos[HS.no].l); } }, { passive: true });
+/* botão "Testar som" nos Ajustes: toca um acorde e diz o que pode estar impedindo */
+document.getElementById("testeSom")?.addEventListener("click", () => {
+  const r = $("testeSomR"); r.textContent = "";
+  if (P.sound === false) { r.textContent = "Os efeitos sonoros estão desligados. Marque \"Efeitos sonoros\" aqui em cima e teste de novo."; return; }
+  const ac = trilhaAudio(); if (!ac) { r.textContent = "Este navegador não deixou o jogo tocar som."; return; }
+  const t = ac.currentTime + .05; TRL.mestre!.gain.cancelScheduledValues(t); TRL.mestre!.gain.setValueAtTime(.55, t); TRL.musica!.gain.setValueAtTime(.9, t);
+  [0, 4, 7, 12].forEach((s, i) => trPiano(trM(60 + s), t + i * .15, .09));
+  setTimeout(() => {
+    if (!$("hist").hidden) return;
+    TRL.mestre!.gain.setValueAtTime(0, TRL.ac!.currentTime);
+    r.textContent = ac.state === "running"
+      ? "O jogo tocou 4 notas agora. Se você não ouviu, aumente o volume de mídia do celular (é outro, separado do volume da campainha) e confira se o fone ou o Bluetooth não estão conectados."
+      : `O navegador está segurando o som (estado: ${ac.state}). Toque em qualquer lugar da página e teste de novo.`;
+  }, 900);
+});
