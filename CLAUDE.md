@@ -64,7 +64,7 @@ ou `python ferramentas/navegador/testar_previa.py`.
 - Os capítulos ficam em `ferramentas/arco_novo.py` / `arco_novo2.py` como triplas `t(pt, en, es)`.
   Rodar `arco_novo.py` injeta tudo em `src/modos/arco.ts` pelo id, gera `i18n/lotes/10_arco_novo.py`
   e valida os links entre nós (imprime `FALTA ...` se algum `ir=` apontar para nó inexistente).
-- Cada capítulo tem `libera: "AAAA-MM-DD"` (data de lançamento). Vínculo (`vinc`) decide finais bons/leves.
+- Cada capítulo tem `libera: "AAAA-MM-DD"` (abre à meia-noite) ou `"AAAA-MM-DDTHH:MM"` (abre nessa hora, no horário do aparelho). Vínculo (`vinc`) decide finais bons/leves.
 - Existe uma cópia de leitura do arco num Claude Doc da usuária; ela às vezes edita lá. Se ela pedir para
   "considerar as edições do doc", peça que cole o trecho, porque o Claude Code não acessa esse doc.
 - **Modo prévia:** só no aparelho de quem liga, pela página `estatisticas.html` (precisa da senha).
