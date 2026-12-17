@@ -38,7 +38,7 @@ function irAba(a, rolar = true) {
 /* pontinho nas abas quando há algo novo esperando */
 function marcarAbas() {
     const arco = P.arco || {};
-    const capNovo = ARCO.some(c => c.nos.inicio && (!c.libera || c.libera <= today()) && arco[c.id] === undefined);
+    const capNovo = ARCO.some(c => c.nos.inicio && (!c.libera || c.libera <= agora()) && arco[c.id] === undefined);
     const histNova = [...CAPITULOS, ...EXTRAS.filter(c => !c.requer?.())].some(c => !P.historia?.[c.id]);
     const missao = !!document.querySelector("#missions .claim:not([disabled])");
     const pontos = { historias: capNovo || histNova, perfil: missao };

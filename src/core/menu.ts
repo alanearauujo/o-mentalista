@@ -3,8 +3,11 @@ const today=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMont
 /* modo prévia: só no aparelho de quem cuida do jogo (ligado pela página de estatísticas).
    Mostra os capítulos antes da data, sem salvar nada deles. */
 const PREVIA=(()=>{try{return localStorage.getItem("mentalista-previa")==="1"}catch(e){return false}})();
-const liberado=(d?:string)=>!d||d<=today()||PREVIA;
-const emPrevia=(d?:string)=>!!d&&d>today()&&PREVIA;
+/* "libera" pode ser só a data (AAAA-MM-DD, abre à meia-noite) ou data e hora (AAAA-MM-DDTHH:MM, horário do aparelho).
+   Comparar o texto funciona nos dois casos: "2026-12-17" <= "2026-12-17T00:00". */
+const agora=()=>{const d=new Date();return`${today()}T${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`};
+const liberado=(d?:string)=>!d||d<=agora()||PREVIA;
+const emPrevia=(d?:string)=>!!d&&d>agora()&&PREVIA;
 const yesterday=()=>{const d=new Date();d.setDate(d.getDate()-1);return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
 function renderMenu(){
   $("levels").innerHTML=Object.entries(LV).map(([k,v],i)=>{

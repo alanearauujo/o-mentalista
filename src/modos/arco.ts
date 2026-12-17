@@ -56,7 +56,7 @@ const ARCO: Capitulo[] = [
     },
   },
   {
-    id: "jl2", n: 3, arco: true, libera: "2026-12-17", titulo: "Chá às três da manhã", ponto: "Lisbon",
+    id: "jl2", n: 3, arco: true, libera: "2026-12-16T22:00", titulo: "Chá às três da manhã", ponto: "Lisbon",
     resumo: "Uma tocaia na chuva. O suspeito não aparece. A conversa vai pra onde não devia.", teaser: "Uma tocaia, um carro apertado e a pergunta que você nunca teve coragem de fazer.", pistas: {},
     nos: {
       inicio: { l: "carro", f: [["Narrador", "Tocaia numa rua vazia de Sacramento. Quatro horas sem o suspeito aparecer. A chuva não para e os vidros do carro estão embaçados de dentro pra fora."], ["Jane", "Você trouxe café, eu trouxe chá. A gente podia fingir que é um encontro."], ["Lisbon", "Não podia. E não vai."], ["Jane", "A gente já está fingindo que é uma tocaia."]], e: [{ t: "Rir, mesmo sem querer", ir: "piada", v: 1 }, { t: "\"Fica quieto e olha a porta.\"", ir: "quieto" }] },
@@ -229,12 +229,14 @@ const ARCO: Capitulo[] = [
 /* ----- vínculo ----- */
 function vinculoTotal(): number { const a = (P as any).arco || {}; return Object.values(a).reduce((s: number, v: any) => s + (Number(v) || 0), 0) as number; }
 function nivelVinculo(v: number): string { return v >= VINC_INEVITAVEL ? "Inevitável" : v >= 15 ? "Quase" : v >= 6 ? "Parceiros" : "Colegas"; }
+function dataLibera(d: string): Date { const [dt, hr] = d.split("T"), [a, m, dia] = dt.split("-").map(Number), [h, mi] = (hr || "0:0").split(":").map(Number); return new Date(a, m - 1, dia, h, mi); }
 function dataBonita(d: string): string {
-  const [a, m, dia] = d.split("-").map(Number), local = ({ en: "en-US", es: "es-ES" } as Record<string, string>)[IDIOMA] || "pt-BR";
-  return new Date(a, m - 1, dia).toLocaleDateString(local, a !== new Date().getFullYear() ? { day: "numeric", month: "long", year: "numeric" } : { day: "numeric", month: "long" });
+  const x = dataLibera(d), local = ({ en: "en-US", es: "es-ES" } as Record<string, string>)[IDIOMA] || "pt-BR";
+  const dia = x.toLocaleDateString(local, x.getFullYear() !== new Date().getFullYear() ? { day: "numeric", month: "long", year: "numeric" } : { day: "numeric", month: "long" });
+  return d.includes("T") ? `${dia}, ${x.toLocaleTimeString(local, { hour: "2-digit", minute: "2-digit" })}` : dia;
 }
 function faltaPara(d: string): string {
-  const [a, m, dia] = d.split("-").map(Number), alvo = new Date(a, m - 1, dia).getTime(), ms = alvo - Date.now();
+  const alvo = dataLibera(d).getTime(), ms = alvo - Date.now();
   if (ms <= 0) return "disponível";
   const dd = Math.floor(ms / 864e5), hh = Math.floor(ms % 864e5 / 36e5), mm = Math.floor(ms % 36e5 / 6e4);
   return dd ? `em ${dd}d ${hh}h` : hh ? `em ${hh}h ${mm}min` : `em ${mm}min`;
@@ -316,7 +318,7 @@ $("jlDestaque").onclick = (e: MouseEvent) => { const b = (e.target as HTMLElemen
 /* lembrete: baixa um evento de agenda (.ics) para o dia em que o capítulo chega. Nada vai para o servidor. */
 function lembrar(id: string) {
   const c = ARCO.find(x => x.id === id); if (!c?.libera) return;
-  const [a, m, d] = c.libera.split("-").map(Number), dia = (dt: Date) => dt.toISOString().slice(0, 10).replace(/-/g, "");
+  const [a, m, d] = c.libera.split("T")[0].split("-").map(Number), dia = (dt: Date) => dt.toISOString().slice(0, 10).replace(/-/g, "");
   const tx = (s: string) => s.replace(/[\\,;]/g, x => "\\" + x);
   const site = location.href.split("#")[0];
   const linhas = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//mentalista//arco//PT", "BEGIN:VEVENT",
@@ -369,7 +371,7 @@ $("jlCaps").onclick = (e: MouseEvent) => { const b = (e.target as HTMLElement).c
 $("jlMom").onclick = (e: MouseEvent) => { const b = (e.target as HTMLElement).closest<HTMLElement>("button.jlmom"); if (b) abrirMomento(b.dataset.m!); };
 $("momOk").onclick = () => { $("momento").hidden = true; };
 $("momento").addEventListener("click", (e: MouseEvent) => { if (e.target === $("momento")) $("momento").hidden = true; });
-setInterval(() => { if ($("menu").hidden) return; document.querySelectorAll<HTMLElement>(".jlquando[data-libera]").forEach(el => { const d = el.dataset.libera!; if (d <= today()) renderArco(); else el.textContent = "Chega " + faltaPara(d); }); }, 30000);
+setInterval(() => { if ($("menu").hidden) return; document.querySelectorAll<HTMLElement>(".jlquando[data-libera]").forEach(el => { const d = el.dataset.libera!; if (d <= agora()) renderArco(); else el.textContent = "Chega " + faltaPara(d); }); }, 30000);
 ACH.push(["arco1", "Começou", "Leia o primeiro capítulo de Jane & Lisbon"], ["arcoall", "Em dia", "Leia todos os capítulos já liberados do arco"], ["vinc12", "Inevitável", "Chegue ao nível Inevitável entre Jane e Lisbon"]);
 
 /* ----- cenários novos do arco ----- */

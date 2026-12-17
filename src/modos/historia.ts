@@ -168,7 +168,7 @@ function fimCapitulo(no: NoHistoria) {
   if (vistos === finsTotal) unlock("histfins");
   if (f.tipo === "bom") { SFX.win(); confetti(); } else SFX.lose();
   setTimeout(() => gain(f.tipo === "bom" ? 120 : 70, f.tipo === "bom" ? 30 : 15, $("hsFim")), 500);
-  const prox = (cap.arco ? ARCO : cap.extra ? [] : CAPITULOS).find(c => c.n === cap.n + 1 && c.nos.inicio && !(c.libera && c.libera > today()));
+  const prox = (cap.arco ? ARCO : cap.extra ? [] : CAPITULOS).find(c => c.n === cap.n + 1 && c.nos.inicio && !(c.libera && c.libera > agora()));
   $("hsProx").hidden = !prox; if (prox) $("hsProx").dataset.c = prox.id;
   if (cap.arco) { const seguinte = ARCO.find(c => c.n === cap.n + 1); if (seguinte && !prox) $("hsFimInfo").textContent += ` · Próximo capítulo: ${dataBonita(seguinte.libera!)}`; }
 }

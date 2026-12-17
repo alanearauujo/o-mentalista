@@ -292,7 +292,7 @@ function fimCapitulo(no) {
     else
         SFX.lose();
     setTimeout(() => gain(f.tipo === "bom" ? 120 : 70, f.tipo === "bom" ? 30 : 15, $("hsFim")), 500);
-    const prox = (cap.arco ? ARCO : cap.extra ? [] : CAPITULOS).find(c => c.n === cap.n + 1 && c.nos.inicio && !(c.libera && c.libera > today()));
+    const prox = (cap.arco ? ARCO : cap.extra ? [] : CAPITULOS).find(c => c.n === cap.n + 1 && c.nos.inicio && !(c.libera && c.libera > agora()));
     $("hsProx").hidden = !prox;
     if (prox)
         $("hsProx").dataset.c = prox.id;

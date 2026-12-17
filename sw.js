@@ -1,7 +1,7 @@
 /* Service worker gerado por ferramentas/build.py. Não edite sw.js direto: edite ferramentas/sw-modelo.js.
    Guarda o jogo no aparelho para abrir sem internet. A versão muda a cada build,
    então quem já instalou recebe a atualização sozinho na próxima abertura. */
-const VERSAO = "f7b46a7d86d8";
+const VERSAO = "cb02748910aa";
 const CACHE = "mentalista-" + VERSAO;
 const ARQUIVOS = [
   "./",
@@ -21,7 +21,7 @@ const ARQUIVOS = [
   "dist/core/estatisticas.js?v=c03f88c5",
   "dist/core/som.js?v=28a3e59b",
   "dist/core/conquistas.js?v=584a6adb",
-  "dist/core/menu.js?v=ec6074ae",
+  "dist/core/menu.js?v=4d675a2b",
   "dist/modos/quiz.js?v=5273c4c9",
   "dist/modos/palacio.js?v=47bb36ab",
   "dist/modos/mural.js?v=fca54bdc",
@@ -38,13 +38,13 @@ const ARQUIVOS = [
   "dist/core/placar.js?v=7889cea6",
   "dist/modos/cena.js?v=d234f3f8",
   "dist/modos/historia-arte.js?v=f4ed87da",
-  "dist/modos/historia.js?v=0ee07215",
+  "dist/modos/historia.js?v=5dc259af",
   "dist/core/trilha.js?v=7afbd0c9",
   "dist/modos/extras.js?v=dc524991",
-  "dist/modos/arco.js?v=b235fc79",
+  "dist/modos/arco.js?v=1491a293",
   "dist/core/nuvem.js?v=303369a8",
   "dist/core/avatar.js?v=0f21871b",
-  "dist/core/abas.js?v=863e5f8a",
+  "dist/core/abas.js?v=027adfca",
   "dist/core/app.js?v=cb56e94a",
   "dist/main.js?v=d234274f",
   "wasm/wasm_exec.js",

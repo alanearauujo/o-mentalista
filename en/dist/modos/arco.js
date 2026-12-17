@@ -55,7 +55,7 @@ const ARCO = [
         },
     },
     {
-        id: "jl2", n: 3, arco: true, libera: "2026-12-17", titulo: "Tea at three in the morning", ponto: "Lisbon",
+        id: "jl2", n: 3, arco: true, libera: "2026-12-16T22:00", titulo: "Tea at three in the morning", ponto: "Lisbon",
         resumo: "A stakeout in the rain. The suspect doesn't show. The conversation goes where it shouldn't.", teaser: "A stakeout, a cramped car and the question you never had the nerve to ask.", pistas: {},
         nos: {
             inicio: { l: "carro", f: [["Narrator", "A stakeout on an empty Sacramento street. Four hours and no sign of the suspect. The rain won't stop and the car windows are fogged from the inside."], ["Jane", "You brought coffee, I brought tea. We could pretend it's a date."], ["Lisbon", "We couldn't. And we won't."], ["Jane", "We're already pretending it's a stakeout."]], e: [{ t: "Laugh, even though you don't want to", ir: "piada", v: 1 }, { t: "\"Be quiet and watch the door.\"", ir: "quieto" }] },
@@ -227,12 +227,14 @@ const ARCO = [
 /* ----- vínculo ----- */
 function vinculoTotal() { const a = P.arco || {}; return Object.values(a).reduce((s, v) => s + (Number(v) || 0), 0); }
 function nivelVinculo(v) { return v >= VINC_INEVITAVEL ? "Inevitable" : v >= 15 ? "Almost" : v >= 6 ? "Partners" : "Colleagues"; }
+function dataLibera(d) { const [dt, hr] = d.split("T"), [a, m, dia] = dt.split("-").map(Number), [h, mi] = (hr || "0:0").split(":").map(Number); return new Date(a, m - 1, dia, h, mi); }
 function dataBonita(d) {
-    const [a, m, dia] = d.split("-").map(Number), local = { en: "en-US", es: "es-ES" }[IDIOMA] || "pt-BR";
-    return new Date(a, m - 1, dia).toLocaleDateString(local, a !== new Date().getFullYear() ? { day: "numeric", month: "long", year: "numeric" } : { day: "numeric", month: "long" });
+    const x = dataLibera(d), local = { en: "en-US", es: "es-ES" }[IDIOMA] || "pt-BR";
+    const dia = x.toLocaleDateString(local, x.getFullYear() !== new Date().getFullYear() ? { day: "numeric", month: "long", year: "numeric" } : { day: "numeric", month: "long" });
+    return d.includes("T") ? `${dia}, ${x.toLocaleTimeString(local, { hour: "2-digit", minute: "2-digit" })}` : dia;
 }
 function faltaPara(d) {
-    const [a, m, dia] = d.split("-").map(Number), alvo = new Date(a, m - 1, dia).getTime(), ms = alvo - Date.now();
+    const alvo = dataLibera(d).getTime(), ms = alvo - Date.now();
     if (ms <= 0)
         return "available";
     const dd = Math.floor(ms / 864e5), hh = Math.floor(ms % 864e5 / 36e5), mm = Math.floor(ms % 36e5 / 6e4);
@@ -327,7 +329,7 @@ function lembrar(id) {
     const c = ARCO.find(x => x.id === id);
     if (!c?.libera)
         return;
-    const [a, m, d] = c.libera.split("-").map(Number), dia = (dt) => dt.toISOString().slice(0, 10).replace(/-/g, "");
+    const [a, m, d] = c.libera.split("T")[0].split("-").map(Number), dia = (dt) => dt.toISOString().slice(0, 10).replace(/-/g, "");
     const tx = (s) => s.replace(/[\\,;]/g, x => "\\" + x);
     const site = location.href.split("#")[0];
     const linhas = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//mentalista//arco//PT", "BEGIN:VEVENT",
@@ -410,7 +412,7 @@ $("momOk").onclick = () => { $("momento").hidden = true; };
 $("momento").addEventListener("click", (e) => { if (e.target === $("momento"))
     $("momento").hidden = true; });
 setInterval(() => { if ($("menu").hidden)
-    return; document.querySelectorAll(".jlquando[data-libera]").forEach(el => { const d = el.dataset.libera; if (d <= today())
+    return; document.querySelectorAll(".jlquando[data-libera]").forEach(el => { const d = el.dataset.libera; if (d <= agora())
     renderArco();
 else
     el.textContent = "Arrives " + faltaPara(d); }); }, 30000);
