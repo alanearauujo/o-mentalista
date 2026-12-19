@@ -29,6 +29,7 @@ const CLIMAS = {
     praia: { raiz: 50, acordes: TR_MAIOR, bpm: 56, pad: "triangle", piano: .35, amb: "mar", base: .08, brilho: 1300 },
     estacionamento: { raiz: 53, acordes: TR_NOIR, bpm: 60, pad: "sawtooth", piano: .2, amb: "cidade", base: .35, brilho: 700 },
     motel: { raiz: 48, acordes: TR_NOIR, bpm: 58, pad: "sawtooth", piano: .25, amb: "cidade", base: .35, brilho: 800 },
+    serra: { raiz: 52, acordes: TR_MENOR, bpm: 54, pad: "triangle", piano: .4, amb: "vento", base: .15, brilho: 1300 },
     estudio: { raiz: 57, acordes: TR_MAIOR, bpm: 76, pad: "square", piano: .3, amb: "", base: .1, brilho: 1600 },
     salao: { raiz: 50, acordes: TR_ETEREO, bpm: 50, pad: "sine", piano: .25, amb: "", base: .3, brilho: 1000 },
     velas: { raiz: 50, acordes: TR_ETEREO, bpm: 46, pad: "sine", piano: .2, amb: "lareira", base: .35, brilho: 900 },

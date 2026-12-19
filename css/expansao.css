@@ -318,3 +318,5 @@ button.jldest:hover,button.jldest:focus-visible{border-color:var(--red);transfor
 @media (prefers-reduced-motion:reduce){.hcena.tremor{animation:none}}
 
 .testesom{display:flex;flex-direction:column;gap:6px;align-items:flex-start;margin:6px 0 10px}.testesom small{color:var(--muted);max-width:42ch}
+
+.hcena.l-serra{background:#c6d2dc}

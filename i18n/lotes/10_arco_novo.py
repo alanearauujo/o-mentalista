@@ -1142,8 +1142,8 @@ T = [
 ],
 [
 "Serra Nevada, onze da noite. A nevasca fechou a estrada pra Sacramento. O motel Pinheiro Azul tem uma vaga, uma luz piscando e um recepcionista com cara de quem já viu de tudo.",
-"Sierra Nevada, eleven at night. The blizzard closed the road to Sacramento. The Blue Pine motel has one vacancy, one flickering light and a desk clerk who looks like he's seen it all.",
-"Sierra Nevada, once de la noche. La nevada cortó la carretera a Sacramento. El motel Pino Azul tiene una habitación, una luz que parpadea y un recepcionista con cara de haberlo visto todo."
+"Sierra Nevada, eleven at night. The blizzard has closed the road to Sacramento. The Blue Pine motel has one vacancy, a flickering light and a desk clerk who looks like he's seen it all.",
+"Sierra Nevada, las once de la noche. La nevada ha cerrado la carretera a Sacramento. El motel Pino Azul tiene una habitación libre, una luz que parpadea y un recepcionista con cara de haberlo visto todo."
 ],
 [
 "Um quarto. Cama de casal. É o último. Querem ou não?",
@@ -1157,8 +1157,13 @@ T = [
 ],
 [
 "Está fazendo quatro graus negativos e ela vai dormir no carro por pura teimosia. E o pior é que ela consegue.",
-"It's twenty-five degrees out and she's going to sleep in the car out of sheer stubbornness. And the worst part is she can do it.",
+"It's twenty-five degrees out and she's going to sleep in the car out of sheer stubbornness. And the worst part is she could.",
 "Hace cuatro grados bajo cero y va a dormir en el coche por pura cabezonería. Y lo peor es que es capaz."
+],
+[
+"Pela janela da recepção, você vê o estacionamento. Três carros cobertos de neve. E um quarto, escuro, com o para-brisa limpo. Alguém chegou faz pouco tempo. Ninguém desceu.",
+"Through the office window, you can see the parking lot. Three cars buried in snow. And a fourth, dark, with a clean windshield. Someone got here not long ago. Nobody got out.",
+"Por la ventana de la recepción ves el aparcamiento. Tres coches cubiertos de nieve. Y un cuarto, oscuro, con el parabrisas limpio. Alguien llegó hace poco. Nadie se ha bajado."
 ],
 [
 "Oferecer o chão",
@@ -1172,7 +1177,7 @@ T = [
 ],
 [
 "Ir você pro carro",
-"Go to the car yourself",
+"Go sleep in the car yourself",
 "Ir tú al coche"
 ],
 [
@@ -1192,13 +1197,13 @@ T = [
 ],
 [
 "A gente pode dividir. Eu prometo ficar do meu lado. Eu nem me mexo dormindo. Eu nem durmo, na verdade.",
-"We could share. I promise to stay on my side. I don't move in my sleep. I don't even sleep, actually.",
-"Podemos compartir. Prometo quedarme en mi lado. No me muevo durmiendo. De hecho, ni duermo."
+"We could share. I promise to stay on my side. I don't even move in my sleep. I don't even sleep, really.",
+"Podemos compartir. Prometo quedarme en mi lado. Ni me muevo dormido. De hecho, ni duermo."
 ],
 [
 "Ela joga a chave no seu peito com força suficiente pra doer.",
 "She throws the key at your chest hard enough to hurt.",
-"Te lanza la llave al pecho con fuerza suficiente para que duela."
+"Te tira la llave al pecho con fuerza suficiente para que duela."
 ],
 [
 "Você fica no chão.",
@@ -1226,19 +1231,89 @@ T = [
 "Entra. Ya. Antes de que te detenga por idiota."
 ],
 [
+"Ela tira o próprio cachecol e enrola no seu pescoço, com força, como se estivesse algemando alguém.",
+"She takes off her own scarf and wraps it around your neck, hard, like she's cuffing someone.",
+"Se quita su bufanda y te la enrolla al cuello, con fuerza, como si estuviera esposando a alguien."
+],
+[
 "No fim, os dois na cama, porque o chão é cimento puro. Ela levanta uma muralha de travesseiros no meio. Com engenharia. Com régua, quase.",
-"In the end, both of you in the bed, because the floor is bare concrete. She builds a wall of pillows down the middle. With engineering. Practically with a ruler.",
-"Al final, los dos en la cama, porque el suelo es puro cemento. Ella levanta una muralla de almohadas en medio. Con ingeniería. Casi con regla."
+"In the end, you both end up in the bed, because the floor is pure concrete. She builds a wall of pillows down the middle. With engineering. With a ruler, almost.",
+"Al final, los dos en la cama, porque el suelo es puro cemento. Ella levanta una muralla de almohadas en el medio. Con ingeniería. Casi con regla."
 ],
 [
 "Isso aqui é a fronteira. Atravessou, levou tiro.",
-"This is the border. Cross it, you get shot.",
+"This is the border. Cross it and you get shot.",
 "Esto es la frontera. Si la cruzas, te pego un tiro."
 ],
 [
+"Ela tira o casaco pra pendurar na cadeira. Um papel dobrado escorrega do bolso e cai no tapete. Ela não vê. Você vê.",
+"She takes off her coat to hang it on the chair. A folded piece of paper slips out of the pocket onto the rug. She doesn't see it. You do.",
+"Se quita el abrigo para colgarlo en la silla. Un papel doblado se escurre del bolsillo y cae en la alfombra. Ella no lo ve. Tú sí."
+],
+[
+"Uma letra que eu não conheço. Uma frase que eu conheço bem demais. \"O que ele ia dizer, Teresa?\"",
+"Handwriting I don't know. A sentence I know far too well. \"What was he going to say, Teresa?\"",
+"Una letra que no conozco. Una frase que conozco demasiado bien. \"¿Qué iba a decir él, Teresa?\""
+],
+[
+"Alguém estava perto do carro naquela noite. E ela carregou isso no bolso por dois dias sem me contar.",
+"Someone was close to the car that night. And she's carried this in her pocket for two days without telling me.",
+"Alguien estaba cerca del coche aquella noche. Y ella lo ha llevado en el bolsillo dos días sin contármelo."
+],
+[
+"Devolver o papel pra ela",
+"Give her the paper back",
+"Devolverle el papel"
+],
+[
+"Guardar e não dizer nada",
+"Keep it and say nothing",
+"Guardarlo y no decir nada"
+],
+[
+"Caiu do seu casaco.",
+"This fell out of your coat.",
+"Se te ha caído del abrigo."
+],
+[
+"Ela fica branca. Pega o papel rápido demais, como quem esconde uma arma.",
+"She goes white. She snatches the paper too fast, like someone hiding a weapon.",
+"Se pone blanca. Coge el papel demasiado rápido, como quien esconde un arma."
+],
+[
+"Não é nada.",
+"It's nothing.",
+"No es nada."
+],
+[
+"Lisbon.",
+"Lisbon.",
+"Lisbon."
+],
+[
+"Amanhã. Por favor. Hoje não.",
+"Tomorrow. Please. Not tonight.",
+"Mañana. Por favor. Esta noche no."
+],
+[
+"Ela disse por favor. Teresa Lisbon não diz por favor. Eu deixo pra amanhã.",
+"She said please. Teresa Lisbon doesn't say please. I let it wait until tomorrow.",
+"Ha dicho por favor. Teresa Lisbon no dice por favor. Lo dejo para mañana."
+],
+[
+"Você põe o papel no bolso da sua calça, devagar, sem barulho.",
+"You slip the paper into your trouser pocket, slowly, without a sound.",
+"Te guardas el papel en el bolsillo del pantalón, despacio, sin hacer ruido."
+],
+[
+"Mais um segredo entre nós dois. A gente está colecionando.",
+"One more secret between the two of us. We're starting a collection.",
+"Un secreto más entre los dos. Estamos haciendo colección."
+],
+[
 "Luz apagada. A neve batendo no vidro. Muito tempo depois, a voz dela no escuro, baixinho.",
-"Lights out. Snow tapping on the glass. A long while later, her voice in the dark, very quiet.",
-"Luz apagada. La nieve golpeando el cristal. Mucho después, su voz en la oscuridad, muy bajito."
+"Lights out. Snow tapping on the glass. A long time later, her voice in the dark, very quiet.",
+"Luz apagada. La nieve golpeando el cristal. Mucho rato después, su voz en la oscuridad, muy bajito."
 ],
 [
 "Jane. Você dorme? De verdade, digo.",
@@ -1247,28 +1322,38 @@ T = [
 ],
 [
 "Contar a verdade",
-"Tell the truth",
-"Contar la verdad"
+"Tell her the truth",
+"Contarle la verdad"
 ],
 [
 "Fugir com uma história do circo",
-"Dodge with a carnival story",
-"Escaparte con una historia de la feria"
+"Dodge with a circus story",
+"Escaparte con una historia del circo"
 ],
 [
 "Pouco. Desde que elas se foram... o silêncio é alto demais. Eu fico ouvindo. Esperando um barulho que não vem.",
-"Not much. Since they've been gone... the silence is too loud. I lie there listening. Waiting for a sound that doesn't come.",
-"Poco. Desde que se fueron... el silencio hace demasiado ruido. Me quedo escuchando. Esperando un sonido que no llega."
+"Not much. Since they've been gone... the silence is too loud. I lie there listening. Waiting for a sound that never comes.",
+"Poco. Desde que ellas no están... el silencio es demasiado fuerte. Me quedo escuchando. Esperando un ruido que no llega."
 ],
 [
 "As únicas noites que eu durmo de verdade são no sofá do CBI. Tem barulho de gente. Tem você na sua sala, xingando a impressora.",
-"The only nights I really sleep are on the CBI couch. There are people noises. There's you in your office, swearing at the printer.",
-"Las únicas noches que duermo de verdad son en el sofá del CBI. Hay ruido de gente. Estás tú en tu despacho, maldiciendo a la impresora."
+"The only nights I really sleep are on the CBI couch. There's the noise of people. There's you in your office, swearing at the printer.",
+"Las únicas noches que duermo de verdad son en el sofá del CBI. Hay ruido de gente. Estás tú en tu despacho, insultando a la impresora."
 ],
 [
-"Ela não responde. Mas por cima da muralha aparece uma mão. Só a mão. Aberta. Esperando.",
-"She doesn't answer. But over the wall, a hand appears. Just the hand. Open. Waiting.",
-"No responde. Pero por encima de la muralla aparece una mano. Solo la mano. Abierta. Esperando."
+"Silêncio. Comprido. Aí, do outro lado da muralha, um barulho de tecido. Ela tirou um travesseiro. Um só. Abriu uma janela na fronteira.",
+"Silence. A long one. Then, from the other side of the wall, a rustle of fabric. She's taken out one pillow. Just one. She's opened a window in the border.",
+"Silencio. Largo. Entonces, al otro lado de la muralla, un roce de tela. Ha quitado una almohada. Solo una. Ha abierto una ventana en la frontera."
+],
+[
+"Não se acostuma.",
+"Don't get used to it.",
+"No te acostumbres."
+],
+[
+"A mão dela aparece no buraco. Aberta. Esperando.",
+"Her hand appears in the gap. Open. Waiting.",
+"Su mano aparece en el hueco. Abierta. Esperando."
 ],
 [
 "Eu seguro. Claro que eu seguro. E pela primeira vez em anos, o silêncio não grita.",
@@ -1276,39 +1361,149 @@ T = [
 "La cojo. Claro que la cojo. Y por primera vez en años, el silencio no grita."
 ],
 [
+"Eu também não durmo direito, sabia? Desde aquela tocaia.",
+"I haven't been sleeping right either, you know. Not since that stakeout.",
+"Yo tampoco duermo bien, ¿sabes? Desde aquella vigilancia."
+],
+[
+"Eu sei.",
+"I know.",
+"Lo sé."
+],
+[
+"Como você sabe?",
+"How do you know?",
+"¿Cómo lo sabes?"
+],
+[
+"Quando você não dorme, você assina os relatórios com tanta força que a caneta rasga o papel.",
+"When you don't sleep, you sign the reports so hard the pen tears the paper.",
+"Cuando no duermes, firmas los informes con tanta fuerza que el bolígrafo rompe el papel."
+],
+[
+"Cala a boca, Jane.",
+"Shut up, Jane.",
+"Cállate, Jane."
+],
+[
+"Mas ela não solta a sua mão. E o polegar dela, bem devagar, desenha um círculo nas costas da sua.",
+"But she doesn't let go of your hand. And her thumb, very slowly, draws a circle on the back of yours.",
+"Pero no te suelta la mano. Y su pulgar, muy despacio, dibuja un círculo en el dorso de la tuya."
+],
+[
 "No circo tinha uma mulher barbada que roncava tão alto que o leão reclamava. Uma vez o leão fugiu só pra conseguir dormir.",
-"At the carnival there was a bearded lady who snored so loud the lion complained. Once the lion ran away just to get some sleep.",
-"En la feria había una mujer barbuda que roncaba tan fuerte que el león se quejaba. Una vez el león se escapó solo para poder dormir."
+"At the circus there was a bearded lady who snored so loudly the lion complained. Once the lion ran away just to get some sleep.",
+"En el circo había una mujer barbuda que roncaba tan fuerte que el león se quejaba. Una vez el león se escapó solo para poder dormir."
 ],
 [
 "Ela ri no escuro. Ri de novo. Depois a respiração fica lenta, pesada. Dormiu.",
-"She laughs in the dark. Laughs again. Then her breathing slows, gets heavy. Asleep.",
-"Se ríe en la oscuridad. Se ríe otra vez. Después la respiración se vuelve lenta, pesada. Dormida."
+"She laughs in the dark. Laughs again. Then her breathing slows down, gets heavy. She's asleep.",
+"Se ríe en la oscuridad. Se ríe otra vez. Luego la respiración se vuelve lenta, pesada. Se ha dormido."
 ],
 [
-"Eu fico acordado vendo a neve cair. Não é ruim. É a primeira insônia da qual eu não quero fugir.",
-"I stay awake watching the snow fall. It's not bad. It's the first sleepless night I don't want to escape.",
-"Me quedo despierto viendo caer la nieve. No está mal. Es el primer insomnio del que no quiero escapar."
+"Lá pelas duas, a muralha perde a guerra. Ela vira dormindo, atravessa a fronteira inteira e a testa dela encosta no seu ombro.",
+"Around two, the wall loses the war. She turns over in her sleep, crosses the whole border, and her forehead comes to rest on your shoulder.",
+"Hacia las dos, la muralla pierde la guerra. Ella se gira dormida, cruza la frontera entera y apoya la frente en tu hombro."
+],
+[
+"Eu não me mexo. Mal respiro. Quatro graus negativos lá fora e eu nunca senti tanto calor na vida.",
+"I don't move. I barely breathe. Twenty-five degrees outside and I've never been so warm in my life.",
+"No me muevo. Apenas respiro. Cuatro bajo cero fuera y nunca en mi vida he tenido tanto calor."
+],
+[
+"Três da manhã. Um motor liga lá fora. Você solta a mão dela com todo o cuidado do mundo e vai até a janela.",
+"Three in the morning. An engine starts outside. You let go of her with all the care in the world and go to the window.",
+"Las tres de la mañana. Un motor arranca fuera. La sueltas con todo el cuidado del mundo y vas a la ventana."
+],
+[
+"O carro escuro continua lá. Farol apagado. Motor ligado. Parado de frente pra porta do quarto de vocês.",
+"The dark car is still there. Headlights off. Engine running. Parked facing your door.",
+"El coche oscuro sigue ahí. Faros apagados. Motor encendido. Aparcado frente a la puerta de vuestra habitación."
+],
+[
+"Ninguém espera numa nevasca às três da manhã por acaso. Alguém está esperando a gente. Ou esperando ela.",
+"Nobody waits in a blizzard at three in the morning by accident. Someone's waiting for us. Or waiting for her.",
+"Nadie espera en una nevada a las tres de la mañana por casualidad. Alguien nos está esperando. O la está esperando a ella."
+],
+[
+"Ficar de guarda na janela",
+"Keep watch at the window",
+"Montar guardia en la ventana"
+],
+[
+"Acordar Lisbon",
+"Wake Lisbon",
+"Despertar a Lisbon"
+],
+[
+"Você fica na janela até o céu clarear. Às cinco, o carro vai embora devagar, de farol apagado, sem deixar placa pra ler.",
+"You stay at the window until the sky gets light. At five, the car leaves slowly, headlights off, no plate to read.",
+"Te quedas en la ventana hasta que clarea. A las cinco, el coche se marcha despacio, con los faros apagados, sin matrícula que leer."
+],
+[
+"Quando você se vira, ela está acordada. Sentada na cama, com o cobertor nos ombros, olhando pra você.",
+"When you turn around, she's awake. Sitting up in bed, the blanket around her shoulders, looking at you.",
+"Cuando te giras, está despierta. Sentada en la cama, con la manta sobre los hombros, mirándote."
+],
+[
+"Você ficou de guarda. A noite inteira.",
+"You kept watch. All night.",
+"Has montado guardia. Toda la noche."
+],
+[
+"Alguém tinha que ficar.",
+"Someone had to.",
+"Alguien tenía que hacerlo."
+],
+[
+"Ela abre o cobertor do lado dela, sem dizer nada. Só espera.",
+"She lifts the blanket on her side without a word. And waits.",
+"Abre la manta por su lado, sin decir nada. Solo espera."
+],
+[
+"Dez minutos. Você está gelado. E isso é uma ordem.",
+"Ten minutes. You're freezing. And that's an order.",
+"Diez minutos. Estás helado. Y es una orden."
+],
+[
+"Ela acorda com a mão já na arma. Você aponta a janela. Os dois olham juntos. O carro vai embora devagar, de farol apagado.",
+"She wakes with her hand already on her gun. You point at the window. You both watch. The car pulls away slowly, headlights off.",
+"Se despierta con la mano ya en el arma. Señalas la ventana. Miráis los dos. El coche se aleja despacio, con los faros apagados."
+],
+[
+"Você viu a placa?",
+"Did you get the plate?",
+"¿Has visto la matrícula?"
+],
+[
+"Não. Mas vi que ele esperou a gente apagar a luz.",
+"No. But I saw that he waited for us to turn out the light.",
+"No. Pero he visto que esperó a que apagáramos la luz."
+],
+[
+"Ela não volta pra cama. Senta do seu lado no parapeito, puxa o cobertor por cima dos ombros de vocês dois e fica.",
+"She doesn't go back to bed. She sits beside you on the windowsill, pulls the blanket over both your shoulders and stays.",
+"No vuelve a la cama. Se sienta a tu lado en el alféizar, os echa la manta por los hombros a los dos y se queda."
 ],
 [
 "Manhã. Sol na neve. A muralha de travesseiros está inteira no chão. Ninguém sabe quem derrubou. Os dois sabem.",
-"Morning. Sun on the snow. The pillow wall is entirely on the floor. Nobody knows who knocked it down. Both of them know.",
-"Mañana. Sol sobre la nieve. La muralla de almohadas está entera en el suelo. Nadie sabe quién la derribó. Los dos lo saben."
+"Morning. Sun on the snow. The pillow wall is lying in pieces on the floor. Nobody knows who knocked it down. You both know.",
+"Mañana. Sol en la nieve. La muralla de almohadas está entera en el suelo. Nadie sabe quién la tiró. Los dos lo saben."
 ],
 [
 "Fingir que não viu",
-"Pretend you didn't see",
-"Fingir que no lo viste"
+"Pretend you didn't notice",
+"Fingir que no lo has visto"
 ],
 [
 "Comentar a queda da muralha",
-"Comment on the fallen wall",
+"Comment on the fall of the wall",
 "Comentar la caída de la muralla"
 ],
 [
 "Café? Quer dizer... chá pra mim, café pra você. Vou ver se a máquina da recepção ainda está viva.",
-"Coffee? I mean... tea for me, coffee for you. I'll see if the machine in the lobby is still alive.",
-"¿Café? Quiero decir... té para mí, café para ti. Voy a ver si la máquina de recepción sigue viva."
+"Coffee? I mean... tea for me, coffee for you. I'll see if the machine in the office is still alive.",
+"¿Café? Quiero decir... té para mí, café para ti. Voy a ver si la máquina de la recepción sigue viva."
 ],
 [
 "Pode ser.",
@@ -1316,9 +1511,9 @@ T = [
 "Vale."
 ],
 [
-"Ela não olha pra ele. Mas está sorrindo pro teto.",
-"She doesn't look at him. But she's smiling at the ceiling.",
-"No lo mira. Pero le está sonriendo al techo."
+"Ela não olha pra você. Mas está sorrindo pro teto.",
+"She doesn't look at you. But she's smiling at the ceiling.",
+"No te mira. Pero le está sonriendo al techo."
 ],
 [
 "A fronteira caiu durante a noite. Eu exijo uma investigação completa.",
@@ -1331,19 +1526,24 @@ T = [
 "Una palabra más y vuelves andando. Por la nieve. Descalzo."
 ],
 [
+"Mas o travesseiro que ela joga na sua cara vem junto com uma risada que ela não consegue segurar.",
+"But the pillow she throws at your face comes with a laugh she can't hold back.",
+"Pero la almohada que te tira a la cara viene con una risa que no consigue aguantar."
+],
+[
 "SEIS HORAS",
 "SIX HOURS",
 "SEIS HORAS"
 ],
 [
-"Ele dormiu",
-"He slept",
-"Durmió"
+"Você dormiu",
+"You slept",
+"Dormiste"
 ],
 [
-"Seis horas seguidas. Fazia anos. Ele não conta pra ela. No carro, na volta, ela sorri pra estrada o caminho inteiro e também não diz nada. Ela sabe. Foi a mão dela.",
-"Six hours straight. It had been years. He doesn't tell her. In the car on the way back, she smiles at the road the whole way and doesn't say anything either. She knows. It was her hand.",
-"Seis horas seguidas. Hacía años. No se lo cuenta. En el coche, de vuelta, ella le sonríe a la carretera todo el camino y tampoco dice nada. Lo sabe. Fue su mano."
+"Seis horas seguidas. Fazia anos. Você não conta pra ela. Na volta, ela sorri pra estrada o caminho inteiro e também não diz nada. Ela sabe. Foi a mão dela. No retrovisor, nenhum carro escuro. Por enquanto.",
+"Six hours straight. It's been years. You don't tell her. On the drive back, she smiles at the road the whole way and doesn't say anything either. She knows. It was her hand. In the rearview mirror, no dark car. For now.",
+"Seis horas seguidas. Hacía años. No se lo cuentas. A la vuelta, ella le sonríe a la carretera todo el camino y tampoco dice nada. Lo sabe. Fue su mano. En el retrovisor, ningún coche oscuro. Por ahora."
 ],
 [
 "NEVE",
@@ -1352,13 +1552,13 @@ T = [
 ],
 [
 "Volta em silêncio",
-"A quiet drive back",
+"A silent drive back",
 "Vuelta en silencio"
 ],
 [
-"A estrada reabre ao meio-dia. Vocês voltam calados. Em algum ponto da serra, ela tira o cachecol e enrola no seu pescoço sem dizer uma palavra. Ainda tem o cheiro dela.",
-"The road reopens at noon. You drive back without talking. Somewhere in the mountains, she takes off her scarf and wraps it around your neck without a word. It still smells like her.",
-"La carretera reabre al mediodía. Volvéis callados. En algún punto de la sierra, ella se quita la bufanda y te la enrolla al cuello sin decir nada. Todavía huele a ella."
+"A estrada reabre ao meio-dia. Vocês voltam calados. Em algum ponto da serra, ela tira o cachecol e enrola no seu pescoço sem dizer uma palavra. Ainda tem o cheiro dela. Lá atrás, longe, um carro escuro. Quando você olha de novo, sumiu.",
+"The road reopens at noon. You drive back in silence. Somewhere in the mountains, she takes off her scarf and wraps it around your neck without a word. It still smells like her. Far behind you, a dark car. When you look again, it's gone.",
+"La carretera reabre al mediodía. Volvéis callados. En algún punto de la sierra, ella se quita la bufanda y te la enrolla al cuello sin decir palabra. Todavía huele a ella. Muy atrás, un coche oscuro. Cuando vuelves a mirar, ha desaparecido."
 ],
 [
 "De guarda",
@@ -1929,11 +2129,6 @@ T = [
 "Covarde.",
 "Coward.",
 "Cobarde."
-],
-[
-"Cala a boca, Jane.",
-"Shut up, Jane.",
-"Cállate, Jane."
 ],
 [
 "Jane olha pro visco. Depois pra você. Pega a sua mão, devagar, como se pedisse licença, e beija os seus dedos. Como num filme antigo.",

@@ -544,6 +544,45 @@ Object.assign(LUGARES, {
         ret(c, 562, 688, 12, 14, "#c9a35a");
         fumaca(c, 586, 630, t + 1);
     },
+    /* estrada na serra com neve, vista de dentro do carro */
+    serra(c, t) {
+        ceu(c, ["#8fa4b8", "#c6d2dc", "#e8eef2"], 520);
+        morros(c, 300, 60, "#a9b8c6", 1);
+        morros(c, 360, 50, "#93a5b5", 2);
+        for (let i = 0; i < 22; i++) {
+            const x = (i * 83) % AW - 20, h = 90 + hr(i) * 90, y = 470 + hr(i * 3) * 50;
+            poli(c, [x, y, x + 40, y - h, x + 80, y], "#2f4a3c");
+            poli(c, [x + 14, y - h * .45, x + 40, y - h, x + 66, y - h * .45], "rgba(255,255,255,.75)");
+        }
+        ret(c, 0, 520, AW, 380, "#eef3f6");
+        poli(c, [700, 520, 900, 520, 1400, AH, 200, AH], "#5a6470");
+        for (let k = 0; k < 6; k++) {
+            const v = ((t * .6 + k / 6) % 1), y = 520 + v * v * 380, w = 6 + v * 30;
+            ret(c, 800 - w / 2, y, w, 10 + v * 40, "rgba(255,240,180,.85)");
+        }
+        for (let i = 0; i < 120; i++) {
+            const x = (hr(i) * AW + t * (20 + hr(i * 2) * 40)) % AW, y = (hr(i * 5) * AH + t * (40 + hr(i * 3) * 60)) % AH;
+            circ(c, x, y, 1.5 + hr(i * 7) * 2.5, "rgba(255,255,255,.85)");
+        }
+        const emb = c.createRadialGradient(800, 400, 300, 800, 400, 850);
+        emb.addColorStop(0, "rgba(255,255,255,0)");
+        emb.addColorStop(1, "rgba(220,230,240,.45)");
+        ret(c, 0, 0, AW, 700, emb);
+        poli(c, [0, 0, 180, 0, 120, 700, 0, 760], "#1a1d22");
+        poli(c, [AW, 0, 1420, 0, 1480, 700, AW, 760], "#1a1d22");
+        ret(c, 0, 0, AW, 50, "#1a1d22");
+        c.fillStyle = "#15181c";
+        c.beginPath();
+        c.moveTo(0, 710);
+        c.quadraticCurveTo(800, 630, AW, 710);
+        c.lineTo(AW, AH);
+        c.lineTo(0, AH);
+        c.closePath();
+        c.fill();
+        ret(c, 1120, 690, 160, 40, "#6a1e24");
+        for (let i = 0; i < 5; i++)
+            linha(c, [1130 + i * 30, 690, 1130 + i * 30, 730], "rgba(255,255,255,.25)", 3);
+    },
     /* o para-brisa de perto, depois do tiro: o papel preso no limpador */
     parabrisa(c, t) {
         ret(c, 0, 0, AW, AH, "#05070b");
