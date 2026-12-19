@@ -1196,6 +1196,11 @@ T = [
 "Sí. Mucho. Con detalles. Es parte del regalo."
 ],
 [
+"Ela não responde. Só pega o travesseiro mais macio da cama e joga no chão, do seu lado. Sem olhar.",
+"She doesn't answer. She just takes the softest pillow off the bed and drops it on the floor, next to you. Without looking.",
+"No contesta. Solo coge la almohada más blanda de la cama y la tira al suelo, a tu lado. Sin mirar."
+],
+[
 "A gente pode dividir. Eu prometo ficar do meu lado. Eu nem me mexo dormindo. Eu nem durmo, na verdade.",
 "We could share. I promise to stay on my side. I don't even move in my sleep. I don't even sleep, really.",
 "Podemos compartir. Prometo quedarme en mi lado. Ni me muevo dormido. De hecho, ni duermo."
@@ -1209,6 +1214,11 @@ T = [
 "Você fica no chão.",
 "You're on the floor.",
 "Tú duermes en el suelo."
+],
+[
+"Mas dois minutos depois o cobertor extra aparece dobrado no chão, do seu lado. Ninguém comenta.",
+"But two minutes later the spare blanket appears folded on the floor next to you. Nobody mentions it.",
+"Pero dos minutos después la manta extra aparece doblada en el suelo, a tu lado. Nadie lo comenta."
 ],
 [
 "Você vai pro carro. Aguenta vinte minutos. Aí alguém bate no vidro embaçado.",
@@ -1234,6 +1244,16 @@ T = [
 "Ela tira o próprio cachecol e enrola no seu pescoço, com força, como se estivesse algemando alguém.",
 "She takes off her own scarf and wraps it around your neck, hard, like she's cuffing someone.",
 "Se quita su bufanda y te la enrolla al cuello, con fuerza, como si estuviera esposando a alguien."
+],
+[
+"Se você morrer congelado, quem vai me irritar de manhã?",
+"If you freeze to death, who's going to annoy me in the morning?",
+"Si te mueres congelado, ¿quién me va a fastidiar por las mañanas?"
+],
+[
+"Vindo dela, isso é quase uma declaração de amor. Eu guardo a frase junto com o cachecol.",
+"Coming from her, that's practically a declaration of love. I keep the sentence along with the scarf.",
+"Viniendo de ella, eso es casi una declaración de amor. Me guardo la frase junto con la bufanda."
 ],
 [
 "No fim, os dois na cama, porque o chão é cimento puro. Ela levanta uma muralha de travesseiros no meio. Com engenharia. Com régua, quase.",
@@ -1294,6 +1314,16 @@ T = [
 "Amanhã. Por favor. Hoje não.",
 "Tomorrow. Please. Not tonight.",
 "Mañana. Por favor. Esta noche no."
+],
+[
+"A voz dela treme no \"por favor\". Ela vira de costas pra guardar o papel, e você vê os ombros dela subindo e descendo rápido demais.",
+"Her voice shakes on the \"please\". She turns her back to put the paper away, and you see her shoulders rising and falling too fast.",
+"Le tiembla la voz en el \"por favor\". Se da la vuelta para guardar el papel, y ves cómo sus hombros suben y bajan demasiado deprisa."
+],
+[
+"Ela não está com medo do papel. Está com medo de eu saber o que ele pergunta. E de eu responder.",
+"She isn't scared of the paper. She's scared of me knowing what it asks. And of me answering.",
+"No le tiene miedo al papel. Tiene miedo de que yo sepa lo que pregunta. Y de que lo responda."
 ],
 [
 "Ela disse por favor. Teresa Lisbon não diz por favor. Eu deixo pra amanhã.",
@@ -1391,6 +1421,16 @@ T = [
 "Pero no te suelta la mano. Y su pulgar, muy despacio, dibuja un círculo en el dorso de la tuya."
 ],
 [
+"Eu podia dizer agora. A frase inteira que eu não disse no carro. Ela está a um travesseiro de distância.",
+"I could say it now. The whole sentence I didn't say in the car. She's one pillow away.",
+"Podría decirlo ahora. La frase entera que no dije en el coche. Está a una almohada de distancia."
+],
+[
+"Você não diz. Só aperta a mão dela. Ela aperta de volta. Às vezes, é a mesma coisa.",
+"You don't say it. You just squeeze her hand. She squeezes back. Sometimes, that's the same thing.",
+"No lo dices. Solo le aprietas la mano. Ella te la aprieta de vuelta. A veces, es lo mismo."
+],
+[
 "No circo tinha uma mulher barbada que roncava tão alto que o leão reclamava. Uma vez o leão fugiu só pra conseguir dormir.",
 "At the circus there was a bearded lady who snored so loudly the lion complained. Once the lion ran away just to get some sleep.",
 "En el circo había una mujer barbuda que roncaba tan fuerte que el león se quejaba. Una vez el león se escapó solo para poder dormir."
@@ -1409,6 +1449,16 @@ T = [
 "Eu não me mexo. Mal respiro. Quatro graus negativos lá fora e eu nunca senti tanto calor na vida.",
 "I don't move. I barely breathe. Twenty-five degrees outside and I've never been so warm in my life.",
 "No me muevo. Apenas respiro. Cuatro bajo cero fuera y nunca en mi vida he tenido tanto calor."
+],
+[
+"Ela murmura alguma coisa dormindo, com a boca encostada no seu pijama. Parece o seu nome. O primeiro, não o sobrenome.",
+"She murmurs something in her sleep, her mouth against your pajamas. It sounds like your name. Your first name, not your last.",
+"Murmura algo dormida, con la boca pegada a tu pijama. Parece tu nombre. El de pila, no el apellido."
+],
+[
+"Patrick. Ela nunca me chama de Patrick. Eu vou fingir que não ouvi pelo resto da vida.",
+"Patrick. She never calls me Patrick. I'm going to pretend I didn't hear it for the rest of my life.",
+"Patrick. Ella nunca me llama Patrick. Voy a fingir que no lo he oído el resto de mi vida."
 ],
 [
 "Três da manhã. Um motor liga lá fora. Você se solta dela com todo o cuidado do mundo e vai até a janela.",
@@ -1466,6 +1516,26 @@ T = [
 "Diez minutos. Estás helado. Y es una orden."
 ],
 [
+"Você deita. Ela puxa o cobertor até o seu queixo, como quem cuida de uma criança teimosa. E a mão dela fica ali, no seu peito. Bem em cima do coração.",
+"You lie down. She pulls the blanket up to your chin, like someone looking after a stubborn child. And her hand stays there, on your chest. Right over your heart.",
+"Te tumbas. Ella te sube la manta hasta la barbilla, como quien cuida a un niño testarudo. Y su mano se queda ahí, en tu pecho. Justo encima del corazón."
+],
+[
+"Seu coração está disparado.",
+"Your heart is racing.",
+"Tienes el corazón desbocado."
+],
+[
+"É o frio.",
+"It's the cold.",
+"Es el frío."
+],
+[
+"Mentiroso.",
+"Liar.",
+"Mentiroso."
+],
+[
 "Ela acorda com a mão já na arma. Você aponta a janela. Os dois olham juntos. O carro vai embora devagar, de farol apagado.",
 "She wakes with her hand already on her gun. You point at the window. You both watch. The car pulls away slowly, headlights off.",
 "Se despierta con la mano ya en el arma. Señalas la ventana. Miráis los dos. El coche se aleja despacio, con los faros apagados."
@@ -1484,6 +1554,26 @@ T = [
 "Ela não volta pra cama. Senta do seu lado no parapeito, puxa o cobertor por cima dos ombros de vocês dois e fica.",
 "She doesn't go back to bed. She sits beside you on the windowsill, pulls the blanket over both your shoulders and stays.",
 "No vuelve a la cama. Se sienta a tu lado en el alféizar, os echa la manta por los hombros a los dos y se queda."
+],
+[
+"Obrigada por ficar acordado.",
+"Thank you for staying awake.",
+"Gracias por quedarte despierto."
+],
+[
+"Eu sempre fico.",
+"I always do.",
+"Siempre lo hago."
+],
+[
+"Eu sei. Eu só nunca agradeci.",
+"I know. I just never said thank you.",
+"Lo sé. Es que nunca te lo había agradecido."
+],
+[
+"A cabeça dela pesa no seu ombro, devagar, até ficar.",
+"Her head sinks onto your shoulder, slowly, until it stays.",
+"Su cabeza se apoya en tu hombro, despacio, hasta quedarse."
 ],
 [
 "Manhã. Sol na neve. A muralha de travesseiros está inteira no chão. Ninguém sabe quem derrubou. Os dois sabem.",
