@@ -124,7 +124,7 @@ CAPS2 = [
     ], e=[(t("Dizer o nome dela", "Say her name", "Decir su nombre"), "nome", 2), (t("Esperar ela decidir", "Wait for her to decide", "Esperar a que ella decida"), "espera", 1)]),
    "nome": dict(l="motel", f=[
      (J, t("Teresa.", "Teresa.", "Teresa.")),
-     (N, t("Só isso. Baixo. Você nunca diz o nome dela assim. Ela ouve a diferença. Você sente a mão dela parar de respirar junto com ela.", "Just that. Quietly. You never say her name like that. She hears the difference. You feel her hand go still as she stops breathing.", "Solo eso. Bajito. Nunca dices su nombre así. Ella nota la diferencia. Sientes cómo su mano se queda quieta cuando deja de respirar.")),
+     (N, t("Só isso. Baixo. Você nunca diz o nome dela assim. Ela ouve a diferença. Você sente a mão dela ficar imóvel, como se ela tivesse esquecido de respirar.", "Just that. Quietly. You never say her name like that. She hears the difference. You feel her hand go still, as if she's forgotten to breathe.", "Solo eso. Bajito. Nunca dices su nombre así. Ella nota la diferencia. Sientes cómo su mano se queda inmóvil, como si se le hubiera olvidado respirar.")),
      (N, t("Aí ela tira o segundo travesseiro. E o terceiro. A fronteira inteira vai pro chão, sem barulho.", "Then she takes out the second pillow. And the third. The whole border goes to the floor, without a sound.", "Entonces quita la segunda almohada. Y la tercera. La frontera entera acaba en el suelo, sin hacer ruido.")),
     ], ir="quase"),
    "espera": dict(l="motel", f=[
@@ -183,7 +183,7 @@ CAPS2 = [
      (N, t("A cabeça dela pesa no seu ombro, devagar, até ficar.", "Her head sinks onto your shoulder, slowly, until it stays.", "Su cabeza se apoya en tu hombro, despacio, hasta quedarse.")),
     ], ir="manha"),
    "manha": dict(l="amanhecer", f=[
-     (N, t("Manhã. Sol na neve. A muralha de travesseiros está inteira no chão. Ninguém sabe quem derrubou. Os dois sabem.", "Morning. Sun on the snow. The pillow wall is lying in pieces on the floor. Nobody knows who knocked it down. You both know.", "Mañana. Sol en la nieve. La muralla de almohadas está entera en el suelo. Nadie sabe quién la tiró. Los dos lo saben.")),
+     (N, t("Manhã. Sol na neve. Você acorda devagar, sem saber onde está. Depois sabe.", "Morning. Sun on the snow. You wake up slowly, not knowing where you are. Then you know.", "Mañana. Sol en la nieve. Te despiertas despacio, sin saber dónde estás. Luego lo sabes.")),
      (N, t("Você acorda com ela enroscada em você. O rosto no seu pescoço. A mão fechada na sua camisa, como se você fosse fugir.", "You wake up with her curled around you. Her face in your neck. Her hand fisted in your shirt, as if you might run away.", "Te despiertas con ella enroscada en ti. La cara en tu cuello. La mano agarrada a tu camisa, como si fueras a escaparte.")),
      (N, t("Ela abre os olhos. Os dois se olham. Três segundos que duram um ano. Ninguém solta.", "She opens her eyes. You look at each other. Three seconds that last a year. Nobody lets go.", "Abre los ojos. Os miráis. Tres segundos que duran un año. Nadie suelta.")),
      (L, t("Isso não aconteceu.", "This didn't happen.", "Esto no ha pasado.")),
@@ -200,6 +200,7 @@ CAPS2 = [
     ], ir="cafe"),
    "cafe": dict(l="amanhecer", f=[
      (N, t("O sol bate na neve lá fora e entra no quarto inteiro. Os dois se vestem de costas um pro outro, em silêncio, sorrindo pra parede.", "The sun hits the snow outside and floods the whole room. You both get dressed with your backs to each other, in silence, smiling at the wall.", "El sol da en la nieve y entra en toda la habitación. Os vestís de espaldas el uno al otro, en silencio, sonriéndole a la pared.")),
+     (N, t("A muralha de travesseiros está inteira no chão. Ninguém sabe quem derrubou. Os dois sabem.", "The pillow wall is lying in pieces on the floor. Nobody knows who knocked it down. You both know.", "La muralla de almohadas está entera en el suelo. Nadie sabe quién la tiró. Los dos lo saben.")),
     ], e=[(t("Fingir que não viu", "Pretend you didn't notice", "Fingir que no lo has visto"), "finge", 1), (t("Comentar a queda da muralha", "Comment on the fall of the wall", "Comentar la caída de la muralla"), "comenta", 0)]),
    "finge": dict(l="amanhecer", f=[
      (J, t("Café? Quer dizer... chá pra mim, café pra você. Vou ver se a máquina da recepção ainda está viva.", "Coffee? I mean... tea for me, coffee for you. I'll see if the machine in the office is still alive.", "¿Café? Quiero decir... té para mí, café para ti. Voy a ver si la máquina de la recepción sigue viva.")),

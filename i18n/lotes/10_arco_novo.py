@@ -1611,9 +1611,9 @@ T = [
 "Teresa."
 ],
 [
-"Só isso. Baixo. Você nunca diz o nome dela assim. Ela ouve a diferença. Você sente a mão dela parar de respirar junto com ela.",
-"Just that. Quietly. You never say her name like that. She hears the difference. You feel her hand go still as she stops breathing.",
-"Solo eso. Bajito. Nunca dices su nombre así. Ella nota la diferencia. Sientes cómo su mano se queda quieta cuando deja de respirar."
+"Só isso. Baixo. Você nunca diz o nome dela assim. Ela ouve a diferença. Você sente a mão dela ficar imóvel, como se ela tivesse esquecido de respirar.",
+"Just that. Quietly. You never say her name like that. She hears the difference. You feel her hand go still, as if she's forgotten to breathe.",
+"Solo eso. Bajito. Nunca dices su nombre así. Ella nota la diferencia. Sientes cómo su mano se queda inmóvil, como si se le hubiera olvidado respirar."
 ],
 [
 "Aí ela tira o segundo travesseiro. E o terceiro. A fronteira inteira vai pro chão, sem barulho.",
@@ -1831,9 +1831,9 @@ T = [
 "Su cabeza se apoya en tu hombro, despacio, hasta quedarse."
 ],
 [
-"Manhã. Sol na neve. A muralha de travesseiros está inteira no chão. Ninguém sabe quem derrubou. Os dois sabem.",
-"Morning. Sun on the snow. The pillow wall is lying in pieces on the floor. Nobody knows who knocked it down. You both know.",
-"Mañana. Sol en la nieve. La muralla de almohadas está entera en el suelo. Nadie sabe quién la tiró. Los dos lo saben."
+"Manhã. Sol na neve. Você acorda devagar, sem saber onde está. Depois sabe.",
+"Morning. Sun on the snow. You wake up slowly, not knowing where you are. Then you know.",
+"Mañana. Sol en la nieve. Te despiertas despacio, sin saber dónde estás. Luego lo sabes."
 ],
 [
 "Você acorda com ela enroscada em você. O rosto no seu pescoço. A mão fechada na sua camisa, como se você fosse fugir.",
@@ -1894,6 +1894,11 @@ T = [
 "O sol bate na neve lá fora e entra no quarto inteiro. Os dois se vestem de costas um pro outro, em silêncio, sorrindo pra parede.",
 "The sun hits the snow outside and floods the whole room. You both get dressed with your backs to each other, in silence, smiling at the wall.",
 "El sol da en la nieve y entra en toda la habitación. Os vestís de espaldas el uno al otro, en silencio, sonriéndole a la pared."
+],
+[
+"A muralha de travesseiros está inteira no chão. Ninguém sabe quem derrubou. Os dois sabem.",
+"The pillow wall is lying in pieces on the floor. Nobody knows who knocked it down. You both know.",
+"La muralla de almohadas está entera en el suelo. Nadie sabe quién la tiró. Los dos lo saben."
 ],
 [
 "Fingir que não viu",
