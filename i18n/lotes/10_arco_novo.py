@@ -1256,6 +1256,41 @@ T = [
 "Viniendo de ella, eso es casi una declaración de amor. Me guardo la frase junto con la bufanda."
 ],
 [
+"Ninguém trouxe mala. Você tem uma camisa social reserva no carro, amassada. Ela olha pra camisa. Olha pra você. Pega sem dizer nada e some no banheiro.",
+"Nobody brought a bag. You have a spare dress shirt in the car, wrinkled. She looks at the shirt. Looks at you. Takes it without a word and disappears into the bathroom.",
+"Nadie ha traído maleta. Tú tienes una camisa de vestir de repuesto en el coche, arrugada. Ella mira la camisa. Te mira a ti. La coge sin decir nada y desaparece en el baño."
+],
+[
+"Quando ela volta, a camisa vai até o meio das coxas, as mangas dobradas três vezes, o cabelo solto. Descalça no tapete.",
+"When she comes back, the shirt reaches halfway down her thighs, the sleeves rolled three times, her hair down. Barefoot on the rug.",
+"Cuando vuelve, la camisa le llega a medio muslo, las mangas dobladas tres veces, el pelo suelto. Descalza sobre la alfombra."
+],
+[
+"Teresa Lisbon com a minha camisa. Eu preciso de um minuto. Ou de uma vida inteira.",
+"Teresa Lisbon in my shirt. I need a minute. Or an entire lifetime.",
+"Teresa Lisbon con mi camisa. Necesito un minuto. O una vida entera."
+],
+[
+"Para de olhar.",
+"Stop staring.",
+"Deja de mirar."
+],
+[
+"Eu não estou olhando. Estou observando. É diferente. É meu trabalho.",
+"I'm not staring. I'm observing. It's different. It's my job.",
+"No estoy mirando. Estoy observando. Es distinto. Es mi trabajo."
+],
+[
+"Ela esfrega as mãos, tremendo. Estão roxas de frio. Você segura as duas entre as suas e sopra, devagar, como quem acende uma fogueira.",
+"She rubs her hands together, shivering. They're purple with cold. You take both of them between yours and breathe on them, slowly, like someone lighting a fire.",
+"Se frota las manos, temblando. Están moradas de frío. Se las coges entre las tuyas y soplas, despacio, como quien enciende una hoguera."
+],
+[
+"Ela deixa. Por cinco segundos inteiros, ela deixa. Depois puxa as mãos de volta e vai fazer a muralha.",
+"She lets you. For five whole seconds, she lets you. Then she pulls her hands back and goes to build the wall.",
+"Te deja. Durante cinco segundos enteros, te deja. Después retira las manos y se va a hacer la muralla."
+],
+[
 "No fim, os dois na cama, porque o chão é cimento puro. Ela levanta uma muralha de travesseiros no meio. Com engenharia. Com régua, quase.",
 "In the end, you both end up in the bed, because the floor is pure concrete. She builds a wall of pillows down the middle. With engineering. With a ruler, almost.",
 "Al final, los dos en la cama, porque el suelo es puro cemento. Ella levanta una muralla de almohadas en el medio. Con ingeniería. Casi con regla."
@@ -1431,6 +1466,26 @@ T = [
 "No lo dices. Solo le aprietas la mano. Ella te la aprieta de vuelta. A veces, es lo mismo."
 ],
 [
+"Aí ela tira o segundo travesseiro. E o terceiro. A fronteira inteira vai pro chão, sem barulho.",
+"Then she takes out the second pillow. And the third. The whole border goes to the floor, without a sound.",
+"Entonces quita la segunda almohada. Y la tercera. La frontera entera acaba en el suelo, sin hacer ruido."
+],
+[
+"Ela vira de frente pra você. No escuro, só a luz da neve no rosto dela. Um palmo de distância. Menos.",
+"She turns to face you. In the dark, only the snow light on her face. A hand's width away. Less.",
+"Se gira hacia ti. A oscuras, solo la luz de la nieve en su cara. A un palmo. Menos."
+],
+[
+"Jane...",
+"Jane...",
+"Jane..."
+],
+[
+"A respiração dela bate na sua boca. Ninguém se mexe. Ninguém recua.",
+"Her breath brushes your lips. Nobody moves. Nobody pulls back.",
+"Su aliento te roza la boca. Nadie se mueve. Nadie se aparta."
+],
+[
 "No circo tinha uma mulher barbada que roncava tão alto que o leão reclamava. Uma vez o leão fugiu só pra conseguir dormir.",
 "At the circus there was a bearded lady who snored so loudly the lion complained. Once the lion ran away just to get some sleep.",
 "En el circo había una mujer barbuda que roncaba tan fuerte que el león se quejaba. Una vez el león se escapó solo para poder dormir."
@@ -1461,9 +1516,9 @@ T = [
 "Patrick. Ella nunca me llama Patrick. Voy a fingir que no lo he oído el resto de mi vida."
 ],
 [
-"Três da manhã. Um motor liga lá fora. Você se solta dela com todo o cuidado do mundo e vai até a janela.",
-"Three in the morning. An engine starts outside. You slip away from her with all the care in the world and go to the window.",
-"Las tres de la mañana. Un motor arranca fuera. Te apartas de ella con todo el cuidado del mundo y vas a la ventana."
+"Três da manhã. Um motor ronca lá fora e um farol acende por um segundo, cortando o quarto ao meio. O momento quebra feito vidro. Você se solta dela com todo o cuidado do mundo e vai até a janela.",
+"Three in the morning. An engine growls outside and a headlight flashes for one second, cutting the room in half. The moment shatters like glass. You slip away from her with all the care in the world and go to the window.",
+"Las tres de la mañana. Un motor ruge fuera y un faro se enciende un segundo, partiendo la habitación por la mitad. El momento se rompe como un cristal. Te apartas de ella con todo el cuidado del mundo y vas a la ventana."
 ],
 [
 "O carro escuro continua lá. Farol apagado. Motor ligado. Parado de frente pra porta do quarto de vocês.",
@@ -1581,6 +1636,36 @@ T = [
 "Mañana. Sol en la nieve. La muralla de almohadas está entera en el suelo. Nadie sabe quién la tiró. Los dos lo saben."
 ],
 [
+"Você acorda com ela enroscada em você. O rosto no seu pescoço. A mão fechada na sua camisa, como se você fosse fugir.",
+"You wake up with her curled around you. Her face in your neck. Her hand fisted in your shirt, as if you might run away.",
+"Te despiertas con ella enroscada en ti. La cara en tu cuello. La mano agarrada a tu camisa, como si fueras a escaparte."
+],
+[
+"Ela abre os olhos. Os dois se olham. Três segundos que duram um ano. Ninguém solta.",
+"She opens her eyes. You look at each other. Three seconds that last a year. Nobody lets go.",
+"Abre los ojos. Os miráis. Tres segundos que duran un año. Nadie suelta."
+],
+[
+"Isso não aconteceu.",
+"This didn't happen.",
+"Esto no ha pasado."
+],
+[
+"O quê?",
+"What didn't?",
+"¿El qué?"
+],
+[
+"Exato.",
+"Exactly.",
+"Exacto."
+],
+[
+"Mas ela demora mais dez segundos pra levantar. Você conta.",
+"But she takes another ten seconds to get up. You count them.",
+"Pero tarda otros diez segundos en levantarse. Tú los cuentas."
+],
+[
 "Fingir que não viu",
 "Pretend you didn't notice",
 "Fingir que no lo has visto"
@@ -1631,9 +1716,9 @@ T = [
 "Dormiste"
 ],
 [
-"Seis horas seguidas. Fazia anos. Você não conta pra ela. Na volta, ela sorri pra estrada o caminho inteiro e também não diz nada. Ela sabe. Foi a mão dela. No retrovisor, nenhum carro escuro. Por enquanto.",
-"Six hours straight. It's been years. You don't tell her. On the drive back, she smiles at the road the whole way and doesn't say anything either. She knows. It was her hand. In the rearview mirror, no dark car. For now.",
-"Seis horas seguidas. Hacía años. No se lo cuentas. A la vuelta, ella le sonríe a la carretera todo el camino y tampoco dice nada. Lo sabe. Fue su mano. En el retrovisor, ningún coche oscuro. Por ahora."
+"Seis horas seguidas. Fazia anos. Você não conta pra ela. Na volta, ela sorri pra estrada o caminho inteiro e também não diz nada. Ela sabe. Foi a mão dela. Na garagem do CBI, antes de descer, ela beija o seu rosto. Rápido. Perto demais da boca pra ser sem querer. No retrovisor, nenhum carro escuro. Por enquanto.",
+"Six hours straight. It's been years. You don't tell her. On the drive back, she smiles at the road the whole way and doesn't say anything either. She knows. It was her hand. In the CBI garage, before getting out, she kisses your cheek. Quickly. Too close to your mouth to be an accident. In the rearview mirror, no dark car. For now.",
+"Seis horas seguidas. Hacía años. No se lo cuentas. A la vuelta, ella le sonríe a la carretera todo el camino y tampoco dice nada. Lo sabe. Fue su mano. En el garaje del CBI, antes de bajarse, te da un beso en la mejilla. Rápido. Demasiado cerca de la boca para ser sin querer. En el retrovisor, ningún coche oscuro. Por ahora."
 ],
 [
 "NEVE",
