@@ -1496,6 +1496,21 @@ T = [
 "Ha dicho por favor. Teresa Lisbon no dice por favor. Lo dejo para mañana."
 ],
 [
+"Se alguém está vigiando a gente, é por sua causa ou por minha. Eu não sei qual das duas me assusta mais.",
+"If someone is watching us, it's because of you or because of me. I don't know which one scares me more.",
+"Si alguien nos vigila, es por ti o por mí. No sé cuál de las dos cosas me asusta más."
+],
+[
+"Ninguém vai chegar perto de você.",
+"Nobody is getting near you.",
+"Nadie se te va a acercar."
+],
+[
+"Não é de mim que eu tenho medo, Jane.",
+"It's not me I'm scared for, Jane.",
+"No es por mí por quien tengo miedo, Jane."
+],
+[
 "Você põe o papel no bolso da sua calça, devagar, sem barulho.",
 "You slip the paper into your trouser pocket, slowly, without a sound.",
 "Te guardas el papel en el bolsillo del pantalón, despacio, sin hacer ruido."
@@ -1554,6 +1569,16 @@ T = [
 "Eu seguro. Claro que eu seguro. E pela primeira vez em anos, o silêncio não grita.",
 "I take it. Of course I take it. And for the first time in years, the silence doesn't scream.",
 "La cojo. Claro que la cojo. Y por primera vez en años, el silencio no grita."
+],
+[
+"A sua aliança encosta nos dedos dela. Fria. Ela sente. Você sente ela sentir.",
+"Your wedding ring touches her fingers. Cold. She feels it. You feel her feel it.",
+"Tu alianza roza sus dedos. Fría. Ella la nota. Tú notas que la nota."
+],
+[
+"Eu espero ela soltar. Seria justo. Ela não solta. Ela segura a minha mão com aliança e tudo. Com elas e tudo.",
+"I wait for her to let go. It would be fair. She doesn't. She holds my hand, ring and all. Them and all.",
+"Espero a que me suelte. Sería justo. No me suelta. Me coge la mano con alianza y todo. Con ellas y todo."
 ],
 [
 "Eu também não durmo direito, sabia? Desde aquela tocaia.",
@@ -1666,9 +1691,9 @@ T = [
 "No podemos."
 ],
 [
-"Nenhum dos dois se afasta.",
-"Neither of you pulls away.",
-"Ninguno de los dos se aparta."
+"Nenhum dos dois se afasta. Uma lágrima dela escorre pelo nariz e cai no seu rosto. Você não pergunta. Ela não explica.",
+"Neither of you pulls away. A tear runs down her nose and falls on your face. You don't ask. She doesn't explain.",
+"Ninguno de los dos se aparta. Una lágrima le resbala por la nariz y cae en tu cara. No preguntas. Ella no lo explica."
 ],
 [
 "Você não se mexe. É ela que chega. Um centímetro. Outro. Os dedos dela tocam o seu rosto como se estivessem lendo uma coisa escrita ali.",
@@ -1684,6 +1709,21 @@ T = [
 "Você também.",
 "So are you.",
 "Tú también."
+],
+[
+"Eu passei anos fingindo que você era só um problema que eu tinha que administrar.",
+"I spent years pretending you were just a problem I had to manage.",
+"Me he pasado años fingiendo que eras solo un problema que tenía que gestionar."
+],
+[
+"E eu sou?",
+"And am I?",
+"¿Y lo soy?"
+],
+[
+"Você é o meu problema preferido.",
+"You're my favorite problem.",
+"Eres mi problema favorito."
 ],
 [
 "No circo tinha uma mulher barbada que roncava tão alto que o leão reclamava. Uma vez o leão fugiu só pra conseguir dormir.",
@@ -1754,6 +1794,21 @@ T = [
 "Você ficou de guarda. A noite inteira.",
 "You kept watch. All night.",
 "Has montado guardia. Toda la noche."
+],
+[
+"Seus olhos estão vermelhos. Você chorou?",
+"Your eyes are red. Were you crying?",
+"Tienes los ojos rojos. ¿Has llorado?"
+],
+[
+"Foi a neve.",
+"It was the snow.",
+"Fue la nieve."
+],
+[
+"Ela não acredita. Levanta, vem até você descalça e passa o polegar embaixo do seu olho, devagar, como quem apaga uma prova.",
+"She doesn't believe you. She gets up, comes over barefoot and runs her thumb under your eye, slowly, like someone erasing evidence.",
+"No te cree. Se levanta, se acerca descalza y te pasa el pulgar bajo el ojo, despacio, como quien borra una prueba."
 ],
 [
 "Alguém tinha que ficar.",
@@ -1951,9 +2006,9 @@ T = [
 "Dormiste"
 ],
 [
-"Seis horas seguidas. Fazia anos. Você não conta pra ela. Na volta, ela sorri pra estrada o caminho inteiro e também não diz nada. Ela sabe. Foi a mão dela. Na garagem do CBI, antes de descer, ela beija o seu rosto. Rápido. Perto demais da boca pra ser sem querer. No retrovisor, nenhum carro escuro. Por enquanto.",
-"Six hours straight. It's been years. You don't tell her. On the drive back, she smiles at the road the whole way and doesn't say anything either. She knows. It was her hand. In the CBI garage, before getting out, she kisses your cheek. Quickly. Too close to your mouth to be an accident. In the rearview mirror, no dark car. For now.",
-"Seis horas seguidas. Hacía años. No se lo cuentas. A la vuelta, ella le sonríe a la carretera todo el camino y tampoco dice nada. Lo sabe. Fue su mano. En el garaje del CBI, antes de bajarse, te da un beso en la mejilla. Rápido. Demasiado cerca de la boca para ser sin querer. En el retrovisor, ningún coche oscuro. Por ahora."
+"Seis horas seguidas. Fazia anos. Você não conta pra ela. Na volta, ela sorri pra estrada o caminho inteiro e também não diz nada. Ela sabe. Foi a mão dela. A culpa chega no meio da estrada, como sempre chega. Mas desta vez ela chega pequena, do tamanho certo, porque a mão dela está no banco, perto da sua. Na garagem do CBI, antes de descer, ela beija o seu rosto. Rápido. Perto demais da boca pra ser sem querer. No retrovisor, nenhum carro escuro. Por enquanto.",
+"Six hours straight. It's been years. You don't tell her. On the drive back, she smiles at the road the whole way and doesn't say anything either. She knows. It was her hand. The guilt arrives halfway down the road, as it always does. But this time it arrives small, the right size, because her hand is on the seat, next to yours. In the CBI garage, before getting out, she kisses your cheek. Quickly. Too close to your mouth to be an accident. In the rearview mirror, no dark car. For now.",
+"Seis horas seguidas. Hacía años. No se lo cuentas. A la vuelta, ella le sonríe a la carretera todo el camino y tampoco dice nada. Lo sabe. Fue su mano. La culpa llega a mitad de carretera, como siempre. Pero esta vez llega pequeña, del tamaño justo, porque su mano está en el asiento, cerca de la tuya. En el garaje del CBI, antes de bajarse, te da un beso en la mejilla. Rápido. Demasiado cerca de la boca para ser sin querer. En el retrovisor, ningún coche oscuro. Por ahora."
 ],
 [
 "NEVE",
@@ -1966,9 +2021,9 @@ T = [
 "Vuelta en silencio"
 ],
 [
-"A estrada reabre ao meio-dia. Vocês voltam calados. Em algum ponto da serra, ela tira o cachecol e enrola no seu pescoço sem dizer uma palavra. Ainda tem o cheiro dela. Lá atrás, longe, um carro escuro. Quando você olha de novo, sumiu.",
-"The road reopens at noon. You drive back in silence. Somewhere in the mountains, she takes off her scarf and wraps it around your neck without a word. It still smells like her. Far behind you, a dark car. When you look again, it's gone.",
-"La carretera reabre al mediodía. Volvéis callados. En algún punto de la sierra, ella se quita la bufanda y te la enrolla al cuello sin decir palabra. Todavía huele a ella. Muy atrás, un coche oscuro. Cuando vuelves a mirar, ha desaparecido."
+"A estrada reabre ao meio-dia. Vocês voltam calados. Em algum ponto da serra, ela tira o cachecol e enrola no seu pescoço sem dizer uma palavra. Ainda tem o cheiro dela. Você diz \"obrigado\", baixinho. Ela aumenta o rádio pra fingir que não ouviu. Ouviu. Lá atrás, longe, um carro escuro. Quando você olha de novo, sumiu.",
+"The road reopens at noon. You drive back in silence. Somewhere in the mountains, she takes off her scarf and wraps it around your neck without a word. It still smells like her. You say \"thank you\", quietly. She turns up the radio to pretend she didn't hear. She heard. Far behind you, a dark car. When you look again, it's gone.",
+"La carretera reabre al mediodía. Volvéis callados. En algún punto de la sierra, ella se quita la bufanda y te la enrolla al cuello sin decir palabra. Todavía huele a ella. Dices \"gracias\", bajito. Ella sube la radio para fingir que no lo ha oído. Lo ha oído. Muy atrás, un coche oscuro. Cuando vuelves a mirar, ha desaparecido."
 ],
 [
 "De guarda",
