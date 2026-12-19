@@ -1796,6 +1796,11 @@ T = [
 "Has montado guardia. Toda la noche."
 ],
 [
+"Alguém tinha que ficar.",
+"Someone had to.",
+"Alguien tenía que hacerlo."
+],
+[
 "Seus olhos estão vermelhos. Você chorou?",
 "Your eyes are red. Were you crying?",
 "Tienes los ojos rojos. ¿Has llorado?"
@@ -1809,11 +1814,6 @@ T = [
 "Ela não acredita. Levanta, vem até você descalça e passa o polegar embaixo do seu olho, devagar, como quem apaga uma prova.",
 "She doesn't believe you. She gets up, comes over barefoot and runs her thumb under your eye, slowly, like someone erasing evidence.",
 "No te cree. Se levanta, se acerca descalza y te pasa el pulgar bajo el ojo, despacio, como quien borra una prueba."
-],
-[
-"Alguém tinha que ficar.",
-"Someone had to.",
-"Alguien tenía que hacerlo."
 ],
 [
 "Ela abre o cobertor do lado dela, sem dizer nada. Só espera.",
@@ -1891,9 +1891,9 @@ T = [
 "Mañana. Sol en la nieve. Te despiertas despacio, sin saber dónde estás. Luego lo sabes."
 ],
 [
-"Você acorda com ela enroscada em você. O rosto no seu pescoço. A mão fechada na sua camisa, como se você fosse fugir.",
-"You wake up with her curled around you. Her face in your neck. Her hand fisted in your shirt, as if you might run away.",
-"Te despiertas con ella enroscada en ti. La cara en tu cuello. La mano agarrada a tu camisa, como si fueras a escaparte."
+"Ela está enroscada em você. O rosto no seu pescoço. A mão fechada na sua camisa, como se você fosse fugir.",
+"She's curled around you. Her face in your neck. Her hand fisted in your shirt, as if you might run away.",
+"Ella está enroscada en ti. La cara en tu cuello. La mano agarrada a tu camisa, como si fueras a escaparte."
 ],
 [
 "Ela abre os olhos. Os dois se olham. Três segundos que duram um ano. Ninguém solta.",
