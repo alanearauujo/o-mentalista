@@ -1281,14 +1281,144 @@ T = [
 "No estoy mirando. Estoy observando. Es distinto. Es mi trabajo."
 ],
 [
-"Ela esfrega as mãos, tremendo. Estão roxas de frio. Você segura as duas entre as suas e sopra, devagar, como quem acende uma fogueira.",
-"She rubs her hands together, shivering. They're purple with cold. You take both of them between yours and breathe on them, slowly, like someone lighting a fire.",
-"Se frota las manos, temblando. Están moradas de frío. Se las coges entre las tuyas y soplas, despacio, como quien enciende una hoguera."
+"Dizer que fica melhor nela",
+"Say it looks better on her",
+"Decirle que le queda mejor a ella"
+],
+[
+"Olhar pro teto com muita dedicação",
+"Stare at the ceiling with great dedication",
+"Mirar al techo con mucha dedicación"
+],
+[
+"Jogar o seu colete de lã pra ela",
+"Toss her your wool vest",
+"Tirarle tu chaleco de lana"
+],
+[
+"Fica melhor em você.",
+"It looks better on you.",
+"A ti te queda mejor."
+],
+[
+"Só constatando um fato. Eu sou um homem da ciência.",
+"Just stating a fact. I'm a man of science.",
+"Solo constato un hecho. Soy un hombre de ciencia."
+],
+[
+"Ela vira pra parede depressa. Mas não depressa o bastante.",
+"She turns to the wall quickly. But not quickly enough.",
+"Se gira hacia la pared deprisa. Pero no lo bastante deprisa."
+],
+[
+"Vermelha até a ponta da orelha. Eu vou lembrar disso no meu leito de morte.",
+"Red to the tips of her ears. I'll remember this on my deathbed.",
+"Roja hasta la punta de las orejas. Me acordaré de esto en mi lecho de muerte."
+],
+[
+"Você encontra um interesse profundo e repentino nas manchas do teto.",
+"You develop a sudden, profound interest in the stains on the ceiling.",
+"Descubres un interés repentino y profundo por las manchas del techo."
+],
+[
+"Você está contando as manchas?",
+"Are you counting the stains?",
+"¿Estás contando las manchas?"
+],
+[
+"Quarenta e duas. Uma parece o Cho.",
+"Forty-two. One of them looks like Cho.",
+"Cuarenta y dos. Una se parece a Cho."
+],
+[
+"Ela ri. Aquela risada curta, pelo nariz, que ela tenta engolir e nunca consegue.",
+"She laughs. That short laugh through her nose that she tries to swallow and never can.",
+"Se ríe. Esa risa corta, por la nariz, que intenta tragarse y nunca lo consigue."
+],
+[
+"Você tira o colete de lã e joga pra ela. Ela pega no ar, por reflexo de policial.",
+"You take off your wool vest and toss it to her. She catches it midair, cop reflexes.",
+"Te quitas el chaleco de lana y se lo lanzas. Lo atrapa en el aire, por reflejo de policía."
+],
+[
+"Esse motel tem o aquecimento de um iglu.",
+"This motel has the heating of an igloo.",
+"Este motel tiene la calefacción de un iglú."
+],
+[
+"Ela veste por cima da camisa. Fica ridícula. Fica perfeita. Ela fecha os botões até o pescoço e cheira a gola quando acha que você não está vendo.",
+"She puts it on over the shirt. She looks ridiculous. She looks perfect. She buttons it up to her neck and smells the collar when she thinks you're not looking.",
+"Se lo pone encima de la camisa. Está ridícula. Está perfecta. Se lo abrocha hasta el cuello y huele el cuello de la prenda cuando cree que no la ves."
+],
+[
+"Eu estava vendo.",
+"I was looking.",
+"Sí la veía."
+],
+[
+"Ela esfrega as mãos, tremendo. Estão roxas de frio. Ela sopra os dedos e finge que não está com frio nenhum.",
+"She rubs her hands together, shivering. They're purple with cold. She blows on her fingers and pretends she isn't cold at all.",
+"Se frota las manos, temblando. Están moradas de frío. Se sopla los dedos y finge que no tiene nada de frío."
+],
+[
+"Segurar as mãos dela e aquecer",
+"Take her hands and warm them",
+"Cogerle las manos y calentárselas"
+],
+[
+"Fazer um chá quente pra ela",
+"Make her a hot cup of tea",
+"Prepararle un té caliente"
+],
+[
+"Você segura as duas mãos dela entre as suas e sopra, devagar, como quem acende uma fogueira.",
+"You take both her hands between yours and breathe on them, slowly, like someone lighting a fire.",
+"Le coges las dos manos entre las tuyas y soplas, despacio, como quien enciende una hoguera."
 ],
 [
 "Ela deixa. Por cinco segundos inteiros, ela deixa. Depois puxa as mãos de volta e vai fazer a muralha.",
 "She lets you. For five whole seconds, she lets you. Then she pulls her hands back and goes to build the wall.",
 "Te deja. Durante cinco segundos enteros, te deja. Después retira las manos y se va a hacer la muralla."
+],
+[
+"A chaleira do motel é velha e faz um barulho de trem. Você acha dois saquinhos de chá na gaveta, de uma marca que você desaprova profundamente.",
+"The motel kettle is old and sounds like a train. You find two tea bags in the drawer, of a brand you deeply disapprove of.",
+"El hervidor del motel es viejo y suena como un tren. Encuentras dos bolsitas de té en el cajón, de una marca que desapruebas profundamente."
+],
+[
+"Isso é um crime contra o chá. Mas é quente.",
+"This is a crime against tea. But it's hot.",
+"Esto es un crimen contra el té. Pero está caliente."
+],
+[
+"Ela pega a xícara com as duas mãos. Os dedos dela cobrem os seus por um segundo a mais do que precisavam.",
+"She takes the cup in both hands. Her fingers cover yours for one second longer than they needed to.",
+"Coge la taza con las dos manos. Sus dedos cubren los tuyos un segundo más de lo necesario."
+],
+[
+"Você odeia esse chá.",
+"You hate this tea.",
+"Odias este té."
+],
+[
+"Odeio. Fiz mesmo assim.",
+"I do. I made it anyway.",
+"Lo odio. Lo he hecho igual."
+],
+[
+"Por quê?",
+"Why?",
+"¿Por qué?"
+],
+[
+"Porque você estava com frio.",
+"Because you were cold.",
+"Porque tenías frío."
+],
+[
+"Ela fica olhando o chá por muito tempo, como se ele tivesse dito alguma coisa importante.",
+"She stares at the tea for a long time, as if it had said something important.",
+"Se queda mirando el té mucho rato, como si hubiera dicho algo importante."
 ],
 [
 "No fim, os dois na cama, porque o chão é cimento puro. Ela levanta uma muralha de travesseiros no meio. Com engenharia. Com régua, quase.",
@@ -1466,9 +1596,39 @@ T = [
 "No lo dices. Solo le aprietas la mano. Ella te la aprieta de vuelta. A veces, es lo mismo."
 ],
 [
+"Dizer o nome dela",
+"Say her name",
+"Decir su nombre"
+],
+[
+"Esperar ela decidir",
+"Wait for her to decide",
+"Esperar a que ella decida"
+],
+[
+"Teresa.",
+"Teresa.",
+"Teresa."
+],
+[
+"Só isso. Baixo. Você nunca diz o nome dela assim. Ela ouve a diferença. Você sente a mão dela parar de respirar junto com ela.",
+"Just that. Quietly. You never say her name like that. She hears the difference. You feel her hand go still as she stops breathing.",
+"Solo eso. Bajito. Nunca dices su nombre así. Ella nota la diferencia. Sientes cómo su mano se queda quieta cuando deja de respirar."
+],
+[
 "Aí ela tira o segundo travesseiro. E o terceiro. A fronteira inteira vai pro chão, sem barulho.",
 "Then she takes out the second pillow. And the third. The whole border goes to the floor, without a sound.",
 "Entonces quita la segunda almohada. Y la tercera. La frontera entera acaba en el suelo, sin hacer ruido."
+],
+[
+"Você espera. Um minuto. Dois. A neve batendo no vidro. O polegar dela parado nas costas da sua mão, pensando.",
+"You wait. One minute. Two. The snow tapping on the glass. Her thumb still on the back of your hand, thinking.",
+"Esperas. Un minuto. Dos. La nieve golpeando el cristal. Su pulgar quieto en el dorso de tu mano, pensando."
+],
+[
+"Aí, um travesseiro de cada vez, como quem desarma uma bomba, ela desmonta a fronteira inteira.",
+"Then, one pillow at a time, like someone defusing a bomb, she takes the whole border apart.",
+"Entonces, almohada a almohada, como quien desactiva una bomba, desmonta la frontera entera."
 ],
 [
 "Ela vira de frente pra você. No escuro, só a luz da neve no rosto dela. Um palmo de distância. Menos.",
@@ -1484,6 +1644,46 @@ T = [
 "A respiração dela bate na sua boca. Ninguém se mexe. Ninguém recua.",
 "Her breath brushes your lips. Nobody moves. Nobody pulls back.",
 "Su aliento te roza la boca. Nadie se mueve. Nadie se aparta."
+],
+[
+"Encostar a testa na dela",
+"Rest your forehead against hers",
+"Apoyar tu frente en la suya"
+],
+[
+"Não se mexer e deixar ela chegar",
+"Stay still and let her come to you",
+"No moverte y dejar que ella se acerque"
+],
+[
+"Você encosta a testa na dela. Ela fecha os olhos. O nariz dela roça o seu, e a mão dela sobe até a sua nuca, os dedos no seu cabelo.",
+"You rest your forehead against hers. She closes her eyes. Her nose brushes yours, and her hand slides up to the back of your neck, fingers in your hair.",
+"Apoyas tu frente en la suya. Ella cierra los ojos. Su nariz roza la tuya, y su mano sube hasta tu nuca, los dedos en tu pelo."
+],
+[
+"A gente não pode.",
+"We can't.",
+"No podemos."
+],
+[
+"Nenhum dos dois se afasta.",
+"Neither of you pulls away.",
+"Ninguno de los dos se aparta."
+],
+[
+"Você não se mexe. É ela que chega. Um centímetro. Outro. Os dedos dela tocam o seu rosto como se estivessem lendo uma coisa escrita ali.",
+"You don't move. She's the one who comes closer. One centimeter. Another. Her fingers touch your face as if reading something written there.",
+"No te mueves. Es ella quien se acerca. Un centímetro. Otro. Sus dedos te tocan la cara como si leyeran algo escrito ahí."
+],
+[
+"Você está tremendo.",
+"You're shaking.",
+"Estás temblando."
+],
+[
+"Você também.",
+"So are you.",
+"Tú también."
 ],
 [
 "No circo tinha uma mulher barbada que roncava tão alto que o leão reclamava. Uma vez o leão fugiu só pra conseguir dormir.",
@@ -1661,9 +1861,39 @@ T = [
 "Exacto."
 ],
 [
-"Mas ela demora mais dez segundos pra levantar. Você conta.",
-"But she takes another ten seconds to get up. You count them.",
-"Pero tarda otros diez segundos en levantarse. Tú los cuentas."
+"Pedir pra ela ficar mais um pouco",
+"Ask her to stay a little longer",
+"Pedirle que se quede un poco más"
+],
+[
+"Abrir os braços e deixar ela ir",
+"Open your arms and let her go",
+"Abrir los brazos y dejarla ir"
+],
+[
+"Cinco minutos.",
+"Five minutes.",
+"Cinco minutos."
+],
+[
+"...Três.",
+"...Three.",
+"...Tres."
+],
+[
+"Ela deita de volta, o rosto escondido no seu ombro pra você não ver que está sorrindo. Fica dez. Você não reclama da matemática.",
+"She lies back down, face hidden in your shoulder so you won't see she's smiling. She stays ten. You don't complain about the math.",
+"Se vuelve a tumbar, con la cara escondida en tu hombro para que no veas que sonríe. Se queda diez. Tú no te quejas de las matemáticas."
+],
+[
+"Você abre os braços. Ela demora mais dez segundos pra levantar. Você conta. Ela sabe que você contou.",
+"You open your arms. She takes another ten seconds to get up. You count them. She knows you counted.",
+"Abres los brazos. Ella tarda otros diez segundos en levantarse. Tú los cuentas. Ella sabe que los has contado."
+],
+[
+"O sol bate na neve lá fora e entra no quarto inteiro. Os dois se vestem de costas um pro outro, em silêncio, sorrindo pra parede.",
+"The sun hits the snow outside and floods the whole room. You both get dressed with your backs to each other, in silence, smiling at the wall.",
+"El sol da en la nieve y entra en toda la habitación. Os vestís de espaldas el uno al otro, en silencio, sonriéndole a la pared."
 ],
 [
 "Fingir que não viu",
