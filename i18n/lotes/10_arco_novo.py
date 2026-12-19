@@ -1161,9 +1161,9 @@ T = [
 "Hace cuatro grados bajo cero y va a dormir en el coche por pura cabezonería. Y lo peor es que es capaz."
 ],
 [
-"Pela janela da recepção, você vê o estacionamento. Três carros cobertos de neve. E um quarto, escuro, com o para-brisa limpo. Alguém chegou faz pouco tempo. Ninguém desceu.",
-"Through the office window, you can see the parking lot. Three cars buried in snow. And a fourth, dark, with a clean windshield. Someone got here not long ago. Nobody got out.",
-"Por la ventana de la recepción ves el aparcamiento. Tres coches cubiertos de nieve. Y un cuarto, oscuro, con el parabrisas limpio. Alguien llegó hace poco. Nadie se ha bajado."
+"Pela janela da recepção, você vê o estacionamento. Três carros cobertos de neve. E mais um, escuro, com o para-brisa limpo. Alguém chegou faz pouco tempo. Ninguém desceu.",
+"Through the office window, you can see the parking lot. Three cars buried in snow. And one more, dark, with a clean windshield. Someone got here not long ago. Nobody got out.",
+"Por la ventana de la recepción ves el aparcamiento. Tres coches cubiertos de nieve. Y uno más, oscuro, con el parabrisas limpio. Alguien llegó hace poco. Nadie se ha bajado."
 ],
 [
 "Oferecer o chão",
@@ -1411,9 +1411,9 @@ T = [
 "No me muevo. Apenas respiro. Cuatro bajo cero fuera y nunca en mi vida he tenido tanto calor."
 ],
 [
-"Três da manhã. Um motor liga lá fora. Você solta a mão dela com todo o cuidado do mundo e vai até a janela.",
-"Three in the morning. An engine starts outside. You let go of her with all the care in the world and go to the window.",
-"Las tres de la mañana. Un motor arranca fuera. La sueltas con todo el cuidado del mundo y vas a la ventana."
+"Três da manhã. Um motor liga lá fora. Você se solta dela com todo o cuidado do mundo e vai até a janela.",
+"Three in the morning. An engine starts outside. You slip away from her with all the care in the world and go to the window.",
+"Las tres de la mañana. Un motor arranca fuera. Te apartas de ella con todo el cuidado del mundo y vas a la ventana."
 ],
 [
 "O carro escuro continua lá. Farol apagado. Motor ligado. Parado de frente pra porta do quarto de vocês.",
