@@ -2216,7 +2216,7 @@ T = [
 "Alguien leyó el plan, Jane. Alguien de dentro."
 ],
 [
-"Então não conta pra ninguém o que você descobrir. Nem pra Cho, nem pra Rigsby. Só pra mim.",
+"Então não conta pra ninguém o que você descobrir. Nem pro Cho, nem pro Rigsby. Só pra mim.",
 "Then don't tell anyone what you find out. Not Cho, not Rigsby. Only me.",
 "Entonces no le cuentes a nadie lo que descubras. Ni a Cho ni a Rigsby. Solo a mí."
 ],

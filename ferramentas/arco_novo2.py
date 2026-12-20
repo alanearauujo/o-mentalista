@@ -277,7 +277,7 @@ CAPS2 = [
      (N, t("Na ambulância, ela segura a sua mão com a mão boa e aperta com força cada vez que o carro passa num buraco.", "In the ambulance, she holds your hand with her good one and squeezes hard every time you hit a pothole.", "En la ambulancia, te coge la mano con la sana y aprieta fuerte cada vez que pasáis por un bache.")),
      (LB, t("Alguém leu o plano, Jane. Alguém lá de dentro.", "Someone read the plan, Jane. Someone on the inside.", "Alguien leyó el plan, Jane. Alguien de dentro.")),
      (J, t("Eu sei.", "I know.", "Lo sé.")),
-     (LB, t("Então não conta pra ninguém o que você descobrir. Nem pra Cho, nem pra Rigsby. Só pra mim.", "Then don't tell anyone what you find out. Not Cho, not Rigsby. Only me.", "Entonces no le cuentes a nadie lo que descubras. Ni a Cho ni a Rigsby. Solo a mí.")),
+     (LB, t("Então não conta pra ninguém o que você descobrir. Nem pro Cho, nem pro Rigsby. Só pra mim.", "Then don't tell anyone what you find out. Not Cho, not Rigsby. Only me.", "Entonces no le cuentes a nadie lo que descubras. Ni a Cho ni a Rigsby. Solo a mí.")),
     ], ir="hosp"),
    "examina": dict(l="estacionamento", f=[
      (N, t("Você deixa Cho ir com ela e fica no estacionamento com uma lanterna. Leva dez minutos pra achar o lugar de onde atiraram: atrás de uma caçamba, com visão direta da porta lateral.", "You let Cho go with her and stay in the parking lot with a flashlight. It takes ten minutes to find where the shot came from: behind a dumpster, with a clear line to the side door.", "Dejas que Cho vaya con ella y te quedas en el aparcamiento con una linterna. Tardas diez minutos en encontrar desde dónde dispararon: detrás de un contenedor, con vista directa a la puerta lateral.")),
