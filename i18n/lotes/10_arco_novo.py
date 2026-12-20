@@ -2041,9 +2041,9 @@ T = [
 "Un disparo de refilón. Un pasillo de hospital. Jane, sin ningún truco en la manga."
 ],
 [
-"Batida num depósito em West Sacramento, dez da noite. Três dias depois da neve. Ninguém falou do motel. Ninguém precisou.",
-"A raid on a warehouse in West Sacramento, ten at night. Three days after the snow. Nobody has mentioned the motel. Nobody needed to.",
-"Redada en un almacén de West Sacramento, a las diez de la noche. Tres días después de la nieve. Nadie ha mencionado el motel. No ha hecho falta."
+"Batida num depósito em West Sacramento, dez da noite, três dias depois da neve. Ninguém tocou no assunto do motel desde então.",
+"A raid on a warehouse in West Sacramento, ten at night, three days after the snow. Nobody has brought up the motel since.",
+"Redada en un almacén de West Sacramento, a las diez de la noche, tres días después de la nieve. Nadie ha sacado el tema del motel desde entonces."
 ],
 [
 "Você fica no carro, Jane.",
@@ -2061,9 +2061,9 @@ T = [
 "Hoy sí. Por favor."
 ],
 [
-"Por favor de novo. Segunda vez na semana. Teresa Lisbon está com medo de alguma coisa, e não é do traficante.",
-"Please again. Second time this week. Teresa Lisbon is scared of something, and it isn't the dealer.",
-"Por favor otra vez. Segunda vez esta semana. Teresa Lisbon tiene miedo de algo, y no es del traficante."
+"Segunda vez na semana que ela me pede por favor. Tem alguma coisa assustando Lisbon, e eu duvido que seja esse traficante.",
+"Second time this week she's said please to me. Something is scaring Lisbon, and I doubt it's this dealer.",
+"Segunda vez esta semana que me pide por favor. Algo está asustando a Lisbon, y dudo que sea este traficante."
 ],
 [
 "Ficar no carro, como ela pediu",
@@ -2076,29 +2076,29 @@ T = [
 "Ir tras ella de todos modos"
 ],
 [
-"Você fica. Vê ela sumir pela porta lateral com o colete e a arma na mão. Conta os segundos.",
-"You stay. You watch her disappear through the side door, vest on, gun in hand. You count the seconds.",
-"Te quedas. La ves desaparecer por la puerta lateral con el chaleco y el arma en la mano. Cuentas los segundos."
+"Você fica e vê ela sumir pela porta lateral, de colete, com a arma na mão. Começa a contar os segundos sem perceber.",
+"You stay and watch her disappear through the side door, vest on, gun in hand. Without noticing, you start counting the seconds.",
+"Te quedas y la ves desaparecer por la puerta lateral, con chaleco y el arma en la mano. Sin darte cuenta, empiezas a contar los segundos."
 ],
 [
-"No segundo quarenta, um carro escuro passa devagar na rua, de farol apagado. Você conhece esse carro. Você conhece esse jeito de andar devagar.",
-"At second forty, a dark car rolls slowly down the street, headlights off. You know that car. You know that slow crawl.",
-"En el segundo cuarenta, un coche oscuro pasa despacio por la calle, con los faros apagados. Conoces ese coche. Conoces esa forma de ir despacio."
+"Lá pelo quarenta, um carro escuro passa devagar pela rua, de farol apagado, colado no meio-fio. É o mesmo carro do motel, você tem certeza.",
+"Around forty, a dark car rolls slowly down the street, headlights off, hugging the curb. It's the same car from the motel, you're sure of it.",
+"Hacia el cuarenta, un coche oscuro pasa despacio por la calle, con los faros apagados, pegado al bordillo. Es el mismo coche del motel, estás seguro."
 ],
 [
-"No segundo quarenta e três, o tiro.",
-"At second forty-three, the shot.",
-"En el segundo cuarenta y tres, el disparo."
+"Três segundos depois, o tiro.",
+"Three seconds later, the shot.",
+"Tres segundos después, el disparo."
 ],
 [
-"Eu obedeci. Pela primeira vez na vida eu obedeci. E foi exatamente a vez errada.",
-"I obeyed. For the first time in my life, I obeyed. And it was exactly the wrong time.",
-"Obedecí. Por primera vez en mi vida, obedecí. Y fue justo la vez equivocada."
+"Logo hoje, que eu resolvi obedecer.",
+"Of all nights, tonight I decided to obey.",
+"Justo hoy, que decidí obedecer."
 ],
 [
-"Você vai atrás. Claro que vai. Ela te vê no corredor e o rosto dela muda de raiva pra pavor em meio segundo.",
-"You follow. Of course you do. She sees you in the corridor and her face goes from anger to terror in half a second.",
-"La sigues. Claro que sí. Te ve en el pasillo y su cara pasa de la rabia al pánico en medio segundo."
+"Você vai atrás, claro. Ela te vê no corredor e a raiva no rosto dela vira pavor em meio segundo.",
+"You follow her, of course. She sees you in the corridor and the anger on her face turns to terror in half a second.",
+"La sigues, claro. Te ve en el pasillo y la rabia de su cara se convierte en pánico en medio segundo."
 ],
 [
 "Jane, abaixa!",
@@ -2106,14 +2106,14 @@ T = [
 "¡Jane, al suelo!"
 ],
 [
-"Ela te empurra pra trás de uma pilastra com o corpo inteiro. E fica no lugar onde você estava.",
-"She shoves you behind a pillar with her whole body. And ends up standing exactly where you were.",
-"Te empuja detrás de una columna con todo el cuerpo. Y se queda justo donde estabas tú."
+"Ela te empurra pra trás de uma pilastra com o corpo inteiro e acaba parada exatamente onde você estava.",
+"She shoves you behind a pillar with her whole body and ends up standing exactly where you'd been.",
+"Te empuja detrás de una columna con todo el cuerpo y acaba justo donde estabas tú."
 ],
 [
-"Ela entrou na frente. Por mim. A bala era minha.",
-"She stepped in front. For me. That bullet was mine.",
-"Se puso delante. Por mí. Esa bala era mía."
+"Aquela bala era pra mim, e ela percebeu antes de mim.",
+"That bullet was meant for me, and she realized it before I did.",
+"Esa bala era para mí, y ella se dio cuenta antes que yo."
 ],
 [
 "Tiro! Acertaram a chefe!",
@@ -2121,14 +2121,14 @@ T = [
 "¡Disparo! ¡Le han dado a la jefa!"
 ],
 [
-"Eu não lembro de ter corrido. Lembro do chão. Lembro de procurar o rosto dela no meio da poeira.",
-"I don't remember running. I remember the floor. I remember searching for her face in the dust.",
-"No recuerdo haber corrido. Recuerdo el suelo. Recuerdo buscar su cara entre el polvo."
+"Eu não lembro de ter corrido. Lembro do chão e de procurar o rosto dela no meio da poeira.",
+"I don't remember running. I remember the floor, and searching for her face in the dust.",
+"No recuerdo haber corrido. Recuerdo el suelo y buscar su cara entre el polvo."
 ],
 [
-"Ela está sentada contra a parede, a mão apertando o braço. Vermelho escorrendo entre os dedos. Pálida. Furiosa. Viva.",
-"She's sitting against the wall, hand clamped on her arm. Red running between her fingers. Pale. Furious. Alive.",
-"Está sentada contra la pared, apretándose el brazo. Rojo entre los dedos. Pálida. Furiosa. Viva."
+"Ela está sentada contra a parede, apertando o braço, com sangue escorrendo entre os dedos. Pálida, furiosa e, graças a Deus, viva.",
+"She's sitting against the wall, clutching her arm, blood running between her fingers. Pale, furious and, thank God, alive.",
+"Está sentada contra la pared, apretándose el brazo, con sangre entre los dedos. Pálida, furiosa y, gracias a Dios, viva."
 ],
 [
 "Estou bem. Foi de raspão. Para de me olhar assim.",
@@ -2146,54 +2146,99 @@ T = [
 "Gritar pidiendo una ambulancia"
 ],
 [
-"Você tira o colete e aperta contra o braço dela. As suas mãos estão tremendo. As dela não.",
-"You take off your vest and press it against her arm. Your hands are shaking. Hers aren't.",
-"Te quitas el chaleco y se lo aprietas contra el brazo. Te tiemblan las manos. A ella no."
+"Você tira o colete e aperta contra o braço dela. Suas mãos tremem tanto que ela precisa segurar o colete por cima delas.",
+"You take off your vest and press it against her arm. Your hands are shaking so badly she has to hold the vest over them.",
+"Te quitas el chaleco y se lo aprietas contra el brazo. Te tiemblan tanto las manos que ella tiene que sujetar el chaleco por encima de ellas."
 ],
 [
-"Olha pra mim. Fala comigo. Qualquer coisa.",
-"Look at me. Talk to me. Anything.",
-"Mírame. Háblame. Lo que sea."
+"Olha pra mim. Fala comigo, qualquer coisa.",
+"Look at me. Talk to me, say anything.",
+"Mírame. Háblame, lo que sea."
 ],
 [
-"Seu colete... vai sujar.",
-"Your vest... it'll get dirty.",
-"Tu chaleco... se va a manchar."
+"Seu colete vai sujar.",
+"Your vest is going to get dirty.",
+"Se te va a manchar el chaleco."
 ],
 [
-"Eu tenho outro. Você sabe. Você usou.",
-"I have another one. You know. You wore it.",
-"Tengo otro. Lo sabes. Te lo pusiste."
+"Eu tenho outro. Você sabe, você usou.",
+"I have another one. You know, you wore it.",
+"Tengo otro. Lo sabes, te lo pusiste."
 ],
 [
-"Ela ri. Dói, e ela ri mesmo assim. Por um segundo, no meio da poeira e do sangue, é o motel de novo.",
-"She laughs. It hurts, and she laughs anyway. For one second, in the dust and the blood, it's the motel again.",
-"Se ríe. Le duele, y se ríe igual. Por un segundo, entre el polvo y la sangre, vuelve a ser el motel."
+"Ela ri, mesmo doendo, e por um instante parece que vocês voltaram pro quarto do motel.",
+"She laughs, even though it hurts, and for a moment it feels like you're back in that motel room.",
+"Se ríe aunque le duela, y por un instante parece que habéis vuelto a la habitación del motel."
 ],
 [
-"Você grita. Cho chega primeiro, se ajoelha, faz tudo certo, rápido, calmo. Você fica parado em pé, as mãos vermelhas, inútil.",
-"You shout. Cho gets there first, kneels, does everything right, fast and calm. You stand there, hands red, useless.",
-"Gritas. Cho llega primero, se arrodilla, lo hace todo bien, rápido y tranquilo. Tú te quedas de pie, con las manos rojas, inútil."
+"Você grita. Cho chega primeiro, se ajoelha e faz tudo certo, rápido e calmo, enquanto você fica atrás dele com as mãos sujas de sangue, sem saber o que fazer com elas.",
+"You shout. Cho gets there first, kneels and does everything right, fast and calm, while you stand behind him with blood on your hands, not knowing what to do with them.",
+"Gritas. Cho llega primero, se arrodilla y lo hace todo bien, rápido y tranquilo, mientras tú te quedas detrás con las manos manchadas de sangre, sin saber qué hacer con ellas."
 ],
 [
-"Eu sei ler qualquer pessoa nesta sala. E não sei fazer nada pra ela parar de sangrar.",
-"I can read anyone in this room. And I can't do a single thing to make her stop bleeding.",
-"Sé leer a cualquiera en esta sala. Y no sé hacer nada para que deje de sangrar."
+"De que adianta ler as pessoas se eu não sei estancar um sangramento?",
+"What good is reading people if I don't know how to stop a bleed?",
+"¿De qué sirve leer a la gente si no sé parar una hemorragia?"
 ],
 [
-"O tiro não veio de dentro. Veio do estacionamento. Nenhum deles tinha rifle.",
-"The shot didn't come from inside. It came from the parking lot. None of them had a rifle.",
-"El disparo no vino de dentro. Vino del aparcamiento. Ninguno de ellos tenía un rifle."
+"O tiro veio do estacionamento, e ninguém lá dentro tinha rifle.",
+"The shot came from the parking lot, and nobody inside had a rifle.",
+"El disparo vino del aparcamiento, y nadie dentro tenía un rifle."
 ],
 [
-"Do estacionamento. Onde passou um carro escuro, devagar, de farol apagado.",
-"From the parking lot. Where a dark car drove by, slowly, headlights off.",
-"Del aparcamiento. Por donde pasó un coche oscuro, despacio, con los faros apagados."
+"E o atirador sabia que ela ia entrar pela porta lateral. Isso só estava no plano da operação.",
+"And the shooter knew she'd go in through the side door. That was only in the operation plan.",
+"Y el tirador sabía que ella iba a entrar por la puerta lateral. Eso solo estaba en el plan de la operación."
 ],
 [
-"Hospital Mercy, onze da noite. O braço dela enfaixado. Nada grave, disse o médico. Você não ouviu metade do que o médico disse. Ainda está com a camisa suja de poeira e de outra coisa.",
-"Mercy Hospital, eleven at night. Her arm bandaged. Nothing serious, the doctor said. You didn't hear half of what the doctor said. Your shirt is still covered in dust and something else.",
-"Hospital Mercy, las once de la noche. El brazo vendado. Nada grave, dijo el médico. No oíste ni la mitad de lo que dijo el médico. Todavía llevas la camisa sucia de polvo y de otra cosa."
+"O plano ficou numa pasta em cima da mesa dela, no CBI. Quem atirou hoje leu aquela pasta.",
+"The plan was in a folder on her desk at the CBI. Whoever fired tonight read that folder.",
+"El plan estaba en una carpeta sobre su mesa, en el CBI. Quien disparó esta noche leyó esa carpeta."
+],
+[
+"Ir com ela na ambulância",
+"Ride with her in the ambulance",
+"Ir con ella en la ambulancia"
+],
+[
+"Ficar e examinar o estacionamento",
+"Stay and search the parking lot",
+"Quedarte a examinar el aparcamiento"
+],
+[
+"Na ambulância, ela segura a sua mão com a mão boa e aperta com força cada vez que o carro passa num buraco.",
+"In the ambulance, she holds your hand with her good one and squeezes hard every time you hit a pothole.",
+"En la ambulancia, te coge la mano con la sana y aprieta fuerte cada vez que pasáis por un bache."
+],
+[
+"Alguém leu o plano, Jane. Alguém lá de dentro.",
+"Someone read the plan, Jane. Someone on the inside.",
+"Alguien leyó el plan, Jane. Alguien de dentro."
+],
+[
+"Então não conta pra ninguém o que você descobrir. Nem pra Cho, nem pra Rigsby. Só pra mim.",
+"Then don't tell anyone what you find out. Not Cho, not Rigsby. Only me.",
+"Entonces no le cuentes a nadie lo que descubras. Ni a Cho ni a Rigsby. Solo a mí."
+],
+[
+"Você deixa Cho ir com ela e fica no estacionamento com uma lanterna. Leva dez minutos pra achar o lugar de onde atiraram: atrás de uma caçamba, com visão direta da porta lateral.",
+"You let Cho go with her and stay in the parking lot with a flashlight. It takes ten minutes to find where the shot came from: behind a dumpster, with a clear line to the side door.",
+"Dejas que Cho vaya con ella y te quedas en el aparcamiento con una linterna. Tardas diez minutos en encontrar desde dónde dispararon: detrás de un contenedor, con vista directa a la puerta lateral."
+],
+[
+"No chão, uma bituca de cigarro mentolado, ainda morna, e uma tampa de lente de câmera, de uma marca cara e antiga.",
+"On the ground, a menthol cigarette butt, still warm, and a camera lens cap from an old, expensive brand.",
+"En el suelo, una colilla de cigarrillo mentolado, todavía tibia, y una tapa de objetivo de cámara, de una marca cara y antigua."
+],
+[
+"Quem tirou aquela foto às três da manhã no Tahoe estava aqui hoje, com um rifle. Ele passou de olhar pra atirar.",
+"Whoever took that photo at three in the morning at Tahoe was here tonight, with a rifle. He's gone from watching to shooting.",
+"Quien hizo esa foto a las tres de la mañana en Tahoe estuvo aquí esta noche, con un rifle. Ha pasado de mirar a disparar."
+],
+[
+"Hospital Mercy, onze da noite. O braço dela está enfaixado e o médico disse que não é nada grave, mas você não ouviu metade do que ele falou. Sua camisa ainda está suja de poeira e de sangue.",
+"Mercy Hospital, eleven at night. Her arm is bandaged and the doctor said it's nothing serious, but you didn't hear half of what he said. Your shirt is still covered in dust and blood.",
+"Hospital Mercy, las once de la noche. Tiene el brazo vendado y el médico dijo que no es grave, pero no oíste ni la mitad de lo que dijo. Todavía llevas la camisa sucia de polvo y de sangre."
 ],
 [
 "Para de me olhar assim. Foi de raspão.",
@@ -2221,9 +2266,9 @@ T = [
 "Admitir que tuviste miedo"
 ],
 [
-"Você podia ter morrido. Por causa de um traficante de quinta.",
-"You could have died. Over some two-bit dealer.",
-"Podrías haber muerto. Por un traficante de tres al cuarto."
+"Você podia ter morrido por causa de um traficante de quinta.",
+"You could have died over some two-bit dealer.",
+"Podrías haber muerto por un traficante de tres al cuarto."
 ],
 [
 "É o meu trabalho, Jane. Você não manda em mim.",
@@ -2231,24 +2276,24 @@ T = [
 "Es mi trabajo, Jane. Tú no me mandas."
 ],
 [
-"Você sai do quarto batendo a porta. No corredor, encosta a testa na parede fria e fica ali, respirando, até as mãos pararem.",
-"You storm out of the room. In the corridor, you lean your forehead against the cold wall and stay there, breathing, until your hands stop.",
-"Sales de la habitación dando un portazo. En el pasillo, apoyas la frente en la pared fría y te quedas ahí, respirando, hasta que las manos dejan de temblar."
+"Você sai batendo a porta. No corredor, encosta a testa na parede gelada e fica ali respirando até as mãos pararem de tremer.",
+"You storm out. In the corridor, you lean your forehead against the cold wall and stay there breathing until your hands stop shaking.",
+"Sales dando un portazo. En el pasillo, apoyas la frente en la pared fría y te quedas respirando hasta que te dejan de temblar las manos."
 ],
 [
-"Volta cinco minutos depois, com duas xícaras de chá e os olhos vermelhos. Ela pega a dela sem dizer nada. É o pedido de desculpas dos dois.",
-"You come back five minutes later, with two cups of tea and red eyes. She takes hers without a word. It's both of your apologies.",
-"Vuelves cinco minutos después, con dos tazas de té y los ojos rojos. Ella coge la suya sin decir nada. Es la disculpa de los dos."
+"Cinco minutos depois você volta com duas xícaras de chá e os olhos vermelhos. Ela pega a dela sem dizer nada, e isso vale como pedido de desculpas pros dois.",
+"Five minutes later you come back with two cups of tea and red eyes. She takes hers without a word, and that counts as an apology for both of you.",
+"Cinco minutos después vuelves con dos tazas de té y los ojos rojos. Ella coge la suya sin decir nada, y eso vale como disculpa para los dos."
 ],
 [
-"Você senta na cadeira do lado da cama e não diz nada por muito tempo. Ela também não. É estranhamente confortável. É estranhamente certo.",
-"You sit in the chair by the bed and don't say anything for a long time. Neither does she. It's strangely comfortable. Strangely right.",
-"Te sientas en la silla junto a la cama y no dices nada durante mucho rato. Ella tampoco. Es extrañamente cómodo. Extrañamente correcto."
+"Você senta na cadeira ao lado da cama e fica muito tempo sem dizer nada. Ela também não fala. O silêncio entre vocês nunca foi incômodo, e hoje ele parece um abrigo.",
+"You sit in the chair by the bed and say nothing for a long time. She doesn't talk either. The silence between you has never been awkward, and tonight it feels like shelter.",
+"Te sientas en la silla junto a la cama y pasas mucho rato sin decir nada. Ella tampoco habla. El silencio entre vosotros nunca ha sido incómodo, y esta noche parece un refugio."
 ],
 [
-"Em algum momento, sem ninguém decidir, os seus dedos encostam nos dela em cima do lençol. Ninguém tira.",
-"At some point, without anyone deciding, your fingers touch hers on top of the sheet. Nobody moves away.",
-"En algún momento, sin que nadie lo decida, tus dedos rozan los suyos sobre la sábana. Nadie los aparta."
+"Em algum momento seus dedos encostam nos dela em cima do lençol e ficam por ali.",
+"At some point your fingers touch hers on top of the sheet and stay there.",
+"En algún momento tus dedos rozan los suyos sobre la sábana y se quedan ahí."
 ],
 [
 "Eu tive medo, Teresa.",
@@ -2256,9 +2301,9 @@ T = [
 "Tuve miedo, Teresa."
 ],
 [
-"É a segunda vez que você diz o nome dela desse jeito. A primeira foi no escuro, na neve. Ela lembra. Você vê que ela lembra. A sua voz quebra no meio.",
-"It's the second time you've said her name like that. The first was in the dark, in the snow. She remembers. You can see she remembers. Your voice breaks halfway.",
-"Es la segunda vez que dices su nombre así. La primera fue a oscuras, en la nieve. Ella se acuerda. Ves que se acuerda. Se te quiebra la voz a la mitad."
+"É a segunda vez que você diz o nome dela desse jeito. A primeira foi no escuro, naquela noite de neve, e pela cara dela ela também lembra. Sua voz falha no meio da frase.",
+"It's the second time you've said her name like that. The first was in the dark, that snowy night, and from her face she remembers too. Your voice cracks halfway through.",
+"Es la segunda vez que dices su nombre así. La primera fue a oscuras, aquella noche de nieve, y por su cara ella también se acuerda. Se te quiebra la voz a mitad de frase."
 ],
 [
 "Eu já perdi gente demais. Eu não sobrevivo a perder você.",
@@ -2266,24 +2311,24 @@ T = [
 "Ya he perdido a demasiada gente. No sobreviviría a perderte a ti."
 ],
 [
-"Ei. Olha pra mim. Eu estou aqui. Eu não vou a lugar nenhum.",
-"Hey. Look at me. I'm here. I'm not going anywhere.",
-"Eh. Mírame. Estoy aquí. No me voy a ninguna parte."
+"Ei, olha pra mim. Eu estou aqui e não vou a lugar nenhum.",
+"Hey, look at me. I'm here and I'm not going anywhere.",
+"Eh, mírame. Estoy aquí y no me voy a ninguna parte."
 ],
 [
-"Ela puxa a sua mão com o braço bom e põe em cima do coração dela, como você fez com ela no motel sem perceber. Ele está batendo. Forte. Teimoso. Igual a ela.",
-"She pulls your hand with her good arm and places it over her heart, the way she did to you at the motel. It's beating. Strong. Stubborn. Just like her.",
-"Te coge la mano con el brazo sano y te la pone sobre su corazón, como hizo contigo en el motel. Late. Fuerte. Testarudo. Igual que ella."
+"Ela puxa a sua mão com o braço bom e coloca em cima do coração dela, como fez com você no motel. Ele bate forte e teimoso, do jeitinho dela.",
+"She pulls your hand with her good arm and places it over her heart, the way she did to you at the motel. It beats strong and stubborn, just like her.",
+"Te coge la mano con el brazo sano y te la pone sobre su corazón, como hizo contigo en el motel. Late fuerte y testarudo, igual que ella."
 ],
 [
-"Jane. Sobre a neve...",
-"Jane. About the snow...",
-"Jane. Sobre la nieve..."
+"Jane, sobre a neve...",
+"Jane, about the snow...",
+"Jane, sobre la nieve..."
 ],
 [
-"Ela para. Olha pro teto. Você conhece esse olhar: é o que ela faz antes de assinar uma coisa difícil.",
-"She stops. Looks at the ceiling. You know that look: it's what she does before signing something hard.",
-"Se detiene. Mira al techo. Conoces esa mirada: es la que pone antes de firmar algo difícil."
+"Ela para e olha pro teto. Você conhece esse olhar, é o mesmo que ela faz antes de assinar alguma coisa difícil.",
+"She stops and looks at the ceiling. You know that look; it's the one she gets before signing something difficult.",
+"Se detiene y mira al techo. Conoces esa mirada, es la misma que pone antes de firmar algo difícil."
 ],
 [
 "Dizer que não precisa falar disso",
@@ -2296,9 +2341,9 @@ T = [
 "Decir que recuerdas cada segundo"
 ],
 [
-"Não precisa. Foi uma noite estranha. Neve faz isso com as pessoas.",
-"No need. It was a strange night. Snow does that to people.",
-"No hace falta. Fue una noche rara. La nieve le hace eso a la gente."
+"Não precisa. Foi uma noite estranha, a neve deixa todo mundo meio fora de si.",
+"No need. It was a strange night; snow makes everyone a little crazy.",
+"No hace falta. Fue una noche rara, la nieve vuelve un poco loco a cualquiera."
 ],
 [
 "Claro. A neve.",
@@ -2306,24 +2351,24 @@ T = [
 "Claro. La nieve."
 ],
 [
-"Eu vi o rosto dela fechar como uma porta. Eu fui o idiota que bateu a porta.",
-"I watched her face close like a door. I was the idiot who slammed it.",
-"Vi su cara cerrarse como una puerta. Yo fui el idiota que la cerró de golpe."
+"O rosto dela se fechou na mesma hora, e a culpa foi toda minha.",
+"Her face shut down right away, and it was entirely my fault.",
+"Se le cerró la cara al momento, y la culpa fue toda mía."
 ],
 [
-"Eu lembro de cada segundo. Da camisa. Do chá horrível. Da sua mão aparecendo por cima da muralha.",
-"I remember every second. The shirt. The awful tea. Your hand appearing over the wall.",
-"Me acuerdo de cada segundo. De la camisa. Del té horrible. De tu mano asomando por encima de la muralla."
+"Eu lembro de cada segundo. Da camisa, do chá horrível, da sua mão aparecendo por cima da muralha.",
+"I remember every second. The shirt, the awful tea, your hand appearing over the wall.",
+"Me acuerdo de cada segundo. De la camisa, del té horrible, de tu mano asomando por encima de la muralla."
 ],
 [
-"Eu não sei o que isso faz da gente. Eu só não quero que você ache que eu esqueci.",
+"Eu não sei o que isso faz da gente. Só não quero que você ache que eu esqueci.",
 "I don't know what that makes us. I just don't want you thinking I forgot.",
 "No sé en qué nos convierte eso. Solo no quiero que pienses que lo he olvidado."
 ],
 [
-"Os olhos dela enchem. Ela ri e chora ao mesmo tempo, e enxuga o rosto com o ombro porque o braço bom está segurando o seu.",
-"Her eyes fill up. She laughs and cries at the same time, and wipes her face on her shoulder because her good arm is holding yours.",
-"Se le llenan los ojos. Ríe y llora a la vez, y se seca la cara con el hombro porque el brazo sano te está cogiendo a ti."
+"Os olhos dela se enchem d'água. Ela ri e chora ao mesmo tempo e enxuga o rosto no ombro, porque o braço bom está segurando o seu.",
+"Her eyes fill with tears. She laughs and cries at the same time and wipes her face on her shoulder, because her good arm is holding yours.",
+"Se le llenan los ojos de lágrimas. Ríe y llora a la vez y se seca la cara con el hombro, porque el brazo sano te está cogiendo a ti."
 ],
 [
 "Você é um idiota.",
@@ -2336,29 +2381,34 @@ T = [
 "Yo también me acuerdo."
 ],
 [
-"Ela pede a bolsa. Tira dois papéis dobrados. Um você conhece. O outro é novo.",
-"She asks for her bag. She takes out two folded papers. You know one of them. The other one is new.",
-"Te pide el bolso. Saca dos papeles doblados. Uno lo conoces. El otro es nuevo."
+"Ela pede a bolsa e tira dois papéis dobrados. O primeiro você já viu no motel. O segundo é novo.",
+"She asks for her bag and takes out two folded papers. You saw the first one at the motel. The second one is new.",
+"Te pide el bolso y saca dos papeles doblados. El primero ya lo viste en el motel. El segundo es nuevo."
 ],
 [
-"Esse apareceu no meu carro ontem. Trancado. Ninguém mexeu na fechadura.",
-"This one showed up in my car yesterday. Locked. Nobody touched the lock.",
-"Este apareció en mi coche ayer. Cerrado. Nadie tocó la cerradura."
+"Esse apareceu dentro do meu carro ontem, com as portas trancadas. Ninguém forçou a fechadura.",
+"This one turned up inside my car yesterday, with the doors locked. Nobody forced the lock.",
+"Este apareció dentro de mi coche ayer, con las puertas cerradas. Nadie forzó la cerradura."
 ],
 [
-"A mesma letra. \"Ele ainda não disse, Teresa?\"",
-"The same handwriting. \"He still hasn't said it, Teresa?\"",
-"La misma letra. \"¿Todavía no te lo ha dicho, Teresa?\""
+"A mesma letra de sempre: \"Ele ainda não disse, Teresa?\"",
+"The same handwriting as always: \"He still hasn't said it, Teresa?\"",
+"La misma letra de siempre: \"¿Todavía no te lo ha dicho, Teresa?\""
 ],
 [
-"Alguém está escrevendo a nossa história. E acabou de me mandar entrar em cena.",
-"Someone is writing our story. And they've just told me it's my cue.",
-"Alguien está escribiendo nuestra historia. Y acaba de decirme que me toca salir a escena."
+"Eu mandei os dois pra perícia escondido. Nenhuma digital. Mas o papel é de um bloco de hotel. Do resort do Tahoe.",
+"I sent both to the lab on the quiet. No prints. But the paper comes from a hotel notepad. The Tahoe resort.",
+"Mandé los dos al laboratorio a escondidas. Ninguna huella. Pero el papel es de un bloc de hotel. Del resort de Tahoe."
 ],
 [
-"O que você ia dizer, Jane? No carro. Naquela noite.",
-"What were you going to say, Jane? In the car. That night.",
-"¿Qué ibas a decir, Jane? En el coche. Aquella noche."
+"Quem escreveu isso estava no Tahoe com a gente, leu o plano da operação e tem a chave do carro dela. E agora quer que eu fale.",
+"Whoever wrote this was at Tahoe with us, read the operation plan and has a key to her car. And now they want me to talk.",
+"Quien escribió esto estuvo en Tahoe con nosotros, leyó el plan de la operación y tiene la llave de su coche. Y ahora quiere que yo hable."
+],
+[
+"O que você ia dizer, Jane? No carro, naquela noite.",
+"What were you going to say, Jane? In the car, that night.",
+"¿Qué ibas a decir, Jane? En el coche, aquella noche."
 ],
 [
 "Contar uma parte da verdade",
@@ -2371,9 +2421,9 @@ T = [
 "Prometer que descubrirás quién es"
 ],
 [
-"Que se um dia você fosse embora... do CBI, de Sacramento... eu ia sentir a sua falta de um jeito que eu não ia saber explicar.",
-"That if you ever left... the CBI, Sacramento... I'd miss you in a way I wouldn't know how to explain.",
-"Que si algún día te fueras... del CBI, de Sacramento... te echaría de menos de una forma que no sabría explicar."
+"Que se um dia você fosse embora, do CBI, de Sacramento, eu ia sentir a sua falta de um jeito que eu não ia saber explicar.",
+"That if you ever left, the CBI, Sacramento, I'd miss you in a way I wouldn't know how to explain.",
+"Que si algún día te fueras, del CBI, de Sacramento, te echaría de menos de una forma que no sabría explicar."
 ],
 [
 "Isso não é tudo.",
@@ -2381,18 +2431,18 @@ T = [
 "Eso no es todo."
 ],
 [
-"Não. Não é tudo.",
-"No. It's not all of it.",
-"No. No es todo."
+"Não é.",
+"It isn't.",
+"No."
 ],
 [
-"Ela não pede o resto. Só segura a sua mão mais forte, como quem guarda uma promessa pra depois.",
-"She doesn't ask for the rest. She just holds your hand tighter, like someone saving a promise for later.",
-"No te pide el resto. Solo te aprieta la mano más fuerte, como quien guarda una promesa para después."
+"Ela não pede o resto. Só aperta a sua mão com mais força, como quem guarda uma promessa pra depois.",
+"She doesn't ask for the rest. She just squeezes your hand harder, like someone saving a promise for later.",
+"No te pide el resto. Solo te aprieta la mano con más fuerza, como quien guarda una promesa para después."
 ],
 [
-"Eu vou descobrir quem é. E quando eu descobrir, ninguém nunca mais escreve o seu nome num papel.",
-"I'm going to find out who it is. And when I do, no one will ever write your name on a piece of paper again.",
+"Eu vou descobrir quem é. E quando descobrir, ninguém nunca mais escreve o seu nome num papel.",
+"I'm going to find out who it is. And when I do, nobody will ever write your name on a piece of paper again.",
 "Voy a descubrir quién es. Y cuando lo haga, nadie volverá a escribir tu nombre en un papel."
 ],
 [
@@ -2401,9 +2451,9 @@ T = [
 "Eso no responde a mi pregunta."
 ],
 [
-"Passa da meia-noite. A enfermeira avisa que o horário de visita acabou faz tempo.",
-"It's past midnight. The nurse says visiting hours ended a long time ago.",
-"Pasa de medianoche. La enfermera avisa de que el horario de visitas acabó hace rato."
+"Passa da meia-noite e a enfermeira avisa que o horário de visita acabou faz tempo.",
+"It's past midnight and the nurse says visiting hours ended a long time ago.",
+"Pasa de medianoche y la enfermera avisa de que el horario de visitas acabó hace rato."
 ],
 [
 "Ir embora",
@@ -2416,9 +2466,9 @@ T = [
 "Convencer a la enfermera de que te deje quedarte"
 ],
 [
-"Você vai. Na porta, para, volta e diz, baixinho:",
-"You go. At the door, you stop, turn back and say, quietly:",
-"Te vas. En la puerta, te detienes, te giras y dices, bajito:"
+"Você vai. Na porta, para, olha pra trás e diz baixinho:",
+"You go. At the door, you stop, look back and say quietly:",
+"Te vas. En la puerta, te detienes, miras atrás y dices bajito:"
 ],
 [
 "Boa noite, Lisbon.",
@@ -2426,39 +2476,39 @@ T = [
 "Buenas noches, Lisbon."
 ],
 [
-"Ele disse boa noite como quem diz outra coisa. Uma coisa bem maior.",
-"He said good night like someone saying something else. Something much bigger.",
-"Dijo buenas noches como quien dice otra cosa. Algo mucho más grande."
+"Aquele boa noite carregava muito mais do que duas palavras.",
+"That good night carried a lot more than two words.",
+"Aquel buenas noches llevaba mucho más que dos palabras."
 ],
 [
-"Você não vai pra casa. Fica no carro, no estacionamento do hospital, de frente pra janela dela. A noite inteira. De guarda.",
-"You don't go home. You stay in your car, in the hospital parking lot, facing her window. All night. Keeping watch.",
-"No te vas a casa. Te quedas en el coche, en el aparcamiento del hospital, frente a su ventana. Toda la noche. De guardia."
+"Você não vai pra casa. Fica no carro, no estacionamento do hospital, de olho na janela dela, com a arma reserva que Cho deixou no porta-luvas \"por via das dúvidas\".",
+"You don't go home. You stay in your car in the hospital parking lot, watching her window, with the backup gun Cho left in the glove box \"just in case\".",
+"No te vas a casa. Te quedas en el coche, en el aparcamiento del hospital, vigilando su ventana, con el arma de repuesto que Cho dejó en la guantera \"por si acaso\"."
 ],
 [
-"Ninguém sabe o que você disse pra enfermeira. Ela saiu sorrindo e trouxe um cobertor extra.",
-"Nobody knows what you said to the nurse. She left smiling and brought an extra blanket.",
-"Nadie sabe qué le dijiste a la enfermera. Se fue sonriendo y trajo una manta extra."
+"Ninguém sabe o que você disse pra enfermeira, mas ela saiu sorrindo e ainda voltou com um cobertor extra.",
+"Nobody knows what you said to the nurse, but she left smiling and even came back with an extra blanket.",
+"Nadie sabe qué le dijiste a la enfermera, pero se fue sonriendo y hasta volvió con una manta extra."
 ],
 [
-"Você dorme na poltrona, de terno, com a cabeça caída no ombro. Às três da manhã, ela acorda e fica olhando você dormir.",
-"You sleep in the armchair, in your suit, head tipped onto your shoulder. At three in the morning, she wakes up and watches you sleep.",
-"Duermes en el sillón, de traje, con la cabeza caída sobre el hombro. A las tres de la mañana, ella se despierta y se queda mirándote dormir."
+"Você dorme na poltrona, de terno, com a cabeça tombada no ombro. Lá pelas três da manhã ela acorda e fica olhando você dormir.",
+"You fall asleep in the armchair, in your suit, head tipped onto your shoulder. Around three in the morning she wakes up and watches you sleep.",
+"Te duermes en el sillón, de traje, con la cabeza caída sobre el hombro. Hacia las tres de la mañana ella se despierta y se queda mirándote dormir."
 ],
 [
-"Ele vai acordar com torcicolo. Eu não vou acordar ele. Eu vou ficar aqui olhando. Só um pouquinho.",
-"He's going to wake up with a stiff neck. I'm not going to wake him. I'm going to stay here and watch. Just for a little while.",
-"Se va a despertar con tortícolis. No lo voy a despertar. Me voy a quedar mirando. Solo un poquito."
+"Ele vai acordar com torcicolo e eu não vou acordar ele. Vou ficar aqui olhando só mais um pouquinho.",
+"He's going to wake up with a stiff neck and I'm not going to wake him. I'll just watch a little longer.",
+"Se va a despertar con tortícolis y no pienso despertarlo. Me quedo mirando un poquito más."
 ],
 [
-"Ele não dorme. Ele me disse isso na neve. E está dormindo aqui. Na poltrona mais desconfortável do mundo. Do meu lado.",
-"He doesn't sleep. He told me so in the snow. And he's sleeping here. In the most uncomfortable chair in the world. Next to me.",
-"Él no duerme. Me lo dijo en la nieve. Y está durmiendo aquí. En el sillón más incómodo del mundo. A mi lado."
+"Ele me disse na neve que quase não dorme, e olha ele aí, apagado do meu lado na poltrona mais desconfortável do hospital.",
+"He told me in the snow that he hardly sleeps, and look at him, out cold next to me in the most uncomfortable chair in the hospital.",
+"Me dijo en la nieve que casi no duerme, y míralo, dormido a mi lado en el sillón más incómodo del hospital."
 ],
 [
-"Ela estica o braço bom e arruma o cobertor no seu ombro. Os dedos dela ficam um segundo no seu cabelo. Depois dois.",
-"She stretches out her good arm and tucks the blanket around your shoulder. Her fingers linger in your hair for a second. Then two.",
-"Estira el brazo sano y te arregla la manta sobre el hombro. Sus dedos se quedan un segundo en tu pelo. Luego dos."
+"Ela estica o braço bom, ajeita o cobertor no seu ombro e deixa os dedos no seu cabelo por mais tempo do que precisava.",
+"She reaches out with her good arm, tucks the blanket around your shoulder and leaves her fingers in your hair longer than she needs to.",
+"Estira el brazo sano, te arregla la manta sobre el hombro y deja los dedos en tu pelo más tiempo del necesario."
 ],
 [
 "DE GUARDA",
@@ -2471,9 +2521,9 @@ T = [
 "Café para tres"
 ],
 [
-"Cho aparece de manhã com café. Encontra Jane dormindo, a mão ainda esticada até a cama, e Lisbon fingindo que lê um relatório de cabeça pra baixo. Cho não diz nada. Cho nunca diz nada. Mas sorri, o que é raríssimo. E, na saída, entrega a Jane uma coisa que achou no estacionamento: uma cápsula de rifle e uma foto dos dois, tirada pela janela do hospital, ontem à noite.",
-"Cho shows up in the morning with coffee. He finds Jane asleep, his hand still stretched toward the bed, and Lisbon pretending to read a report upside down. Cho says nothing. Cho never says anything. But he smiles, which is extremely rare. And on his way out, he hands Jane something he found in the parking lot: a rifle casing and a photo of the two of them, taken through the hospital window last night.",
-"Cho aparece por la mañana con café. Encuentra a Jane dormido, con la mano todavía estirada hacia la cama, y a Lisbon fingiendo leer un informe al revés. Cho no dice nada. Cho nunca dice nada. Pero sonríe, cosa rarísima. Y, al salir, le da a Jane algo que encontró en el aparcamiento: un casquillo de rifle y una foto de los dos, tomada por la ventana del hospital anoche."
+"De manhã, Cho aparece com café e encontra Jane dormindo com a mão esticada até a cama, enquanto Lisbon finge ler um relatório de cabeça pra baixo. Cho, que nunca comenta nada, só dá um sorriso de canto. Na saída, entrega a Jane um envelope que estava preso no para-brisa do carro dele: uma foto dos dois, tirada pela janela do hospital durante a noite. Atrás, a mesma letra dos bilhetes: \"Da próxima vez eu não erro.\"",
+"In the morning, Cho shows up with coffee and finds Jane asleep with his hand stretched toward the bed, while Lisbon pretends to read a report upside down. Cho, who never comments on anything, just gives a half smile. On his way out, he hands Jane an envelope that was stuck to his windshield: a photo of the two of them, taken through the hospital window during the night. On the back, the same handwriting as the notes: \"Next time I won't miss.\"",
+"Por la mañana, Cho aparece con café y encuentra a Jane dormido con la mano estirada hacia la cama, mientras Lisbon finge leer un informe al revés. Cho, que nunca comenta nada, solo esboza media sonrisa. Al salir, le da a Jane un sobre que estaba sujeto a su parabrisas: una foto de los dos, tomada por la ventana del hospital durante la noche. Detrás, la misma letra de las notas: \"La próxima vez no fallo.\""
 ],
 [
 "RECADO",
@@ -2486,9 +2536,9 @@ T = [
 "Una nota en la mesa"
 ],
 [
-"Lisbon tem alta no dia seguinte. Na mesa dela tem uma caixa de chá e um bilhete: \"Da próxima vez, espera o reforço. Por favor. J.\" Ela lê o \"por favor\" umas dez vezes. Embaixo da caixa tem outro papel, que não é dele. A mesma letra dos outros: \"Ele tem medo de te perder, Teresa. Eu também teria.\"",
-"Lisbon is discharged the next day. On her desk there's a box of tea and a note: \"Next time, wait for backup. Please. J.\" She reads the \"please\" about ten times. Under the box there's another piece of paper, and it isn't his. The same handwriting as the others: \"He's afraid of losing you, Teresa. I would be too.\"",
-"A Lisbon le dan el alta al día siguiente. En su mesa hay una caja de té y una nota: \"La próxima vez, espera a los refuerzos. Por favor. J.\" Lee el \"por favor\" unas diez veces. Debajo de la caja hay otro papel, y no es suyo. La misma letra que los otros: \"Tiene miedo de perderte, Teresa. Yo también lo tendría.\""
+"Lisbon tem alta no dia seguinte e encontra na mesa uma caixa de chá com um bilhete: \"Da próxima vez, espera o reforço. Por favor. J.\" Ela lê o \"por favor\" umas dez vezes. Só depois vê que embaixo da caixa tem outro papel, com a letra que ela já aprendeu a temer: \"Ele tem medo de te perder, Teresa. Ontem eu errei de propósito.\"",
+"Lisbon is discharged the next day and finds a box of tea on her desk with a note: \"Next time, wait for backup. Please. J.\" She reads the \"please\" about ten times. Only then does she notice another piece of paper under the box, in the handwriting she has learned to fear: \"He's afraid of losing you, Teresa. Yesterday I missed on purpose.\"",
+"A Lisbon le dan el alta al día siguiente y encuentra en su mesa una caja de té con una nota: \"La próxima vez, espera a los refuerzos. Por favor. J.\" Lee el \"por favor\" unas diez veces. Solo después ve que debajo de la caja hay otro papel, con la letra que ya ha aprendido a temer: \"Tiene miedo de perderte, Teresa. Ayer fallé a propósito.\""
 ],
 [
 "O irmão caçula",
