@@ -24,7 +24,7 @@ const LC = [
     ["Rigsby", "The suspect ran across the roof. Should I go after him?", ["Go!", [0, 5, 5, 0]], ["Wait for backup", [5, -5, 0, 0]]],
     ["Minelli", "I'm tired, Teresa. I think I'm going to retire.", ["Ask him to stay", [5, 0, 0, 0]], ["Wish him good fishing", [-5, 5, 0, 0]]],
     ["Jane", "I know who the killer is, but I need to make a scene at the gala dinner.", ["No scene", [10, 0, 0, -10]], ["Make the scene", [-10, 0, 10, 15]]],
-    ["Press", "They want a profile on you: the woman who handles the mentalist.", ["Decline", [0, 0, -5, 0]], ["Accept", [-5, 0, 15, -5]]],
+    ["Press", "They want a profile on you: the woman who handles the mentalist.", ["Decline", [0, 0, -5, 0]], ["Say yes", [-5, 0, 15, -5]]],
     ["Cho", "Can I read a book during the stakeout?", ["Full attention", [5, -5, 0, 0]], ["Go ahead and read", [0, 5, 0, 0]]],
     ["Jane", "The DA is the culprit. I'm almost sure.", ["You need proof", [5, 0, 0, -5]], ["Let's go after him", [-15, 5, 10, 10]]],
     ["Bertram", "Budget cuts. Either the consultant goes, or the overtime does.", ["Cut the consultant", [15, 0, 0, -25]], ["Cut the overtime", [0, -15, 0, 5]]],
