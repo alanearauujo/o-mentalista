@@ -144,7 +144,7 @@ const ARCO = [
         },
     },
     {
-        id: "jlirmaos", n: 6, arco: true, libera: "2026-12-23", titulo: "El hermano pequeño", ponto: "Lisbon",
+        id: "jlirmaos", n: 6, arco: true, libera: "2026-12-22", titulo: "El hermano pequeño", ponto: "Lisbon",
         resumo: "Tommy aparece en el CBI con su hija, días antes de Navidad. Lisbon está segura de que se ha metido en un lío.", teaser: "Un hermano, una sobrina curiosa y una respuesta que Jane da cuando cree que Lisbon no le oye.", pistas: {},
         nos: {
             inicio: { l: "escritorio", f: [["Narrador", "Tres días para Navidad. Se abre el ascensor y sale Tommy Lisbon, con chaqueta de cuero y la sonrisa de quien ha hecho alguna. Detrás viene Annie, catorce años, con los auriculares colgados del cuello."], ["Tommy", "Hola, T. Sorpresa."], ["Lisbon (pensando)", "Cuando Tommy aparece sin avisar, es que se ha metido en algún lío. Y está mirando directamente el cabestrillo de mi brazo."], ["Tommy", "¿Qué te ha pasado en el brazo, Teresa?"]], e: [{ t: "Dejar que Jane responda por ti", ir: "jane_responde", v: 1 }, { t: "Mentir y decir que te caíste por la escalera", ir: "mente" }] },

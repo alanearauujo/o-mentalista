@@ -144,7 +144,7 @@ const ARCO = [
         },
     },
     {
-        id: "jlirmaos", n: 6, arco: true, libera: "2026-12-23", titulo: "O irmão caçula", ponto: "Lisbon",
+        id: "jlirmaos", n: 6, arco: true, libera: "2026-12-22", titulo: "O irmão caçula", ponto: "Lisbon",
         resumo: "Tommy aparece no CBI com a filha, dias antes do Natal. Lisbon tem certeza de que ele está encrencado.", teaser: "Um irmão, uma sobrinha curiosa e uma resposta que Jane dá quando acha que Lisbon não está ouvindo.", pistas: {},
         nos: {
             inicio: { l: "escritorio", f: [["Narrador", "Três dias pro Natal. O elevador abre e sai Tommy Lisbon, de jaqueta de couro e com o sorriso de quem aprontou alguma. Atrás dele vem Annie, catorze anos, com o fone pendurado no pescoço."], ["Tommy", "Oi, T. Surpresa."], ["Lisbon (pensando)", "Quando Tommy aparece sem avisar, é porque se meteu em alguma encrenca. E ele está olhando direto pra tipoia no meu braço."], ["Tommy", "Que braço é esse, Teresa?"]], e: [{ t: "Deixar Jane responder por você", ir: "jane_responde", v: 1 }, { t: "Mentir que caiu da escada", ir: "mente" }] },

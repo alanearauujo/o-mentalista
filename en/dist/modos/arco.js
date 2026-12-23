@@ -144,7 +144,7 @@ const ARCO = [
         },
     },
     {
-        id: "jlirmaos", n: 6, arco: true, libera: "2026-12-23", titulo: "The little brother", ponto: "Lisbon",
+        id: "jlirmaos", n: 6, arco: true, libera: "2026-12-22", titulo: "The little brother", ponto: "Lisbon",
         resumo: "Tommy shows up at the CBI with his daughter, days before Christmas. Lisbon is sure he's in trouble.", teaser: "A brother, a curious niece and an answer Jane gives when he thinks Lisbon isn't listening.", pistas: {},
         nos: {
             inicio: { l: "escritorio", f: [["Narrator", "Three days before Christmas. The elevator opens and out steps Tommy Lisbon, in a leather jacket, wearing the grin of someone who's been up to something. Behind him comes Annie, fourteen, headphones around her neck."], ["Tommy", "Hey, T. Surprise."], ["Lisbon (thinking)", "When Tommy shows up unannounced, it means he's in some kind of trouble. And he's staring straight at the sling on my arm."], ["Tommy", "What happened to your arm, Teresa?"]], e: [{ t: "Let Jane answer for you", ir: "jane_responde", v: 1 }, { t: "Lie that you fell down the stairs", ir: "mente" }] },
