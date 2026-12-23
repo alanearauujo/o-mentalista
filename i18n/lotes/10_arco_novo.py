@@ -2061,9 +2061,9 @@ T = [
 "Hoy sí. Por favor."
 ],
 [
-"Segunda vez na semana que ela me pede por favor. Tem alguma coisa assustando Lisbon, e eu duvido que seja esse traficante.",
-"Second time this week she's said please to me. Something is scaring Lisbon, and I doubt it's this dealer.",
-"Segunda vez esta semana que me pide por favor. Algo está asustando a Lisbon, y dudo que sea este traficante."
+"Segunda vez na semana que ela me pede por favor. Tem alguma coisa assustando Lisbon que vai muito além desse traficante.",
+"Second time this week she's said please to me. Something is scaring Lisbon that goes way beyond this dealer.",
+"Segunda vez esta semana que me pide por favor. Algo está asustando a Lisbon que va mucho más allá de este traficante."
 ],
 [
 "Ficar no carro, como ela pediu",
@@ -2236,9 +2236,9 @@ T = [
 "Quien hizo esa foto a las tres de la mañana en Tahoe estuvo aquí esta noche, con un rifle. Ha pasado de mirar a disparar."
 ],
 [
-"Hospital Mercy, onze da noite. O braço dela está enfaixado e o médico disse que não é nada grave, mas você não ouviu metade do que ele falou. Sua camisa ainda está suja de poeira e de sangue.",
-"Mercy Hospital, eleven at night. Her arm is bandaged and the doctor said it's nothing serious, but you didn't hear half of what he said. Your shirt is still covered in dust and blood.",
-"Hospital Mercy, las once de la noche. Tiene el brazo vendado y el médico dijo que no es grave, pero no oíste ni la mitad de lo que dijo. Todavía llevas la camisa sucia de polvo y de sangre."
+"Hospital Mercy, onze da noite. O braço dela está enfaixado. O médico explicou tudo e você não guardou nem metade. Sua camisa ainda está suja de poeira e de sangue.",
+"Mercy Hospital, eleven at night. Her arm is bandaged. The doctor explained everything and you didn't take in half of it. Your shirt is still covered in dust and blood.",
+"Hospital Mercy, las once de la noche. Tiene el brazo vendado. El médico lo explicó todo y no te quedaste ni con la mitad. Todavía llevas la camisa sucia de polvo y de sangre."
 ],
 [
 "Para de me olhar assim. Foi de raspão.",
@@ -2286,9 +2286,9 @@ T = [
 "Cinco minutos después vuelves con dos tazas de té y los ojos rojos. Ella coge la suya sin decir nada, y eso vale como disculpa para los dos."
 ],
 [
-"Você senta na cadeira ao lado da cama e fica muito tempo sem dizer nada. Ela também não fala. O silêncio entre vocês nunca foi incômodo, e hoje ele parece um abrigo.",
-"You sit in the chair by the bed and say nothing for a long time. She doesn't talk either. The silence between you has never been awkward, and tonight it feels like shelter.",
-"Te sientas en la silla junto a la cama y pasas mucho rato sin decir nada. Ella tampoco habla. El silencio entre vosotros nunca ha sido incómodo, y esta noche parece un refugio."
+"Você senta na cadeira ao lado da cama e fica muito tempo sem dizer nada. Ela também não fala. Hoje esse silêncio parece um abrigo.",
+"You sit in the chair by the bed and say nothing for a long time. She doesn't talk either. Tonight that silence feels like shelter.",
+"Te sientas en la silla junto a la cama y pasas mucho rato sin decir nada. Ella tampoco habla. Esta noche ese silencio parece un refugio."
 ],
 [
 "Em algum momento seus dedos encostam nos dela em cima do lençol e ficam por ali.",
@@ -2396,9 +2396,9 @@ T = [
 "La misma letra de siempre: \"¿Todavía no te lo ha dicho, Teresa?\""
 ],
 [
-"Eu mandei os dois pra perícia escondido. Nenhuma digital. Mas o papel é de um bloco de hotel. Do resort do Tahoe.",
-"I sent both to the lab on the quiet. No prints. But the paper comes from a hotel notepad. The Tahoe resort.",
-"Mandé los dos al laboratorio a escondidas. Ninguna huella. Pero el papel es de un bloc de hotel. Del resort de Tahoe."
+"Eu mandei os dois pra perícia escondido. Nenhuma digital. O papel é de um bloco de hotel, do resort do Tahoe.",
+"I sent both to the lab on the quiet. No prints. The paper comes from a hotel notepad, from the Tahoe resort.",
+"Mandé los dos al laboratorio a escondidas. Ninguna huella. El papel es de un bloc de hotel, del resort de Tahoe."
 ],
 [
 "Quem escreveu isso estava no Tahoe com a gente, leu o plano da operação e tem a chave do carro dela. E agora quer que eu fale.",
@@ -2436,9 +2436,9 @@ T = [
 "No."
 ],
 [
-"Ela não pede o resto. Só aperta a sua mão com mais força, como quem guarda uma promessa pra depois.",
-"She doesn't ask for the rest. She just squeezes your hand harder, like someone saving a promise for later.",
-"No te pide el resto. Solo te aprieta la mano con más fuerza, como quien guarda una promesa para después."
+"Ela deixa o resto pra depois e aperta a sua mão com mais força, como quem guarda uma promessa.",
+"She leaves the rest for later and squeezes your hand harder, like someone keeping a promise safe.",
+"Deja el resto para después y te aprieta la mano con más fuerza, como quien guarda una promesa."
 ],
 [
 "Eu vou descobrir quem é. E quando descobrir, ninguém nunca mais escreve o seu nome num papel.",
@@ -2481,14 +2481,14 @@ T = [
 "Aquel buenas noches llevaba mucho más que dos palabras."
 ],
 [
-"Você não vai pra casa. Fica no carro, no estacionamento do hospital, de olho na janela dela, com a arma reserva que Cho deixou no porta-luvas \"por via das dúvidas\".",
-"You don't go home. You stay in your car in the hospital parking lot, watching her window, with the backup gun Cho left in the glove box \"just in case\".",
-"No te vas a casa. Te quedas en el coche, en el aparcamiento del hospital, vigilando su ventana, con el arma de repuesto que Cho dejó en la guantera \"por si acaso\"."
+"Você passa a noite no carro, no estacionamento do hospital, de olho na janela dela, com a arma reserva que Cho deixou no porta-luvas \"por via das dúvidas\".",
+"You spend the night in your car in the hospital parking lot, watching her window, with the backup gun Cho left in the glove box \"just in case\".",
+"Pasas la noche en el coche, en el aparcamiento del hospital, vigilando su ventana, con el arma de repuesto que Cho dejó en la guantera \"por si acaso\"."
 ],
 [
-"Ninguém sabe o que você disse pra enfermeira, mas ela saiu sorrindo e ainda voltou com um cobertor extra.",
-"Nobody knows what you said to the nurse, but she left smiling and even came back with an extra blanket.",
-"Nadie sabe qué le dijiste a la enfermera, pero se fue sonriendo y hasta volvió con una manta extra."
+"Você conversa um pouco com a enfermeira, ela sai rindo e ainda volta com um cobertor extra.",
+"You have a quick word with the nurse, she leaves laughing and even comes back with an extra blanket.",
+"Hablas un poco con la enfermera, se va riendo y hasta vuelve con una manta extra."
 ],
 [
 "Você dorme na poltrona, de terno, com a cabeça tombada no ombro. Lá pelas três da manhã ela acorda e fica olhando você dormir.",
@@ -2496,9 +2496,9 @@ T = [
 "Te duermes en el sillón, de traje, con la cabeza caída sobre el hombro. Hacia las tres de la mañana ella se despierta y se queda mirándote dormir."
 ],
 [
-"Ele vai acordar com torcicolo e eu não vou acordar ele. Vou ficar aqui olhando só mais um pouquinho.",
-"He's going to wake up with a stiff neck and I'm not going to wake him. I'll just watch a little longer.",
-"Se va a despertar con tortícolis y no pienso despertarlo. Me quedo mirando un poquito más."
+"Ele vai acordar com torcicolo. Vou deixar ele dormir e ficar olhando só mais um pouquinho.",
+"He's going to wake up with a stiff neck. I'll let him sleep and watch a little longer.",
+"Se va a despertar con tortícolis. Lo dejo dormir y me quedo mirando un poquito más."
 ],
 [
 "Ele me disse na neve que quase não dorme, e olha ele aí, apagado do meu lado na poltrona mais desconfortável do hospital.",
@@ -2521,9 +2521,9 @@ T = [
 "Café para tres"
 ],
 [
-"De manhã, Cho aparece com café e encontra Jane dormindo com a mão esticada até a cama, enquanto Lisbon finge ler um relatório de cabeça pra baixo. Cho, que nunca comenta nada, só dá um sorriso de canto. Na saída, entrega a Jane um envelope que estava preso no para-brisa do carro dele: uma foto dos dois, tirada pela janela do hospital durante a noite. Atrás, a mesma letra dos bilhetes: \"Da próxima vez eu não erro.\"",
-"In the morning, Cho shows up with coffee and finds Jane asleep with his hand stretched toward the bed, while Lisbon pretends to read a report upside down. Cho, who never comments on anything, just gives a half smile. On his way out, he hands Jane an envelope that was stuck to his windshield: a photo of the two of them, taken through the hospital window during the night. On the back, the same handwriting as the notes: \"Next time I won't miss.\"",
-"Por la mañana, Cho aparece con café y encuentra a Jane dormido con la mano estirada hacia la cama, mientras Lisbon finge leer un informe al revés. Cho, que nunca comenta nada, solo esboza media sonrisa. Al salir, le da a Jane un sobre que estaba sujeto a su parabrisas: una foto de los dos, tomada por la ventana del hospital durante la noche. Detrás, la misma letra de las notas: \"La próxima vez no fallo.\""
+"De manhã, Cho aparece com café e encontra Jane dormindo com a mão esticada até a cama, enquanto Lisbon finge ler um relatório de cabeça pra baixo. Cho dá um sorriso de canto e deixa o café na mesinha. Na saída, entrega a Jane um envelope que estava preso no para-brisa do carro dele: uma foto dos dois, tirada pela janela do hospital durante a noite. Atrás, a mesma letra dos bilhetes: \"Da próxima vez eu não erro.\"",
+"In the morning, Cho shows up with coffee and finds Jane asleep with his hand stretched toward the bed, while Lisbon pretends to read a report upside down. Cho gives a half smile and leaves the coffee on the bedside table. On his way out, he hands Jane an envelope that was stuck to his windshield: a photo of the two of them, taken through the hospital window during the night. On the back, the same handwriting as the notes: \"Next time I won't miss.\"",
+"Por la mañana, Cho aparece con café y encuentra a Jane dormido con la mano estirada hacia la cama, mientras Lisbon finge leer un informe al revés. Cho esboza media sonrisa y deja el café en la mesilla. Al salir, le da a Jane un sobre que estaba sujeto a su parabrisas: una foto de los dos, tomada por la ventana del hospital durante la noche. Detrás, la misma letra de las notas: \"La próxima vez no fallo.\""
 ],
 [
 "RECADO",
@@ -2566,9 +2566,9 @@ T = [
 "Hola, hermanita. Sorpresa."
 ],
 [
-"Tommy não faz surpresa, Tommy faz problema. E ele está olhando direto pra tipoia no meu braço.",
-"Tommy doesn't do surprises, Tommy does trouble. And he's staring straight at the sling on my arm.",
-"Tommy no da sorpresas, Tommy da problemas. Y está mirando directamente el cabestrillo de mi brazo."
+"Quando Tommy aparece sem avisar, é porque se meteu em alguma encrenca. E ele está olhando direto pra tipoia no meu braço.",
+"When Tommy shows up unannounced, it means he's in some kind of trouble. And he's staring straight at the sling on my arm.",
+"Cuando Tommy aparece sin avisar, es que se ha metido en algún lío. Y está mirando directamente el cabestrillo de mi brazo."
 ],
 [
 "Que braço é esse, Teresa?",
@@ -2586,14 +2586,14 @@ T = [
 "Mentir y decir que te caíste por la escalera"
 ],
 [
-"Ela escorregou correndo atrás de um suspeito. Ganhou dele, mas perdeu pro chão. Você deve ser o irmão.",
-"She slipped chasing a suspect. She beat him, but lost to the floor. You must be the brother.",
-"Resbaló persiguiendo a un sospechoso. A él le ganó, pero el suelo le ganó a ella. Tú debes de ser el hermano."
+"Ela pegou um suspeito e levou um tombo feio no caminho. Você deve ser o irmão.",
+"She caught a suspect and took a nasty fall along the way. You must be the brother.",
+"Atrapó a un sospechoso y se dio un buen golpe por el camino. Tú debes de ser el hermano."
 ],
 [
-"Ele mentiu por mim sem eu pedir, e mentiu melhor do que eu teria mentido. Eu deveria ficar brava. Não consigo.",
-"He lied for me without my asking, and better than I would have. I should be angry. I can't manage it.",
-"Ha mentido por mí sin que se lo pidiera, y mejor de lo que lo habría hecho yo. Debería enfadarme. No me sale."
+"Ele mentiu por mim sem eu pedir, e mentiu melhor do que eu teria mentido. Fico devendo essa.",
+"He lied for me without my asking, and better than I would have. I owe him one.",
+"Ha mentido por mí sin que se lo pidiera, y mejor de lo que lo habría hecho yo. Le debo una."
 ],
 [
 "Caí da escada. Bobeira.",
@@ -2696,9 +2696,9 @@ T = [
 "Es culpa mía, yo pregunté. Siempre pregunto."
 ],
 [
-"Mentira, ele quase não perguntou nada. Ficou só ouvindo, e isso é pior, porque ninguém nunca quis ouvir essa parte da minha vida.",
-"That's a lie, he barely asked anything. He just listened, and that's worse, because nobody has ever wanted to hear that part of my life.",
-"Mentira, casi no preguntó nada. Se quedó escuchando, y eso es peor, porque nadie ha querido nunca oír esa parte de mi vida."
+"Ele quase não perguntou nada, só deixou o Tommy falar. Ninguém nunca tinha ficado tanto tempo ouvindo essa parte da minha vida.",
+"He barely asked anything, he just let Tommy talk. Nobody had ever listened to that part of my life for so long.",
+"Casi no preguntó nada, solo dejó hablar a Tommy. Nadie había escuchado nunca tanto rato esa parte de mi vida."
 ],
 [
 "As panquecas eram ótimas, seu ingrato.",
@@ -2751,9 +2751,9 @@ T = [
 "Es la voz que usabas cuando él tenía diez años y rompía la ventana de los vecinos. Todavía funciona."
 ],
 [
-"Ele não veio por saudade. Quer dizer, veio por saudade também. Mas alguém mandou ele vir, e ele está com medo de você descobrir quem.",
-"He didn't come because he missed you. Well, he did miss you. But someone told him to come, and he's scared of you finding out who.",
-"No ha venido porque te echara de menos. Bueno, también. Pero alguien le dijo que viniera, y tiene miedo de que descubras quién."
+"Alguém mandou ele vir. E ele está morrendo de medo de você descobrir quem.",
+"Someone told him to come. And he's terrified of you finding out who.",
+"Alguien le dijo que viniera. Y le da pánico que descubras quién."
 ],
 [
 "Como é que ele faz isso?",
@@ -2881,9 +2881,9 @@ T = [
 "Detrás de la gramola, con tres batidos en la mano, se te olvida respirar. El chocolate te resbala por la muñeca y ni lo notas."
 ],
 [
-"De noite, na porta do hotel, a viatura do Cho já está estacionada. Tommy finge que não reparou. Annie reparou e acenou pros policiais.",
-"At night, outside the hotel, Cho's squad car is already parked. Tommy pretends not to notice. Annie noticed and waved at the officers.",
-"Por la noche, en la puerta del hotel, el coche patrulla de Cho ya está aparcado. Tommy finge no haberse dado cuenta. Annie sí se dio cuenta y saludó a los agentes."
+"De noite, na porta do hotel, a viatura do Cho já está estacionada. Annie acena pros policiais. Tommy olha pro chão.",
+"At night, outside the hotel, Cho's squad car is already parked. Annie waves at the officers. Tommy looks at the ground.",
+"Por la noche, en la puerta del hotel, el coche patrulla de Cho ya está aparcado. Annie saluda a los agentes. Tommy mira al suelo."
 ],
 [
 "Cuida dela, viu?",
@@ -2911,9 +2911,9 @@ T = [
 "Ya lo sé, hermanita. Ese siempre ha sido el problema."
 ],
 [
-"Você não responde e olha pra Jane. Ele te olha de volta e faz que sim com a cabeça, sério, sem nenhuma piada pronta.",
-"You don't answer and look at Jane. He looks back at you and nods, serious, without a single joke ready.",
-"No contestas y miras a Jane. Él te devuelve la mirada y asiente, serio, sin ningún chiste preparado."
+"Você olha pra Jane. Ele te olha de volta e faz que sim com a cabeça, bem sério.",
+"You look at Jane. He looks back at you and nods, very serious.",
+"Miras a Jane. Él te devuelve la mirada y asiente, muy serio."
 ],
 [
 "No estacionamento, só vocês dois. Está frio, e a tipoia não deixa você fechar o casaco direito. Jane fecha pra você, botão por botão.",
@@ -2956,9 +2956,9 @@ T = [
 "Estaré bien. Vete a casa, Jane."
 ],
 [
-"Ele vai. Mas às duas da manhã, quando você olha pela janela, o carro dele está parado na frente do seu prédio, com a luz do painel acesa.",
-"He goes. But at two in the morning, when you look out the window, his car is parked in front of your building, dashboard light on.",
-"Se va. Pero a las dos de la mañana, cuando miras por la ventana, su coche está aparcado delante de tu edificio, con la luz del salpicadero encendida."
+"Ele vai embora. Às duas da manhã, quando você olha pela janela, o carro dele está parado na frente do seu prédio, com a luz do painel acesa.",
+"He leaves. At two in the morning, when you look out the window, his car is parked in front of your building, dashboard light on.",
+"Se va. A las dos de la mañana, cuando miras por la ventana, su coche está aparcado delante de tu edificio, con la luz del salpicadero encendida."
 ],
 [
 "FAMÍLIA",
@@ -2971,9 +2971,9 @@ T = [
 "Tía Teresa y Patrick"
 ],
 [
-"Uma semana depois chega um cartão de Natal de Annie, endereçado a \"Tia Teresa e Patrick\". Você deixa em cima da mesa, bem à vista. Jane repara na ordem dos nomes e repara que você não riscou nenhum dos dois. Na mesma pilha de correspondência tem um envelope sem selo, de papel do Tahoe. Esse você não abre. Hoje não.",
-"A week later a Christmas card arrives from Annie, addressed to \"Aunt Teresa and Patrick\". You leave it on your desk, in plain sight. Jane notices the order of the names, and notices you didn't cross either of them out. In the same pile of mail there's an unstamped envelope, Tahoe paper. That one you don't open. Not today.",
-"Una semana después llega una felicitación de Navidad de Annie, dirigida a \"Tía Teresa y Patrick\". La dejas encima de la mesa, bien a la vista. Jane se fija en el orden de los nombres, y en que no has tachado ninguno de los dos. En el mismo montón de correo hay un sobre sin sello, de papel de Tahoe. Ese no lo abres. Hoy no."
+"Uma semana depois chega um cartão de Natal de Annie, endereçado a \"Tia Teresa e Patrick\". Você deixa em cima da mesa, bem à vista. Jane repara na ordem dos nomes e sorri. Na mesma pilha de correspondência tem um envelope sem selo, de papel do Tahoe. Você guarda esse na gaveta, fechado.",
+"A week later a Christmas card arrives from Annie, addressed to \"Aunt Teresa and Patrick\". You leave it on your desk, in plain sight. Jane notices the order of the names and smiles. In the same pile of mail there's an unstamped envelope, Tahoe paper. You put that one in the drawer, unopened.",
+"Una semana después llega una felicitación de Navidad de Annie, dirigida a \"Tía Teresa y Patrick\". La dejas encima de la mesa, bien a la vista. Jane se fija en el orden de los nombres y sonríe. En el mismo montón de correo hay un sobre sin sello, de papel de Tahoe. Ese lo guardas en el cajón, cerrado."
 ],
 [
 "VISITA",
@@ -2986,9 +2986,9 @@ T = [
 "Una llamada"
 ],
 [
-"Depois que eles vão embora, você liga pros seus outros dois irmãos pela primeira vez em um ano, só pra ouvir a voz deles e saber que estão bem. Jane fica do lado de fora da sala fingindo que não está ouvindo, pra você não ter que fingir que não está chorando.",
-"After they leave, you call your other two brothers for the first time in a year, just to hear their voices and know they're okay. Jane stays outside the office pretending he isn't listening, so you don't have to pretend you aren't crying.",
-"Cuando se van, llamas a tus otros dos hermanos por primera vez en un año, solo para oír su voz y saber que están bien. Jane se queda fuera del despacho fingiendo que no escucha, para que tú no tengas que fingir que no estás llorando."
+"Depois que eles vão embora, você liga pros seus outros dois irmãos pela primeira vez em um ano, só pra ouvir a voz deles e saber que estão bem. Jane espera do lado de fora da sala, de costas pra porta, até você terminar.",
+"After they leave, you call your other two brothers for the first time in a year, just to hear their voices and know they're okay. Jane waits outside the office, his back to the door, until you're done.",
+"Cuando se van, llamas a tus otros dos hermanos por primera vez en un año, solo para oír su voz y saber que están bien. Jane espera fuera del despacho, de espaldas a la puerta, hasta que terminas."
 ],
 [
 "Sob o visco",
