@@ -2851,9 +2851,9 @@ T = [
 "Llamar al resort de Tahoe y pedir la lista de huéspedes"
 ],
 [
-"Pedir pro Rigsby ver quem abriu a pasta da operação",
-"Ask Rigsby to check who opened the operation file",
-"Pedirle a Rigsby que mire quién abrió la carpeta de la operación"
+"Pedir pro Cho ver quem abriu a pasta da operação",
+"Ask Cho to check who opened the operation file",
+"Pedirle a Cho que mire quién abrió la carpeta de la operación"
 ],
 [
 "Você liga ali mesmo, da mesa. O gerente reclama de privacidade dos hóspedes e muda de ideia quando você fala a palavra \"homicídio\".",
@@ -2881,14 +2881,14 @@ T = [
 "Nadie se llama John Smith en un resort de ese precio. Pide las cintas del aparcamiento, Teresa. Vino en coche."
 ],
 [
-"Você pega o celular e fica um tempo com o polegar parado em cima do nome do Rigsby.",
-"You pick up your phone and your thumb hovers over Rigsby's name for a while.",
-"Coges el móvil y te quedas un rato con el pulgar quieto sobre el nombre de Rigsby."
+"Você pega o celular e fica um tempo com o polegar parado em cima do nome do Cho.",
+"You pick up your phone and your thumb hovers over Cho's name for a while.",
+"Coges el móvil y te quedas un rato con el pulgar quieto sobre el nombre de Cho."
 ],
 [
-"Eu mesma pedi pro Jane não contar nada pra ninguém de dentro. É o Rigsby. Se eu não puder confiar no Rigsby, não sobra ninguém.",
-"I'm the one who told Jane not to tell anyone on the inside. It's Rigsby. If I can't trust Rigsby, there's nobody left.",
-"Fui yo quien le pidió a Jane que no le contara nada a nadie de dentro. Es Rigsby. Si no puedo confiar en Rigsby, no queda nadie."
+"Eu mesma pedi pro Jane não contar nada pra ninguém de dentro. É o Cho. Se eu não puder confiar no Cho, não sobra ninguém.",
+"I'm the one who told Jane not to tell anyone on the inside. It's Cho. If I can't trust Cho, there's nobody left.",
+"Fui yo quien le pidió a Jane que no le contara nada a nadie de dentro. Es Cho. Si no puedo confiar en Cho, no queda nadie."
 ],
 [
 "Você manda a mensagem. A resposta chega antes do milk-shake.",
@@ -2896,9 +2896,9 @@ T = [
 "Envías el mensaje. La respuesta llega antes que los batidos."
 ],
 [
-"Chefe, a pasta foi aberta seis vezes no sistema. Cinco foram da equipe. A sexta foi às duas da manhã de sábado, com a senha do Minelli.",
-"Boss, the file was opened six times in the system. Five were the team. The sixth was at two in the morning on Saturday, with Minelli's password.",
-"Jefa, la carpeta se abrió seis veces en el sistema. Cinco fueron del equipo. La sexta fue a las dos de la mañana del sábado, con la contraseña de Minelli."
+"Pasta aberta seis vezes. Cinco pela equipe. A sexta às duas da manhã de sábado, com a senha do Minelli.",
+"File opened six times. Five by the team. The sixth at two in the morning on Saturday, with Minelli's password.",
+"Carpeta abierta seis veces. Cinco por el equipo. La sexta a las dos de la mañana del sábado, con la contraseña de Minelli."
 ],
 [
 "Minelli se aposentou faz um ano e mora na Flórida. Alguém de dentro do CBI está usando a senha dele de madrugada.",
