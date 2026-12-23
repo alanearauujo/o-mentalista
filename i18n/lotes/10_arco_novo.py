@@ -2561,9 +2561,9 @@ T = [
 "Tres días para Navidad. Se abre el ascensor y sale Tommy Lisbon, con chaqueta de cuero y la sonrisa de quien ha hecho alguna. Detrás viene Annie, catorce años, con los auriculares colgados del cuello."
 ],
 [
-"Oi, mana. Surpresa.",
-"Hey, sis. Surprise.",
-"Hola, hermanita. Sorpresa."
+"Oi, T. Surpresa.",
+"Hey, T. Surprise.",
+"Hola, T. Sorpresa."
 ],
 [
 "Quando Tommy aparece sem avisar, é porque se meteu em alguma encrenca. E ele está olhando direto pra tipoia no meu braço.",
@@ -2706,9 +2706,9 @@ T = [
 "Las tortitas estaban buenísimas, desagradecido."
 ],
 [
-"Eram cimento com melado, mana.",
-"They were cement with syrup, sis.",
-"Eran cemento con sirope, hermanita."
+"Eram cimento com melado, T.",
+"They were cement with syrup, T.",
+"Eran cemento con sirope, T."
 ],
 [
 "Você ri. Fazia tempo que não ria assim com ele. Jane olha pra você como quem encontra um cômodo novo numa casa que achava que já conhecia inteira.",
@@ -2831,9 +2831,134 @@ T = [
 "Annie mira a uno y a otro y sonríe un poco, y tú vas a fingir que no lo has visto el resto de la comida."
 ],
 [
-"Você vai até o balcão buscar milk-shake pra todo mundo. Da fila, ouve Annie perguntar, sem filtro nenhum:",
-"You go to the counter to get milkshakes for everyone. From the line, you hear Annie ask, with no filter at all:",
-"Vas a la barra a por batidos para todos. Desde la cola, oyes a Annie preguntar, sin ningún filtro:"
+"Enquanto Tommy paga o almoço, Jane levanta o envelope contra a luz da janela e cheira o papel.",
+"While Tommy pays for lunch, Jane holds the envelope up to the window light and smells the paper.",
+"Mientras Tommy paga la comida, Jane levanta el sobre a la luz de la ventana y huele el papel."
+],
+[
+"Carimbo de segunda-feira, da agência dos correios a duas quadras do CBI. E o papel cheira a cigarro mentolado.",
+"Monday's postmark, from the post office two blocks from the CBI. And the paper smells of menthol cigarettes.",
+"Matasellos del lunes, de la oficina de correos a dos manzanas del CBI. Y el papel huele a cigarrillo mentolado."
+],
+[
+"Mentolado. Jane me contou da bituca que achou atrás da caçamba na noite do tiro. Quem escreveu essa carta passou pela porta do meu trabalho pra postar.",
+"Menthol. Jane told me about the cigarette butt he found behind the dumpster the night of the shooting. Whoever wrote this letter walked right past my office to mail it.",
+"Mentolado. Jane me habló de la colilla que encontró detrás del contenedor la noche del disparo. Quien escribió esta carta pasó por delante de mi trabajo para echarla al correo."
+],
+[
+"Ligar pro resort do Tahoe e pedir a lista de hóspedes",
+"Call the Tahoe resort and ask for the guest list",
+"Llamar al resort de Tahoe y pedir la lista de huéspedes"
+],
+[
+"Pedir pro Rigsby ver quem abriu a pasta da operação",
+"Ask Rigsby to check who opened the operation file",
+"Pedirle a Rigsby que mire quién abrió la carpeta de la operación"
+],
+[
+"Você liga ali mesmo, da mesa. O gerente reclama de privacidade dos hóspedes e muda de ideia quando você fala a palavra \"homicídio\".",
+"You call right there from the table. The manager complains about guest privacy and changes his mind when you say the word \"homicide\".",
+"Llamas ahí mismo, desde la mesa. El gerente protesta por la privacidad de los huéspedes y cambia de idea cuando dices la palabra \"homicidio\"."
+],
+[
+"No fim de semana em que vocês ficaram aqui, um hóspede pagou tudo em dinheiro. Quarto 12, bem em frente ao de vocês. Fez o check-out às três e dez da manhã.",
+"The weekend you stayed here, one guest paid for everything in cash. Room 12, right across from yours. He checked out at ten past three in the morning.",
+"El fin de semana que estuvieron aquí, un huésped lo pagó todo en efectivo. Habitación 12, justo enfrente de la suya. Dejó la habitación a las tres y diez de la mañana."
+],
+[
+"Três e dez. Dez minutos depois da foto. Qual é o nome na ficha?",
+"Ten past three. Ten minutes after the photo. What name is on the registration?",
+"Las tres y diez. Diez minutos después de la foto. ¿Qué nombre figura en la ficha?"
+],
+[
+"John Smith.",
+"John Smith.",
+"John Smith."
+],
+[
+"Ninguém se chama John Smith num resort desse preço. Pede as fitas do estacionamento, Teresa. Ele chegou de carro.",
+"Nobody is called John Smith at a resort that expensive. Ask for the parking lot tapes, Teresa. He came by car.",
+"Nadie se llama John Smith en un resort de ese precio. Pide las cintas del aparcamiento, Teresa. Vino en coche."
+],
+[
+"Você manda uma mensagem pro Rigsby. A resposta chega antes do milk-shake.",
+"You text Rigsby. The answer arrives before the milkshakes do.",
+"Le mandas un mensaje a Rigsby. La respuesta llega antes que los batidos."
+],
+[
+"Chefe, a pasta foi aberta seis vezes no sistema. Cinco foram da equipe. A sexta foi às duas da manhã de sábado, com a senha do Minelli.",
+"Boss, the file was opened six times in the system. Five were the team. The sixth was at two in the morning on Saturday, with Minelli's password.",
+"Jefa, la carpeta se abrió seis veces en el sistema. Cinco fueron del equipo. La sexta fue a las dos de la mañana del sábado, con la contraseña de Minelli."
+],
+[
+"Minelli se aposentou faz um ano e mora na Flórida. Alguém de dentro do CBI está usando a senha dele de madrugada.",
+"Minelli retired a year ago and lives in Florida. Someone inside the CBI is using his password in the middle of the night.",
+"Minelli se jubiló hace un año y vive en Florida. Alguien de dentro del CBI está usando su contraseña de madrugada."
+],
+[
+"Quem tem acesso ao prédio às duas da manhã e sabia a senha de um chefe aposentado? A lista é curta, e eu não gosto de nenhum nome dela.",
+"Who has access to the building at two in the morning and knew a retired boss's password? The list is short, and I don't like any name on it.",
+"¿Quién tiene acceso al edificio a las dos de la mañana y conocía la contraseña de un jefe jubilado? La lista es corta, y no me gusta ningún nombre de ella."
+],
+[
+"Tia, aquele cara de boné no carro preto tirou foto da gente quando a gente entrou.",
+"Auntie, that guy in the cap in the black car took a picture of us when we came in.",
+"Tía, ese tipo con gorra del coche negro nos hizo una foto cuando entramos."
+],
+[
+"Você e Jane viram ao mesmo tempo. Pela janela, um carro escuro sai devagar do estacionamento, sem placa traseira.",
+"You and Jane turn at the same moment. Through the window, a dark car pulls slowly out of the parking lot, no rear plate.",
+"Jane y tú os giráis a la vez. Por la ventana, un coche oscuro sale despacio del aparcamiento, sin matrícula trasera."
+],
+[
+"Correr atrás do carro",
+"Run after the car",
+"Correr detrás del coche"
+],
+[
+"Ficar e proteger Annie e Tommy",
+"Stay and protect Annie and Tommy",
+"Quedarte y proteger a Annie y a Tommy"
+],
+[
+"Você sai correndo com a mão na arma e só lembra da tipoia quando o braço reclama. O carro dobra a esquina antes de você chegar no meio-fio. No chão, onde ele estava parado, tem uma bituca de cigarro mentolado ainda acesa.",
+"You run out with your hand on your gun and only remember the sling when your arm protests. The car turns the corner before you reach the curb. On the ground, where it was parked, there's a menthol cigarette butt still burning.",
+"Sales corriendo con la mano en el arma y solo te acuerdas del cabestrillo cuando el brazo protesta. El coche dobla la esquina antes de que llegues al bordillo. En el suelo, donde estaba aparcado, hay una colilla de cigarrillo mentolado todavía encendida."
+],
+[
+"Teresa, você está com um braço só.",
+"Teresa, you've only got one arm.",
+"Teresa, solo tienes un brazo."
+],
+[
+"E ele está com os dois olhos em cima da minha sobrinha.",
+"And he's got both eyes on my niece.",
+"Y él tiene los dos ojos puestos en mi sobrina."
+],
+[
+"Jane pega a bituca com um guardanapo e guarda no bolso do paletó, junto com a tampa de lente da noite do tiro.",
+"Jane picks up the butt with a napkin and tucks it in his jacket pocket, next to the lens cap from the night of the shooting.",
+"Jane recoge la colilla con una servilleta y la guarda en el bolsillo de la chaqueta, junto a la tapa del objetivo de la noche del disparo."
+],
+[
+"Você puxa Annie pra trás de você sem pensar, do mesmo jeito que fazia com os meninos quando o seu pai chegava bêbado em casa. Jane já está na porta, olhando o carro sumir e decorando cada detalhe.",
+"You pull Annie behind you without thinking, the same way you used to with the boys when your father came home drunk. Jane is already at the door, watching the car disappear and memorizing every detail.",
+"Pones a Annie detrás de ti sin pensar, igual que hacías con los chicos cuando tu padre llegaba borracho a casa. Jane ya está en la puerta, viendo desaparecer el coche y memorizando cada detalle."
+],
+[
+"Sedã escuro, sem placa traseira, um amassado no para-choque esquerdo. Ele dirige com a janela aberta nesse frio, porque não aguenta ficar sem fumar.",
+"Dark sedan, no rear plate, a dent in the left bumper. He drives with the window down in this cold because he can't go without smoking.",
+"Sedán oscuro, sin matrícula trasera, una abolladura en el parachoques izquierdo. Conduce con la ventanilla bajada con este frío porque no aguanta sin fumar."
+],
+[
+"Annie ainda está agarrada no seu braço bom. Você deixa.",
+"Annie is still clinging to your good arm. You let her.",
+"Annie sigue agarrada a tu brazo sano. La dejas."
+],
+[
+"Quando o susto passa, você vai até o balcão buscar milk-shake pra todo mundo, porque Annie ainda tem catorze anos e as mãos dela estão tremendo. Da fila, você ouve ela perguntar, sem filtro nenhum:",
+"When the scare passes, you go to the counter to get milkshakes for everyone, because Annie is still fourteen and her hands are shaking. From the line, you hear her ask, with no filter at all:",
+"Cuando pasa el susto, vas a la barra a por batidos para todos, porque Annie todavía tiene catorce años y le tiemblan las manos. Desde la cola, la oyes preguntar, sin ningún filtro:"
 ],
 [
 "Você e a tia Teresa estão juntos?",
@@ -2906,9 +3031,9 @@ T = [
 "Sé cuidarme sola, Tommy."
 ],
 [
-"Eu sei, mana. Esse sempre foi o problema.",
-"I know, sis. That's always been the problem.",
-"Ya lo sé, hermanita. Ese siempre ha sido el problema."
+"Eu sei, T. Esse sempre foi o problema.",
+"I know, T. That's always been the problem.",
+"Ya lo sé, T. Ese siempre ha sido el problema."
 ],
 [
 "Você olha pra Jane. Ele te olha de volta e faz que sim com a cabeça, bem sério.",
