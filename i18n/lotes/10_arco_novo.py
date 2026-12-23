@@ -2776,9 +2776,9 @@ T = [
 "\"Tu hermana te va a necesitar esta Navidad, Tommy. Ve mientras todavía hay tiempo.\""
 ],
 [
-"Ele sabe onde mora o meu irmão. Sabe o nome dele. Agora ele escreve pra minha família.",
-"He knows where my brother lives. He knows his name. Now he's writing to my family.",
-"Sabe dónde vive mi hermano. Sabe cómo se llama. Ahora le escribe a mi familia."
+"Esse desgraçado sabe onde o meu irmão mora e agora está mandando carta pra minha família.",
+"That bastard knows where my brother lives, and now he's sending letters to my family.",
+"Ese desgraciado sabe dónde vive mi hermano y ahora le manda cartas a mi familia."
 ],
 [
 "Por baixo da mesa, a perna de Jane encosta na sua e fica ali, firme.",
@@ -2811,9 +2811,9 @@ T = [
 "Precisamente por eso."
 ],
 [
-"Jane não discute. Só pega o celular e manda uma mensagem pro Cho pedindo uma viatura na porta do hotel deles.",
-"Jane doesn't argue. He just takes out his phone and texts Cho asking for a squad car outside their hotel.",
-"Jane no discute. Solo saca el móvil y le escribe a Cho pidiendo un coche patrulla en la puerta de su hotel."
+"Jane pega o celular e manda uma mensagem pro Cho pedindo uma viatura na porta do hotel deles.",
+"Jane takes out his phone and texts Cho asking for a squad car outside their hotel.",
+"Jane saca el móvil y le escribe a Cho pidiendo un coche patrulla en la puerta de su hotel."
 ],
 [
 "Você procura a mão dele por baixo da mesa. Ela já estava lá, aberta, esperando a sua, como no motel.",
