@@ -16,6 +16,12 @@ A dona do projeto fala português do Brasil: **responda sempre em português**, 
 4. **Não monetizar.** É jogo de fã; receber dinheiro traz risco de direitos autorais e exporia a criadora.
 5. **Português do arco:** usar `está/estava/estou/estão`, não `tá/tava/tô/tão` (exceções aprovadas:
    "Cuida dela, viu?" e "roncava tão alto"). Os side quests (extras) não seguem essa regra.
+6. **Texto sem cara de IA:** nada de contraposições em série ("não era X, era Y", "fazia X, mas pensava Y",
+   "Não pro anel. Pra você."), listas de três palavras soltas ("Pálida. Furiosa. Viva."), frases espelhadas
+   ("fingindo que não ouve, pra ela não fingir que não chora") nem repetição de efeito ("Ninguém sabe. Os dois
+   sabem."). Escreva direto, como gente. Em diálogo, "não é nada" e "mas é Natal" são naturais e podem ficar.
+7. **Artigos com nomes:** sem artigo na narração ("Jane disse", "de Lisbon"), mas contração com nome masculino
+   fica natural: "pro Cho", "do Rigsby", "viatura do Cho".
 
 ## Estrutura
 
