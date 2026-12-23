@@ -142,8 +142,10 @@ function arteHistoria(lugar: string) {
     const c = cv.getContext("2d")!, k = Math.max(cv.width / AW, cv.height / AH);
     c.setTransform(k, 0, 0, k, (cv.width - AW * k) / 2, (cv.height - AH * k) / 2 - (cv.height < AH * k ? (AH * k - cv.height) * .1 : 0));
     const tt = RM ? 30 : (now - arteT0) / 1000, dt = Math.min(.1, Math.max(0, (now - (arteUlt || now)) / 1000)); arteUlt = now;
-    (LUGARES[arteLugar] || LUGARES.escritorio)(c, tt);
+    const lugarDesenho = PINTURA() && arteLugar === "escritorio" ? "mesa" : arteLugar;
+    (LUGARES[lugarDesenho] || LUGARES.escritorio)(c, tt);
     desenharFx(c, tt, RM ? 1 : dt);
+    if (PINTURA()) acabamentoPintura(c, tt);
     if (!RM) arteRaf = requestAnimationFrame(desenhar);
   };
   arteRaf = requestAnimationFrame(desenhar);
@@ -262,3 +264,92 @@ function desenharFx(c: CanvasRenderingContext2D, t: number, dt: number) {
 }
 /* sem animação contínua (reduzir movimento), redesenha uma vez quando um efeito entra */
 function fxRedesenhar() { if (RM && arteLugar && !$("hist").hidden) arteHistoria(arteLugar); }
+
+/* ===== Estilo ilustrado (teste, só no modo prévia) =====
+   Pintura com luz suave, sombra de persiana, grão de papel e legendas curtas com tracinho.
+   Sem personagens: só cenários, objetos e mãos sem rosto. */
+const PINTURA = () => typeof PREVIA !== "undefined" && PREVIA;
+let pinturaGrao: CanvasPattern | null = null, pinturaMaosT = 0;
+function graoPintura(c: CanvasRenderingContext2D) {
+  if (pinturaGrao) return pinturaGrao;
+  const g = document.createElement("canvas"); g.width = g.height = 160; const gc = g.getContext("2d")!, d = gc.createImageData(160, 160);
+  for (let i = 0; i < d.data.length; i += 4) { const v = 110 + Math.random() * 145; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
+  gc.putImageData(d, 0, 0); pinturaGrao = c.createPattern(g, "repeat"); return pinturaGrao;
+}
+/* luz da persiana atravessando a cena, grão e cantos escuros */
+function acabamentoPintura(c: CanvasRenderingContext2D, t: number) {
+  c.save(); c.globalCompositeOperation = "soft-light"; c.globalAlpha = .22;
+  for (let i = 0; i < 9; i++) { c.fillStyle = i % 2 ? "rgba(255,240,210,.0)" : "rgba(255,236,200,.55)"; c.beginPath(); const x = -200 + i * 95; c.moveTo(x, 0); c.lineTo(x + 60, 0); c.lineTo(x + 560, AH); c.lineTo(x + 500, AH); c.fill(); }
+  c.restore();
+  const v = c.createRadialGradient(AW / 2, AH * .52, AH * .25, AW / 2, AH * .52, AW * .7); v.addColorStop(0, "rgba(10,8,14,0)"); v.addColorStop(1, "rgba(10,8,14,.72)"); ret(c, 0, 0, AW, AH, v);
+  c.save(); c.globalAlpha = .07; c.globalCompositeOperation = "overlay"; c.translate((t * 37) % 160, (t * 53) % 160); c.fillStyle = graoPintura(c)!; c.fillRect(-160, -160, AW + 320, AH + 320); c.restore();
+  if (pinturaMaosT && performance.now() - pinturaMaosT < 9000) maosPintadas(c, Math.min(1, (performance.now() - pinturaMaosT) / 1200));
+}
+/* duas mãos em silhueta, com contorno de luz quente, quase se tocando nas pontas dos dedos */
+function maosPintadas(c: CanvasRenderingContext2D, a: number) {
+  const pulso = .85 + .15 * Math.sin(performance.now() / 500);
+  c.save(); c.globalAlpha = a;
+  const fundo = c.createRadialGradient(800, 380, 10, 800, 380, 520); fundo.addColorStop(0, "rgba(20,14,18,.15)"); fundo.addColorStop(1, "rgba(8,6,10,.7)"); ret(c, 0, 0, AW, AH, fundo);
+  brilho(c, 800, 380, 260, "rgba(255,206,140,A)", .55 * pulso);
+  const mao = (dir: number, dy: number) => {
+    c.save(); c.translate(800 - dir * 22, 380 + dy); c.scale(dir, 1); c.rotate(-.24);
+    c.beginPath();
+    c.moveTo(-1500, 60); c.lineTo(-300, 30);                       /* antebraço de baixo */
+    c.quadraticCurveTo(-210, 30, -170, 52);                       /* base da mão */
+    c.quadraticCurveTo(-120, 70, -70, 46);                        /* dedinho dobrado */
+    c.quadraticCurveTo(-40, 34, -66, 26); c.lineTo(-110, 24);
+    c.quadraticCurveTo(-50, 22, -18, 8);                          /* indicador esticado */
+    c.quadraticCurveTo(0, 0, -16, -8); c.quadraticCurveTo(-60, -14, -120, -10);
+    c.quadraticCurveTo(-90, -30, -100, -44); c.quadraticCurveTo(-120, -50, -150, -30); /* polegar */
+    c.quadraticCurveTo(-200, -46, -300, -40); c.lineTo(-1500, -70); c.closePath();
+    c.fillStyle = "#1a1418"; c.fill();
+    c.shadowColor = "rgba(255,190,120,.9)"; c.shadowBlur = 18; c.lineWidth = 3; c.strokeStyle = "rgba(255,206,150,.85)"; c.stroke();
+    c.restore();
+  };
+  mao(1, 0); mao(-1, 6);
+  c.save(); c.globalCompositeOperation = "lighter"; circ(c, 800, 383, 5, `rgba(255,240,210,${.9 * pulso})`); brilho(c, 800, 383, 60, "rgba(255,230,190,A)", .6 * pulso); c.restore();
+  c.restore();
+}
+
+Object.assign(LUGARES, {
+  /* a mesa de Lisbon à noite, no estilo pintado (tudo acima da caixa de texto) */
+  mesa(c: CanvasRenderingContext2D, t: number) {
+    const p = c.createLinearGradient(0, 0, AW, 400); p.addColorStop(0, "#1d2230"); p.addColorStop(.55, "#262a38"); p.addColorStop(1, "#1a1c26"); ret(c, 0, 0, AW, AH, p);
+    /* janela com persiana à esquerda, luz fria da rua */
+    ret(c, 60, 40, 300, 360, "#0f1420"); for (let k = 0; k < 14; k++) ret(c, 60, 46 + k * 25, 300, 13, "rgba(150,170,205,.32)"); ret(c, 52, 32, 316, 10, "#2b2e3a"); ret(c, 52, 400, 316, 12, "#2b2e3a");
+    c.save(); c.globalCompositeOperation = "lighter"; for (let k = 0; k < 12; k++) { c.fillStyle = "rgba(120,140,190,.05)"; c.beginPath(); c.moveTo(360, 50 + k * 28); c.lineTo(360, 62 + k * 28); c.lineTo(1100, 200 + k * 40); c.lineTo(1100, 186 + k * 40); c.fill(); } c.restore();
+    /* mural de cortiça */
+    ret(c, 560, 40, 640, 300, "#3a3029"); ret(c, 572, 52, 616, 276, "#4a3d33");
+    for (let i = 0; i < 18; i++) { const x = 585 + hr(i) * 520, y = 62 + hr(i * 3) * 190, w = 70 + hr(i * 5) * 50, h = 80 + hr(i * 7) * 40; c.save(); c.translate(x + w / 2, y + h / 2); c.rotate((hr(i * 11) - .5) * .14); ret(c, -w / 2, -h / 2, w, h, `hsl(42,${14 + hr(i) * 14}%,${52 + hr(i * 2) * 12}%)`); for (let k = 0; k < 4; k++) ret(c, -w / 2 + 8, -h / 2 + 14 + k * 12, w * (.45 + hr(i + k) * .35), 2, "rgba(40,32,26,.35)"); if (hr(i * 13) < .28) ret(c, -w / 2 + 8, -h / 2 + 7, w - 16, h * .42, "#4b4d57"); circ(c, 0, -h / 2 + 5, 3, "#9a2b2b"); c.restore(); }
+    for (const [x, y] of [[1260, 60], [1260, 220], [1430, 120]] as number[][]) { ret(c, x, y, 130, 110, "#3a2b20"); ret(c, x + 10, y + 10, 110, 90, "#8f897c"); }
+    /* mesa */
+    const m = c.createLinearGradient(0, 420, 0, 900); m.addColorStop(0, "#3b2e25"); m.addColorStop(1, "#1d1611"); ret(c, 0, 420, AW, 480, m); ret(c, 0, 416, AW, 8, "#4a3a2e");
+    for (let i = 0; i < 4; i++) { c.save(); c.translate(980 + i * 26, 500 - i * 3); c.rotate(-.06 + i * .035); ret(c, -190, -50, 380, 100, `rgba(${200 - i * 8},${192 - i * 8},${176 - i * 8},.95)`); c.restore(); }
+    /* abajur com luz quente */
+    linha(c, [470, 520, 488, 360], "#232326", 9); linha(c, [488, 360, 600, 330], "#232326", 7); ret(c, 420, 514, 120, 14, "#1c1c1f");
+    c.fillStyle = "#77786f"; c.beginPath(); c.moveTo(560, 300); c.quadraticCurveTo(620, 276, 690, 316); c.lineTo(650, 372); c.lineTo(568, 356); c.closePath(); c.fill();
+    const f = .92 + .08 * Math.sin(t * 2.2); brilho(c, 640, 440, 430, "rgba(255,206,140,A)", .55 * f);
+    c.save(); c.globalCompositeOperation = "lighter"; const cone = c.createLinearGradient(610, 360, 700, 560); cone.addColorStop(0, "rgba(255,214,150,.32)"); cone.addColorStop(1, "rgba(255,214,150,0)"); c.fillStyle = cone; c.beginPath(); c.moveTo(570, 360); c.lineTo(650, 370); c.lineTo(880, 600); c.lineTo(420, 600); c.fill(); c.restore();
+    /* caneca, cubo de vidro e uma pedrinha */
+    ret(c, 720, 430, 70, 86, "#cfcac0"); c.strokeStyle = "#cfcac0"; c.lineWidth = 10; c.beginPath(); c.arc(796, 470, 20, -1.3, 1.3); c.stroke(); circ(c, 755, 470, 13, "rgba(140,30,30,.55)"); fumaca(c, 745, 410, t);
+    c.save(); c.globalAlpha = .6; ret(c, 1240, 450, 90, 80, "rgba(210,228,240,.3)"); ret(c, 1254, 462, 62, 56, "rgba(255,255,255,.18)"); c.restore();
+    circ(c, 1180, 512, 20, "#5d4e40"); circ(c, 1188, 506, 8, "#7d6b5a");
+  },
+});
+
+/* legenda curta flutuando na cena, com um tracinho, como nos vídeos de fã */
+let legLado = 0;
+function legendaPintada(texto: string) {
+  const cena = document.getElementById("hsCena"); if (!cena) return;
+  cena.querySelectorAll(".hleg").forEach(e => e.remove());
+  const d = document.createElement("div"); legLado = 1 - legLado;
+  d.className = "hleg " + (legLado ? "esq" : "dir"); d.textContent = texto.replace(/^["“]|["”]$/g, "");
+  d.style.left = (legLado ? 14 + Math.random() * 10 : 46 + Math.random() * 8) + "%"; d.style.top = (16 + Math.random() * 14) + "%";
+  cena.appendChild(d); setTimeout(() => d.remove(), 3600);
+}
+function pinturaFala(quem: string, texto: string, fx: string[]) {
+  if (!PINTURA()) return;
+  if (fx.includes("toque")) pinturaMaosT = performance.now();
+  const palavras = texto.trim().split(/\s+/).length;
+  if (!/^Narrador/.test(quem) && !/pensando/.test(quem) && palavras <= 6) legendaPintada(texto);
+}

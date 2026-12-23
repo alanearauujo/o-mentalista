@@ -90,7 +90,7 @@ function abrirCapitulo(id: string) {
 }
 function irPara(id: string) {
   if (!HS) return; HS.no = id; const no = HS.cap.nos[id];
-  $("hsCena").className = "hcena l-" + no.l; arteHistoria(no.l); if (typeof trilhaLugar === "function") trilhaLugar(no.l); $("hsEsc").innerHTML = ""; $("hsFim").hidden = true; $("hsCaixa").hidden = false;
+  $("hsCena").className = "hcena l-" + no.l + (PINTURA() ? " pintura" : ""); arteHistoria(no.l); if (typeof trilhaLugar === "function") trilhaLugar(no.l); $("hsEsc").innerHTML = ""; $("hsFim").hidden = true; $("hsCaixa").hidden = false;
   const av = $("hsAv"); av.hidden = !HS.cap.avatar;
   if (HS.cap.avatar) { const nova = (HS as any).avLugar !== no.l; (HS as any).avLugar = no.l; av.innerHTML = avatarCorpo(avatarCodigo(), no.ex); if (nova) { av.classList.remove("entra"); void av.offsetWidth; av.classList.add("entra"); } }
   if (no.fim) return fimCapitulo(no);
@@ -108,7 +108,7 @@ function proxFala() {
   if (!fala) return depoisDasFalas(no);
   const [quem, texto] = fala, base = quem.split(" (")[0];
   /* a trilha e a cena reagem ao que está sendo dito (tiro, bilhete, toque, pensamento...) */
-  if (typeof trilhaFala === "function") cenaFx(trilhaFala(quem, texto));
+  if (typeof trilhaFala === "function") { const fx = trilhaFala(quem, texto); cenaFx(fx); pinturaFala(quem, texto, fx); }
   $("hsNome").textContent = quem; $("hsEmb").innerHTML = base === "Você" ? avatarSVG(avatarCodigo()) : ico(FALANTE[base] || "people");
   if (HS.cap.avatar) $("hsAv").classList.toggle("falando", base === "Você");
   $("hsCaixa").dataset.quem = base === "Narrador" ? "narr" : "fala";
