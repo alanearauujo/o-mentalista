@@ -96,7 +96,7 @@ function irPara(id) {
         return;
     HS.no = id;
     const no = HS.cap.nos[id];
-    $("hsCena").className = "hcena l-" + no.l + (PINTURA() ? " pintura" : "");
+    $("hsCena").className = "hcena l-" + no.l + (CINEMA() ? " cinema" : "");
     arteHistoria(no.l);
     if (typeof trilhaLugar === "function")
         trilhaLugar(no.l);
@@ -153,7 +153,7 @@ function proxFala() {
     if (typeof trilhaFala === "function") {
         const fx = trilhaFala(quem, texto);
         cenaFx(fx);
-        pinturaFala(quem, texto, fx);
+        cinemaFala(quem, texto, fx);
     }
     $("hsNome").textContent = quem;
     $("hsEmb").innerHTML = base === "You" ? avatarSVG(avatarCodigo()) : ico(FALANTE[base] || "people");

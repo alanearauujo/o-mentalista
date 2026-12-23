@@ -423,11 +423,14 @@ function arteHistoria(lugar) {
         c.setTransform(k, 0, 0, k, (cv.width - AW * k) / 2, (cv.height - AH * k) / 2 - (cv.height < AH * k ? (AH * k - cv.height) * .1 : 0));
         const tt = RM ? 30 : (now - arteT0) / 1000, dt = Math.min(.1, Math.max(0, (now - (arteUlt || now)) / 1000));
         arteUlt = now;
-        const lugarDesenho = PINTURA() && arteLugar === "escritorio" ? "mesa" : arteLugar;
-        (LUGARES[lugarDesenho] || LUGARES.escritorio)(c, tt);
+        if (CINEMA()) {
+            c.save();
+            camera(c, tt);
+        }
+        (LUGARES[arteLugar] || LUGARES.escritorio)(c, tt);
+        if (CINEMA())
+            c.restore();
         desenharFx(c, tt, RM ? 1 : dt);
-        if (PINTURA())
-            acabamentoPintura(c, tt);
         if (!RM)
             arteRaf = requestAnimationFrame(desenhar);
     };
@@ -717,230 +720,133 @@ function desenharFx(c, t, dt) {
 /* sem animação contínua (reduzir movimento), redesenha uma vez quando um efeito entra */
 function fxRedesenhar() { if (RM && arteLugar && !$("hist").hidden)
     arteHistoria(arteLugar); }
-/* ===== Estilo ilustrado (teste, só no modo prévia) =====
-   Pintura com luz suave, sombra de persiana, grão de papel e legendas curtas com tracinho.
-   Sem personagens: só cenários, objetos e mãos sem rosto. */
-const PINTURA = () => typeof PREVIA !== "undefined" && PREVIA;
-let pinturaGrao = null, pinturaMaosT = 0;
-function graoPintura(c) {
-    if (pinturaGrao)
-        return pinturaGrao;
-    const g = document.createElement("canvas");
-    g.width = g.height = 160;
-    const gc = g.getContext("2d"), d = gc.createImageData(160, 160);
-    for (let i = 0; i < d.data.length; i += 4) {
-        const v = 110 + Math.random() * 145;
-        d.data[i] = d.data[i + 1] = d.data[i + 2] = v;
-        d.data[i + 3] = 255;
-    }
-    gc.putImageData(d, 0, 0);
-    pinturaGrao = c.createPattern(g, "repeat");
-    return pinturaGrao;
-}
-/* luz da persiana atravessando a cena, grão e cantos escuros */
-function acabamentoPintura(c, t) {
-    c.save();
-    c.globalCompositeOperation = "soft-light";
-    c.globalAlpha = .22;
-    for (let i = 0; i < 9; i++) {
-        c.fillStyle = i % 2 ? "rgba(255,240,210,.0)" : "rgba(255,236,200,.55)";
-        c.beginPath();
-        const x = -200 + i * 95;
-        c.moveTo(x, 0);
-        c.lineTo(x + 60, 0);
-        c.lineTo(x + 560, AH);
-        c.lineTo(x + 500, AH);
-        c.fill();
-    }
-    c.restore();
-    const v = c.createRadialGradient(AW / 2, AH * .52, AH * .25, AW / 2, AH * .52, AW * .7);
-    v.addColorStop(0, "rgba(10,8,14,0)");
-    v.addColorStop(1, "rgba(10,8,14,.72)");
-    ret(c, 0, 0, AW, AH, v);
-    c.save();
-    c.globalAlpha = .07;
-    c.globalCompositeOperation = "overlay";
-    c.translate((t * 37) % 160, (t * 53) % 160);
-    c.fillStyle = graoPintura(c);
-    c.fillRect(-160, -160, AW + 320, AH + 320);
-    c.restore();
-    if (pinturaMaosT && performance.now() - pinturaMaosT < 9000)
-        maosPintadas(c, Math.min(1, (performance.now() - pinturaMaosT) / 1200));
-}
-/* duas mãos em silhueta, com contorno de luz quente, quase se tocando nas pontas dos dedos */
-function maosPintadas(c, a) {
-    const pulso = .85 + .15 * Math.sin(performance.now() / 500);
-    c.save();
-    c.globalAlpha = a;
-    const fundo = c.createRadialGradient(800, 380, 10, 800, 380, 520);
-    fundo.addColorStop(0, "rgba(20,14,18,.15)");
-    fundo.addColorStop(1, "rgba(8,6,10,.7)");
-    ret(c, 0, 0, AW, AH, fundo);
-    brilho(c, 800, 380, 260, "rgba(255,206,140,A)", .55 * pulso);
-    const mao = (dir, dy) => {
-        c.save();
-        c.translate(800 - dir * 22, 380 + dy);
-        c.scale(dir, 1);
-        c.rotate(-.24);
-        c.beginPath();
-        c.moveTo(-1500, 60);
-        c.lineTo(-300, 30); /* antebraço de baixo */
-        c.quadraticCurveTo(-210, 30, -170, 52); /* base da mão */
-        c.quadraticCurveTo(-120, 70, -70, 46); /* dedinho dobrado */
-        c.quadraticCurveTo(-40, 34, -66, 26);
-        c.lineTo(-110, 24);
-        c.quadraticCurveTo(-50, 22, -18, 8); /* indicador esticado */
-        c.quadraticCurveTo(0, 0, -16, -8);
-        c.quadraticCurveTo(-60, -14, -120, -10);
-        c.quadraticCurveTo(-90, -30, -100, -44);
-        c.quadraticCurveTo(-120, -50, -150, -30); /* polegar */
-        c.quadraticCurveTo(-200, -46, -300, -40);
-        c.lineTo(-1500, -70);
-        c.closePath();
-        c.fillStyle = "#1a1418";
-        c.fill();
-        c.shadowColor = "rgba(255,190,120,.9)";
-        c.shadowBlur = 18;
-        c.lineWidth = 3;
-        c.strokeStyle = "rgba(255,206,150,.85)";
-        c.stroke();
-        c.restore();
-    };
-    mao(1, 0);
-    mao(-1, 6);
-    c.save();
-    c.globalCompositeOperation = "lighter";
-    circ(c, 800, 383, 5, `rgba(255,240,210,${.9 * pulso})`);
-    brilho(c, 800, 383, 60, "rgba(255,230,190,A)", .6 * pulso);
-    c.restore();
-    c.restore();
-}
-Object.assign(LUGARES, {
-    /* a mesa de Lisbon à noite, no estilo pintado (tudo acima da caixa de texto) */
-    mesa(c, t) {
-        const p = c.createLinearGradient(0, 0, AW, 400);
-        p.addColorStop(0, "#1d2230");
-        p.addColorStop(.55, "#262a38");
-        p.addColorStop(1, "#1a1c26");
-        ret(c, 0, 0, AW, AH, p);
-        /* janela com persiana à esquerda, luz fria da rua */
-        ret(c, 60, 40, 300, 360, "#0f1420");
-        for (let k = 0; k < 14; k++)
-            ret(c, 60, 46 + k * 25, 300, 13, "rgba(150,170,205,.32)");
-        ret(c, 52, 32, 316, 10, "#2b2e3a");
-        ret(c, 52, 400, 316, 12, "#2b2e3a");
-        c.save();
-        c.globalCompositeOperation = "lighter";
-        for (let k = 0; k < 12; k++) {
-            c.fillStyle = "rgba(120,140,190,.05)";
-            c.beginPath();
-            c.moveTo(360, 50 + k * 28);
-            c.lineTo(360, 62 + k * 28);
-            c.lineTo(1100, 200 + k * 40);
-            c.lineTo(1100, 186 + k * 40);
-            c.fill();
-        }
-        c.restore();
-        /* mural de cortiça */
-        ret(c, 560, 40, 640, 300, "#3a3029");
-        ret(c, 572, 52, 616, 276, "#4a3d33");
-        for (let i = 0; i < 18; i++) {
-            const x = 585 + hr(i) * 520, y = 62 + hr(i * 3) * 190, w = 70 + hr(i * 5) * 50, h = 80 + hr(i * 7) * 40;
-            c.save();
-            c.translate(x + w / 2, y + h / 2);
-            c.rotate((hr(i * 11) - .5) * .14);
-            ret(c, -w / 2, -h / 2, w, h, `hsl(42,${14 + hr(i) * 14}%,${52 + hr(i * 2) * 12}%)`);
-            for (let k = 0; k < 4; k++)
-                ret(c, -w / 2 + 8, -h / 2 + 14 + k * 12, w * (.45 + hr(i + k) * .35), 2, "rgba(40,32,26,.35)");
-            if (hr(i * 13) < .28)
-                ret(c, -w / 2 + 8, -h / 2 + 7, w - 16, h * .42, "#4b4d57");
-            circ(c, 0, -h / 2 + 5, 3, "#9a2b2b");
-            c.restore();
-        }
-        for (const [x, y] of [[1260, 60], [1260, 220], [1430, 120]]) {
-            ret(c, x, y, 130, 110, "#3a2b20");
-            ret(c, x + 10, y + 10, 110, 90, "#8f897c");
-        }
-        /* mesa */
-        const m = c.createLinearGradient(0, 420, 0, 900);
-        m.addColorStop(0, "#3b2e25");
-        m.addColorStop(1, "#1d1611");
-        ret(c, 0, 420, AW, 480, m);
-        ret(c, 0, 416, AW, 8, "#4a3a2e");
-        for (let i = 0; i < 4; i++) {
-            c.save();
-            c.translate(980 + i * 26, 500 - i * 3);
-            c.rotate(-.06 + i * .035);
-            ret(c, -190, -50, 380, 100, `rgba(${200 - i * 8},${192 - i * 8},${176 - i * 8},.95)`);
-            c.restore();
-        }
-        /* abajur com luz quente */
-        linha(c, [470, 520, 488, 360], "#232326", 9);
-        linha(c, [488, 360, 600, 330], "#232326", 7);
-        ret(c, 420, 514, 120, 14, "#1c1c1f");
-        c.fillStyle = "#77786f";
-        c.beginPath();
-        c.moveTo(560, 300);
-        c.quadraticCurveTo(620, 276, 690, 316);
-        c.lineTo(650, 372);
-        c.lineTo(568, 356);
-        c.closePath();
-        c.fill();
-        const f = .92 + .08 * Math.sin(t * 2.2);
-        brilho(c, 640, 440, 430, "rgba(255,206,140,A)", .55 * f);
-        c.save();
-        c.globalCompositeOperation = "lighter";
-        const cone = c.createLinearGradient(610, 360, 700, 560);
-        cone.addColorStop(0, "rgba(255,214,150,.32)");
-        cone.addColorStop(1, "rgba(255,214,150,0)");
-        c.fillStyle = cone;
-        c.beginPath();
-        c.moveTo(570, 360);
-        c.lineTo(650, 370);
-        c.lineTo(880, 600);
-        c.lineTo(420, 600);
-        c.fill();
-        c.restore();
-        /* caneca, cubo de vidro e uma pedrinha */
-        ret(c, 720, 430, 70, 86, "#cfcac0");
-        c.strokeStyle = "#cfcac0";
-        c.lineWidth = 10;
-        c.beginPath();
-        c.arc(796, 470, 20, -1.3, 1.3);
-        c.stroke();
-        circ(c, 755, 470, 13, "rgba(140,30,30,.55)");
-        fumaca(c, 745, 410, t);
-        c.save();
-        c.globalAlpha = .6;
-        ret(c, 1240, 450, 90, 80, "rgba(210,228,240,.3)");
-        ret(c, 1254, 462, 62, 56, "rgba(255,255,255,.18)");
-        c.restore();
-        circ(c, 1180, 512, 20, "#5d4e40");
-        circ(c, 1188, 506, 8, "#7d6b5a");
-    },
-});
-/* legenda curta flutuando na cena, com um tracinho, como nos vídeos de fã */
-let legLado = 0;
-function legendaPintada(texto) {
-    const cena = document.getElementById("hsCena");
-    if (!cena)
+/* ===== Modo cinema (teste, só no modo prévia) =====
+   Câmera que passeia devagar e dá zoom nos momentos fortes, faixas pretas de filme na tensão,
+   close-ups de objetos (xícaras, aliança, bilhete escrito à mão, celular). Nenhum personagem é desenhado. */
+const CINEMA = () => typeof PREVIA !== "undefined" && PREVIA;
+const CAM = { zoomT: 0 };
+function camera(c, t) {
+    if (RM)
         return;
-    cena.querySelectorAll(".hleg").forEach(e => e.remove());
-    const d = document.createElement("div");
-    legLado = 1 - legLado;
-    d.className = "hleg " + (legLado ? "esq" : "dir");
-    d.textContent = texto.replace(/^["“]|["”]$/g, "");
-    d.style.left = (legLado ? 14 + Math.random() * 10 : 46 + Math.random() * 8) + "%";
-    d.style.top = (16 + Math.random() * 14) + "%";
-    cena.appendChild(d);
-    setTimeout(() => d.remove(), 3600);
+    const soco = Math.max(0, 1 - fxIdade(CAM.zoomT) / 6);
+    const s = 1.05 + .07 * Math.min(1, t / 30) + .1 * Math.sin(Math.min(1, soco * 1.4) * Math.PI / 2) * soco;
+    const dx = Math.sin(t * .07) * 34, dy = Math.cos(t * .05) * 16;
+    c.translate(AW / 2, AH / 2);
+    c.scale(s, s);
+    c.translate(-AW / 2 + dx, -AH / 2 + dy);
 }
-function pinturaFala(quem, texto, fx) {
-    if (!PINTURA())
+let faixasTimer = 0;
+function faixas() {
+    const cena = $("hsCena");
+    cena.classList.add("faixas");
+    clearTimeout(faixasTimer);
+    faixasTimer = window.setTimeout(() => cena.classList.remove("faixas"), 9000);
+}
+const CLOSE_ULT = {};
+let closeTimer = 0;
+function quebrar(txt, n) {
+    const linhas = [];
+    let l = "";
+    for (const p of txt.split(" ")) {
+        if ((l + " " + p).trim().length > n) {
+            linhas.push(l.trim());
+            l = p;
+        }
+        else
+            l += " " + p;
+    }
+    if (l.trim())
+        linhas.push(l.trim());
+    return linhas.slice(0, 4);
+}
+function closeUp(tipo, texto = "", nome = "") {
+    const agora = performance.now();
+    if (CLOSE_ULT[tipo] && agora - CLOSE_ULT[tipo] < 25000)
         return;
-    if (fx.includes("toque"))
-        pinturaMaosT = performance.now();
-    const palavras = texto.trim().split(/\s+/).length;
-    if (!/^Narrador/.test(quem) && !/pensando/.test(quem) && palavras <= 6)
-        legendaPintada(texto);
+    CLOSE_ULT[tipo] = agora;
+    document.querySelectorAll(".hclose").forEach((e) => e.remove());
+    let svg = "", dur = 5200;
+    if (tipo === "xicaras") {
+        svg = `<rect width="600" height="340" fill="url(#mad)"/>
+      <g class="xl">${xicara(150)}</g><g class="xr">${xicara(450, true)}</g>`;
+    }
+    else if (tipo === "alianca") {
+        svg = `<rect width="600" height="340" fill="url(#mad)"/>
+      <rect x="170" y="80" width="260" height="200" rx="6" fill="#efe9de" transform="rotate(-8 300 180)"/>
+      <path d="M180 120 L420 90" stroke="#ddd5c6" stroke-width="2" transform="rotate(-8 300 180)"/>
+      <ellipse cx="300" cy="232" rx="58" ry="10" fill="rgba(0,0,0,.22)"/>
+      <g class="anel"><ellipse cx="300" cy="180" rx="52" ry="52" fill="none" stroke="url(#ouro)" stroke-width="13"/>
+      <ellipse cx="300" cy="180" rx="52" ry="52" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-dasharray="40 290"/></g>
+      <g class="brilho"><path d="M352 130 l5 -16 l5 16 l16 5 l-16 5 l-5 16 l-5 -16 l-16 -5z" fill="#fff"/></g>`;
+    }
+    else if (tipo === "bilhete") {
+        const ls = quebrar(texto, 24);
+        svg = `<rect width="600" height="340" fill="#15120f"/>
+      <g class="papel"><rect x="80" y="34" width="440" height="272" fill="#f3ead6"/>
+      <path d="M80 125 H520 M80 215 H520" stroke="rgba(0,0,0,.08)" stroke-width="2"/>
+      ${ls.map((l, i) => `<text class="mao" x="108" y="${100 + i * 54}" textLength="${Math.min(384, l.length * 16.5)}" lengthAdjust="spacingAndGlyphs" style="animation-delay:${.9 + i * 1.1}s">${esc(l)}</text>`).join("")}</g>`;
+        dur = 2600 + ls.length * 1300;
+    }
+    else if (tipo === "celular") {
+        svg = `<rect width="600" height="340" fill="#0d0f14"/>
+      <rect x="200" y="14" width="200" height="380" rx="26" fill="#1c1f26" stroke="#3a3f4a" stroke-width="3"/>
+      <rect x="212" y="40" width="176" height="340" rx="10" fill="#0f1a24"/>
+      <text x="300" y="66" fill="#9fb4c8" font-size="13" text-anchor="middle" font-family="system-ui">${esc(nome)}</text>
+      <foreignObject x="222" y="84" width="156" height="240"><div xmlns="http://www.w3.org/1999/xhtml" class="bolha"></div></foreignObject>`;
+        dur = 2200 + texto.length * 45;
+    }
+    const el = document.createElement("div");
+    el.className = "hclose";
+    el.setAttribute("aria-hidden", "true");
+    el.innerHTML = `<svg viewBox="0 0 600 340" xmlns="http://www.w3.org/2000/svg"><defs>
+    <linearGradient id="mad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2618"/><stop offset="1" stop-color="#1e140c"/></linearGradient>
+    <linearGradient id="ouro" x1="0" x2="1"><stop offset="0" stop-color="#8a6a2a"/><stop offset=".5" stop-color="#f3d58a"/><stop offset="1" stop-color="#8a6a2a"/></linearGradient>
+    <radialGradient id="lz" cx=".5" cy=".3" r=".7"><stop offset="0" stop-color="rgba(255,210,150,.35)"/><stop offset="1" stop-color="rgba(0,0,0,0)"/></radialGradient></defs>
+    ${svg}<rect width="600" height="340" fill="url(#lz)"/></svg>`;
+    $("hsCena").appendChild(el);
+    if (tipo === "celular") {
+        const b = el.querySelector(".bolha");
+        let i = 0;
+        if (RM)
+            b.textContent = texto;
+        else {
+            const tm = setInterval(() => { i++; b.textContent = texto.slice(0, i); if (i >= texto.length)
+                clearInterval(tm); }, 38);
+        }
+    }
+    clearTimeout(closeTimer);
+    closeTimer = window.setTimeout(() => { el.classList.add("sai"); setTimeout(() => el.remove(), 700); }, dur);
+}
+function xicara(x, dir = false) {
+    const v = dir ? -1 : 1;
+    return `<ellipse cx="${x}" cy="262" rx="78" ry="16" fill="#d9d2c6"/><ellipse cx="${x}" cy="258" rx="62" ry="11" fill="#eee8dc"/>
+    <path d="M${x - 50} 170 Q${x - 48} 256 ${x} 258 Q${x + 48} 256 ${x + 50} 170Z" fill="#f4efe6"/>
+    <ellipse cx="${x}" cy="170" rx="50" ry="10" fill="#6b3f22"/>
+    <path d="M${x + 48 * v} 186 q${30 * v} 4 ${26 * v} 30 q-${4 * v} 18 -${30 * v} 18" stroke="#f4efe6" stroke-width="9" fill="none"/>
+    <path class="vapor" d="M${x - 10} 155 q-14 -22 0 -44 q14 -22 0 -44" stroke="rgba(255,255,255,.45)" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path class="vapor v2" d="M${x + 14} 158 q-12 -20 0 -40 q12 -20 0 -40" stroke="rgba(255,255,255,.35)" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+}
+/* decide o que acontece em cada fala */
+function cinemaFala(quem, texto, fx) {
+    if (!CINEMA())
+        return;
+    if (fx.some((f) => ["tiro", "sangue", "vidro", "raio"].includes(f))) {
+        faixas();
+        CAM.zoomT = performance.now();
+    }
+    else if (fx.includes("foco") || fx.includes("corte"))
+        CAM.zoomT = performance.now();
+    const aspas = texto.match(/["“]([^"”]{4,110})["”]/);
+    if (/\(mensagem\)/.test(quem)) {
+        closeUp("celular", texto, quem.replace(/\s*\(mensagem\)/, ""));
+        return;
+    }
+    if (!/^Narrador/.test(quem))
+        return;
+    if (aspas && /bilhete|carta|envelope|papel|escrit[oa]|anota/i.test(texto))
+        closeUp("bilhete", aspas[1]);
+    else if (/aliança|\banel\b/i.test(texto))
+        closeUp("alianca");
+    else if (/xícara|\bchás?\b|\bcafés?\b|caneca/i.test(texto))
+        closeUp("xicaras");
 }

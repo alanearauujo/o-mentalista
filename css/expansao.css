@@ -322,10 +322,29 @@ button.jldest:hover,button.jldest:focus-visible{border-color:var(--red);transfor
 .hcena.l-serra{background:#c6d2dc}
 
 /* estilo ilustrado (prévia) */
-.hcena.pintura .harte{filter:saturate(.82) contrast(1.06) sepia(.1)}
-.hleg{position:absolute;z-index:3;color:#fff;font:700 clamp(15px,3.2vw,24px)/1.15 "Libre Franklin",system-ui,sans-serif;text-shadow:0 2px 12px rgba(0,0,0,.75);pointer-events:none;white-space:normal;width:max-content;max-width:42%;text-align:center;animation:hleg 3.6s ease forwards}
-.hleg::after{content:"";position:absolute;top:115%;width:2px;height:clamp(22px,5vw,40px);background:#fff;box-shadow:0 0 6px rgba(0,0,0,.6);transform-origin:top}
-.hleg.esq::after{left:55%;transform:rotate(-32deg)}
-.hleg.dir::after{left:35%;transform:rotate(28deg)}
-@keyframes hleg{0%{opacity:0;transform:translateY(6px)}12%{opacity:1;transform:none}82%{opacity:1}100%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.hleg{animation:none}}
+.hcena.cinema .harte{filter:contrast(1.05) saturate(.9)}
+.hcena.cinema .harte{transition:clip-path .9s ease}
+.hcena.cinema.faixas{background:#000}
+.hcena.cinema.faixas .harte{clip-path:inset(9vh 0 9vh 0)}
+.hclose{position:absolute;z-index:3;left:50%;top:clamp(60px,11vh,120px);width:min(560px,86vw,max(260px,calc((100vh - 300px) * 1.76)));aspect-ratio:600/340;transform:translateX(-50%);border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 30px 80px rgba(0,0,0,.75);animation:hcEntra .8s ease both;pointer-events:none}
+.hclose.sai{animation:hcSai .7s ease forwards}
+.hclose svg{display:block;width:100%;height:100%}
+@keyframes hcEntra{from{opacity:0;transform:translateX(-50%) scale(1.08);filter:blur(6px)}to{opacity:1;transform:translateX(-50%) scale(1);filter:none}}
+@keyframes hcSai{to{opacity:0;transform:translateX(-50%) scale(.97)}}
+.hclose .xl{animation:hcXl 2.6s cubic-bezier(.3,.7,.2,1) both}
+.hclose .xr{animation:hcXr 2.6s cubic-bezier(.3,.7,.2,1) .4s both}
+@keyframes hcXl{from{transform:translateX(-180px)}to{transform:translateX(40px)}}
+@keyframes hcXr{from{transform:translateX(180px)}to{transform:translateX(-40px)}}
+.hclose .vapor{stroke-dasharray:120;animation:hcVapor 2.4s ease-in-out infinite}
+.hclose .vapor.v2{animation-delay:1.1s}
+@keyframes hcVapor{0%{stroke-dashoffset:120;opacity:0}40%{opacity:1}100%{stroke-dashoffset:-120;opacity:0}}
+.hclose .anel{transform-box:fill-box;transform-origin:center;animation:hcGira 3.2s ease-out both}
+@keyframes hcGira{0%{transform:scaleX(1) translateY(-40px)}15%{transform:scaleX(.15) translateY(0)}30%{transform:scaleX(1)}45%{transform:scaleX(.2)}62%{transform:scaleX(1)}76%{transform:scaleX(.5)}100%{transform:scaleX(1)}}
+.hclose .brilho{transform-box:fill-box;transform-origin:center;animation:hcBrilho 3s ease 2.6s both}
+@keyframes hcBrilho{0%{opacity:0;transform:scale(.2)}50%{opacity:1;transform:scale(1.2) rotate(45deg)}100%{opacity:0;transform:scale(.6) rotate(90deg)}}
+.hclose .papel{transform-box:fill-box;transform-origin:center top;animation:hcAbre 1s cubic-bezier(.3,.7,.2,1) both}
+@keyframes hcAbre{0%{transform:scaleY(.08) translateY(120px);opacity:0}30%{opacity:1}100%{transform:none}}
+.hclose .mao{font:30px "Segoe Script","Bradley Hand","Brush Script MT","Comic Sans MS",cursive;fill:transparent;stroke:#1f2b55;stroke-width:1.1;stroke-dasharray:900;stroke-dashoffset:900;animation:hcEscreve 1.6s ease forwards}
+@keyframes hcEscreve{70%{fill:transparent}100%{stroke-dashoffset:0;fill:#1f2b55}}
+.hclose .bolha{background:#2a5d8f;color:#fff;font:14px/1.35 system-ui,sans-serif;padding:9px 11px;border-radius:14px 14px 14px 4px;min-height:20px;word-wrap:break-word}
+@media (prefers-reduced-motion:reduce){.hclose,.hclose *{animation:none!important}.hclose .mao{fill:#1f2b55;stroke-dashoffset:0}.hcena.cinema .harte{transition:none}}
