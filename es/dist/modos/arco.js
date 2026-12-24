@@ -182,7 +182,7 @@ const ARCO = [
         },
     },
     {
-        id: "jl4", n: 7, arco: true, libera: "2026-12-25", titulo: "Bajo el muérdago", ponto: "Lisbon",
+        id: "jl4", n: 7, arco: true, libera: "2026-12-25T20:00", titulo: "Bajo el muérdago", ponto: "Lisbon",
         resumo: "Fiesta de fin de año del CBI. Lucecitas, ponche malo y una rama de muérdago en el peor sitio posible.", teaser: "Especial de Navidad. Alguien colgó muérdago justo encima de la mesa del ponche.", pistas: {},
         nos: {
             inicio: { l: "festa", f: [["Narrador", "Fiesta de fin de año del CBI. Lucecitas parpadeando, ponche horrible, Rigsby con la tercera porción de tarta."], ["Van Pelt", "¡Jefa, has venido! ¡Y con vestido!"], ["Lisbon", "Era lo único limpio que tenía."], ["Jane", "Miente, Grace. Lo compró ayer. Se le ve la etiqueta."]], ir: "jane" },
