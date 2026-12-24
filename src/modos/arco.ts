@@ -183,7 +183,7 @@ const ARCO: Capitulo[] = [
     },
   },
   {
-    id: "jl4", n: 7, arco: true, libera: "2026-12-24", titulo: "Sob o visco", ponto: "Lisbon",
+    id: "jl4", n: 7, arco: true, libera: "2026-12-25", titulo: "Sob o visco", ponto: "Lisbon",
     resumo: "Festa de fim de ano do CBI. Luzinhas, ponche ruim e um ramo de visco no pior lugar possível.", teaser: "Especial de Natal. Alguém pendurou um visco bem em cima da mesa do ponche.", pistas: {},
     nos: {
       inicio: { l: "festa", f: [["Narrador", "Festa de fim de ano do CBI. Luzinha piscando, ponche horrível, Rigsby na terceira fatia de torta."], ["Van Pelt", "Chefe, você veio! E de vestido!"], ["Lisbon", "Era a única roupa limpa."], ["Jane", "Ela está mentindo, Grace. Ela comprou ontem. A etiqueta está aparecendo."]], ir: "jane" },

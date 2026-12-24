@@ -519,7 +519,7 @@ CAPS2 = [
    "fimLeve": dict(l="noite", fim=("medio", t("VISITA", "VISIT", "VISITA"), t("Uma ligação", "A phone call", "Una llamada"), t("Depois que eles vão embora, você liga pros seus outros dois irmãos pela primeira vez em um ano, só pra ouvir a voz deles e saber que estão bem. Jane espera do lado de fora da sala, de costas pra porta, até você terminar.", "After they leave, you call your other two brothers for the first time in a year, just to hear their voices and know they're okay. Jane waits outside the office, his back to the door, until you're done.", "Cuando se van, llamas a tus otros dos hermanos por primera vez en un año, solo para oír su voz y saber que están bien. Jane espera fuera del despacho, de espaldas a la puerta, hasta que terminas."))),
   }),
 
- dict(id="jl4", n=7, libera="2026-12-24", ponto="Lisbon",
+ dict(id="jl4", n=7, libera="2026-12-25", ponto="Lisbon",
   titulo=t("Sob o visco", "Under the mistletoe", "Bajo el muérdago"),
   resumo=t("Festa de fim de ano do CBI. Luzinhas, ponche ruim e um ramo de visco no pior lugar possível.", "The CBI holiday party. Twinkle lights, bad punch and a sprig of mistletoe in the worst possible place.", "Fiesta de fin de año del CBI. Lucecitas, ponche malo y una rama de muérdago en el peor sitio posible."),
   teaser=t("Especial de Natal. Alguém pendurou um visco bem em cima da mesa do ponche.", "Christmas special. Someone hung mistletoe right over the punch table.", "Especial de Navidad. Alguien colgó muérdago justo encima de la mesa del ponche."),

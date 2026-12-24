@@ -182,7 +182,7 @@ const ARCO = [
         },
     },
     {
-        id: "jl4", n: 7, arco: true, libera: "2026-12-24", titulo: "Under the mistletoe", ponto: "Lisbon",
+        id: "jl4", n: 7, arco: true, libera: "2026-12-25", titulo: "Under the mistletoe", ponto: "Lisbon",
         resumo: "The CBI holiday party. Twinkle lights, bad punch and a sprig of mistletoe in the worst possible place.", teaser: "Christmas special. Someone hung mistletoe right over the punch table.", pistas: {},
         nos: {
             inicio: { l: "festa", f: [["Narrator", "The CBI holiday party. Blinking lights, awful punch, Rigsby on his third slice of pie."], ["Van Pelt", "Boss, you came! And in a dress!"], ["Lisbon", "It was the only clean thing I had."], ["Jane", "She's lying, Grace. She bought it yesterday. The tag is showing."]], ir: "jane" },
