@@ -3131,9 +3131,9 @@ T = [
 "Bajo el muérdago"
 ],
 [
-"Festa de Natal do CBI. Um vestido verde, um presente escondido na bolsa e um fotógrafo que chegou cedo demais.",
-"The CBI Christmas party. A green dress, a gift hidden in a purse and a photographer who got there too early.",
-"Fiesta de Navidad del CBI. Un vestido verde, un regalo escondido en el bolso y un fotógrafo que llegó demasiado pronto."
+"Festa de Natal do CBI. Um amigo-secreto suspeito, um apagão no meio da festa e uma corrida descalça pela garagem.",
+"The CBI Christmas party. A suspicious Secret Santa, a blackout in the middle of the party and a barefoot run through the garage.",
+"Fiesta de Navidad del CBI. Un amigo invisible sospechoso, un apagón en mitad de la fiesta y una carrera descalza por el garaje."
 ],
 [
 "Especial de Natal. Alguém pendurou um visco na porta do salão antes de todo mundo chegar.",
@@ -3141,14 +3141,14 @@ T = [
 "Especial de Navidad. Alguien colgó muérdago en la puerta del salón antes de que llegara nadie."
 ],
 [
-"Faltam dois dias para o Natal, e o seu apartamento continua sem árvore. Você nunca viu sentido em montar uma só para você, e este ano a desculpa foi o trabalho, como em todos os anos desde que os seus irmãos saíram de casa.",
-"Christmas is two days away, and your apartment still has no tree. You've never seen the point of putting one up just for yourself, and this year the excuse was work, the same as every year since your brothers left home.",
-"Faltan dos días para Navidad y tu piso sigue sin árbol. Nunca le has visto sentido a montar uno solo para ti, y este año la excusa ha sido el trabajo, como todos los años desde que tus hermanos se fueron de casa."
+"Faltam dois dias para o Natal, e o seu apartamento continua sem árvore. Na mesa da cozinha, você termina de embrulhar um pacote pequeno em papel vermelho, refazendo o laço pela terceira vez porque nenhuma das tentativas ficou digna dele.",
+"Christmas is two days away, and your apartment still has no tree. At the kitchen table you finish wrapping a small package in red paper, retying the bow for the third time because none of the attempts looked worthy of him.",
+"Faltan dos días para Navidad y tu piso sigue sin árbol. En la mesa de la cocina terminas de envolver un paquete pequeño en papel rojo, rehaciendo el lazo por tercera vez porque ninguno de los intentos te parecía digno de él."
 ],
 [
-"Em cima da cama estão duas opções. Uma é o terninho preto que você usa em quase todo depoimento. A outra é um vestido verde-escuro que você comprou ontem por impulso, numa loja do centro em que nunca tinha entrado.",
-"Two options are laid out on the bed. One is the black suit you wear to almost every deposition. The other is a dark green dress you bought on impulse yesterday, in a downtown shop you had never set foot in.",
-"Sobre la cama hay dos opciones. Una es el traje negro que llevas a casi todas las declaraciones. La otra es un vestido verde oscuro que compraste ayer por impulso, en una tienda del centro en la que nunca habías entrado."
+"Quando você era menina, sua mãe levava os quatro filhos à missa do galo e deixava você segurar a vela no caminho de volta. Depois que ela morreu, o Natal virou uma lista de tarefas: o peru, os presentes dos irmãos e o seu pai dormindo no sofá antes da meia-noite.",
+"When you were a girl, your mother took all four kids to midnight Mass and let you hold the candle on the way home. After she died, Christmas became a list of chores: the turkey, your brothers' presents and your father asleep on the couch before midnight.",
+"Cuando eras niña, tu madre llevaba a sus cuatro hijos a la misa del gallo y te dejaba sostener la vela en el camino de vuelta. Después de que muriera, la Navidad se convirtió en una lista de tareas: el pavo, los regalos de tus hermanos y tu padre dormido en el sofá antes de medianoche."
 ],
 [
 "Tia T, o papai disse que hoje tem festa no seu trabalho. Usa o verde. O tio Patrick vai ficar bobo.",
@@ -3156,9 +3156,9 @@ T = [
 "Tía T, papá dice que hoy hay fiesta en tu trabajo. Ponte el verde. El tío Patrick se va a quedar tonto."
 ],
 [
-"Ela passou uma tarde com Jane e já aprendeu a apertar exatamente onde dói. Eu devia ter previsto isso.",
-"She spent one afternoon with Jane and already learned to press exactly where it hurts. I should have seen that coming.",
-"Pasó una tarde con Jane y ya ha aprendido a apretar justo donde duele. Debí verlo venir."
+"Ela passou uma tarde com Jane e já aprendeu a apertar exatamente onde dói. O vestido verde está pendurado na porta do armário desde ontem, me olhando.",
+"She spent one afternoon with Jane and already learned to press exactly where it hurts. The green dress has been hanging on the closet door since yesterday, staring at me.",
+"Pasó una tarde con Jane y ya ha aprendido a apretar justo donde duele. El vestido verde lleva desde ayer colgado en la puerta del armario, mirándome."
 ],
 [
 "Ir de vestido verde",
@@ -3171,19 +3171,19 @@ T = [
 "Ir de traje, como siempre"
 ],
 [
-"Alguém do RH decorou o salão do quarto andar com mais entusiasmo do que critério. Há fios de luz pendurados em todas as divisórias, uma árvore de plástico que pende para a esquerda e uma tigela de ponche que ninguém teve coragem de provar duas vezes.",
-"Someone from HR decorated the fourth-floor hall with more enthusiasm than judgment. There are strings of lights on every partition, a plastic tree leaning to the left and a bowl of punch nobody has dared to taste twice.",
-"Alguien de Recursos Humanos ha decorado el salón de la cuarta planta con más entusiasmo que criterio. Hay guirnaldas de luces en todas las mamparas, un árbol de plástico que se inclina hacia la izquierda y un cuenco de ponche que nadie se ha atrevido a probar dos veces."
+"O salão do quarto andar virou uma festa de verdade. Alguém pendurou fios de luz em todas as divisórias, a árvore de plástico ganhou bolas douradas e uma estrela torta, e um coral improvisado do RH canta \"Noite Feliz\" um tom acima do que deveria.",
+"The fourth-floor hall has turned into a real party. Someone strung lights on every partition, the plastic tree got gold baubles and a crooked star, and an improvised HR choir is singing \"Silent Night\" a key higher than it should.",
+"El salón de la cuarta planta se ha convertido en una fiesta de verdad. Alguien ha colgado guirnaldas de luces en todas las mamparas, el árbol de plástico tiene bolas doradas y una estrella torcida, y un coro improvisado de Recursos Humanos canta \"Noche de paz\" un tono más alto de lo que debería."
 ],
 [
-"Chefe! Você está tão bonita. Eu nem sabia que você tinha um vestido.",
-"Boss! You look so pretty. I didn't even know you owned a dress.",
-"¡Jefa! Estás guapísima. Ni sabía que tuvieras un vestido."
+"Rigsby está fantasiado de Papai Noel, com a barba de algodão presa atrás das orelhas e o saco de presentes do amigo-secreto nas costas. A barriga postiça escorregou para o lado, e ninguém teve coragem de avisar.",
+"Rigsby is dressed as Santa, with a cotton beard hooked behind his ears and the Secret Santa sack over his shoulder. His fake belly has slid sideways, and nobody has had the heart to tell him.",
+"Rigsby va disfrazado de Papá Noel, con la barba de algodón sujeta detrás de las orejas y el saco del amigo invisible a la espalda. La barriga postiza se le ha ido de lado, y nadie se ha atrevido a decírselo."
 ],
 [
-"Eu também não sabia, até ontem.",
-"Neither did I, until yesterday.",
-"Yo tampoco lo sabía, hasta ayer."
+"Ho, ho, ho! Chefe! Ainda bem que você veio. O Papai Noel aqui está com uma surpresa pra você.",
+"Ho, ho, ho! Boss! Glad you made it. Santa here has a surprise for you.",
+"¡Jo, jo, jo! ¡Jefa! Menos mal que has venido. Papá Noel tiene una sorpresa para ti."
 ],
 [
 "Jane se aproxima com dois copos de ponche e para na sua frente. Ele examina o vestido com a mesma atenção que dedica a uma cena de crime, e você sente o rosto esquentar antes mesmo de ele abrir a boca.",
@@ -3196,14 +3196,14 @@ T = [
 "Comprado ayer, en una tienda de la calle J, después de pasar dos veces por delante del escaparate. La etiqueta sigue ahí, en la nuca."
 ],
 [
-"Ele estende a mão e arranca a etiqueta com um puxão delicado, sem que ninguém mais perceba. Depois guarda o papelzinho no bolso do colete, como se fosse uma prova importante.",
-"He reaches out and pulls off the tag with a gentle tug, without anyone else noticing. Then he tucks the little piece of paper into his vest pocket, as if it were an important piece of evidence.",
-"Alarga la mano y te arranca la etiqueta con un tirón suave, sin que nadie más se dé cuenta. Luego se guarda el papelito en el bolsillo del chaleco, como si fuera una prueba importante."
+"Ele estende a mão e arranca a etiqueta com um puxão delicado, sem que ninguém perceba. O dedo dele encosta de leve na sua nuca, e você fica um segundo inteiro sem lembrar o que ia dizer.",
+"He reaches out and pulls off the tag with a gentle tug, without anyone noticing. His finger brushes the back of your neck, and for one whole second you forget what you were going to say.",
+"Alarga la mano y te arranca la etiqueta con un tirón suave, sin que nadie se dé cuenta. Su dedo te roza la nuca, y durante un segundo entero olvidas lo que ibas a decir."
 ],
 [
-"Verde fica bem em você. Eu teria apostado no azul e perdido feio.",
-"Green suits you. I would have bet on blue and lost badly.",
-"El verde te sienta bien. Yo habría apostado por el azul y habría perdido de calle."
+"Verde fica bem em você, Lisbon. Eu teria apostado no azul e perdido feio.",
+"Green suits you, Lisbon. I would have bet on blue and lost badly.",
+"El verde te sienta bien, Lisbon. Yo habría apostado por el azul y habría perdido de calle."
 ],
 [
 "Agradecer, mesmo sem graça",
@@ -3221,69 +3221,39 @@ T = [
 "Preguntarle qué ha tramado"
 ],
 [
-"Chefe, você veio! O Rigsby me deve dez dólares.",
-"Boss, you came! Rigsby owes me ten dollars.",
-"¡Jefa, has venido! Rigsby me debe diez dólares."
+"Jane se aproxima com dois copos de ponche, olha o terninho de cima a baixo e sorri do jeito que sorri quando acerta um palpite e quer que você saiba.",
+"Jane comes over with two cups of punch, looks the suit up and down and smiles the way he smiles when he's guessed right and wants you to know it.",
+"Jane se acerca con dos vasos de ponche, mira el traje de arriba abajo y sonríe como sonríe cuando acierta una corazonada y quiere que lo sepas."
 ],
 [
-"Vou ficar meia hora. Depois eu tenho relatório para terminar.",
-"I'm staying half an hour. After that I have a report to finish.",
-"Me quedo media hora. Luego tengo un informe que terminar."
+"Tem um fiapo verde na sua manga. Você quase veio de vestido e mudou de ideia na porta. É uma pena, mas você continua linda de armadura.",
+"There's a green thread on your sleeve. You almost came in a dress and changed your mind at the door. It's a shame, but you still look beautiful in armor.",
+"Tienes una pelusa verde en la manga. Casi vienes con vestido y cambiaste de idea en la puerta. Es una pena, pero sigues estando preciosa con armadura."
 ],
 [
-"Jane se aproxima com dois copos de ponche e olha o terninho de cima a baixo. Ele sorri do jeito que sorri quando acerta um palpite e quer que você saiba.",
-"Jane comes over with two cups of punch and looks the suit up and down. He smiles the way he smiles when he's guessed right and wants you to know it.",
-"Jane se acerca con dos vasos de ponche y mira el traje de arriba abajo. Sonríe como sonríe cuando acierta una corazonada y quiere que lo sepas."
+"Obrigada, Jane. Agora pare de me olhar desse jeito, que o Papai Noel está prestando atenção.",
+"Thank you, Jane. Now stop looking at me like that, Santa is paying attention.",
+"Gracias, Jane. Ahora deja de mirarme así, que Papá Noel está atento."
 ],
 [
-"Você tinha outra roupa separada em cima da cama. Verde, eu diria. Você olhou para ela por um bom tempo antes de escolher a armadura de sempre.",
-"You had another outfit laid out on the bed. Green, I'd say. You looked at it for a good while before choosing the usual armor.",
-"Tenías otra ropa preparada sobre la cama. Verde, diría yo. La estuviste mirando un buen rato antes de elegir la armadura de siempre."
+"O Papai Noel está ocupado tentando segurar a própria barriga.",
+"Santa is busy trying to hold his own belly in place.",
+"Papá Noel está ocupado intentando sujetarse la barriga."
 ],
 [
-"Como você sabe disso?",
-"How do you know that?",
-"¿Cómo sabes eso?"
+"Ele trocou o terno de sempre por um azul-marinho, com uma gravata nova e o cabelo penteado com um cuidado que finge não ter.",
+"He swapped his usual suit for a navy one, with a new tie and hair combed with a care he pretends not to have.",
+"Ha cambiado el traje de siempre por uno azul marino, con una corbata nueva y el pelo peinado con un cuidado que finge no tener."
 ],
 [
-"Tem um fiapo verde na manga do seu terninho. E você continua linda de armadura.",
-"There's a green thread on your sleeve. And you still look beautiful in armor.",
-"Tienes una pelusa verde en la manga. Y sigues estando preciosa con armadura."
+"Você também se arrumou. A gravata fica bem com os seus olhos.",
+"You dressed up too. The tie goes with your eyes.",
+"Tú también te has arreglado. La corbata te queda bien con los ojos."
 ],
 [
-"Obrigada, Jane. Agora pare de me olhar desse jeito, que o Rigsby já está prestando atenção.",
-"Thank you, Jane. Now stop looking at me like that, Rigsby is already paying attention.",
-"Gracias, Jane. Ahora deja de mirarme así, que Rigsby ya está atento."
-],
-[
-"Viu como não doeu? Você recebeu um elogio inteiro e continua de pé.",
-"See, that didn't hurt. You accepted a whole compliment and you're still standing.",
-"¿Ves como no ha dolido? Has aceptado un cumplido entero y sigues en pie."
-],
-[
-"Você toma um gole de ponche para esconder o sorriso, e ele é tão doce que quase faz você engasgar.",
-"You take a sip of punch to hide your smile, and it's so sweet you almost choke.",
-"Das un sorbo de ponche para esconder la sonrisa, y está tan dulce que casi te atragantas."
-],
-[
-"Só agora você repara que ele trocou o terno de sempre por um azul-marinho, com uma gravata que você nunca tinha visto e o cabelo penteado com um cuidado que ele finge não ter.",
-"Only now do you notice he swapped his usual suit for a navy one, with a tie you've never seen and hair combed with a care he pretends not to have.",
-"Solo ahora te fijas en que ha cambiado el traje de siempre por uno azul marino, con una corbata que nunca habías visto y el pelo peinado con un cuidado que finge no tener."
-],
-[
-"Você também se arrumou. Gravata nova. Fica bem com os seus olhos.",
-"You dressed up too. New tie. It goes with your eyes.",
-"Tú también te has arreglado. Corbata nueva. Te queda bien con los ojos."
-],
-[
-"Pela primeira vez desde que você o conhece, Patrick Jane fica sem resposta pronta. Ele ajeita a gravata que não precisava de ajuste, e as orelhas dele ganham um tom rosado que nenhuma luz de Natal explica.",
-"For the first time since you've known him, Patrick Jane has no ready answer. He straightens a tie that needed no straightening, and his ears turn a shade of pink that no Christmas light can explain.",
-"Por primera vez desde que lo conoces, Patrick Jane se queda sin respuesta preparada. Se ajusta una corbata que no lo necesitaba, y las orejas se le ponen de un rosa que ninguna luz de Navidad explica."
-],
-[
-"Eu vou guardar essa cara na memória e usar contra ele por anos.",
-"I'm going to save that face in my memory and use it against him for years.",
-"Voy a guardar esa cara en la memoria y usarla contra él durante años."
+"Patrick Jane fica sem resposta pela primeira vez desde que você o conhece, e as orelhas dele ganham um tom rosado que nenhuma luz de Natal explica.",
+"Patrick Jane is speechless for the first time since you've known him, and his ears turn a shade of pink that no Christmas light can explain.",
+"Patrick Jane se queda sin respuesta por primera vez desde que lo conoces, y las orejas se le ponen de un rosa que ninguna luz de Navidad explica."
 ],
 [
 "Você está com essa cara de quem fez alguma coisa. O que você aprontou?",
@@ -3291,59 +3261,34 @@ T = [
 "Tienes cara de haber hecho algo. ¿Qué has tramado?"
 ],
 [
-"Nada que vá parar num relatório. Eu só troquei o ponche do diretor por suco de uva há meia hora, e ele está ficando cada vez mais alegre com o próprio placebo.",
-"Nothing that will end up in a report. I just swapped the director's punch for grape juice half an hour ago, and he's getting merrier and merrier on his own placebo.",
-"Nada que vaya a acabar en un informe. Solo cambié el ponche del director por zumo de uva hace media hora, y cada vez está más alegre con su propio placebo."
+"Eu? Nada. Só mexi um pouco no sorteio do amigo-secreto.",
+"Me? Nothing. I just tweaked the Secret Santa draw a little.",
+"¿Yo? Nada. Solo he retocado un poco el sorteo del amigo invisible."
 ],
 [
-"Do outro lado da sala, o diretor tenta convencer a moça da contabilidade a dançar, e você precisa morder o lábio para manter a cara de chefe.",
-"Across the room, the director is trying to talk the woman from accounting into dancing, and you have to bite your lip to keep a straight face.",
-"Al otro lado de la sala, el director intenta convencer a la chica de contabilidad para que baile, y tienes que morderte el labio para mantener la cara de jefa."
+"Foi por uma boa causa, prometo.",
+"It was for a good cause, I promise.",
+"Ha sido por una buena causa, te lo prometo."
 ],
 [
-"Dentro da sua bolsa há um pacote pequeno, embrulhado em papel vermelho. Você passou três sábados seguidos rodando os sebos de Sacramento atrás daquilo, e até agora não decidiu se vai ter coragem de entregar.",
-"Inside your purse there's a small package wrapped in red paper. You spent three Saturdays in a row going through Sacramento's secondhand shops looking for it, and you still haven't decided whether you'll have the nerve to hand it over.",
-"Dentro del bolso tienes un paquete pequeño, envuelto en papel rojo. Te pasaste tres sábados seguidos recorriendo las tiendas de segunda mano de Sacramento buscándolo, y todavía no has decidido si tendrás valor para dárselo."
+"Rigsby tira um pacote do saco e lê a etiqueta em voz alta, fazendo suspense com a voz grossa de Papai Noel.",
+"Rigsby pulls a package out of the sack and reads the tag aloud, dragging out the suspense in his deep Santa voice.",
+"Rigsby saca un paquete del saco y lee la etiqueta en voz alta, alargando el suspense con su voz grave de Papá Noel."
 ],
 [
-"Esse pacote na sua bolsa tem o meu nome escrito. Eu consigo ver a ponta do laço daqui.",
-"That package in your purse has my name on it. I can see the tip of the bow from here.",
-"Ese paquete de tu bolso lleva mi nombre. Desde aquí se ve la punta del lazo."
+"Para a agente Teresa Lisbon, de... Patrick Jane. Que coincidência, hein?",
+"For Agent Teresa Lisbon, from... Patrick Jane. What a coincidence, huh?",
+"Para la agente Teresa Lisbon, de... Patrick Jane. Qué casualidad, ¿eh?"
 ],
 [
-"Entregar agora",
-"Give it to him now",
-"Dárselo ahora"
+"Nenhuma.",
+"None at all.",
+"Ninguna."
 ],
 [
-"Dizer que não é pra ele",
-"Say it isn't for him",
-"Decir que no es para él"
-],
-[
-"Ele desfaz o laço devagar, com o cuidado de quem não quer rasgar o papel. Dentro há um baralho antigo, de 1931, com o desenho de uma tenda de circo nas costas das cartas.",
-"He unties the bow slowly, careful not to tear the paper. Inside is an old deck from 1931, with a circus tent drawn on the backs of the cards.",
-"Deshace el lazo despacio, con cuidado de no romper el papel. Dentro hay una baraja antigua, de 1931, con una carpa de circo dibujada en el reverso de las cartas."
-],
-[
-"Onde você encontrou isso?",
-"Where did you find this?",
-"¿Dónde has encontrado esto?"
-],
-[
-"Num sebo em Folsom. O dono contou que era de um parque de diversões que rodava o vale nos anos trinta. Eu achei que você ia gostar de ter alguma coisa daquele mundo que fosse boa.",
-"In a secondhand shop in Folsom. The owner said it came from a traveling carnival that toured the valley in the thirties. I thought you'd like to have something from that world that was good.",
-"En una tienda de segunda mano de Folsom. El dueño me contó que era de una feria ambulante que recorría el valle en los años treinta. Pensé que te gustaría tener algo bueno de aquel mundo."
-],
-[
-"Ele embaralha uma única vez, com as mãos mais lentas do que de costume, e por um momento você acha que ele vai fazer uma piada. Ele não faz. Tira do bolso uma caixinha e coloca na sua mão.",
-"He shuffles just once, his hands slower than usual, and for a moment you think he's going to crack a joke. He doesn't. He takes a small box out of his pocket and puts it in your hand.",
-"Baraja una sola vez, con las manos más lentas que de costumbre, y por un momento crees que va a hacer una broma. No la hace. Se saca una cajita del bolsillo y te la pone en la mano."
-],
-[
-"É um globo de neve. Quando você o vira, a neve cai devagar sobre um pônei branco de crina dourada, igual ao que apareceu no estacionamento no seu aniversário.",
-"It's a snow globe. When you turn it over, snow drifts slowly down on a white pony with a golden mane, just like the one that showed up in the parking lot on your birthday.",
-"Es una bola de nieve. Cuando la giras, la nieve cae despacio sobre un poni blanco de crin dorada, igual que el que apareció en el aparcamiento el día de tu cumpleaños."
+"Todo mundo ri. Você abre o pacote e encontra um globo de neve. Quando você o vira, a neve cai devagar sobre um pônei branco de crina dourada, igual ao que apareceu no estacionamento no seu aniversário.",
+"Everyone laughs. You open the package and find a snow globe. When you turn it over, snow drifts slowly down on a white pony with a golden mane, just like the one that showed up in the parking lot on your birthday.",
+"Todo el mundo se ríe. Abres el paquete y encuentras una bola de nieve. Cuando la giras, la nieve cae despacio sobre un poni blanco de crin dorada, igual que el que apareció en el aparcamiento el día de tu cumpleaños."
 ],
 [
 "Esse aqui não come a grama do diretor e não precisa de autorização da segurança.",
@@ -3351,34 +3296,54 @@ T = [
 "Este no se come el césped del director ni necesita permiso de seguridad."
 ],
 [
-"Vou colocar isso em cima da minha mesa amanhã cedo. Todo mundo vai perguntar de onde veio, e eu vou fingir que não ouvi.",
-"I'm putting this on my desk first thing tomorrow. Everyone will ask where it came from, and I'll pretend I didn't hear.",
-"Mañana a primera hora lo pondré en mi mesa. Todo el mundo preguntará de dónde ha salido y yo fingiré que no lo he oído."
+"O pacote vermelho continua na sua bolsa, e você sente o peso dele como se fosse uma pedra.",
+"The red package is still in your purse, and you feel its weight as if it were a stone.",
+"El paquete rojo sigue en tu bolso, y notas su peso como si fuera una piedra."
 ],
 [
-"Não é para você. É para o Cho.",
-"It's not for you. It's for Cho.",
-"No es para ti. Es para Cho."
+"Entregar o seu presente agora, na frente de todo mundo",
+"Give him your present now, in front of everyone",
+"Darle tu regalo ahora, delante de todos"
 ],
 [
-"O Cho detesta ganhar presente, e o papel está com o cheiro do seu perfume. Tudo bem, eu sei esperar.",
-"Cho hates getting presents, and the paper smells of your perfume. That's all right, I can wait.",
-"Cho odia que le regalen cosas, y el papel huele a tu perfume. No pasa nada, sé esperar."
+"Guardar o presente para mais tarde",
+"Save the present for later",
+"Guardar el regalo para más tarde"
 ],
 [
-"Você fecha a bolsa com mais força do que precisava. Ele não insiste. Deixa ao lado do seu copo um bombom embrulhado em papel dourado e se afasta antes que você consiga agradecer.",
-"You close your purse harder than necessary. He doesn't push. He leaves a chocolate in gold foil next to your cup and walks off before you can thank him.",
-"Cierras el bolso con más fuerza de la necesaria. Él no insiste. Deja junto a tu vaso un bombón envuelto en papel dorado y se aleja antes de que puedas darle las gracias."
+"Você tira o pacote da bolsa e coloca na mão dele antes que a coragem acabe. Ele desfaz o laço devagar e encontra um baralho de 1931, com uma tenda de circo desenhada nas costas das cartas.",
+"You take the package out of your purse and put it in his hand before your nerve runs out. He unties the bow slowly and finds a 1931 deck of cards with a circus tent drawn on the backs.",
+"Sacas el paquete del bolso y se lo pones en la mano antes de que se te acabe el valor. Él deshace el lazo despacio y encuentra una baraja de 1931 con una carpa de circo dibujada en el reverso de las cartas."
 ],
 [
-"Meia hora depois, você o encontra sozinho perto da janela, de costas para a festa. Lá embaixo, o estacionamento está coberto de gelo, e ele gira a aliança no dedo sem perceber que está fazendo isso.",
-"Half an hour later you find him alone by the window, his back to the party. Down below, the parking lot is covered in ice, and he's turning his wedding ring on his finger without realizing it.",
-"Media hora después lo encuentras solo junto a la ventana, de espaldas a la fiesta. Abajo, el aparcamiento está cubierto de hielo, y él gira la alianza en el dedo sin darse cuenta de que lo hace."
+"Achei num sebo em Folsom. Era de um parque de diversões que rodava o vale. Pensei que você ia gostar de ter alguma coisa boa daquele mundo.",
+"I found it in a secondhand shop in Folsom. It came from a carnival that used to tour the valley. I thought you'd like to have something good from that world.",
+"La encontré en una tienda de segunda mano de Folsom. Era de una feria que recorría el valle. Pensé que te gustaría tener algo bueno de aquel mundo."
 ],
 [
-"Ele passa o ano inteiro fazendo graça, e todo dezembro some por alguns minutos. Eu sei para onde ele vai nesses minutos. Ele vai até a Angela e a Charlotte.",
-"He spends the whole year joking around, and every December he disappears for a few minutes. I know where he goes during those minutes. He goes to Angela and Charlotte.",
-"Se pasa el año entero haciendo gracias, y cada diciembre desaparece unos minutos. Sé adónde va en esos minutos. Va con Angela y con Charlotte."
+"Ele embaralha uma única vez, com as mãos mais lentas do que de costume. Depois guarda o baralho no bolso de dentro do paletó, do lado do coração, e não faz piada nenhuma.",
+"He shuffles just once, his hands slower than usual. Then he slips the deck into the inside pocket of his jacket, over his heart, and makes no joke at all.",
+"Baraja una sola vez, con las manos más lentas que de costumbre. Luego se guarda la baraja en el bolsillo interior de la chaqueta, del lado del corazón, y no hace ninguna broma."
+],
+[
+"Você fecha a bolsa e agradece com um sorriso curto. Jane percebe o laço vermelho aparecendo pela abertura e não diz nada, mas o canto da boca dele sobe um pouco.",
+"You close your purse and thank him with a brief smile. Jane notices the red bow peeking out and says nothing, though the corner of his mouth lifts a little.",
+"Cierras el bolso y le das las gracias con una sonrisa breve. Jane ve el lazo rojo asomando y no dice nada, aunque la comisura de la boca se le levanta un poco."
+],
+[
+"Mais tarde. Quando não tiver o RH inteiro olhando.",
+"Later. When the whole HR department isn't watching.",
+"Luego. Cuando no esté mirando todo Recursos Humanos."
+],
+[
+"Meia hora depois, você o encontra sozinho perto da janela, de costas para a festa. Lá fora, a noite está tão fria que o vidro embaça com a sua respiração, e ele gira a aliança no dedo sem perceber.",
+"Half an hour later you find him alone by the window, his back to the party. Outside, the night is so cold the glass fogs with your breath, and he's turning his wedding ring without realizing it.",
+"Media hora después lo encuentras solo junto a la ventana, de espaldas a la fiesta. Fuera, la noche es tan fría que el cristal se empaña con tu aliento, y él gira la alianza en el dedo sin darse cuenta."
+],
+[
+"Ele passa o ano inteiro fazendo graça, e todo dezembro some por alguns minutos. Eu sei para onde ele vai. Ele vai até a Angela e a Charlotte.",
+"He spends the whole year joking around, and every December he disappears for a few minutes. I know where he goes. He goes to Angela and Charlotte.",
+"Se pasa el año entero haciendo gracias, y cada diciembre desaparece unos minutos. Sé adónde va. Va con Angela y con Charlotte."
 ],
 [
 "Perguntar se ele está bem",
@@ -3391,19 +3356,14 @@ T = [
 "Quedarte a su lado sin decir nada"
 ],
 [
-"Você está bem?",
-"Are you all right?",
-"¿Estás bien?"
-],
-[
 "O sorriso aparece no rosto dele no mesmo instante, rápido e perfeito, do jeito que aparece para qualquer suspeito.",
 "The smile appears on his face instantly, quick and flawless, the way it appears for any suspect.",
 "La sonrisa le aparece en la cara al instante, rápida y perfecta, igual que con cualquier sospechoso."
 ],
 [
-"Estou ótimo. Estava calculando quantos copos de ponche o Rigsby ainda aguenta antes de começar a cantar.",
-"I'm great. I was working out how many cups of punch Rigsby can handle before he starts singing.",
-"Estoy estupendamente. Estaba calculando cuántos vasos de ponche aguanta Rigsby antes de ponerse a cantar."
+"Estou ótimo. Estava calculando quantos copos de ponche o Rigsby ainda aguenta antes de cantar com o coral.",
+"I'm great. I was working out how many cups of punch Rigsby can take before he joins the choir.",
+"Estoy estupendamente. Estaba calculando cuántos vasos de ponche aguanta Rigsby antes de unirse al coro."
 ],
 [
 "Ele mentiu para mim com a maior cara lavada. Eu deixei, porque hoje é o único presente que eu sei dar para ele.",
@@ -3411,9 +3371,9 @@ T = [
 "Me ha mentido con toda la cara. Le he dejado, porque esta noche es el único regalo que sé hacerle."
 ],
 [
-"Você para ao lado dele e apoia o ombro no vidro frio. Por um bom tempo, nenhum dos dois diz nada, e a música da festa parece vir de muito longe.",
-"You stop beside him and lean your shoulder against the cold glass. For a long while neither of you says anything, and the party music seems to come from very far away.",
-"Te paras a su lado y apoyas el hombro en el cristal frío. Durante un buen rato ninguno de los dos dice nada, y la música de la fiesta parece llegar desde muy lejos."
+"Você apoia o ombro no vidro frio ao lado dele. Por um bom tempo, nenhum dos dois diz nada, e o coral parece cantar muito longe.",
+"You lean your shoulder against the cold glass beside him. For a long while neither of you says anything, and the choir seems to be singing very far away.",
+"Apoyas el hombro en el cristal frío a su lado. Durante un buen rato ninguno de los dos dice nada, y el coro parece cantar muy lejos."
 ],
 [
 "A Charlotte deixava biscoito para o Papai Noel e comia metade antes de dormir. Ela dizia que era para ele não ter que comer tudo sozinho.",
@@ -3426,239 +3386,229 @@ T = [
 "Parece que era una niña muy generosa."
 ],
 [
-"Ela era. Obrigado por não dizer que sente muito. Todo mundo diz.",
-"She was. Thank you for not saying you're sorry. Everyone does.",
-"Lo era. Gracias por no decir que lo sientes. Todo el mundo lo dice."
+"Ela era. Obrigado por não dizer que sente muito.",
+"She was. Thank you for not saying you're sorry.",
+"Lo era. Gracias por no decir que lo sientes."
 ],
 [
-"Ele para de girar a aliança. A mão dele encontra a sua no parapeito da janela e fica ali, com os dedos encostados nos seus, por alguns segundos.",
-"He stops turning the ring. His hand finds yours on the windowsill and rests there, fingers touching yours, for a few seconds.",
-"Deja de girar la alianza. Su mano encuentra la tuya en el alféizar y se queda ahí, con los dedos rozando los tuyos, unos segundos."
+"Ele para de girar a aliança. A mão dele encontra a sua no parapeito e fica ali, com os dedos entrelaçados nos seus, enquanto lá fora começa a cair uma neve fina que Sacramento não vê há anos.",
+"He stops turning the ring. His hand finds yours on the sill and stays there, fingers laced with yours, while outside a light snow begins to fall, the kind Sacramento hasn't seen in years.",
+"Deja de girar la alianza. Su mano encuentra la tuya en el alféizar y se queda ahí, con los dedos entrelazados con los tuyos, mientras fuera empieza a caer una nieve fina que Sacramento no veía desde hacía años."
 ],
 [
-"Um flash estoura bem no seu rosto. O fotógrafo contratado para a festa abaixa a câmera, murmura um pedido de desculpas e se afasta depressa no meio do pessoal do RH.",
-"A flash goes off right in your face. The photographer hired for the party lowers his camera, mumbles an apology and hurries off into the HR crowd.",
-"Un flash te estalla justo en la cara. El fotógrafo contratado para la fiesta baja la cámara, murmura una disculpa y se aleja deprisa entre la gente de Recursos Humanos."
+"Um flash estoura bem no seu rosto. O fotógrafo da festa abaixa a câmera, murmura um pedido de desculpas e se afasta depressa.",
+"A flash goes off right in your face. The party photographer lowers his camera, mumbles an apology and hurries away.",
+"Un flash te estalla justo en la cara. El fotógrafo de la fiesta baja la cámara, murmura una disculpa y se aleja deprisa."
 ],
 [
-"A lente dele está sem tampa, ele cheira a cigarro de menta e segura a câmera com a mão esquerda. E os sapatos dele são de couro bom demais para quem trabalha num bufê.",
-"His lens has no cap, he smells of menthol cigarettes and he holds the camera in his left hand. And his shoes are far too good for someone working for a caterer.",
-"Su objetivo no tiene tapa, huele a cigarrillo mentolado y sujeta la cámara con la mano izquierda. Y lleva unos zapatos de piel demasiado buenos para alguien que trabaja en un catering."
+"A lente dele está sem tampa e ele cheira a cigarro de menta. Lisbon, é ele.",
+"His lens has no cap and he smells of menthol cigarettes. Lisbon, it's him.",
+"Su objetivo no tiene tapa y huele a cigarrillo mentolado. Lisbon, es él."
 ],
 [
-"Uma tampa de lente perto do lugar do tiro e uma bituca de menta no estacionamento. Eu respiro fundo, porque a chefe da unidade não pode sair correndo no meio da festa de Natal.",
-"A lens cap near where the shot came from, and a menthol butt in the parking lot. I take a deep breath, because the head of the unit can't go running through the middle of the Christmas party.",
-"Una tapa de objetivo cerca de donde estaba el tirador y una colilla mentolada en el aparcamiento. Respiro hondo, porque la jefa de la unidad no puede salir corriendo en mitad de la fiesta de Navidad."
+"Antes que você consiga responder, todas as luzes do andar se apagam de uma vez. O coral para no meio da música, alguém grita e, por três segundos, a única luz no salão é a da neve caindo do outro lado da janela.",
+"Before you can answer, every light on the floor goes out at once. The choir stops mid-song, someone screams, and for three seconds the only light in the hall is the snow falling outside the window.",
+"Antes de que puedas responder, todas las luces de la planta se apagan de golpe. El coro se detiene a mitad de la canción, alguien grita y, durante tres segundos, la única luz del salón es la de la nieve cayendo al otro lado de la ventana."
 ],
 [
-"Ir atrás dele agora",
-"Go after him now",
-"Ir tras él ahora"
+"Quando o gerador liga, a luz de emergência pinta tudo de vermelho. A porta da escada de incêndio está balançando.",
+"When the generator kicks in, the emergency lighting paints everything red. The fire-escape door is swinging.",
+"Cuando arranca el generador, la luz de emergencia lo tiñe todo de rojo. La puerta de la escalera de incendios se está balanceando."
 ],
 [
-"Pedir pro Cho vigiar, sem alarde",
-"Have Cho watch him, quietly",
-"Pedirle a Cho que lo vigile, sin llamar la atención"
+"Ir atrás dele sozinha",
+"Go after him alone",
+"Ir tras él sola"
 ],
 [
-"Você atravessa o salão abrindo caminho entre os colegas, e Jane vem logo atrás, pedindo desculpas em seu nome a cada pessoa em quem você esbarra.",
-"You cut across the hall pushing past your colleagues, and Jane follows right behind, apologizing on your behalf to everyone you bump into.",
-"Cruzas el salón abriéndote paso entre los compañeros, y Jane va justo detrás, pidiendo perdón en tu nombre a cada persona con la que chocas."
+"Chamar Jane e o Cho e ir junto",
+"Call Jane and Cho and go together",
+"Llamar a Jane y a Cho e ir juntos"
 ],
 [
-"No corredor, a porta da escada de incêndio ainda balança. Lá de baixo vem o som de passos descendo depressa, e depois o silêncio de um prédio vazio.",
-"In the hallway, the fire-escape door is still swinging. From below comes the sound of footsteps hurrying down, and then the silence of an empty building.",
-"En el pasillo, la puerta de la escalera de incendios todavía se balancea. Desde abajo llega el ruido de pasos bajando deprisa, y luego el silencio de un edificio vacío."
+"Jane, fica aqui.",
+"Jane, stay here.",
+"Jane, quédate aquí."
 ],
 [
-"Droga.",
-"Damn it.",
-"Maldita sea."
+"Você sabe que eu não vou ficar.",
+"You know I'm not going to stay.",
+"Sabes que no me voy a quedar."
 ],
 [
-"Ele fugiu porque não esperava que alguém olhasse para ele duas vezes. Gente assim erra quando tem pressa, e hoje ele está com muita pressa.",
-"He ran because he didn't expect anyone to look at him twice. People like that make mistakes when they're rushed, and tonight he's in a big hurry.",
-"Ha huido porque no esperaba que nadie se fijara en él dos veces. La gente así se equivoca cuando tiene prisa, y esta noche tiene mucha."
+"Ele vem atrás de você do mesmo jeito.",
+"He follows you anyway.",
+"Te sigue de todos modos."
 ],
 [
-"Você procura o olhar do Cho do outro lado do salão e indica o fotógrafo com um movimento quase imperceptível do queixo. Ele pousa o prato de torta na mesa e começa a andar sem pressa, rente à parede, como se estivesse indo buscar mais ponche.",
-"You catch Cho's eye across the hall and point out the photographer with an almost imperceptible tilt of your chin. He sets his plate of pie down and starts walking, unhurried, along the wall, as if he were going for more punch.",
-"Buscas la mirada de Cho al otro lado del salón y le señalas al fotógrafo con un gesto casi imperceptible de la barbilla. Deja el plato de tarta en la mesa y echa a andar sin prisa, pegado a la pared, como si fuera a por más ponche."
+"Cho, garagem pelo elevador de carga. Jane, comigo.",
+"Cho, garage, take the freight elevator. Jane, with me.",
+"Cho, al garaje por el montacargas. Jane, conmigo."
 ],
 [
-"Você nem precisou abrir a boca. Faz quanto tempo que vocês trabalham assim?",
-"You didn't even have to open your mouth. How long have you two worked like that?",
-"Ni has tenido que abrir la boca. ¿Cuánto tiempo lleváis trabajando así?"
+"Entendido.",
+"Got it.",
+"Entendido."
 ],
 [
-"Desde o primeiro caso. O Cho fala pouco e nunca erra o que importa.",
-"Since the first case. Cho doesn't say much, and he never gets the important things wrong.",
-"Desde el primer caso. Cho habla poco y nunca falla en lo que importa."
+"Jane não pergunta nada. Ele simplesmente vem, um passo atrás de você, como sempre.",
+"Jane doesn't ask anything. He simply comes, one step behind you, as always.",
+"Jane no pregunta nada. Simplemente viene, un paso detrás de ti, como siempre."
 ],
 [
-"Então somos dois que confiam em você sem precisar de palavras.",
-"Then that makes two of us who trust you without needing words.",
-"Entonces ya somos dos los que confiamos en ti sin necesidad de palabras."
+"Você desce a escada de incêndio de quatro em quatro degraus, com a arma na mão. No segundo lance, os saltos escorregam no concreto, e você tira os sapatos sem parar de correr, deixando os dois para trás.",
+"You take the fire stairs four at a time, gun in hand. On the second flight your heels skid on the concrete, and you kick off your shoes without breaking stride, leaving them behind.",
+"Bajas la escalera de incendios de cuatro en cuatro, con la pistola en la mano. En el segundo tramo los tacones resbalan en el hormigón, y te quitas los zapatos sin dejar de correr, dejándolos atrás."
 ],
 [
-"Dez minutos depois, Cho volta com uma câmera na mão e a mesma expressão de sempre, o que no caso dele significa que a notícia é ruim.",
-"Ten minutes later Cho comes back with a camera in his hand and the same expression as always, which in his case means the news is bad.",
-"Diez minutos después, Cho vuelve con una cámara en la mano y la misma expresión de siempre, lo que en su caso significa que las noticias son malas."
+"Na garagem, o chão está gelado sob os seus pés descalços. Do fundo, um motor ronca, e um sedã escuro, sem placa traseira e com o para-choque esquerdo amassado, acende os faróis e arranca direto na direção de vocês.",
+"In the garage, the floor is freezing under your bare feet. At the far end an engine roars, and a dark sedan with no rear plate and a dented left bumper switches on its headlights and accelerates straight at you.",
+"En el garaje, el suelo está helado bajo tus pies descalzos. Al fondo ruge un motor, y un sedán oscuro, sin matrícula trasera y con el parachoques izquierdo abollado, enciende los faros y arranca directo hacia vosotros."
 ],
 [
-"Ele saiu pela escada de incêndio. Largou a câmera na chapelaria.",
-"He went out the fire escape. Dumped the camera in the coat room.",
-"Salió por la escalera de incendios. Dejó la cámara en el guardarropa."
+"Lisbon!",
+"Lisbon!",
+"¡Lisbon!"
 ],
 [
-"Tem mais. A TI rastreou o acesso com a senha do Minelli. Às duas da manhã de sábado, a porta do arquivo foi aberta com o crachá de um temporário do bufê.",
-"There's more. IT traced the login with Minelli's password. At two a.m. on Saturday, the archive door was opened with a catering temp's badge.",
-"Hay más. Informática ha rastreado el acceso con la contraseña de Minelli. A las dos de la madrugada del sábado, la puerta del archivo se abrió con la tarjeta de un temporal del catering."
+"Atirar no pneu",
+"Shoot the tire",
+"Disparar a la rueda"
 ],
 [
-"O mesmo bufê que está servindo esta festa?",
-"The same caterers serving this party?",
-"¿El mismo catering que está sirviendo esta fiesta?"
+"Puxar Jane para fora do caminho",
+"Pull Jane out of the way",
+"Apartar a Jane del camino"
 ],
 [
-"O mesmo. Estão no prédio desde novembro.",
-"The same. They've been in the building since November.",
-"El mismo. Están en el edificio desde noviembre."
+"Você mira e atira duas vezes. O primeiro tiro acerta a lataria, o segundo estoura o pneu dianteiro, e o carro desvia, bate num pilar e para soltando fumaça.",
+"You aim and fire twice. The first shot hits the bodywork, the second blows out the front tire, and the car swerves, hits a pillar and stops, smoking.",
+"Apuntas y disparas dos veces. El primer tiro da en la carrocería, el segundo revienta la rueda delantera, y el coche se desvía, choca contra un pilar y se detiene echando humo."
 ],
 [
-"Faz um mês que esse homem anda pelos nossos corredores. É bem possível que ele tenha servido café na minha mesa.",
-"This man has been walking our hallways for a month. It's quite possible he served coffee at my desk.",
-"Ese hombre lleva un mes paseándose por nuestros pasillos. Es muy posible que me haya servido el café en la mesa."
+"A porta do motorista abre, e o homem sai correndo pela rampa, escorregando no gelo, até sumir na neve.",
+"The driver's door opens, and the man runs up the ramp, slipping on the ice, until he vanishes into the snow.",
+"Se abre la puerta del conductor y el hombre sale corriendo por la rampa, resbalando en el hielo, hasta desaparecer en la nieve."
 ],
 [
-"Olhar as fotos da câmera agora, com Jane",
-"Look through the camera now, with Jane",
-"Mirar las fotos de la cámara ahora, con Jane"
+"Só quando o barulho acaba você percebe que Jane está do seu lado, com a mão segurando o seu braço com força.",
+"Only when the noise stops do you realize Jane is beside you, gripping your arm hard.",
+"Solo cuando acaba el ruido te das cuenta de que Jane está a tu lado, agarrándote el brazo con fuerza."
 ],
 [
-"Mandar a câmera direto pra perícia",
-"Send the camera straight to forensics",
-"Mandar la cámara directamente a la científica"
+"Você larga a mira, agarra Jane pelo paletó e se joga com ele atrás de um pilar. O carro passa a um palmo dos dois, bate na parede da rampa e some na rua, derrapando na neve.",
+"You drop your aim, grab Jane by the jacket and throw yourself with him behind a pillar. The car passes inches from you both, scrapes the ramp wall and disappears into the street, skidding in the snow.",
+"Dejas de apuntar, agarras a Jane por la chaqueta y te lanzas con él detrás de un pilar. El coche pasa a un palmo de los dos, roza la pared de la rampa y desaparece en la calle, derrapando en la nieve."
 ],
 [
-"Ninguém mexe nisso. A câmera vai direto para a perícia.",
-"Nobody touches it. The camera goes straight to forensics.",
-"Que nadie la toque. La cámara va directa a la científica."
+"Vocês ficam caídos no chão gelado, ele meio por cima de você, os dois respirando rápido demais. O rosto dele está a poucos centímetros do seu, e por um momento nenhum dos dois se mexe.",
+"You both lie on the freezing floor, him half on top of you, both breathing far too fast. His face is a few inches from yours, and for a moment neither of you moves.",
+"Os quedáis tirados en el suelo helado, él medio encima de ti, los dos respirando demasiado deprisa. Su cara está a pocos centímetros de la tuya, y por un momento ninguno de los dos se mueve."
 ],
 [
-"A perícia só volta dia 26, chefe.",
-"Forensics isn't back until the 26th, boss.",
-"La científica no vuelve hasta el 26, jefa."
+"Você salvou a minha vida descalça e de vestido de Natal. Eu nunca mais vou conseguir competir com isso.",
+"You saved my life barefoot and dressed for Christmas. I'll never be able to top that.",
+"Me has salvado la vida descalza y vestida de Navidad. Nunca podré superar eso."
 ],
 [
-"Você fica olhando para a câmera na mão dele por um tempo longo demais. Jane não diz nada e espera, porque sabe que você vai mudar de ideia antes que ele precise argumentar.",
-"You stare at the camera in his hand for far too long. Jane says nothing and waits, because he knows you'll change your mind before he has to argue.",
-"Te quedas mirando la cámara en su mano demasiado rato. Jane no dice nada y espera, porque sabe que cambiarás de opinión antes de que él tenga que discutir."
+"Sai de cima de mim, Jane.",
+"Get off me, Jane.",
+"Quítate de encima, Jane."
 ],
 [
-"Me dá aqui.",
-"Give it here.",
-"Dámela."
+"Ele sai. Leva mais tempo do que precisava.",
+"He does. He takes longer than he needs to.",
+"Se quita. Tarda más de lo necesario."
 ],
 [
-"Na sua sala, com a porta fechada, o barulho da festa chega abafado pelas paredes. Jane se senta no braço da sua cadeira, e você começa a passar as fotos uma por uma no visor da câmera.",
-"In your office, door closed, the noise of the party comes through the walls muffled. Jane sits on the arm of your chair, and you start going through the photos one by one on the camera's screen.",
-"En tu despacho, con la puerta cerrada, el ruido de la fiesta llega amortiguado por las paredes. Jane se sienta en el brazo de tu silla, y empiezas a pasar las fotos una a una en la pantalla de la cámara."
+"No chão, perto de onde o carro estava, ficou um envelope vermelho com o seu nome escrito em letra caprichada. Dentro há um cartão de Natal com a foto de vocês dois na janela do salão, tirada meia hora atrás, e uma frase escrita à mão: \"Feliz Natal, Teresa. Ele não vai estar sempre lá para segurar a sua mão.\"",
+"On the ground, near where the car had been, lies a red envelope with your name written in careful handwriting. Inside is a Christmas card with a photo of the two of you at the hall window, taken half an hour ago, and a handwritten line: \"Merry Christmas, Teresa. He won't always be there to hold your hand.\"",
+"En el suelo, cerca de donde estaba el coche, ha quedado un sobre rojo con tu nombre escrito con letra cuidada. Dentro hay una tarjeta de Navidad con una foto de los dos en la ventana del salón, tomada hace media hora, y una frase escrita a mano: \"Feliz Navidad, Teresa. Él no siempre estará ahí para cogerte la mano.\""
 ],
 [
-"A primeira mostra vocês dois no estacionamento do motel, com a neve caindo. Na seguinte, vocês estão na lanchonete com Tommy e Annie. Depois aparece você sozinha, de pijama, na janela do seu apartamento, segurando uma caneca às duas da manhã.",
-"The first shows the two of you in the motel parking lot, with snow falling. In the next, you're at the diner with Tommy and Annie. Then there's you alone, in pajamas, at your apartment window, holding a mug at two in the morning.",
-"La primera os muestra a los dos en el aparcamiento del motel, con la nieve cayendo. En la siguiente estáis en la cafetería con Tommy y Annie. Luego apareces tú sola, en pijama, en la ventana de tu piso, con una taza en la mano a las dos de la madrugada."
+"Só então você repara que a mão do Jane está sangrando. Ele cortou a palma no concreto.",
+"Only then do you notice that Jane's hand is bleeding. He cut his palm on the concrete.",
+"Solo entonces te fijas en que a Jane le sangra la mano. Se ha cortado la palma con el hormigón."
 ],
 [
-"A última foi tirada hoje, pouco antes de a festa começar. Ela mostra a porta do salão ainda vazia e, pendurado no batente, um ramo de visco que ninguém da equipe tinha notado.",
-"The last one was taken today, shortly before the party began. It shows the hall doorway still empty and, hanging from the frame, a sprig of mistletoe nobody on the team had noticed.",
-"La última es de hoy, poco antes de que empezara la fiesta. Muestra la puerta del salón todavía vacía y, colgada del marco, una rama de muérdago en la que nadie del equipo se había fijado."
+"Cuidar do corte você mesma",
+"Tend to the cut yourself",
+"Curarle el corte tú misma"
 ],
 [
-"Foi ele quem pendurou o visco. Ele montou o cenário e ficou esperando a gente entrar nele.",
-"He's the one who hung the mistletoe. He set the stage and waited for us to walk onto it.",
-"Fue él quien colgó el muérdago. Montó el escenario y se quedó esperando a que entráramos en él."
+"Mandar ele para o pronto-socorro",
+"Send him to the ER",
+"Mandarlo a urgencias"
 ],
 [
-"A sua mão começa a tremer em cima do botão da câmera, e você percebe que Jane também viu.",
-"Your hand starts shaking on the camera button, and you realize Jane has seen it too.",
-"La mano te empieza a temblar sobre el botón de la cámara, y te das cuenta de que Jane también lo ha visto."
+"Na sua sala, você senta Jane na beira da mesa e abre a caixa de primeiros socorros. Limpa o corte com cuidado, e ele faz uma careta exagerada para te fazer rir. Você não ri, mas demora mais do que precisava para soltar a mão dele.",
+"In your office, you sit Jane on the edge of the desk and open the first-aid kit. You clean the cut carefully, and he pulls an exaggerated face to make you laugh. You don't laugh, but you take longer than necessary to let go of his hand.",
+"En tu despacho, sientas a Jane en el borde de la mesa y abres el botiquín. Le limpias el corte con cuidado, y él pone una mueca exagerada para hacerte reír. No te ríes, pero tardas más de lo necesario en soltarle la mano."
 ],
 [
-"Deixar Jane segurar a sua mão",
-"Let Jane hold your hand",
-"Dejar que Jane te coja la mano"
+"É o frio. Eu estou descalça.",
+"It's the cold. I'm barefoot.",
+"Es el frío. Voy descalza."
 ],
 [
-"Largar a câmera e dar ordens",
-"Put the camera down and give orders",
-"Dejar la cámara y dar órdenes"
+"Você está tremendo desde que leu o cartão.",
+"You've been shaking since you read the card.",
+"Llevas temblando desde que leíste la tarjeta."
 ],
 [
-"Ele cobre a sua mão com a dele e deixa ficar. A mão dele está quente e firme, e aos poucos a sua para de tremer.",
-"He covers your hand with his and leaves it there. His hand is warm and steady, and little by little yours stops shaking.",
-"Te cubre la mano con la suya y la deja ahí. Su mano está caliente y firme, y poco a poco la tuya deja de temblar."
+"Você termina o curativo e fica com a mão dele entre as suas. Ele não puxa de volta.",
+"You finish the bandage and keep his hand between yours. He doesn't pull it back.",
+"Terminas la cura y te quedas con su mano entre las tuyas. Él no la retira."
 ],
 [
-"Ele quer que você tenha medo, Lisbon. Cada foto foi escolhida para te deixar assim, olhando para trás o tempo todo.",
-"He wants you to be afraid, Lisbon. Every photo was chosen to leave you like this, looking over your shoulder all the time.",
-"Quiere que tengas miedo, Lisbon. Cada foto está elegida para dejarte así, mirando por encima del hombro todo el tiempo."
+"Ele está errado, sabia? Eu vou estar lá.",
+"He's wrong, you know. I'll be there.",
+"Se equivoca, ¿sabes? Yo estaré ahí."
 ],
 [
-"Está funcionando.",
-"It's working.",
-"Está funcionando."
+"O Rigsby te leva pro hospital. Agora.",
+"Rigsby's taking you to the hospital. Now.",
+"Rigsby te lleva al hospital. Ya."
 ],
 [
-"Eu sei. Por isso eu vou ficar do seu lado até ele se cansar de olhar.",
-"I know. That's why I'm going to stay by your side until he gets tired of watching.",
-"Lo sé. Por eso voy a quedarme a tu lado hasta que se canse de mirar."
+"É um arranhão, Lisbon.",
+"It's a scratch, Lisbon.",
+"Es un arañazo, Lisbon."
 ],
 [
-"Você deixa a câmera na mesa, levanta e começa a distribuir ordens no tom de sempre: Cho atrás do bufê, Rigsby no estacionamento e Van Pelt revendo as câmeras do prédio.",
-"You set the camera on the desk, stand up and start handing out orders in your usual tone: Cho on the caterers, Rigsby in the parking lot and Van Pelt going over the building cameras.",
-"Dejas la cámara en la mesa, te levantas y empiezas a repartir órdenes con el tono de siempre: Cho tras el catering, Rigsby en el aparcamiento y Van Pelt revisando las cámaras del edificio."
+"É uma ordem.",
+"It's an order.",
+"Es una orden."
 ],
 [
-"Você sempre fica mandona quando está com medo. É um dos seus melhores truques.",
-"You always get bossy when you're scared. It's one of your best tricks.",
-"Siempre te pones mandona cuando tienes miedo. Es uno de tus mejores trucos."
+"Ele vai, resmungando. Antes de entrar no elevador, olha para trás e encontra você ainda parada no corredor, segurando o cartão com força.",
+"He goes, grumbling. Before stepping into the elevator he looks back and finds you still standing in the hallway, clutching the card.",
+"Se va, refunfuñando. Antes de entrar en el ascensor, mira atrás y te encuentra todavía de pie en el pasillo, apretando la tarjeta."
 ],
 [
-"Eu fico mandona quando alguém fotografa a minha janela de madrugada, Jane.",
-"I get bossy when someone photographs my window in the middle of the night, Jane.",
-"Me pongo mandona cuando alguien fotografía mi ventana de madrugada, Jane."
+"Quase meia-noite. A festa já acabou, e a equipe guarda as cadeiras em silêncio. Na porta do salão, alguém pendurou um ramo de visco que ninguém lembra de ter visto antes.",
+"Almost midnight. The party is over, and the team is stacking chairs in silence. Over the hall door, someone has hung a sprig of mistletoe nobody remembers seeing before.",
+"Casi medianoche. La fiesta ha terminado y el equipo recoge las sillas en silencio. En la puerta del salón, alguien ha colgado una rama de muérdago que nadie recuerda haber visto antes."
 ],
 [
-"Ele não discute. Abre a porta para você e espera, com uma paciência que ele quase nunca demonstra.",
-"He doesn't argue. He opens the door for you and waits, with a patience he almost never shows.",
-"No discute. Te abre la puerta y espera, con una paciencia que casi nunca demuestra."
+"Foi ele que pendurou. Ele queria fotografar a gente embaixo disso.",
+"He's the one who hung it. He wanted to photograph us under it.",
+"Fue él quien lo colgó. Quería fotografiarnos debajo."
 ],
 [
-"Quando vocês voltam para o salão, Van Pelt aponta para o batente da porta e começa a rir. Vocês pararam exatamente embaixo do ramo de visco, e a sala inteira percebe ao mesmo tempo.",
-"When you get back to the hall, Van Pelt points at the doorframe and starts laughing. You've stopped right under the sprig of mistletoe, and the whole room notices at once.",
-"Cuando volvéis al salón, Van Pelt señala el marco de la puerta y se echa a reír. Os habéis parado justo debajo de la rama de muérdago, y toda la sala se da cuenta a la vez."
+"A gente pode deixar ele estragar isso também. Ou pode pegar de volta.",
+"We can let him ruin this too. Or we can take it back.",
+"Podemos dejar que nos estropee esto también. O podemos recuperarlo."
 ],
 [
-"Regra é regra, chefe!",
-"Rules are rules, boss!",
-"¡Las normas son las normas, jefa!"
+"Pegar de volta",
+"Take it back",
+"Recuperarlo"
 ],
 [
-"A gente pode sair daqui agora mesmo. Ou pode decidir que ele não vai estragar o seu Natal.",
-"We can walk away right now. Or we can decide he isn't going to ruin your Christmas.",
-"Podemos irnos ahora mismo. O podemos decidir que no te va a estropear la Navidad."
-],
-[
-"Dar um beijo no rosto dele",
-"Kiss him on the cheek",
-"Darle un beso en la mejilla"
-],
-[
-"Sair de baixo do visco",
-"Step out from under the mistletoe",
-"Salir de debajo del muérdago"
+"Arrancar o visco e jogar no lixo",
+"Rip down the mistletoe and throw it away",
+"Arrancar el muérdago y tirarlo a la basura"
 ],
 [
 "Deixar que ele decida",
@@ -3666,44 +3616,9 @@ T = [
 "Dejar que él decida"
 ],
 [
-"Você fica na ponta dos pés e beija o rosto dele, perto do canto da boca. Dura meio segundo, e mesmo assim a sala inteira aplaude, enquanto Rigsby assobia alto demais.",
-"You go up on your toes and kiss his cheek, near the corner of his mouth. It lasts half a second, and even so the whole room applauds while Rigsby whistles far too loudly.",
-"Te pones de puntillas y le besas la mejilla, cerca de la comisura de los labios. Dura medio segundo, y aun así toda la sala aplaude mientras Rigsby silba demasiado fuerte."
-],
-[
-"Jane leva a mão ao lugar do beijo e a deixa ali, como se tivesse medo de que ele fosse embora.",
-"Jane raises his hand to the spot you kissed and keeps it there, as if he were afraid it might go away.",
-"Jane se lleva la mano al sitio del beso y la deja ahí, como si temiera que se fuera a escapar."
-],
-[
-"Isso foi para o nosso fotógrafo ver?",
-"Was that for our photographer's benefit?",
-"¿Eso ha sido para que lo viera nuestro fotógrafo?"
-],
-[
-"Isso foi para você.",
-"That was for you.",
-"Eso ha sido para ti."
-],
-[
-"Ninguém vai beijar ninguém. Rigsby, mais uma palavra e você passa o dia 25 de plantão.",
-"Nobody is kissing anybody. Rigsby, one more word and you're on duty on the 25th.",
-"Aquí no se besa nadie. Rigsby, una palabra más y te toca guardia el 25."
-],
-[
-"Covarde.",
-"Coward.",
-"Cobarde."
-],
-[
-"Na saída, no corredor escuro onde ninguém pode ver, a sua mão procura a dele e aperta uma vez. Ele aperta de volta e não diz nada, o que é muito raro.",
-"On the way out, in the dark hallway where no one can see, your hand finds his and squeezes once. He squeezes back and says nothing, which is very rare.",
-"A la salida, en el pasillo oscuro donde nadie puede veros, tu mano busca la suya y la aprieta una vez. Él te la aprieta de vuelta y no dice nada, cosa muy rara en él."
-],
-[
-"Jane olha para o visco e depois para você. Ele pega a sua mão devagar, dando tempo para você recusar, e beija os seus dedos com a elegância antiquada de um ator de filme em preto e branco.",
-"Jane looks up at the mistletoe and then at you. He takes your hand slowly, giving you time to refuse, and kisses your fingers with the old-fashioned grace of an actor in a black-and-white movie.",
-"Jane mira el muérdago y luego a ti. Te coge la mano despacio, dándote tiempo para negarte, y te besa los dedos con la elegancia anticuada de un actor de película en blanco y negro."
+"Você para embaixo do visco e espera. Jane para na sua frente, devagar, e encosta a testa na sua. O relógio da parede marca meia-noite, e lá fora os sinos da catedral começam a tocar.",
+"You stop under the mistletoe and wait. Jane stops in front of you, slowly, and rests his forehead against yours. The wall clock strikes midnight, and outside the cathedral bells begin to ring.",
+"Te detienes bajo el muérdago y esperas. Jane se para delante de ti, despacio, y apoya la frente en la tuya. El reloj de la pared marca la medianoche, y fuera empiezan a sonar las campanas de la catedral."
 ],
 [
 "Feliz Natal, Teresa.",
@@ -3711,19 +3626,44 @@ T = [
 "Feliz Navidad, Teresa."
 ],
 [
-"Ele quase nunca me chama pelo primeiro nome. Ele segurou a minha mão até a música acabar, e ninguém da equipe teve coragem de fazer piada.",
-"He almost never calls me by my first name. He held my hand until the song ended, and nobody on the team dared make a joke.",
-"Casi nunca me llama por mi nombre. Me sostuvo la mano hasta que terminó la canción, y nadie del equipo se atrevió a hacer un chiste."
+"Os lábios dele chegam tão perto dos seus que você sente o calor da respiração. Então ele sobe e beija a sua testa, demorado, com os olhos fechados.",
+"His lips come so close to yours that you feel the warmth of his breath. Then he moves up and kisses your forehead, slowly, with his eyes closed.",
+"Sus labios se acercan tanto a los tuyos que notas el calor de su aliento. Entonces sube y te besa la frente, despacio, con los ojos cerrados."
 ],
 [
-"Às onze e meia, o estacionamento do CBI está coberto por uma camada fina de gelo. Rigsby e Van Pelt revistaram o prédio inteiro e não encontraram nenhum sinal do fotógrafo.",
-"At eleven thirty, the CBI parking lot is covered by a thin layer of ice. Rigsby and Van Pelt have searched the whole building and found no sign of the photographer.",
-"A las once y media, el aparcamiento del CBI está cubierto por una fina capa de hielo. Rigsby y Van Pelt han registrado el edificio entero y no han encontrado ni rastro del fotógrafo."
+"Ele parou. Ele parou porque sabe que, se não parasse, eu não ia conseguir parar.",
+"He stopped. He stopped because he knows that if he hadn't, I wouldn't have been able to.",
+"Se ha detenido. Se ha detenido porque sabe que, si no lo hacía, yo no iba a poder parar."
 ],
 [
-"Você não vai dormir sozinha naquele apartamento hoje, Lisbon. Não depois daquela foto da sua janela.",
-"You're not sleeping alone in that apartment tonight, Lisbon. Not after that photo of your window.",
-"Esta noche no vas a dormir sola en ese piso, Lisbon. No después de esa foto de tu ventana."
+"Você puxa o ramo do batente com força e joga no lixo. Jane ri, a primeira risada de verdade da noite.",
+"You yank the sprig off the doorframe and throw it in the trash. Jane laughs, the first real laugh of the night.",
+"Arrancas la rama del marco de un tirón y la tiras a la basura. Jane se ríe, la primera risa de verdad de la noche."
+],
+[
+"Isso foi muito libertador de assistir.",
+"That was very liberating to watch.",
+"Ha sido muy liberador verlo."
+],
+[
+"Ele te oferece o braço para descer as escadas, e você aceita.",
+"He offers you his arm for the stairs, and you take it.",
+"Te ofrece el brazo para bajar las escaleras, y lo aceptas."
+],
+[
+"Jane pega a sua mão, beija os seus dedos com a elegância antiquada de um ator de filme em preto e branco e não solta mais até o elevador chegar.",
+"Jane takes your hand, kisses your fingers with the old-fashioned grace of an actor in a black-and-white movie and doesn't let go until the elevator arrives.",
+"Jane te coge la mano, te besa los dedos con la elegancia anticuada de un actor de película en blanco y negro y no te suelta hasta que llega el ascensor."
+],
+[
+"No estacionamento, a neve continua caindo devagar sobre os carros. Seus sapatos voltaram, achados por Cho na escada e entregues sem comentário nenhum.",
+"In the parking lot, snow is still falling slowly on the cars. Your shoes are back, found by Cho on the stairs and handed over without a single comment.",
+"En el aparcamiento, la nieve sigue cayendo despacio sobre los coches. Tus zapatos han vuelto, encontrados por Cho en la escalera y entregados sin ningún comentario."
+],
+[
+"Você não vai dormir sozinha naquele apartamento hoje, Lisbon. Não depois daquele cartão.",
+"You're not sleeping alone in that apartment tonight, Lisbon. Not after that card.",
+"Esta noche no vas a dormir sola en ese piso, Lisbon. No después de esa tarjeta."
 ],
 [
 "Aceitar Jane no seu sofá",
@@ -3736,34 +3676,19 @@ T = [
 "Dormir en casa de Van Pelt"
 ],
 [
-"Passar a noite trabalhando no CBI",
-"Spend the night working at the CBI",
-"Pasar la noche trabajando en el CBI"
+"Passar a noite investigando no CBI",
+"Spend the night investigating at the CBI",
+"Pasar la noche investigando en el CBI"
 ],
 [
-"O meu sofá é curto. Você vai passar a noite reclamando.",
-"My couch is short. You'll spend the whole night complaining.",
-"Mi sofá es corto. Te vas a pasar la noche quejándote."
+"No seu apartamento, ele confere as janelas uma por uma e fecha as cortinas antes de tirar o paletó. Você coloca o globo de neve em cima da mesa da sala. É a primeira coisa de Natal que aquele apartamento vê em anos.",
+"At your apartment, he checks the windows one by one and closes the curtains before taking off his jacket. You set the snow globe on the living-room table. It's the first Christmas thing that apartment has seen in years.",
+"En tu piso, revisa las ventanas una por una y corre las cortinas antes de quitarse la chaqueta. Pones la bola de nieve en la mesa del salón. Es lo primero navideño que ve ese piso en años."
 ],
 [
-"Eu durmo há anos num sofá de repartição pública. O seu vai parecer um hotel cinco estrelas.",
-"I've been sleeping on a government office couch for years. Yours will feel like a five-star hotel.",
-"Llevo años durmiendo en un sofá de oficina pública. El tuyo me va a parecer un hotel de cinco estrellas."
-],
-[
-"No seu apartamento, ele confere as janelas uma por uma, fecha as cortinas que dão para a rua e só depois tira o paletó e se acomoda na ponta do sofá.",
-"At your apartment, he checks the windows one by one, closes the curtains facing the street and only then takes off his jacket and settles at one end of the couch.",
-"En tu piso, revisa las ventanas una por una, corre las cortinas que dan a la calle y solo entonces se quita la chaqueta y se acomoda en un extremo del sofá."
-],
-[
-"À meia-noite, o relógio da cozinha marca o Natal. Você está de pijama na outra ponta do sofá, enrolada numa manta, com os pés quase encostando no joelho dele.",
-"At midnight, the kitchen clock rolls over into Christmas. You're in pajamas at the other end of the couch, wrapped in a blanket, your feet almost touching his knee.",
-"A medianoche, el reloj de la cocina marca la Navidad. Estás en pijama en el otro extremo del sofá, envuelta en una manta, con los pies casi rozándole la rodilla."
-],
-[
-"Feliz Natal, Lisbon.",
-"Merry Christmas, Lisbon.",
-"Feliz Navidad, Lisbon."
+"Vocês dois acabam no mesmo sofá, cada um numa ponta, dividindo a mesma manta. Lá pela uma da manhã, os seus pés estão no colo dele, e ele está com a mão parada em cima do seu tornozelo, como se fosse a coisa mais natural do mundo.",
+"The two of you end up on the same couch, one at each end, sharing the same blanket. By one in the morning your feet are in his lap, and his hand is resting on your ankle as if it were the most natural thing in the world.",
+"Acabáis los dos en el mismo sofá, cada uno en un extremo, compartiendo la misma manta. Hacia la una de la madrugada tienes los pies en su regazo, y él tiene la mano apoyada en tu tobillo como si fuera lo más natural del mundo."
 ],
 [
 "Feliz Natal, Patrick.",
@@ -3771,54 +3696,24 @@ T = [
 "Feliz Navidad, Patrick."
 ],
 [
-"Ele vira o rosto para você bem devagar. Você quase nunca usa esse nome, e ele parece querer guardar o som por mais um tempo antes de responder com um sorriso.",
-"He turns his face toward you very slowly. You almost never use that name, and he seems to want to hold on to the sound a little longer before answering with a smile.",
-"Gira la cara hacia ti muy despacio. Casi nunca usas ese nombre, y parece querer guardar el sonido un poco más antes de responder con una sonrisa."
+"Ele vira o rosto para você bem devagar. Você quase nunca usa esse nome.",
+"He turns his face toward you very slowly. You almost never use that name.",
+"Gira la cara hacia ti muy despacio. Casi nunca usas ese nombre."
 ],
 [
-"Eu vou dormir na casa da Grace. Ela já ofereceu duas vezes esta semana.",
-"I'll stay at Grace's. She's offered twice this week.",
-"Dormiré en casa de Grace. Ya me lo ha ofrecido dos veces esta semana."
+"Ele abre a porta do carro para você e fica parado na neve até as suas lanternas sumirem na esquina.",
+"He opens your car door and stands in the snow until your taillights disappear around the corner.",
+"Te abre la puerta del coche y se queda de pie en la nieve hasta que tus luces desaparecen en la esquina."
 ],
 [
-"Ótima escolha. Ela anda armada, e o namorado dela tem o tamanho de uma geladeira.",
-"Excellent choice. She carries a gun, and her boyfriend is the size of a refrigerator.",
-"Buena elección. Va armada y su novio tiene el tamaño de una nevera."
+"À meia-noite e meia, o celular vibra: \"Passei na sua rua. Está tudo calmo. Feliz Natal, Lisbon.\"",
+"At half past midnight your phone buzzes: \"Drove down your street. All quiet. Merry Christmas, Lisbon.\"",
+"A las doce y media vibra el móvil: \"He pasado por tu calle. Todo tranquilo. Feliz Navidad, Lisbon.\""
 ],
 [
-"Ele abre a porta do carro para você e fica parado no gelo, com as mãos nos bolsos, até as suas lanternas desaparecerem na esquina.",
-"He opens your car door and stands on the ice, hands in his pockets, until your taillights disappear around the corner.",
-"Te abre la puerta del coche y se queda de pie sobre el hielo, con las manos en los bolsillos, hasta que tus luces desaparecen en la esquina."
-],
-[
-"À meia-noite, no sofá da Van Pelt, o seu celular vibra com uma mensagem dele: \"Feliz Natal. Acabei de passar pela sua rua. Está tudo calmo.\"",
-"At midnight, on Van Pelt's couch, your phone buzzes with a text from him: \"Merry Christmas. Just drove down your street. All quiet.\"",
-"A medianoche, en el sofá de Van Pelt, te vibra el móvil con un mensaje suyo: \"Feliz Navidad. Acabo de pasar por tu calle. Todo tranquilo.\""
-],
-[
-"Eu não vou conseguir dormir. Então eu vou ficar aqui e encontrar esse homem.",
-"I won't be able to sleep. So I'm staying here to find this man.",
-"No voy a poder dormir. Así que me quedo aquí a encontrar a ese hombre."
-],
-[
-"Então eu faço o chá.",
-"Then I'll make the tea.",
-"Entonces preparo el té."
-],
-[
-"Vocês passam a madrugada na sua sala, com as fotos impressas espalhadas pela mesa e o aquecedor estalando no canto. Ele examina cada imagem com a calma de quem lê a palma de uma mão.",
-"You spend the small hours in your office, the printed photos spread across the desk and the heater ticking in the corner. He studies each picture with the calm of someone reading a palm.",
-"Pasáis la madrugada en tu despacho, con las fotos impresas sobre la mesa y la calefacción crujiendo en un rincón. Él examina cada imagen con la calma de quien lee la palma de una mano."
-],
-[
-"Ele sempre fotografa do lado esquerdo e nunca antes das nove da noite. Isso quer dizer que ele tem um emprego de dia e que ninguém sente falta dele à noite.",
-"He always shoots from the left and never before nine p.m. That means he has a day job and nobody misses him at night.",
-"Siempre fotografía desde la izquierda y nunca antes de las nueve de la noche. Eso significa que tiene un trabajo de día y que nadie lo echa de menos por la noche."
-],
-[
-"À meia-noite, alguém lá fora solta um rojão atrasado. Jane coloca uma xícara de chá quente ao lado do seu teclado e volta a se debruçar sobre as fotos.",
-"At midnight someone outside sets off a late firework. Jane puts a hot cup of tea next to your keyboard and leans back over the photos.",
-"A medianoche alguien tira fuera un petardo con retraso. Jane te deja una taza de té caliente junto al teclado y vuelve a inclinarse sobre las fotos."
+"Vocês passam a madrugada na sua sala, com o cartão vermelho e as fotos espalhados na mesa. Às três da manhã, ele coloca uma xícara de chá quente do lado do seu teclado e uma manta nos seus ombros, sem dizer nada.",
+"You spend the small hours in your office, the red card and the photos spread across the desk. At three in the morning he sets a hot cup of tea by your keyboard and a blanket over your shoulders, without a word.",
+"Pasáis la madrugada en tu despacho, con la tarjeta roja y las fotos sobre la mesa. A las tres de la mañana te deja una taza de té caliente junto al teclado y una manta sobre los hombros, sin decir nada."
 ],
 [
 "SOB O VISCO",
@@ -3826,14 +3721,14 @@ T = [
 "BAJO EL MUÉRDAGO"
 ],
 [
-"Onze corações",
-"Eleven hearts",
-"Once corazones"
+"Neve em Sacramento",
+"Snow in Sacramento",
+"Nieve en Sacramento"
 ],
 [
-"O Natal amanheceu com uma neve fina caindo sobre Sacramento. O fotógrafo continua solto, e a câmera dele está trancada na sua gaveta, com a foto do visco guardada lá dentro. Antes de levantar, você pegou o celular e escreveu para Annie: \"Ele ficou bobo.\" Ela respondeu com onze corações e um \"EU SABIA\" em letras maiúsculas.",
-"Christmas morning came with a light snow falling over Sacramento. The photographer is still out there, and his camera is locked in your drawer with the mistletoe photo inside. Before getting up, you picked up your phone and texted Annie: \"He lost it.\" She answered with eleven hearts and an \"I KNEW IT\" in capital letters.",
-"La Navidad amaneció con una nieve fina cayendo sobre Sacramento. El fotógrafo sigue suelto, y su cámara está guardada bajo llave en tu cajón, con la foto del muérdago dentro. Antes de levantarte, cogiste el móvil y le escribiste a Annie: \"Se ha quedado tonto.\" Ella contestó con once corazones y un \"LO SABÍA\" en mayúsculas."
+"O Natal amanheceu branco pela primeira vez em muitos anos, e a cidade inteira acordou para tirar foto da neve. O homem do sedã continua solto, e o cartão vermelho está trancado na sua gaveta. Antes de levantar, você escreveu para Annie: \"Ele ficou bobo.\" Ela respondeu com onze corações e um \"EU SABIA\" em letras maiúsculas.",
+"Christmas morning came white for the first time in many years, and the whole city woke up to take pictures of the snow. The man in the sedan is still out there, and the red card is locked in your drawer. Before getting up, you texted Annie: \"He lost it.\" She answered with eleven hearts and an \"I KNEW IT\" in capital letters.",
+"La Navidad amaneció blanca por primera vez en muchos años, y toda la ciudad se despertó para hacer fotos de la nieve. El hombre del sedán sigue suelto, y la tarjeta roja está guardada bajo llave en tu cajón. Antes de levantarte, le escribiste a Annie: \"Se ha quedado tonto.\" Ella contestó con once corazones y un \"LO SABÍA\" en mayúsculas."
 ],
 [
 "PONCHE RUIM",
@@ -3846,9 +3741,9 @@ T = [
 "Una foto de más"
 ],
 [
-"Você quase não dormiu. Às seis da manhã, apagou do celular a foto que tinha tirado escondida da equipe durante a festa, aquela em que Jane aparece no canto, rindo de alguma coisa que ninguém mais ouviu. Dez minutos depois, você abriu a lixeira e restaurou a foto.",
-"You barely slept. At six a.m. you deleted the photo you'd secretly taken of the team during the party, the one with Jane in the corner, laughing at something nobody else heard. Ten minutes later you opened the trash and restored it.",
-"Apenas dormiste. A las seis de la mañana borraste del móvil la foto que habías hecho a escondidas al equipo durante la fiesta, esa en la que Jane sale en un rincón, riéndose de algo que nadie más oyó. Diez minutos después abriste la papelera y la recuperaste."
+"Você quase não dormiu. Às seis da manhã, apagou do celular a foto que tinha tirado escondida da equipe na festa, aquela em que Jane aparece no canto, rindo. Dez minutos depois, abriu a lixeira e restaurou a foto.",
+"You barely slept. At six a.m. you deleted the photo you'd secretly taken of the team at the party, the one with Jane in the corner, laughing. Ten minutes later you opened the trash and restored it.",
+"Apenas dormiste. A las seis de la mañana borraste del móvil la foto que habías hecho a escondidas al equipo en la fiesta, esa en la que Jane sale en un rincón, riéndose. Diez minutos después abriste la papelera y la recuperaste."
 ],
 [
 "Cacos",
