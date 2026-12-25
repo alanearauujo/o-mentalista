@@ -182,7 +182,7 @@ const ARCO = [
         },
     },
     {
-        id: "jl4", n: 7, arco: true, libera: "2026-12-25T20:00", titulo: "Bajo el muérdago", ponto: "Lisbon",
+        id: "jl4", n: 7, arco: true, libera: "2026-12-24", titulo: "Bajo el muérdago", ponto: "Lisbon",
         resumo: "Fiesta de Navidad del CBI. Un apagón, una carrera descalza por el garaje, una sonrisa roja en un parabrisas y un secreto que nadie puede descubrir.", teaser: "Especial de Navidad. Alguien colgó muérdago en la puerta del salón antes de que llegara nadie.", pistas: {},
         nos: {
             inicio: { l: "casa", f: [["Narrador", "Faltan dos días para Navidad y tu piso sigue sin árbol. En la mesa de la cocina terminas de envolver un paquete pequeño en papel rojo, rehaciendo el lazo por tercera vez porque ninguno de los intentos te parecía digno de él."], ["Narrador", "Cuando eras niña, tu madre llevaba a sus cuatro hijos a la misa del gallo y te dejaba sostener la vela en el camino de vuelta. Después de que muriera, la Navidad se convirtió en una lista de tareas: el pavo, los regalos de tus hermanos y tu padre dormido en el sofá antes de medianoche."], ["Annie (mensaje)", "Tía T, papá dice que hoy hay fiesta en tu trabajo. Ponte el verde. El tío Patrick se va a quedar tonto."], ["Lisbon (pensando)", "Pasó una tarde con Jane y ya ha aprendido a apretar justo donde duele. El vestido verde lleva desde ayer colgado en la puerta del armario, mirándome."]], e: [{ t: "Ir con el vestido verde", ir: "vestido", v: 1 }, { t: "Ir de traje, como siempre", ir: "terninho" }] },

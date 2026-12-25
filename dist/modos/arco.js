@@ -182,7 +182,7 @@ const ARCO = [
         },
     },
     {
-        id: "jl4", n: 7, arco: true, libera: "2026-12-25T20:00", titulo: "Sob o visco", ponto: "Lisbon",
+        id: "jl4", n: 7, arco: true, libera: "2026-12-24", titulo: "Sob o visco", ponto: "Lisbon",
         resumo: "Festa de Natal do CBI. Um apagão, uma corrida descalça pela garagem, um sorriso vermelho no para-brisa e um segredo que ninguém pode descobrir.", teaser: "Especial de Natal. Alguém pendurou um visco na porta do salão antes de todo mundo chegar.", pistas: {},
         nos: {
             inicio: { l: "casa", f: [["Narrador", "Faltam dois dias para o Natal, e o seu apartamento continua sem árvore. Na mesa da cozinha, você termina de embrulhar um pacote pequeno em papel vermelho, refazendo o laço pela terceira vez porque nenhuma das tentativas ficou digna dele."], ["Narrador", "Quando você era menina, sua mãe levava os quatro filhos à missa do galo e deixava você segurar a vela no caminho de volta. Depois que ela morreu, o Natal virou uma lista de tarefas: o peru, os presentes dos irmãos e o seu pai dormindo no sofá antes da meia-noite."], ["Annie (mensagem)", "Tia T, o papai disse que hoje tem festa no seu trabalho. Usa o verde. O tio Patrick vai ficar bobo."], ["Lisbon (pensando)", "Ela passou uma tarde com Jane e já aprendeu a apertar exatamente onde dói. O vestido verde está pendurado na porta do armário desde ontem, me olhando."]], e: [{ t: "Ir de vestido verde", ir: "vestido", v: 1 }, { t: "Ir de terninho, como sempre", ir: "terninho" }] },

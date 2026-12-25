@@ -182,7 +182,7 @@ const ARCO = [
         },
     },
     {
-        id: "jl4", n: 7, arco: true, libera: "2026-12-25T20:00", titulo: "Under the mistletoe", ponto: "Lisbon",
+        id: "jl4", n: 7, arco: true, libera: "2026-12-24", titulo: "Under the mistletoe", ponto: "Lisbon",
         resumo: "The CBI Christmas party. A blackout, a barefoot run through the garage, a red smiley face on a windshield and a secret nobody can find out.", teaser: "Christmas special. Someone hung mistletoe over the hall door before anyone arrived.", pistas: {},
         nos: {
             inicio: { l: "casa", f: [["Narrator", "Christmas is two days away, and your apartment still has no tree. At the kitchen table you finish wrapping a small package in red paper, retying the bow for the third time because none of the attempts looked worthy of him."], ["Narrator", "When you were a girl, your mother took all four kids to midnight Mass and let you hold the candle on the way home. After she died, Christmas became a list of chores: the turkey, your brothers' presents and your father asleep on the couch before midnight."], ["Annie (text)", "Aunt T, Dad says there's a party at your work tonight. Wear the green one. Uncle Patrick is going to lose it."], ["Lisbon (thinking)", "She spent one afternoon with Jane and already learned to press exactly where it hurts. The green dress has been hanging on the closet door since yesterday, staring at me."]], e: [{ t: "Wear the green dress", ir: "vestido", v: 1 }, { t: "Wear the suit, as usual", ir: "terninho" }] },
