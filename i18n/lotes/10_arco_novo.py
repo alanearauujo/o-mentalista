@@ -3771,14 +3771,44 @@ T = [
 "Quien mandó matar a ese hombre está más cerca de nosotros de lo que me gustaría. Si se entera de esto, sabrá exactamente dónde hacernos daño."
 ],
 [
-"No estacionamento, a neve continua caindo devagar sobre os carros. Seus sapatos voltaram, achados por Cho na escada e entregues sem comentário nenhum.",
-"In the parking lot, snow is still falling slowly on the cars. Your shoes are back, found by Cho on the stairs and handed over without a single comment.",
-"En el aparcamiento, la nieve sigue cayendo despacio sobre los coches. Tus zapatos han vuelto, encontrados por Cho en la escalera y entregados sin ningún comentario."
+"No estacionamento, a neve continua caindo devagar sobre os carros. Seus sapatos voltaram, achados por Cho na escada e entregues sem comentário nenhum, o que no caso dele quer dizer que ele reparou em muita coisa.",
+"In the parking lot, snow keeps falling slowly on the cars. Your shoes are back, found by Cho on the stairs and handed over without a single comment, which in his case means he noticed a great deal.",
+"En el aparcamiento, la nieve sigue cayendo despacio sobre los coches. Tus zapatos han vuelto, encontrados por Cho en la escalera y entregados sin ningún comentario, lo que en su caso significa que se ha fijado en muchas cosas."
+],
+[
+"Jane tira um floco de neve do seu cabelo com a ponta dos dedos e demora mais do que precisava. Quando você levanta os olhos, ele está olhando para a sua boca e não faz nenhum esforço para disfarçar.",
+"Jane brushes a snowflake from your hair with his fingertips and takes longer than he needs to. When you look up, he's staring at your mouth and making no effort to hide it.",
+"Jane te quita un copo de nieve del pelo con la punta de los dedos y tarda más de lo necesario. Cuando levantas la vista, te está mirando la boca y no hace ningún esfuerzo por disimular."
+],
+[
+"Para com isso. O Cho ainda está no estacionamento.",
+"Stop that. Cho is still in the parking lot.",
+"Para ya. Cho sigue en el aparcamiento."
+],
+[
+"O Cho está de costas, raspando o gelo do para-brisa. Eu calculei.",
+"Cho has his back to us, scraping ice off his windshield. I calculated.",
+"Cho está de espaldas, rascando el hielo del parabrisas. Lo he calculado."
+],
+[
+"Ele se inclina e te dá um beijo rápido, roubado, atrás da van da perícia. Você empurra o peito dele, mas segura a gravata por um segundo antes de soltar.",
+"He leans in and steals a quick kiss behind the forensics van. You push at his chest, but you hold on to his tie for a second before letting go.",
+"Se inclina y te roba un beso rápido detrás de la furgoneta de la científica. Le empujas el pecho, pero le sujetas la corbata un segundo antes de soltarla."
 ],
 [
 "Você não vai dormir sozinha naquele apartamento hoje, Lisbon. Não depois daquele sorriso no vidro.",
 "You're not sleeping alone in that apartment tonight, Lisbon. Not after that smiley on the glass.",
 "Esta noche no vas a dormir sola en ese piso, Lisbon. No después de esa sonrisa en el cristal."
+],
+[
+"Isso é uma cantada, Jane?",
+"Is that a pickup line, Jane?",
+"¿Eso es para ligar, Jane?"
+],
+[
+"É uma medida de segurança. A cantada eu deixo para depois.",
+"It's a security measure. I'll save the pickup line for later.",
+"Es una medida de seguridad. Lo de ligar lo dejo para después."
 ],
 [
 "Aceitar Jane no seu sofá",
@@ -3796,34 +3826,144 @@ T = [
 "Pasar la noche investigando en el CBI"
 ],
 [
-"No seu apartamento, ele confere as janelas uma por uma e fecha as cortinas antes de tirar o paletó. Você coloca o globo de neve em cima da mesa da sala. É a primeira coisa de Natal que aquele apartamento vê em anos.",
-"At your apartment, he checks the windows one by one and closes the curtains before taking off his jacket. You set the snow globe on the living-room table. It's the first Christmas thing that apartment has seen in years.",
-"En tu piso, revisa las ventanas una por una y corre las cortinas antes de quitarse la chaqueta. Pones la bola de nieve en la mesa del salón. Es lo primero navideño que ve ese piso en años."
+"No seu apartamento, ele confere as janelas uma por uma e fecha as cortinas, muito sério, como um guarda-costas de filme. Depois afrouxa a gravata e olha em volta da sua sala com a curiosidade de quem finalmente entrou num lugar que imaginou muitas vezes.",
+"At your apartment, he checks the windows one by one and closes the curtains, very serious, like a bodyguard in a movie. Then he loosens his tie and looks around your living room with the curiosity of someone who has finally walked into a place he has pictured many times.",
+"En tu piso, revisa las ventanas una por una y corre las cortinas, muy serio, como un guardaespaldas de película. Luego se afloja la corbata y mira tu salón con la curiosidad de quien por fin entra en un sitio que se ha imaginado muchas veces."
 ],
 [
-"Vocês dois acabam no mesmo sofá, cada um numa ponta, dividindo a mesma manta. Lá pela uma da manhã, os seus pés estão no colo dele, e ele está com a mão parada em cima do seu tornozelo, como se fosse a coisa mais natural do mundo.",
-"The two of you end up on the same couch, one at each end, sharing the same blanket. By one in the morning your feet are in his lap, and his hand is resting on your ankle as if it were the most natural thing in the world.",
-"Acabáis los dos en el mismo sofá, cada uno en un extremo, compartiendo la misma manta. Hacia la una de la madrugada tienes los pies en su regazo, y él tiene la mano apoyada en tu tobillo como si fuera lo más natural del mundo."
+"Nenhuma árvore, nenhum enfeite e três caixas de cereal na bancada. Você mora aqui ou só vem dormir?",
+"No tree, no decorations and three boxes of cereal on the counter. Do you live here or just sleep here?",
+"Ni árbol, ni adornos y tres cajas de cereales en la encimera. ¿Vives aquí o solo vienes a dormir?"
 ],
 [
-"Ele vira o rosto para você bem devagar. Você quase nunca usa esse nome.",
-"He turns his face toward you very slowly. You almost never use that name.",
-"Gira la cara hacia ti muy despacio. Casi nunca usas ese nombre."
+"Mais uma palavra e você dorme no carro.",
+"One more word and you're sleeping in the car.",
+"Una palabra más y duermes en el coche."
 ],
 [
-"Ele abre a porta do carro para você e fica parado na neve até as suas lanternas sumirem na esquina.",
-"He opens your car door and stands in the snow until your taillights disappear around the corner.",
-"Te abre la puerta del coche y se queda de pie en la nieve hasta que tus luces desaparecen en la esquina."
+"Você coloca o globo de neve no meio da mesa da sala. É a primeira coisa de Natal que aquele apartamento vê em anos, e ele fica olhando para o pônei como se tivesse ganhado um prêmio.",
+"You set the snow globe in the middle of the living-room table. It's the first Christmas thing that apartment has seen in years, and he looks at the pony as if he'd just won a prize.",
+"Pones la bola de nieve en el centro de la mesa del salón. Es lo primero navideño que ve ese piso en años, y él se queda mirando el poni como si le hubieran dado un premio."
 ],
 [
-"À meia-noite e meia, o celular vibra: \"Passei na sua rua. Está tudo calmo. Feliz Natal, Lisbon.\"",
-"At half past midnight your phone buzzes: \"Drove down your street. All quiet. Merry Christmas, Lisbon.\"",
-"A las doce y media vibra el móvil: \"He pasado por tu calle. Todo tranquilo. Feliz Navidad, Lisbon.\""
+"Você volta do quarto de pijama de flanela xadrez, com duas canecas de chocolate quente, e ele ri antes de conseguir se segurar.",
+"You come back from the bedroom in plaid flannel pajamas, carrying two mugs of hot chocolate, and he laughs before he can stop himself.",
+"Vuelves del dormitorio con un pijama de franela de cuadros y dos tazas de chocolate caliente, y él se ríe antes de poder contenerse."
 ],
 [
-"Vocês passam a madrugada na sua sala, com o cartão vermelho e as fotos espalhados na mesa. Às três da manhã, ele coloca uma xícara de chá quente do lado do seu teclado e uma manta nos seus ombros, sem dizer nada.",
-"You spend the small hours in your office, the red card and the photos spread across the desk. At three in the morning he sets a hot cup of tea by your keyboard and a blanket over your shoulders, without a word.",
-"Pasáis la madrugada en tu despacho, con la tarjeta roja y las fotos sobre la mesa. A las tres de la mañana te deja una taza de té caliente junto al teclado y una manta sobre los hombros, sin decir nada."
+"Xadrez. A agente mais temida da Califórnia dorme de pijama xadrez.",
+"Plaid. The most feared agent in California sleeps in plaid pajamas.",
+"De cuadros. La agente más temida de California duerme con pijama de cuadros."
+],
+[
+"Se você contar isso para alguém, eu te prendo.",
+"If you tell anyone, I'll arrest you.",
+"Si se lo cuentas a alguien, te detengo."
+],
+[
+"Eu não vou contar para ninguém. Nós temos um segredo agora, lembra?",
+"I won't tell anyone. We have a secret now, remember?",
+"No se lo voy a contar a nadie. Ahora tenemos un secreto, ¿recuerdas?"
+],
+[
+"Vocês começam cada um numa ponta do sofá, dividindo a mesma manta. Seus pés ainda estão gelados da corrida descalça na garagem, e ele os puxa para o colo sem pedir licença e os esfrega devagar entre as mãos, até o calor voltar.",
+"You start out at opposite ends of the couch, sharing the same blanket. Your feet are still frozen from the barefoot run through the garage, and he pulls them into his lap without asking and rubs them slowly between his hands until the warmth comes back.",
+"Empezáis cada uno en un extremo del sofá, compartiendo la misma manta. Todavía tienes los pies helados de la carrera descalza por el garaje, y él te los pone en su regazo sin pedir permiso y te los frota despacio entre las manos hasta que vuelve el calor."
+],
+[
+"Isso é golpe baixo, Jane.",
+"That's a low blow, Jane.",
+"Eso es jugar sucio, Jane."
+],
+[
+"É técnica. Aprendi no circo, com uma contorcionista russa.",
+"It's technique. I learned it at the carnival, from a Russian contortionist.",
+"Es técnica. La aprendí en la feria, con una contorsionista rusa."
+],
+[
+"Mentira.",
+"Liar.",
+"Mentira."
+],
+[
+"Mentira. Mas está funcionando.",
+"Lie. But it's working.",
+"Mentira. Pero funciona."
+],
+[
+"Em algum momento depois da meia-noite, você para de fingir que está assistindo ao filme de Natal na TV e se ajeita no meio do sofá, mais perto dele. Ele larga a caneca na mesa.",
+"At some point after midnight, you stop pretending to watch the Christmas movie on TV and shift to the middle of the couch, closer to him. He sets his mug down on the table.",
+"En algún momento después de medianoche, dejas de fingir que ves la película de Navidad en la tele y te acomodas en el centro del sofá, más cerca de él. Él deja la taza en la mesa."
+],
+[
+"O beijo dessa vez não tem pressa nem ninguém para interromper. Tem gosto de chocolate quente, e a manta escorrega para o chão sem que nenhum dos dois perceba. A mão dele se perde no seu cabelo, você puxa a gravata dele, que já nem estava mais no lugar, e por um bom tempo o filme da TV fala sozinho.",
+"This time the kiss isn't in a hurry, and there's nobody to interrupt. It tastes of hot chocolate, and the blanket slides to the floor without either of you noticing. His hand gets lost in your hair, you tug at his tie, which wasn't where it belonged anymore anyway, and for a long while the movie on TV talks to itself.",
+"Esta vez el beso no tiene prisa ni nadie que lo interrumpa. Sabe a chocolate caliente, y la manta resbala al suelo sin que ninguno de los dos se dé cuenta. Su mano se pierde en tu pelo, tú le tiras de la corbata, que ya ni estaba en su sitio, y durante un buen rato la película de la tele habla sola."
+],
+[
+"Depois, vocês ficam deitados no sofá estreito, apertados, com a manta de volta por cima. Você está com a cabeça no peito dele, ouvindo o coração desacelerar aos poucos, e ele desenha círculos devagar nas suas costas com a ponta dos dedos.",
+"Afterward, you lie on the narrow couch, squeezed together, with the blanket back over you. Your head is on his chest, listening to his heart slow down little by little, and he traces slow circles on your back with his fingertips.",
+"Después os quedáis tumbados en el sofá estrecho, apretados, con la manta otra vez por encima. Tienes la cabeza en su pecho, oyendo cómo su corazón va calmándose poco a poco, y él te dibuja círculos lentos en la espalda con la punta de los dedos."
+],
+[
+"A gente precisa conversar sobre isso.",
+"We need to talk about this.",
+"Tenemos que hablar de esto."
+],
+[
+"Sim.",
+"Yes.",
+"Sí."
+],
+[
+"Ele não diz mais nada, e você também não. A conversa pode esperar até amanhã. O pônei do globo de neve fica olhando para os dois da mesa da sala até você pegar no sono.",
+"He says nothing more, and neither do you. The conversation can wait until tomorrow. The pony in the snow globe keeps watch over the two of you from the table until you fall asleep.",
+"Él no dice nada más, y tú tampoco. La conversación puede esperar a mañana. El poni de la bola de nieve os mira a los dos desde la mesa del salón hasta que te quedas dormida."
+],
+[
+"Ele abre a porta do carro para você e fica parado na neve, com as mãos nos bolsos, até as suas lanternas sumirem na esquina.",
+"He opens your car door and stands in the snow, hands in his pockets, until your taillights disappear around the corner.",
+"Te abre la puerta del coche y se queda de pie en la nieve, con las manos en los bolsillos, hasta que tus luces desaparecen en la esquina."
+],
+[
+"À meia-noite e meia, no sofá da Van Pelt, o celular vibra.",
+"At half past midnight, on Van Pelt's couch, your phone buzzes.",
+"A las doce y media, en el sofá de Van Pelt, te vibra el móvil."
+],
+[
+"Passei na sua rua. Está tudo calmo. Eu ainda estou com gosto de ponche ruim na boca, e a culpa é toda sua.",
+"Drove down your street. All quiet. I can still taste bad punch, and it's entirely your fault.",
+"He pasado por tu calle. Todo tranquilo. Todavía me sabe la boca a ponche malo, y la culpa es toda tuya."
+],
+[
+"Apaga essa mensagem agora.",
+"Delete that message right now.",
+"Borra ese mensaje ahora mismo."
+],
+[
+"Já apaguei. Decorei antes. Feliz Natal, Lisbon.",
+"Already did. Memorized it first. Merry Christmas, Lisbon.",
+"Ya lo he borrado. Me lo aprendí antes. Feliz Navidad, Lisbon."
+],
+[
+"Você esconde o celular embaixo do travesseiro, sorrindo para o teto, e reza para que a Van Pelt não tenha visto a sua cara.",
+"You hide the phone under the pillow, smiling at the ceiling, and pray Van Pelt didn't see your face.",
+"Escondes el móvil debajo de la almohada, sonriendo al techo, y rezas para que Van Pelt no te haya visto la cara."
+],
+[
+"Vocês passam a madrugada na sua sala, com o cartão vermelho e as fotos espalhados na mesa. Às três da manhã, ele coloca uma xícara de chá quente do lado do seu teclado, ajeita uma manta nos seus ombros e beija a sua têmpora, rápido, como quem rouba alguma coisa.",
+"You spend the small hours in your office, the red card and the photos spread across the desk. At three in the morning he sets a hot cup of tea by your keyboard, settles a blanket over your shoulders and kisses your temple, quickly, as if stealing something.",
+"Pasáis la madrugada en tu despacho, con la tarjeta roja y las fotos sobre la mesa. A las tres de la mañana te deja una taza de té caliente junto al teclado, te pone una manta sobre los hombros y te besa la sien, rápido, como quien roba algo."
+],
+[
+"No mesmo instante, a lanterna do segurança da noite passa pelo vidro do corredor. Jane dá um pulo para trás e finge estar muito interessado na impressora.",
+"At that very moment, the night guard's flashlight sweeps past the hallway glass. Jane jumps back and pretends to be very interested in the printer.",
+"En ese mismo instante, la linterna del vigilante de noche pasa por el cristal del pasillo. Jane da un salto atrás y finge estar muy interesado en la impresora."
+],
+[
+"Uma hora de namoro secreto, e ele já quase foi pego por um vigia. Isso vai ser muito mais difícil do que eu imaginava.",
+"One hour of a secret relationship, and he's already nearly been caught by a night guard. This is going to be a lot harder than I thought.",
+"Una hora de relación secreta, y ya casi lo pilla un vigilante. Esto va a ser mucho más difícil de lo que pensaba."
 ],
 [
 "SOB O VISCO",

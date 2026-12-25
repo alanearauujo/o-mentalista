@@ -77,7 +77,7 @@ ou `python ferramentas/navegador/testar_previa.py`.
   Guarda `localStorage["mentalista-previa"]="1"`. Abre capítulos futuros e momentos trancados **sem salvar
   nada** (nem vínculo, nem conquistas, nem estatísticas). Funções: `PREVIA`, `liberado()`, `emPrevia()`
   em `src/core/menu.ts`.
-- Cap. 7 (Natal): o fotógrafo (cúmplice) aparece morto num beco com um sorriso vermelho no para-brisa; a câmera e o cartão de memória somem. Jane e Lisbon se beijam sozinhos no salão vazio, ninguém vê (Rigsby quase flagra), e combinam manter **em segredo**. Os capítulos seguintes devem tratar o relacionamento como escondido da equipe.
+- Cap. 7 (Natal): o fotógrafo (cúmplice) aparece morto num beco com um sorriso vermelho no para-brisa; a câmera e o cartão de memória somem. Jane e Lisbon se beijam sozinhos no salão vazio, ninguém vê (Rigsby quase flagra), e combinam manter **em segredo**. Os capítulos seguintes devem tratar o relacionamento como escondido da equipe. No caminho do sofá, eles dão uns amassos e dormem abraçados; Lisbon diz "A gente precisa conversar sobre isso" e ele responde "Sim". A conversa acontece fora da tela no dia 25: no cap. 8 eles **já conversaram** e estão mais avançados (casal escondido).
 - Ideias ainda não aplicadas: no cap. 3, a pergunta da tocaia "Quem mais sabe que a gente foi pro Tahoe?"
   com a primeira mentira do Jane, e a pergunta da aliança "Você tirou ela por mim, no Tahoe. Por que
   colocou de volta?"; resolver no cap. 11 o nome dito às 3h; o Cho ver a foto; pistas do fotógrafo em cada

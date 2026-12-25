@@ -71,3 +71,4 @@ T += [("Testar som", "Test sound", "Probar sonido"),
       ("). Toque em qualquer lugar da página e teste de novo.", "). Tap anywhere on the page and test again.", "). Toca en cualquier parte de la página y prueba de nuevo.")]
 T += [("Cho (mensagem)", "Cho (text)", "Cho (mensaje)"), ("Rigsby (mensagem)", "Rigsby (text)", "Rigsby (mensaje)")]
 T += [("Annie (mensagem)", "Annie (text)", "Annie (mensaje)")]
+T += [("Jane (mensagem)", "Jane (text)", "Jane (mensaje)"), ("Lisbon (mensagem)", "Lisbon (text)", "Lisbon (mensaje)")]
