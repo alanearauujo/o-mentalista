@@ -72,3 +72,4 @@ T += [("Testar som", "Test sound", "Probar sonido"),
 T += [("Cho (mensagem)", "Cho (text)", "Cho (mensaje)"), ("Rigsby (mensagem)", "Rigsby (text)", "Rigsby (mensaje)")]
 T += [("Annie (mensagem)", "Annie (text)", "Annie (mensaje)")]
 T += [("Jane (mensagem)", "Jane (text)", "Jane (mensaje)"), ("Lisbon (mensagem)", "Lisbon (text)", "Lisbon (mensaje)")]
+T += [("Jane (de olhos fechados)", "Jane (eyes closed)", "Jane (con los ojos cerrados)")]
