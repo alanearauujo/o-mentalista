@@ -70,3 +70,4 @@ T += [("Testar som", "Test sound", "Probar sonido"),
       ("O navegador está segurando o som (estado:", "The browser is holding the sound back (state:", "El navegador está reteniendo el sonido (estado:"),
       ("). Toque em qualquer lugar da página e teste de novo.", "). Tap anywhere on the page and test again.", "). Toca en cualquier parte de la página y prueba de nuevo.")]
 T += [("Cho (mensagem)", "Cho (text)", "Cho (mensaje)"), ("Rigsby (mensagem)", "Rigsby (text)", "Rigsby (mensaje)")]
+T += [("Annie (mensagem)", "Annie (text)", "Annie (mensaje)")]
