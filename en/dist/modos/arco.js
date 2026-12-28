@@ -224,7 +224,7 @@ const ARCO = [
         },
     },
     {
-        id: "jlxicara", n: 8, arco: true, libera: "2026-12-28", titulo: "Pieces", ponto: "Lisbon",
+        id: "jlxicara", n: 8, arco: true, libera: "2026-12-29", titulo: "Pieces", ponto: "Lisbon",
         resumo: "First day back at work after Christmas. A secret couple, a trap in the dark and a blue teacup someone broke on purpose.", teaser: "Jane keeps a promise for the first time. Someone gets into the CBI at night and leaves a message on his couch.", pistas: {},
         nos: {
             inicio: { l: "escritorio", f: [["Narrator", "December twenty-seventh, seven thirty in the morning. It's the first day back at work after Christmas, and you arrive at the CBI going over the rules you laid down for Jane on the 25th, sitting on your living-room floor while he listened with his head in your lap."], ["Narrator", "Nobody at work can know. No holding hands in the hallways and no long looks in front of the team. And the first rule, the one you made a point of repeating twice: no more tricks on you. If he has a plan, he tells you first."], ["Lisbon (thinking)", "He agreed to all of it without arguing a single word, which had never happened before. Patrick Jane, who argues with the coffee machine, just looked at me and said yes. He's the one who's afraid of ruining this."], ["Narrator", "There's a coffee waiting on your desk, still hot, with two sugars and a splash of milk, exactly the way you take it. Jane is on the couch on the other side of the glass, pretending to read the paper. The paper is upside down."], ["Van Pelt", "Huh. How does he know how you take your coffee, boss? Even I don't know."]], e: [{ t: "Say he guessed, as usual", ir: "adivinhou", v: 1 }, { t: "Go to the couch and turn his paper the right way up", ir: "jornal", v: 2 }] },
@@ -257,7 +257,7 @@ const ARCO = [
         },
     },
     {
-        id: "jldanca", n: 9, arco: true, libera: "2026-12-29", titulo: "Two steps forward, two steps back", ponto: "Jane",
+        id: "jldanca", n: 9, arco: true, libera: "2026-12-30", titulo: "Two steps forward, two steps back", ponto: "Jane",
         resumo: "A charity ball, a suspect on the dance floor and an agent who swears she doesn't dance.", teaser: "A gala ball. She swears she doesn't dance. He swears he'll teach her.", pistas: {},
         nos: {
             inicio: { l: "baile", f: [["Narrator", "A charity ball at a Sacramento hotel. Chandeliers, an orchestra, champagne. Somewhere in the ballroom, a man who may have killed his business partner."], ["Narrator", "Lisbon comes down the stairs in a dark green dress and heels, looking like she's about to arrest the heels for contempt."], ["Jane (thinking)", "I forget the suspect. I forget my own name. For about three seconds, I forget that I'm Patrick Jane."], ["Lisbon", "Not one word."]], e: [{ t: "Compliment the dress", ir: "elogio", v: 1 }, { t: "Compliment the gun hidden in her purse", ir: "arma" }] },

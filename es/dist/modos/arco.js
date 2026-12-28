@@ -224,7 +224,7 @@ const ARCO = [
         },
     },
     {
-        id: "jlxicara", n: 8, arco: true, libera: "2026-12-28", titulo: "Pedazos", ponto: "Lisbon",
+        id: "jlxicara", n: 8, arco: true, libera: "2026-12-29", titulo: "Pedazos", ponto: "Lisbon",
         resumo: "Primer día de trabajo después de Navidad. Una pareja en secreto, una trampa a oscuras y una taza azul que alguien rompió a propósito.", teaser: "Jane cumple una promesa por primera vez. Alguien entra en el CBI de noche y deja un mensaje en su sofá.", pistas: {},
         nos: {
             inicio: { l: "escritorio", f: [["Narrador", "Veintisiete de diciembre, siete y media de la mañana. Es el primer día de trabajo después de Navidad, y llegas al CBI repasando las normas que le dictaste a Jane el día 25, sentada en el suelo de tu salón, mientras él escuchaba con la cabeza en tu regazo."], ["Narrador", "Nadie del trabajo puede saberlo. Nada de ir de la mano por los pasillos ni de miradas largas delante del equipo. Y la primera norma, la que te empeñaste en repetir dos veces: se acabaron los trucos contigo. Si tiene un plan, te lo cuenta antes."], ["Lisbon (pensando)", "Lo aceptó todo sin discutir ni una coma, cosa que no había pasado nunca. Patrick Jane, que discute hasta con la máquina de café, se limitó a mirarme y decir que sí. Quien tiene miedo de estropear esto es él."], ["Narrador", "En tu mesa te espera un café, todavía caliente, con dos cucharadas de azúcar y un poco de leche, justo como lo tomas. Jane está en el sofá al otro lado del cristal, fingiendo leer el periódico. El periódico está del revés."], ["Van Pelt", "Anda. ¿Cómo sabe él cómo tomas el café, jefa? Ni yo lo sé."]], e: [{ t: "Decir que lo ha adivinado, como siempre", ir: "adivinhou", v: 1 }, { t: "Ir al sofá y darle la vuelta a su periódico", ir: "jornal", v: 2 }] },
@@ -257,7 +257,7 @@ const ARCO = [
         },
     },
     {
-        id: "jldanca", n: 9, arco: true, libera: "2026-12-29", titulo: "Dos pasos para allá, dos para acá", ponto: "Jane",
+        id: "jldanca", n: 9, arco: true, libera: "2026-12-30", titulo: "Dos pasos para allá, dos para acá", ponto: "Jane",
         resumo: "Un baile benéfico, un sospechoso en la pista y una agente que jura que no baila.", teaser: "Un baile de gala. Ella jura que no baila. Él jura que le enseña.", pistas: {},
         nos: {
             inicio: { l: "baile", f: [["Narrador", "Baile benéfico en un hotel de Sacramento. Lámparas de araña, orquesta, champán. En algún lugar del salón, un hombre que quizá mató a su socio."], ["Narrador", "Lisbon baja la escalera con un vestido verde oscuro y tacones, con cara de ir a detener a los tacones por desacato."], ["Jane (pensando)", "Me olvido del sospechoso. Me olvido de mi nombre. Durante unos tres segundos, me olvido de que soy Patrick Jane."], ["Lisbon", "Ni una palabra."]], e: [{ t: "Elogiar el vestido", ir: "elogio", v: 1 }, { t: "Elogiar el arma escondida en el bolso", ir: "arma" }] },

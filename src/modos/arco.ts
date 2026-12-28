@@ -225,7 +225,7 @@ const ARCO: Capitulo[] = [
     },
   },
   {
-    id: "jlxicara", n: 8, arco: true, libera: "2026-12-28", titulo: "Cacos", ponto: "Lisbon",
+    id: "jlxicara", n: 8, arco: true, libera: "2026-12-29", titulo: "Cacos", ponto: "Lisbon",
     resumo: "Primeiro dia de trabalho depois do Natal. Um casal escondido, uma armadilha no escuro e uma xícara azul que alguém quebrou de propósito.", teaser: "Jane cumpre uma promessa pela primeira vez. Alguém entra no CBI à noite e deixa um recado no sofá dele.", pistas: {},
     nos: {
       inicio: { l: "escritorio", f: [["Narrador", "Vinte e sete de dezembro, sete e meia da manhã. É o primeiro dia de trabalho depois do Natal, e você chega ao CBI repassando as regras que ditou para Jane no dia 25, sentada no chão da sua sala, enquanto ele ouvia com a cabeça no seu colo."], ["Narrador", "Ninguém do trabalho pode saber. Nada de mão dada nos corredores nem de olhares compridos na frente da equipe. E a primeira regra, a que você fez questão de repetir duas vezes: chega de truques com você. Se ele tiver um plano, ele conta antes."], ["Lisbon (pensando)", "Ele aceitou tudo sem discutir uma vírgula, o que nunca tinha acontecido. Patrick Jane, que discute até com a máquina de café, ficou só me olhando e dizendo que sim. Quem está com medo de estragar isso é ele."], ["Narrador", "Na sua mesa há um café esperando por você, ainda quente, com duas colheres de açúcar e um pouco de leite, exatamente do jeito que você toma. Jane está no sofá do outro lado do vidro, fingindo ler o jornal. O jornal está de cabeça para baixo."], ["Van Pelt", "Ué. Como ele sabe como você toma café, chefe? Nem eu sei."]], e: [{ t: "Dizer que ele adivinhou, como sempre", ir: "adivinhou", v: 1 }, { t: "Ir até o sofá e desvirar o jornal dele", ir: "jornal", v: 2 }] },
@@ -258,7 +258,7 @@ const ARCO: Capitulo[] = [
     },
   },
   {
-    id: "jldanca", n: 9, arco: true, libera: "2026-12-29", titulo: "Dois pra lá, dois pra cá", ponto: "Jane",
+    id: "jldanca", n: 9, arco: true, libera: "2026-12-30", titulo: "Dois pra lá, dois pra cá", ponto: "Jane",
     resumo: "Um baile beneficente, um suspeito na pista e uma agente que jura que não dança.", teaser: "Um baile de gala. Ela jura que não dança. Ele jura que ensina.", pistas: {},
     nos: {
       inicio: { l: "baile", f: [["Narrador", "Baile beneficente num hotel de Sacramento. Lustre, orquestra, champanhe. Em algum lugar do salão, um homem que talvez tenha matado o sócio."], ["Narrador", "A Lisbon desce a escada de vestido verde-escuro e salto alto, com cara de quem vai prender o salto por desacato."], ["Jane (pensando)", "Eu esqueço o suspeito. Eu esqueço o meu nome. Por uns três segundos, eu esqueço que eu sou Patrick Jane."], ["Lisbon", "Nem uma palavra."]], e: [{ t: "Elogiar o vestido", ir: "elogio", v: 1 }, { t: "Elogiar a arma escondida na bolsa", ir: "arma" }] },
