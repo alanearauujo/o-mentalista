@@ -4016,19 +4016,19 @@ T = [
 "Veintisiete de diciembre, siete y media de la mañana. Es el primer día de trabajo después de Navidad, y llegas al CBI repasando las normas que le dictaste a Jane el día 25, sentada en el suelo de tu salón, mientras él escuchaba con la cabeza en tu regazo."
 ],
 [
-"Ninguém do trabalho pode saber. Nada de mão dada nos corredores nem de olhares compridos na frente da equipe. E a primeira regra, a que você fez questão de repetir duas vezes: chega de truques com você. Se ele tiver um plano, ele conta antes.",
-"Nobody at work can know. No holding hands in the hallways and no long looks in front of the team. And the first rule, the one you made a point of repeating twice: no more tricks on you. If he has a plan, he tells you first.",
-"Nadie del trabajo puede saberlo. Nada de ir de la mano por los pasillos ni de miradas largas delante del equipo. Y la primera norma, la que te empeñaste en repetir dos veces: se acabaron los trucos contigo. Si tiene un plan, te lo cuenta antes."
+"Ninguém do trabalho pode saber. Nada de mão dada nos corredores nem de olhares compridos na frente da equipe. E a primeira regra, a que você fez questão de repetir duas vezes: chega de truques, ele também não é um palhaço. Se ele tiver um plano, vai contar para você antes.",
+"Nobody at work can know. No holding hands in the hallways and no long looks in front of the team. And the first rule, the one you made a point of repeating twice: no more tricks, he's not a clown either. If he has a plan, he'll tell you first.",
+"Nadie del trabajo puede saberlo. Nada de ir de la mano por los pasillos ni de miradas largas delante del equipo. Y la primera norma, la que te empeñaste en repetir dos veces: se acabaron los trucos, él tampoco es un payaso. Si tiene un plan, te lo contará antes."
 ],
 [
-"Ele aceitou tudo sem discutir uma vírgula, o que nunca tinha acontecido. Patrick Jane, que discute até com a máquina de café, ficou só me olhando e dizendo que sim. Quem está com medo de estragar isso é ele.",
-"He agreed to all of it without arguing a single word, which had never happened before. Patrick Jane, who argues with the coffee machine, just looked at me and said yes. He's the one who's afraid of ruining this.",
-"Lo aceptó todo sin discutir ni una coma, cosa que no había pasado nunca. Patrick Jane, que discute hasta con la máquina de café, se limitó a mirarme y decir que sí. Quien tiene miedo de estropear esto es él."
+"Ele aceitou tudo sem discutir uma vírgula, o que não acontece com frequência. Patrick Jane, que discute até com a máquina de café, ficou só me olhando e dizendo que sim. Talvez uma pontinha do meu coração esteja muito esperançosa com o que isso vai dar, principalmente depois de tantos anos confiando \"desconfiando\".",
+"He agreed to all of it without arguing a single word, which doesn't happen often. Patrick Jane, who argues with the coffee machine, just looked at me and said yes. Maybe a little corner of my heart is very hopeful about where this is going, especially after so many years of trusting \"distrustfully\".",
+"Lo aceptó todo sin discutir ni una coma, cosa que no pasa a menudo. Patrick Jane, que discute hasta con la máquina de café, se limitó a mirarme y decir que sí. Quizá un rinconcito de mi corazón esté muy esperanzado con lo que va a salir de esto, sobre todo después de tantos años confiando \"desconfiando\"."
 ],
 [
-"Na sua mesa há um café esperando por você, ainda quente, com duas colheres de açúcar e um pouco de leite, exatamente do jeito que você toma. Jane está no sofá do outro lado do vidro, fingindo ler o jornal. O jornal está de cabeça para baixo.",
-"There's a coffee waiting on your desk, still hot, with two sugars and a splash of milk, exactly the way you take it. Jane is on the couch on the other side of the glass, pretending to read the paper. The paper is upside down.",
-"En tu mesa te espera un café, todavía caliente, con dos cucharadas de azúcar y un poco de leche, justo como lo tomas. Jane está en el sofá al otro lado del cristal, fingiendo leer el periódico. El periódico está del revés."
+"Na sua mesa há um café esperando por você, ainda quente, com duas colheres de açúcar e um pouco de leite, exatamente do jeito que você toma. Jane está no sofá do outro lado do vidro, fingindo ler o jornal. O jornal está de cabeça para baixo. Tolo.",
+"There's a coffee waiting on your desk, still hot, with two sugars and a splash of milk, exactly the way you take it. Jane is on the couch on the other side of the glass, pretending to read the paper. The paper is upside down. Fool.",
+"En tu mesa te espera un café, todavía caliente, con dos cucharadas de azúcar y un poco de leche, justo como lo tomas. Jane está en el sofá al otro lado del cristal, fingiendo leer el periódico. El periódico está del revés. Tonto."
 ],
 [
 "Ué. Como ele sabe como você toma café, chefe? Nem eu sei.",
@@ -4046,9 +4046,9 @@ T = [
 "Ir al sofá y darle la vuelta a su periódico"
 ],
 [
-"Ele adivinha tudo, Grace. É irritante.",
-"He guesses everything, Grace. It's annoying.",
-"Lo adivina todo, Grace. Es irritante."
+"Ele é metido, você sabe, Grace. É irritante.",
+"He's a show-off, you know that, Grace. It's annoying.",
+"Es un creído, ya lo sabes, Grace. Es irritante."
 ],
 [
 "Do sofá, Jane vira o jornal para o lado certo, bem devagar, e sorri para a página de esportes como um adolescente.",
@@ -4061,14 +4061,14 @@ T = [
 "Cruzas la sala, le das la vuelta al periódico en sus manos y te inclinas lo justo para que nadie oiga."
 ],
 [
-"Disfarça melhor, Jane. Você está me olhando desde que eu entrei.",
-"Be more discreet, Jane. You've been staring at me since I walked in.",
-"Disimula mejor, Jane. Me estás mirando desde que he entrado."
+"Vi um pouco de saliva na sua boca, Jane. Você está me olhando desde que eu entrei.",
+"I can see a little drool, Jane. You've been staring at me since I walked in.",
+"Se te cae un poco la baba, Jane. Me estás mirando desde que he entrado."
 ],
 [
-"Eu estou te olhando há sete anos, Lisbon. Só agora eu tenho permissão.",
-"I've been staring at you for seven years, Lisbon. I only just got permission.",
-"Llevo siete años mirándote, Lisbon. Solo ahora tengo permiso."
+"Eu estou sempre de olho em você, Lisbon. Mas agora eu tenho permissão total.",
+"I always have my eye on you, Lisbon. But now I have full permission.",
+"Siempre te tengo vigilada, Lisbon. Pero ahora tengo permiso total."
 ],
 [
 "Você volta para a sua mesa sem pressa. Atrás de você, ele esquece de fingir que está lendo.",
@@ -4091,9 +4091,9 @@ T = [
 "La tarjeta del catering la aprobó la seguridad del CBI el 2 de noviembre. La firma es ilegible, y el código de autorización es de alguien de este edificio."
 ],
 [
-"Alguém aqui dentro colocou esse homem nos nossos corredores. Quando eu descobrir quem foi, essa pessoa vai se arrepender de ter aprendido o meu nome.",
-"Someone in here put that man in our hallways. When I find out who, they're going to regret ever learning my name.",
-"Alguien de aquí dentro metió a ese hombre en nuestros pasillos. Cuando descubra quién fue, se va a arrepentir de haber aprendido mi nombre."
+"Alguém aqui dentro colocou esse homem nos nossos corredores. Conviver o tempo todo com uma ameaça constante e aparentemente não identificada está me deixando doente. Quando eu descobrir quem foi, essa pessoa vai se arrepender de ter aprendido o meu nome e, principalmente, de estar viva. Que Deus tenha piedade de mim.",
+"Someone in here put that man in our hallways. Living all the time with a constant, apparently unidentified threat is making me sick. When I find out who it was, they're going to regret ever learning my name and, above all, being alive. God have mercy on me.",
+"Alguien de aquí dentro metió a ese hombre en nuestros pasillos. Convivir todo el tiempo con una amenaza constante y aparentemente sin identificar me está poniendo enferma. Cuando descubra quién fue, se va a arrepentir de haber aprendido mi nombre y, sobre todo, de seguir vivo. Que Dios se apiade de mí."
 ],
 [
 "Durante a reunião inteira, você sente os olhos de Jane em você. Quando ele começa a encarar a sua boca enquanto você fala, você chuta o tornozelo dele por baixo da mesa sem mudar de expressão. Ele engasga com o chá, e Rigsby oferece água.",
@@ -4106,14 +4106,14 @@ T = [
 "Al final, cuando todos se han ido, Jane cierra la puerta."
 ],
 [
-"Eu tenho um plano. E, como eu prometi, você vai ouvir antes.",
-"I have a plan. And, as I promised, you get to hear it first.",
-"Tengo un plan. Y, como te prometí, vas a oírlo antes."
+"Eu tenho um plano. E, como eu prometi, vou te contar tudo antes do show.",
+"I have a plan. And, as I promised, I'm going to tell you everything before the show.",
+"Tengo un plan. Y, como te prometí, te lo voy a contar todo antes del espectáculo."
 ],
 [
-"Ele parece nervoso, coisa que você quase nunca vê. Ele passou a vida inteira fazendo o que queria sem pedir licença a ninguém, e agora está parado na sua frente esperando a sua autorização como um aluno na sala do diretor.",
-"He looks nervous, which you almost never see. He has spent his whole life doing as he pleased without asking anyone's permission, and now he's standing in front of you waiting for your approval like a student in the principal's office.",
-"Parece nervioso, cosa que casi nunca ves. Se ha pasado la vida haciendo lo que le daba la gana sin pedir permiso a nadie, y ahora está delante de ti esperando tu autorización como un alumno en el despacho del director."
+"Ele parece nervoso, coisa que você quase nunca vê. Para quem passou a vida inteira enganando todo mundo sobre tudo, ele parece meio perdido. Mesmo assim, está na sua frente esperando uma espécie de autorização. Chocante. É incrível como o amor funciona.",
+"He looks nervous, which you almost never see. For someone who spent his whole life fooling everyone about everything, he seems a little lost. Even so, he's standing in front of you waiting for some kind of permission. Shocking. It's incredible how love works.",
+"Parece nervioso, cosa que casi nunca ves. Para alguien que se ha pasado la vida engañando a todo el mundo sobre todo, parece algo perdido. Aun así, está delante de ti esperando una especie de autorización. Increíble. Es asombroso cómo funciona el amor."
 ],
 [
 "A gente espalha que a perícia recuperou o cartão de memória do Dunn e que ele vai para o laboratório amanhã cedo. Quem colocou o Dunn aqui vai querer esse cartão hoje à noite. A gente espera no escuro da sala de provas e vê quem aparece.",
@@ -4126,9 +4126,9 @@ T = [
 "¿Y si digo que no?"
 ],
 [
-"Aí eu jogo o plano fora. Eu prefiro perder esse caso a perder você, Teresa. Eu já perdi coisa demais nesta vida por achar que sabia o que era melhor.",
-"Then I throw the plan away. I'd rather lose this case than lose you, Teresa. I've already lost too much in this life by thinking I knew best.",
-"Entonces tiro el plan a la basura. Prefiero perder este caso que perderte a ti, Teresa. Ya he perdido demasiado en esta vida por creer que sabía lo que era mejor."
+"Aí eu jogo o plano fora. Eu prefiro perder esse caso a criar problemas com você, Teresa. Eu já te magoei tanto e, sinceramente, não estou disposto a negociar a nossa relação por um caso. Já perdi coisa demais nesta vida por achar que sabia o que era melhor. E desafiar você, a sua autoridade e o nosso relacionamento não está mais nos meus planos, nunca mais.",
+"Then I throw the plan away. I'd rather lose this case than cause problems with you, Teresa. I've already hurt you so much and, honestly, I'm not willing to trade our relationship for a case. I've lost too much in this life by thinking I knew best. And defying you, your authority and our relationship isn't in my plans anymore. Never again.",
+"Entonces tiro el plan a la basura. Prefiero perder este caso que crear problemas contigo, Teresa. Ya te he hecho mucho daño y, sinceramente, no estoy dispuesto a negociar nuestra relación por un caso. Ya he perdido demasiado en esta vida por creer que sabía lo que era mejor. Y desafiarte a ti, a tu autoridad y a nuestra relación ya no entra en mis planes. Nunca más."
 ],
 [
 "Aceitar, nas suas condições",
@@ -4146,14 +4146,14 @@ T = [
 "Hacerle esperar la respuesta"
 ],
 [
-"A gente faz junto, do começo ao fim. Eu decido quando a gente se mexe. E se você sumir do meu lado por um minuto, eu mesma te prendo.",
-"We do it together, start to finish. I decide when we move. And if you leave my side for one minute, I'll arrest you myself.",
-"Lo hacemos juntos, de principio a fin. Yo decido cuándo nos movemos. Y si te separas de mí un solo minuto, te detengo yo misma."
+"A gente vai fazer junto, do começo ao fim. Eu decido quando a gente se mexe. E se você sumir do meu lado por um minuto, eu mesma te prendo.",
+"We're doing it together, start to finish. I decide when we move. And if you leave my side for one minute, I'll arrest you myself.",
+"Lo vamos a hacer juntos, de principio a fin. Yo decido cuándo nos movemos. Y si te separas de mí un solo minuto, te detengo yo misma."
 ],
 [
-"Você sabe que isso não é uma ameaça muito eficiente agora, né?",
-"You know that's not a very effective threat anymore, right?",
-"Sabes que eso ya no es una amenaza muy eficaz, ¿no?"
+"Gostei dessa última parte. Repete, por favor.",
+"I liked that last part. Say it again, please.",
+"Me ha gustado esa última parte. Repítela, por favor."
 ],
 [
 "Experimenta.",
@@ -4174,6 +4174,11 @@ T = [
 "Você acabou de melhorar o meu plano em dez segundos.",
 "You just improved my plan in ten seconds.",
 "Acabas de mejorar mi plan en diez segundos."
+],
+[
+"Ele segura o seu rosto com as duas mãos e te dá um beijinho rápido, ali mesmo, na sala de reunião.",
+"He takes your face in both hands and gives you a quick little kiss, right there in the conference room.",
+"Te sujeta la cara con las dos manos y te da un besito rápido, ahí mismo, en la sala de reuniones."
 ],
 [
 "Eu sei. Eu sou a chefe.",
@@ -4206,12 +4211,12 @@ T = [
 "Si es rápido."
 ],
 [
-"No primeiro dia em que eu entrei no CBI, você gritou comigo por quarenta minutos por causa de um interrogatório. Eu não ouvi uma palavra. Fiquei olhando a sua boca e pensando que eu estava muito encrencado.",
-"My first day at the CBI, you yelled at me for forty minutes over an interrogation. I didn't hear a word. I just watched your mouth and thought I was in very big trouble.",
-"El primer día que entré en el CBI, me estuviste gritando cuarenta minutos por un interrogatorio. No oí ni una palabra. Me quedé mirándote la boca y pensando que estaba metido en un buen lío."
+"No primeiro dia em que eu entrei no CBI, enquanto você gritava comigo, eu não ouvia uma palavra. Fiquei olhando a sua boca e pensando que eu estava muito encrencado.",
+"My first day at the CBI, while you were yelling at me, I didn't hear a word. I just watched your mouth and thought I was in very big trouble.",
+"El primer día que entré en el CBI, mientras me gritabas, no oía ni una palabra. Me quedé mirándote la boca y pensando que estaba metido en un buen lío."
 ],
 [
-"Você vira o rosto para ele no escuro. Não dá para ver quase nada, só o brilho dos olhos dele, muito perto.",
+"Você vira o rosto para ele no escuro. Não dá para ver quase nada, só o brilho dos olhos dele, bem perto.",
 "You turn your face toward him in the dark. You can hardly see anything, just the glint of his eyes, very close.",
 "Giras la cara hacia él en la oscuridad. Casi no se ve nada, solo el brillo de sus ojos, muy cerca."
 ],
@@ -4226,9 +4231,9 @@ T = [
 "Hacerle esperar un poco más"
 ],
 [
-"Você segura a gola da camisa dele e o puxa. O beijo começa com cuidado e, em poucos segundos, deixa de ter qualquer cuidado. Ele encosta as costas na estante e solta um som baixo e surpreso quando você se ajoelha entre as pernas dele para ficar mais perto.",
-"You grab his shirt collar and pull him in. The kiss starts out careful and, within seconds, stops being careful at all. He leans back against the shelf and lets out a low, surprised sound when you kneel between his legs to get closer.",
-"Le agarras el cuello de la camisa y tiras de él. El beso empieza con cuidado y, en pocos segundos, deja de tener ningún cuidado. Él apoya la espalda en la estantería y suelta un sonido bajo y sorprendido cuando te arrodillas entre sus piernas para estar más cerca."
+"Você segura a gola da camisa dele e o puxa. O beijo começa com cuidado e, em poucos segundos, se torna algo desesperado. Ele encosta as costas na estante e solta um gemido baixo e surpreso quando você se ajoelha entre as pernas dele para ficar mais perto.",
+"You grab his shirt collar and pull him in. The kiss starts out careful and, within seconds, turns desperate. He leans back against the shelf and lets out a low, surprised groan when you kneel between his legs to get closer.",
+"Le agarras el cuello de la camisa y tiras de él. El beso empieza con cuidado y, en pocos segundos, se vuelve desesperado. Él apoya la espalda en la estantería y suelta un gemido bajo y sorprendido cuando te arrodillas entre sus piernas para estar más cerca."
 ],
 [
 "Uma caixa de arquivo escorrega da prateleira e cai do lado de vocês, e nenhum dos dois para. Quando você finalmente se afasta, ele está sem fôlego, com o cabelo bagunçado e a camisa meio para fora da calça.",
@@ -4236,9 +4241,9 @@ T = [
 "Una caja de archivo resbala de la estantería y cae a vuestro lado, y ninguno de los dos para. Cuando por fin te apartas, él está sin aliento, despeinado y con la camisa medio fuera del pantalón."
 ],
 [
-"Você vai acabar comigo, Teresa.",
-"You're going to be the end of me, Teresa.",
-"Vas a acabar conmigo, Teresa."
+"Você vai me matar, Teresa Lisbon.",
+"You're going to kill me, Teresa Lisbon.",
+"Me vas a matar, Teresa Lisbon."
 ],
 [
 "Fica quieto e vigia a porta.",
@@ -4341,9 +4346,9 @@ T = [
 "Tarda en continuar, y cuando lo hace la voz ya no le sale firme."
 ],
 [
-"Ele quebrou isso para me mostrar que consegue chegar em tudo que eu amo. E agora eu amo você. Se ele te tocar, Teresa, eu não sobrevivo a isso uma segunda vez.",
-"He broke this to show me he can reach anything I love. And now I love you. If he touches you, Teresa, I won't survive it a second time.",
-"Ha roto esto para demostrarme que puede llegar a todo lo que quiero. Y ahora te quiero a ti. Si te toca, Teresa, no sobreviviré a eso una segunda vez."
+"Ele quebrou isso para me mostrar que consegue chegar em tudo que eu amo, mesmo que seja algo \"banal\" para algumas pessoas. E agora eu amo você. Se ele te tocar, Teresa, eu não sobrevivo a isso uma segunda vez.",
+"He broke this to show me he can reach anything I love, even something some people would call \"trivial\". And now I love you. If he touches you, Teresa, I won't survive it a second time.",
+"Ha roto esto para demostrarme que puede llegar a todo lo que quiero, aunque para algunos sea algo \"banal\". Y ahora te quiero a ti. Si te toca, Teresa, no sobreviviré a eso una segunda vez."
 ],
 [
 "É a primeira vez que ele diz essa palavra. Ele disse olhando para os cacos, como se ela tivesse escapado.",
@@ -4356,9 +4361,9 @@ T = [
 "Mírame, Patrick."
 ],
 [
-"Ele não vai me tocar. E se tentar, quem vai sair machucado é ele. Agora me ajuda a juntar isso. A gente vai consertar.",
-"He's not going to touch me. And if he tries, he's the one who'll get hurt. Now help me pick these up. We're going to fix it.",
-"No me va a tocar. Y si lo intenta, el que va a salir mal parado es él. Ahora ayúdame a recoger esto. Lo vamos a arreglar."
+"Ele não vai me tocar. E se tentar, quem vai sair machucado é ele. Você sabe que estamos juntos desde o início, e isso não vai mudar nem nos abalar agora. Somos, além de tudo, parceiros. Agora me ajuda a juntar isso. A gente vai consertar.",
+"He's not going to touch me. And if he tries, he's the one who'll get hurt. You know we've been together since the beginning, and that isn't going to change or shake us now. Above everything, we're partners. Now help me pick these up. We're going to fix it.",
+"No me va a tocar. Y si lo intenta, el que va a salir mal parado es él. Sabes que estamos juntos desde el principio, y eso no va a cambiar ni a hacernos tambalear ahora. Por encima de todo, somos compañeros. Ahora ayúdame a recoger esto. Lo vamos a arreglar."
 ],
 [
 "Você liga para o plantão e pede que fotografem tudo antes que alguém mexa. Jane não se move. Quando o técnico vai embora, você encontra Jane recolhendo os cacos um por um e embrulhando tudo num guardanapo.",
@@ -4386,9 +4391,9 @@ T = [
 "Esto estaba en el sofá de Jane, debajo del cojín. Pensé que lo querrías de vuelta."
 ],
 [
-"Na palma da mão dele está o seu prendedor de cabelo de tartaruga, o que você usou ontem, quando passou no CBI com Jane para buscar uns arquivos e acabou demorando bem mais do que precisava.",
-"In his palm is your tortoiseshell hair clip, the one you wore yesterday when you stopped by the CBI with Jane to pick up some files and ended up taking a lot longer than necessary.",
-"En la palma de su mano está tu pasador de carey, el que llevabas ayer cuando pasaste por el CBI con Jane a recoger unos archivos y acabaste tardando bastante más de lo necesario."
+"Na palma da mão dele está o seu prendedor de cabelo de tartaruga, o que você usou ontem, quando passou no CBI com Jane para buscar uns arquivos e acabou se amassando com ele no sofá como dois adolescentes.",
+"In his palm is your tortoiseshell hair clip, the one you wore yesterday when you stopped by the CBI with Jane to pick up some files and ended up making out with him on the couch like a couple of teenagers.",
+"En la palma de su mano está tu pasador de carey, el que llevabas ayer cuando pasaste por el CBI con Jane a recoger unos archivos y acabaste dándote el lote con él en el sofá como dos adolescentes."
 ],
 [
 "Obrigada, Cho.",
@@ -4406,9 +4411,9 @@ T = [
 "Se va con la misma cara de siempre. Jane se pone rojo hasta las orejas, y tú te guardas el pasador en el bolsillo con toda la calma del mundo."
 ],
 [
-"O Cho sabe, e o Cho nunca vai dizer uma palavra. Pelo jeito, quem vai morrer de vergonha toda vez que cruzar com ele no corredor é Jane.",
-"Cho knows, and Cho will never say a word. By the look of it, Jane is the one who'll die of embarrassment every time they pass in the hallway.",
-"Cho lo sabe, y Cho nunca dirá una palabra. Por lo visto, el que se va a morir de vergüenza cada vez que se lo cruce en el pasillo es Jane."
+"O Cho sabe, e ainda bem que ele é o Cho. Pelo jeito, quem vai morrer de vergonha toda vez que cruzar com ele no corredor é Jane.",
+"Cho knows, and thank goodness he's Cho. By the look of it, Jane is the one who'll die of embarrassment every time they pass in the hallway.",
+"Cho lo sabe, y menos mal que es Cho. Por lo visto, el que se va a morir de vergüenza cada vez que se lo cruce en el pasillo es Jane."
 ],
 [
 "Duas da manhã. Na mesa da sua cozinha, os vinte pedaços azuis estão espalhados num pano de prato, com um tubo de cola e a luminária puxada para perto. Jane insistiu em colar sozinho. As mãos dele, que conseguem tirar uma carta de baralho de trás da sua orelha sem você perceber, estão tremendo.",
@@ -4421,24 +4426,29 @@ T = [
 "Te sientas en la encimera, con las piernas cruzadas, y lo miras trabajar."
 ],
 [
-"Eu não quero mais dormir naquele sofá. Eu não quero mais dormir em lugar nenhum onde você não esteja. Desculpa, isso foi demais para o terceiro dia.",
-"I don't want to sleep on that couch anymore. I don't want to sleep anywhere you aren't. Sorry, that was too much for day three.",
-"No quiero volver a dormir en ese sofá. No quiero dormir en ningún sitio donde no estés tú. Perdona, eso ha sido demasiado para el tercer día."
+"Eu sinto que não consigo mais passar a noite naquele sofá. Eu não quero mais dormir em lugar nenhum onde você não esteja. E eu sei que é tudo muito novo, mas eu também tenho planos com você, Teresa. Eu fico aflito de pensar que estou andando numa corda bamba de mãos dadas com você e que, a qualquer momento, o Red John pode te puxar. Não quero conviver com essa sensação, não sobreviveria de novo. Desculpa, isso foi demais para o terceiro dia, mas eu precisava te falar. Eu realmente estou comprometido com isso.",
+"I feel like I can't spend another night on that couch. I don't want to sleep anywhere you aren't. And I know it's all very new, but I have plans with you too, Teresa. It scares me to think I'm walking a tightrope holding your hand and that, at any moment, Red John could pull you off. I don't want to live with that feeling. I wouldn't survive it again. Sorry, that was too much for day three, but I needed to tell you. I really am committed to this.",
+"Siento que no puedo pasar ni una noche más en ese sofá. No quiero dormir en ningún sitio donde no estés tú. Y sé que todo es muy nuevo, pero yo también tengo planes contigo, Teresa. Me angustia pensar que voy por una cuerda floja de tu mano y que, en cualquier momento, Red John puede tirar de ti. No quiero vivir con esa sensación. No sobreviviría otra vez. Perdona, eso ha sido demasiado para el tercer día, pero necesitaba decírtelo. De verdad estoy comprometido con esto."
 ],
 [
-"Foi.",
-"It was.",
-"Lo ha sido."
+"Ele faz um gesto com as mãos, apontando para você e depois para ele mesmo, como se quisesse desenhar no ar o que vocês dois são agora.",
+"He gestures with his hands, pointing at you and then at himself, as if he wanted to draw in the air what the two of you are now.",
+"Hace un gesto con las manos, señalándote a ti y luego a sí mismo, como si quisiera dibujar en el aire lo que sois ahora los dos."
 ],
 [
-"Eu retiro o que disse.",
-"I take it back.",
-"Retiro lo dicho."
+"Foi, mas eu consigo lidar.",
+"It was, but I can handle it.",
+"Lo ha sido, pero puedo con ello."
 ],
 [
-"Não retira, não.",
-"No, you don't.",
-"No, no lo retiras."
+"Pensamentos altos, me desculpa.",
+"Thinking out loud, sorry.",
+"Pensaba en voz alta, perdona."
+],
+[
+"Não se desculpe, por favor. Você sabe que eu te amo. Acho que sempre soube.",
+"Don't apologize, please. You know I love you. I think you always have.",
+"No te disculpes, por favor. Sabes que te quiero. Creo que siempre lo has sabido."
 ],
 [
 "Dar a chave de casa para ele",
@@ -4461,14 +4471,14 @@ T = [
 "Llama antes de entrar. Sigo yendo armada."
 ],
 [
-"Eu nunca mais entro em lugar nenhum sem bater. Eu juro.",
-"I'll never walk in anywhere without knocking again. I swear.",
-"No vuelvo a entrar en ningún sitio sin llamar. Te lo juro."
+"Eu vou bater com todo o prazer, porque eu te amo tanto, Teresa. Eu não acredito em Deus, mas, caramba, ele é testemunha do bem que você me faz. Você é perfeita.",
+"I'll knock with pleasure, because I love you so much, Teresa. I don't believe in God, but, my goodness, He's my witness to the good you do me. You're perfect.",
+"Llamaré con muchísimo gusto, porque te quiero tanto, Teresa. Yo no creo en Dios, pero, caramba, Él es testigo del bien que me haces. Eres perfecta."
 ],
 [
-"Termina de colar a xícara, Jane. Depois a gente conversa sobre onde você dorme.",
-"Finish gluing the cup, Jane. Then we'll talk about where you sleep.",
-"Termina de pegar la taza, Jane. Después hablamos de dónde duermes."
+"Agora termina de colar a xícara. A gente vai conversar sobre isso, não se preocupa.",
+"Now finish gluing the cup. We'll talk about this, don't worry.",
+"Ahora termina de pegar la taza. Ya hablaremos de esto, no te preocupes."
 ],
 [
 "Ele nunca colou nada tão rápido na vida.",
@@ -4501,14 +4511,14 @@ T = [
 "Besar a Jane en la cocina primero"
 ],
 [
-"Você segura a gravata dele e dá um passo para trás, depois outro. Ele vem junto sem nenhuma pressa, sorrindo, porque já conhece o caminho.",
-"You take hold of his tie and step back, then again. He follows without any hurry, smiling, because he already knows the way.",
-"Le coges la corbata y das un paso atrás, luego otro. Él te sigue sin ninguna prisa, sonriendo, porque ya conoce el camino."
+"Você segura o colete dele e dá um passo para trás, depois outro. Ele vem junto sem nenhuma pressa, sorrindo, porque já conhece o caminho.",
+"You take hold of his vest and step back, then again. He follows without any hurry, smiling, because he already knows the way.",
+"Le coges el chaleco y das un paso atrás, luego otro. Él te sigue sin ninguna prisa, sonriendo, porque ya conoce el camino."
 ],
 [
-"No meio do corredor, ele te encosta na parede e te beija devagar, do jeito que só alguém que já te beijou muitas vezes nos últimos dois dias sabe beijar. Você tira a gravata dele e joga em algum lugar no chão da sala.",
-"Halfway down the hall he backs you against the wall and kisses you slowly, the way only someone who has kissed you many times over the last two days knows how. You pull off his tie and toss it somewhere on the living-room floor.",
-"A mitad del pasillo te apoya contra la pared y te besa despacio, como solo sabe besarte alguien que lo ha hecho muchas veces en los últimos dos días. Le quitas la corbata y la tiras en algún sitio del suelo del salón."
+"No meio do corredor, ele te encosta na parede e te beija devagar, do jeito que só ele faz. Você tira o colete dele e joga em algum lugar no chão da sala.",
+"Halfway down the hall he backs you against the wall and kisses you slowly, the way only he does. You pull off his vest and toss it somewhere on the living-room floor.",
+"A mitad del pasillo te apoya contra la pared y te besa despacio, como solo él sabe. Le quitas el chaleco y lo tiras en algún sitio del suelo del salón."
 ],
 [
 "A camisa dele fica no corredor, os seus sapatos no pé da cama, e o pijama xadrez nem chega a sair da gaveta. A luminária da cozinha fica acesa até de manhã, e a xícara azul passa a noite inteira secando sozinha em cima da mesa.",
@@ -4521,14 +4531,14 @@ T = [
 "Lo besas ahí mismo, apoyada en la encimera, con las manos en su cara. Es lento y largo, y cuando termina él tarda en abrir los ojos."
 ],
 [
-"Eu fico aqui hoje.",
-"I'm staying tonight.",
-"Esta noche me quedo."
+"Talvez eu fique aqui hoje.",
+"Maybe I'll stay tonight.",
+"Quizá me quede esta noche."
 ],
 [
-"Você apaga a luminária, pega a mão dele e vai para o quarto sem olhar para trás, porque sabe que ele vem.",
-"You switch off the lamp, take his hand and head for the bedroom without looking back, because you know he's coming.",
-"Apagas la lámpara, le coges la mano y vas al dormitorio sin mirar atrás, porque sabes que te sigue."
+"Você apaga a luminária, pega a mão dele e vai para o quarto sem olhar para trás. Você sabe que ele vai vir, sempre.",
+"You switch off the lamp, take his hand and head for the bedroom without looking back. You know he'll follow, always.",
+"Apagas la lámpara, le coges la mano y vas al dormitorio sin mirar atrás. Sabes que te seguirá, siempre."
 ],
 [
 "Você acorda às seis e meia com a luz cinza do inverno entrando pela fresta da cortina e a cama quente demais para alguém querer sair dela.",
@@ -4541,9 +4551,9 @@ T = [
 "Jane duerme boca abajo, con la cara medio hundida en tu almohada y un brazo cruzado sobre tu cintura, pesado y posesivo. Tiene el pelo hecho un desastre y parece diez años más joven."
 ],
 [
-"Sete anos dormindo num sofá de repartição pública, e agora ele apaga desse jeito na minha cama, como se sempre tivesse dormido aqui.",
-"Seven years sleeping on a government office couch, and now he's out cold like this in my bed, as if he'd always slept here.",
-"Siete años durmiendo en un sofá de oficina pública, y ahora cae rendido así en mi cama, como si siempre hubiera dormido aquí."
+"Parece tão normal essa cena dele dormindo na minha cama que eu não consigo imaginar os últimos sete anos de \"cochilos\" dele naquele sofá.",
+"It feels so normal, him asleep in my bed, that I can't picture his last seven years of \"naps\" on that couch.",
+"Parece tan normal verlo dormido en mi cama que no consigo imaginar sus últimos siete años de \"siestas\" en ese sofá."
 ],
 [
 "Você tenta sair devagar para não acordar ele. O braço aperta.",
@@ -4576,14 +4586,14 @@ T = [
 "Abre un ojo, sonríe de la manera más perezosa que has visto nunca y te arrastra otra vez bajo la manta. Llegas al CBI a las nueve menos veinte. Él llega a las nueve y media, con la camisa del día anterior y el pelo mojado."
 ],
 [
-"Jane, por que você está com cheiro do xampu da chefe?",
+"Jane, por que você está com cheiro do shampoo da chefe?",
 "Jane, why do you smell like the boss's shampoo?",
 "Jane, ¿por qué hueles al champú de la jefa?"
 ],
 [
-"Coincidência, Grace. Xampu muito popular.",
-"Coincidence, Grace. Very popular shampoo.",
-"Coincidencia, Grace. Un champú muy popular."
+"Coincidência, Grace. Marca muito popular, achei que vocês mulheres sabiam.",
+"Coincidence, Grace. Very popular brand, I thought you women knew.",
+"Coincidencia, Grace. Una marca muy popular, creía que las mujeres lo sabíais."
 ],
 [
 "Muito.",
@@ -4601,9 +4611,9 @@ T = [
 "Pegamento"
 ],
 [
-"A xícara azul está de volta na mesa do Jane, remendada, com uma rachadura atravessando o desenho. Ele passa o dia inteiro distraído, sorrindo à toa para a parede, e Rigsby pergunta duas vezes se ele está doente. Do outro lado do vidro, você lê um relatório sem esconder o sorriso. Na gaveta que tem chave, junto com o pedacinho azul que faltou, agora tem também uma escova de dentes que não é sua.",
-"The blue cup is back on Jane's desk, mended, a crack running across the pattern. He spends the whole day distracted, smiling at the wall for no reason, and Rigsby asks him twice if he's sick. On the other side of the glass, you read a report without hiding your smile. In the drawer that locks, next to the missing blue chip, there's now also a toothbrush that isn't yours.",
-"La taza azul vuelve a estar en la mesa de Jane, remendada, con una grieta que atraviesa el dibujo. Se pasa el día entero distraído, sonriéndole a la pared sin motivo, y Rigsby le pregunta dos veces si está enfermo. Al otro lado del cristal, lees un informe sin esconder la sonrisa. En el cajón que tiene llave, junto al trocito azul que faltaba, ahora también hay un cepillo de dientes que no es tuyo."
+"A xícara azul está de volta nas mãos de Jane, remendada, com uma rachadura atravessando o desenho. Ele passa o dia inteiro distraído, sorrindo à toa para a parede, e Rigsby pergunta duas vezes se ele está doente. Do outro lado do vidro, você lê um relatório sem esconder o sorriso. Na gaveta que tem chave, junto com o pedacinho azul que faltou, agora tem também uma escova de dentes que não é sua.",
+"The blue cup is back in Jane's hands, mended, a crack running across the pattern. He spends the whole day distracted, smiling at the wall for no reason, and Rigsby asks him twice if he's sick. On the other side of the glass, you read a report without hiding your smile. In the drawer that locks, next to the missing blue chip, there's now also a toothbrush that isn't yours.",
+"La taza azul vuelve a estar en manos de Jane, remendada, con una grieta que atraviesa el dibujo. Se pasa el día entero distraído, sonriéndole a la pared sin motivo, y Rigsby le pregunta dos veces si está enfermo. Al otro lado del cristal, lees un informe sin esconder la sonrisa. En el cajón que tiene llave, junto al trocito azul que faltaba, ahora también hay un cepillo de dientes que no es tuyo."
 ],
 [
 "RACHADURAS",
