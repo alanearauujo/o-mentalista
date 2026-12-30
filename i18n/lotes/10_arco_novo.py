@@ -4091,9 +4091,9 @@ T = [
 "La tarjeta del catering la aprobó la seguridad del CBI el 2 de noviembre. La firma es ilegible, y el código de autorización es de alguien de este edificio."
 ],
 [
-"Alguém aqui dentro colocou esse homem nos nossos corredores. Conviver o tempo todo com uma ameaça constante e aparentemente não identificada está me deixando doente. Quando eu descobrir quem foi, essa pessoa vai se arrepender de ter aprendido o meu nome e, principalmente, de estar viva. Que Deus tenha piedade de mim.",
-"Someone in here put that man in our hallways. Living all the time with a constant, apparently unidentified threat is making me sick. When I find out who it was, they're going to regret ever learning my name and, above all, being alive. God have mercy on me.",
-"Alguien de aquí dentro metió a ese hombre en nuestros pasillos. Convivir todo el tiempo con una amenaza constante y aparentemente sin identificar me está poniendo enferma. Cuando descubra quién fue, se va a arrepentir de haber aprendido mi nombre y, sobre todo, de seguir vivo. Que Dios se apiade de mí."
+"Alguém aqui dentro colocou esse homem nos nossos corredores. Conviver o tempo todo com uma ameaça constante e aparentemente não identificada está me deixando doente. Quando eu descobrir quem foi, essa pessoa vai se arrepender de ter aprendido o meu nome e principalmente de viver. Que Deus tenha piedade de mim.",
+"Someone in here put that man in our hallways. Living all the time with a constant, apparently unidentified threat is making me sick. When I find out who it was, they're going to regret ever learning my name and above all of living. God have mercy on me.",
+"Alguien de aquí dentro metió a ese hombre en nuestros pasillos. Convivir todo el tiempo con una amenaza constante y aparentemente sin identificar me está poniendo enferma. Cuando descubra quién fue, se va a arrepentir de haber aprendido mi nombre y sobre todo de vivir. Que Dios se apiade de mí."
 ],
 [
 "Durante a reunião inteira, você sente os olhos de Jane em você. Quando ele começa a encarar a sua boca enquanto você fala, você chuta o tornozelo dele por baixo da mesa sem mudar de expressão. Ele engasga com o chá, e Rigsby oferece água.",
