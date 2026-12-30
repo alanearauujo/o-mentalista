@@ -73,3 +73,6 @@ T += [("Cho (mensagem)", "Cho (text)", "Cho (mensaje)"), ("Rigsby (mensagem)", "
 T += [("Annie (mensagem)", "Annie (text)", "Annie (mensaje)")]
 T += [("Jane (mensagem)", "Jane (text)", "Jane (mensaje)"), ("Lisbon (mensagem)", "Lisbon (text)", "Lisbon (mensaje)")]
 T += [("Jane (de olhos fechados)", "Jane (eyes closed)", "Jane (con los ojos cerrados)")]
+
+T += [('Cho (no rádio)', 'Cho (radio)', 'Cho (radio)'), ('Rigsby (no rádio)', 'Rigsby (radio)', 'Rigsby (radio)'), ('Van Pelt (no rádio)', 'Van Pelt (radio)', 'Van Pelt (radio)'), ('Homem grisalho', 'Gray-haired man', 'Hombre canoso')]
+T += [("Mercer","Mercer","Mercer"),("Vivian","Vivian","Vivian")]
